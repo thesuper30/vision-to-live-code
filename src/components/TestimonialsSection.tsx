@@ -44,13 +44,17 @@ const TestimonialsSection = () => {
   };
 
   return (
-    <section className="section-accent">
-      <div className="racing-container">
+    <section className="py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-20 left-0 w-80 h-80 bg-racing-gold/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-0 w-96 h-96 bg-electric-cyan/5 rounded-full blur-3xl" />
+      
+      <div className="racing-container relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
           <span className="text-pre-heading mb-4 block">WHAT OUR STUDENTS SAY</span>
           <h2 className="text-racing-black mb-6">
-            SUCCESS <span className="text-racing-gold">STORIES</span>
+            SUCCESS <span className="text-gradient-gold">STORIES</span>
           </h2>
         </div>
 
@@ -59,7 +63,7 @@ const TestimonialsSection = () => {
           {/* Navigation Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-16 z-10 w-14 h-14 bg-white border-[3px] border-racing-black flex items-center justify-center transition-all duration-200 hover:bg-electric-cyan hover:text-white hover:scale-110"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-16 z-10 w-14 h-14 bg-white rounded-xl shadow-premium flex items-center justify-center transition-all duration-300 hover:bg-electric-cyan hover:text-white hover:shadow-premium-lg hover:scale-110"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -67,14 +71,14 @@ const TestimonialsSection = () => {
 
           <button
             onClick={nextSlide}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-16 z-10 w-14 h-14 bg-white border-[3px] border-racing-black flex items-center justify-center transition-all duration-200 hover:bg-electric-cyan hover:text-white hover:scale-110"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-16 z-10 w-14 h-14 bg-white rounded-xl shadow-premium flex items-center justify-center transition-all duration-300 hover:bg-electric-cyan hover:text-white hover:shadow-premium-lg hover:scale-110"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
 
           {/* Testimonial Cards */}
-          <div className="overflow-hidden">
+          <div className="overflow-hidden rounded-2xl">
             <div
               className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${currentIndex * 100}%)` }}
@@ -93,8 +97,10 @@ const TestimonialsSection = () => {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-3 h-3 border-2 border-racing-black transition-all duration-200 hover:scale-125 ${
-                  index === currentIndex ? "bg-racing-gold" : "bg-white"
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentIndex 
+                    ? "bg-electric-cyan w-8" 
+                    : "bg-steel-gray/30 hover:bg-steel-gray/50"
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
               />

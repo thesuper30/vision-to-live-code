@@ -56,12 +56,12 @@ const StatCard = ({ number, suffix = "", label, delay = 0 }: StatCardProps) => {
   }, [isVisible, number, delay]);
 
   return (
-    <div ref={ref} className="text-center">
-      <div className="font-stat text-4xl md:text-5xl text-electric-cyan">
-        {count}
+    <div ref={ref} className="text-center px-4">
+      <div className="font-stat text-3xl md:text-4xl lg:text-5xl text-gradient-cyan">
+        {count.toLocaleString()}
         {suffix}
       </div>
-      <div className="font-body text-xs uppercase tracking-widest text-white mt-2">
+      <div className="font-body text-xs uppercase tracking-widest text-steel-gray/80 mt-2">
         {label}
       </div>
     </div>

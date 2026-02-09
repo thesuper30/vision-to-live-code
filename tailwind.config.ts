@@ -84,21 +84,39 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 6px)",
+        xl: "calc(var(--radius) + 4px)",
+        "2xl": "calc(var(--radius) + 8px)",
+        "3xl": "calc(var(--radius) + 12px)",
       },
       spacing: {
         '18': '4.5rem',
         '22': '5.5rem',
       },
+      boxShadow: {
+        'premium-sm': '0 2px 8px hsl(220 20% 10% / 0.06), 0 1px 2px hsl(220 20% 10% / 0.04)',
+        'premium': '0 4px 16px hsl(220 20% 10% / 0.08), 0 2px 4px hsl(220 20% 10% / 0.04)',
+        'premium-lg': '0 8px 32px hsl(220 20% 10% / 0.10), 0 4px 8px hsl(220 20% 10% / 0.04)',
+        'premium-xl': '0 16px 48px hsl(220 20% 10% / 0.12), 0 8px 16px hsl(220 20% 10% / 0.06)',
+        'glow-cyan': '0 0 30px hsl(195 100% 45% / 0.3)',
+        'glow-gold': '0 0 30px hsl(40 92% 48% / 0.3)',
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+      transitionDuration: {
+        '400': '400ms',
+        '600': '600ms',
+      },
       keyframes: {
         "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+          from: { height: "0", opacity: "0" },
+          to: { height: "var(--radix-accordion-content-height)", opacity: "1" },
         },
         "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+          from: { height: "var(--radix-accordion-content-height)", opacity: "1" },
+          to: { height: "0", opacity: "0" },
         },
         "fade-in": {
           from: { opacity: "0", transform: "translateY(20px)" },
@@ -122,7 +140,15 @@ export default {
         },
         "pulse-glow": {
           "0%, 100%": { boxShadow: "0 0 0 0 hsl(195 100% 45% / 0.4)" },
-          "50%": { boxShadow: "0 0 20px 10px hsl(195 100% 45% / 0.2)" },
+          "50%": { boxShadow: "0 0 30px 15px hsl(195 100% 45% / 0.15)" },
+        },
+        "shimmer": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        "float": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
         },
         "flip-in": {
           from: { transform: "rotateX(90deg)", opacity: "0" },
@@ -130,14 +156,16 @@ export default {
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "accordion-down": "accordion-down 0.3s ease-out",
+        "accordion-up": "accordion-up 0.3s ease-out",
         "fade-in": "fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "slide-in-left": "slide-in-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "slide-in-right": "slide-in-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "slide-up": "slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "count-up": "count-up 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 2.5s ease-in-out infinite",
+        "shimmer": "shimmer 2s linear infinite",
+        "float": "float 4s ease-in-out infinite",
         "flip-in": "flip-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
       },
     },
