@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { X, ChevronLeft, ChevronRight, Image, Film, Filter } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Image, Film, Filter, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-racing.jpg";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -67,31 +67,37 @@ const Gallery = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="section-dark">
-          <div className="racing-container text-center">
-            <span className="text-pre-heading mb-4 block">PHOTOS & VIDEOS</span>
+        <section className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+          
+          <div className="racing-container relative z-10 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-electric-cyan text-sm font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-4 h-4" />
+              Photos & Videos
+            </div>
             <h1 className="text-white mb-6">
-              OUR <span className="text-electric-cyan">GALLERY</span>
+              OUR <span className="text-gradient-cyan">GALLERY</span>
             </h1>
-            <p className="font-body text-xl text-steel-gray max-w-2xl mx-auto">
+            <p className="font-body text-xl text-steel-gray/80 max-w-2xl mx-auto leading-relaxed">
               Witness the speed, passion, and precision of Mad Rabbit Racing through our collection of track action and training moments.
             </p>
           </div>
         </section>
 
         {/* Filter Buttons */}
-        <section className="py-8 border-b border-light-gray">
+        <section className="py-8 bg-light-gray/30">
           <div className="racing-container">
-            <div className="flex items-center gap-4 overflow-x-auto pb-2">
+            <div className="flex items-center gap-3 overflow-x-auto pb-2">
               <Filter className="w-5 h-5 text-medium-gray flex-shrink-0" />
               {categories.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setActiveFilter(cat.id)}
-                  className={`px-4 py-2 font-heading font-semibold text-sm uppercase whitespace-nowrap border-2 transition-all ${
+                  className={`px-5 py-2.5 rounded-full font-heading font-semibold text-sm uppercase whitespace-nowrap transition-all duration-300 ${
                     activeFilter === cat.id
-                      ? "bg-electric-cyan text-white border-electric-cyan"
-                      : "bg-white text-racing-black border-racing-black hover:border-electric-cyan"
+                      ? "bg-electric-cyan text-white shadow-lg"
+                      : "bg-white text-racing-black hover:bg-light-gray border border-steel-gray/20"
                   }`}
                 >
                   {cat.label}
@@ -102,24 +108,22 @@ const Gallery = () => {
         </section>
 
         {/* Photo Grid */}
-        <section className="section-light">
+        <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {filteredPhotos.map((photo, index) => (
                 <div
                   key={photo.id}
                   onClick={() => openLightbox(index)}
-                  className="group relative aspect-square overflow-hidden border-[3px] border-racing-black cursor-pointer"
+                  className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer shadow-premium hover:shadow-premium-lg transition-all duration-300"
                 >
                   <img
                     src={photo.src}
                     alt={photo.caption}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-electric-cyan/0 group-hover:bg-electric-cyan/30 transition-colors duration-300 flex items-center justify-center">
-                    <div className="w-12 h-12 bg-racing-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <Image className="w-6 h-6 text-white" />
-                    </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span className="font-body text-sm text-white">{photo.caption}</span>
                   </div>
                 </div>
               ))}
@@ -128,7 +132,7 @@ const Gallery = () => {
             {filteredPhotos.length === 0 && (
               <div className="text-center py-16">
                 <Image className="w-16 h-16 text-medium-gray mx-auto mb-4" />
-                <p className="font-body text-dark-gray">
+                <p className="font-body text-medium-gray">
                   No photos in this category yet.
                 </p>
               </div>
@@ -137,12 +141,12 @@ const Gallery = () => {
         </section>
 
         {/* Video Section */}
-        <section className="section-accent">
+        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">FEATURED</span>
               <h2 className="text-racing-black">
-                VIDEO <span className="text-racing-gold">HIGHLIGHTS</span>
+                VIDEO <span className="text-gradient-gold">HIGHLIGHTS</span>
               </h2>
             </div>
 
@@ -154,18 +158,18 @@ const Gallery = () => {
               ].map((video) => (
                 <div
                   key={video.title}
-                  className="group bg-white border-[3px] border-racing-black overflow-hidden"
+                  className="group bg-white rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="relative aspect-video bg-racing-black flex items-center justify-center">
-                    <div className="w-16 h-16 bg-electric-cyan border-[3px] border-white flex items-center justify-center group-hover:bg-racing-gold transition-colors cursor-pointer">
+                  <div className="relative aspect-video bg-gradient-to-br from-racing-black to-dark-gray flex items-center justify-center">
+                    <div className="w-16 h-16 bg-gradient-to-br from-electric-cyan to-blue-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer shadow-lg">
                       <Film className="w-8 h-8 text-white" />
                     </div>
-                    <span className="absolute top-4 right-4 bg-racing-black text-white font-body text-xs px-2 py-1">
+                    <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-racing-black/60 backdrop-blur-sm text-white font-body text-xs">
                       {video.duration}
                     </span>
                   </div>
-                  <div className="p-4">
-                    <h4 className="font-heading font-bold text-lg text-racing-black">
+                  <div className="p-5">
+                    <h4 className="font-heading font-bold text-lg text-racing-black group-hover:text-electric-cyan transition-colors">
                       {video.title}
                     </h4>
                   </div>
@@ -177,33 +181,33 @@ const Gallery = () => {
 
         {/* Lightbox */}
         {lightboxOpen && (
-          <div className="fixed inset-0 bg-racing-black/95 z-50 flex items-center justify-center">
+          <div className="fixed inset-0 bg-racing-black/95 backdrop-blur-sm z-50 flex items-center justify-center">
             {/* Close Button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 w-12 h-12 bg-white flex items-center justify-center hover:bg-error hover:text-white transition-colors z-10"
+              className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-error hover:text-white transition-all z-10"
             >
-              <X className="w-6 h-6" />
+              <X className="w-6 h-6 text-white" />
             </button>
 
             {/* Counter */}
-            <div className="absolute top-6 left-6 bg-racing-black text-white font-body text-sm px-3 py-2">
+            <div className="absolute top-6 left-6 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-white font-body text-sm">
               {currentImageIndex + 1} / {filteredPhotos.length}
             </div>
 
             {/* Navigation */}
             <button
               onClick={prevImage}
-              className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white flex items-center justify-center hover:bg-electric-cyan hover:text-white transition-colors"
+              className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-electric-cyan transition-all"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-6 h-6 text-white" />
             </button>
 
             <button
               onClick={nextImage}
-              className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white flex items-center justify-center hover:bg-electric-cyan hover:text-white transition-colors"
+              className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-electric-cyan transition-all"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-6 h-6 text-white" />
             </button>
 
             {/* Image */}
@@ -211,12 +215,12 @@ const Gallery = () => {
               <img
                 src={filteredPhotos[currentImageIndex].src}
                 alt={filteredPhotos[currentImageIndex].caption}
-                className="max-w-full max-h-[80vh] object-contain border-4 border-white"
+                className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
               />
             </div>
 
             {/* Caption */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-racing-black/80 text-white font-body text-center px-6 py-3 max-w-lg">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm text-white font-body text-center max-w-lg">
               {filteredPhotos[currentImageIndex].caption}
             </div>
           </div>

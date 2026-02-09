@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, CalendarPlus } from "lucide-react";
+import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, CalendarPlus, Sparkles } from "lucide-react";
 
 type Event = {
   id: string;
@@ -83,22 +84,17 @@ const pastEvents = [
   { title: "Corporate Training - TechCorp", date: "Dec 15, 2025", location: "BIC", students: 25 },
 ];
 
-const formatDate = (dateStr: string) => {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
-};
-
 const formatDateRange = (start: string, end?: string) => {
   const startDate = new Date(start);
   if (end) {
     const endDate = new Date(end);
     return `${startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric" })} - ${endDate.toLocaleDateString("en-IN", { day: "numeric", year: "numeric" })}`;
   }
-  return formatDate(start);
+  return startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
 };
 
 const Events = () => {
-  const [currentMonth, setCurrentMonth] = useState(new Date(2026, 1)); // February 2026
+  const [currentMonth, setCurrentMonth] = useState(new Date(2026, 1));
 
   const nextMonth = () => {
     setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1));
@@ -108,7 +104,6 @@ const Events = () => {
     setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1));
   };
 
-  // Get days in month for calendar
   const getDaysInMonth = (date: Date) => {
     const year = date.getFullYear();
     const month = date.getMonth();
@@ -119,10 +114,18 @@ const Events = () => {
 
   const { firstDay, daysInMonth } = getDaysInMonth(currentMonth);
 
-  // Check if a day has an event
   const getEventsForDay = (day: number) => {
     const dateStr = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     return upcomingEvents.filter((e) => e.date === dateStr || e.endDate === dateStr);
+  };
+
+  const getProgramColor = (program: string) => {
+    switch (program) {
+      case "Foundation": return "from-electric-cyan to-blue-500";
+      case "Advanced": return "from-racing-gold to-orange-500";
+      case "Premium": return "from-purple-500 to-pink-500";
+      default: return "from-green-500 to-emerald-500";
+    }
   };
 
   return (
@@ -130,20 +133,26 @@ const Events = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="section-dark">
-          <div className="racing-container text-center">
-            <span className="text-pre-heading mb-4 block">EVENTS & SCHEDULE</span>
+        <section id="upcoming" className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+          
+          <div className="racing-container relative z-10 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-electric-cyan text-sm font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-4 h-4" />
+              Events & Schedule
+            </div>
             <h1 className="text-white mb-6">
-              UPCOMING <span className="text-electric-cyan">SESSIONS</span>
+              UPCOMING <span className="text-gradient-cyan">SESSIONS</span>
             </h1>
-            <p className="font-body text-xl text-steel-gray max-w-2xl mx-auto">
+            <p className="font-body text-xl text-steel-gray/80 max-w-2xl mx-auto leading-relaxed">
               Book your spot in our upcoming training sessions. Limited seats available for each batch.
             </p>
           </div>
         </section>
 
         {/* Upcoming Events */}
-        <section className="section-light">
+        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Events List */}
@@ -155,65 +164,53 @@ const Events = () => {
                 {upcomingEvents.map((event) => (
                   <div
                     key={event.id}
-                    className="bg-white border-[3px] border-racing-black p-6 shadow-[6px_6px_0px_hsl(0,0%,0%,0.1)] hover:shadow-[8px_8px_0px_hsl(195,100%,45%,0.2)] transition-all"
+                    className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10"
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <span
-                            className={`px-2 py-0.5 font-heading text-xs uppercase ${
-                              event.program === "Foundation"
-                                ? "bg-electric-cyan text-white"
-                                : event.program === "Advanced"
-                                ? "bg-racing-gold text-racing-black"
-                                : event.program === "Premium"
-                                ? "bg-racing-black text-white"
-                                : "bg-light-gray text-racing-black"
-                            }`}
-                          >
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className={`px-3 py-1 rounded-full bg-gradient-to-r ${getProgramColor(event.program)} text-white font-heading text-xs uppercase shadow-sm`}>
                             {event.program}
                           </span>
                           {event.spotsLeft <= 5 && (
-                            <span className="px-2 py-0.5 bg-error text-white font-heading text-xs uppercase">
+                            <span className="px-3 py-1 rounded-full bg-error/10 text-error font-heading text-xs uppercase">
                               {event.spotsLeft} spots left!
                             </span>
                           )}
                         </div>
-                        <h4 className="font-heading font-bold text-xl text-racing-black mb-2">
+                        <h4 className="font-heading font-bold text-xl text-racing-black mb-3">
                           {event.title}
                         </h4>
-                        <div className="flex flex-wrap gap-4 text-sm text-dark-gray">
-                          <div className="flex items-center gap-1">
+                        <div className="flex flex-wrap gap-4 text-sm text-medium-gray">
+                          <div className="flex items-center gap-1.5">
                             <Calendar className="w-4 h-4 text-electric-cyan" />
                             <span className="font-body">{formatDateRange(event.date, event.endDate)}</span>
                           </div>
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-1.5">
                             <MapPin className="w-4 h-4 text-electric-cyan" />
                             <span className="font-body">{event.location}</span>
                           </div>
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-1.5">
                             <Users className="w-4 h-4 text-electric-cyan" />
-                            <span className="font-body">
-                              {event.spotsLeft}/{event.totalSpots} available
-                            </span>
+                            <span className="font-body">{event.spotsLeft}/{event.totalSpots} available</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-2">
+                      <div className="flex flex-col items-end gap-3">
                         <div className="text-right">
                           {event.earlyBird && (
                             <span className="font-body text-sm text-medium-gray line-through block">
                               {event.price}
                             </span>
                           )}
-                          <span className="font-stat text-2xl text-racing-gold">
+                          <span className="font-stat text-2xl text-gradient-gold">
                             {event.earlyBird || event.price}
                           </span>
                         </div>
-                        <a href="/contact" className="btn-primary text-sm px-4 py-2">
+                        <Link to="/contact" className="btn-primary text-sm px-5 py-2.5">
                           Book Now
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -221,8 +218,8 @@ const Events = () => {
               </div>
 
               {/* Calendar Widget */}
-              <div className="lg:col-span-1">
-                <div className="bg-white border-[3px] border-racing-black p-6 shadow-[6px_6px_0px_hsl(0,0%,0%,0.1)] sticky top-24">
+              <div id="calendar" className="lg:col-span-1">
+                <div className="bg-white rounded-2xl p-6 shadow-premium sticky top-24 border border-steel-gray/10">
                   <div className="flex items-center justify-between mb-6">
                     <button onClick={prevMonth} className="btn-icon w-10 h-10">
                       <ChevronLeft className="w-5 h-5" />
@@ -237,18 +234,16 @@ const Events = () => {
 
                   {/* Calendar Grid */}
                   <div className="grid grid-cols-7 gap-1 text-center text-sm">
-                    {["S", "M", "T", "W", "T", "F", "S"].map((day) => (
-                      <div key={day} className="font-heading font-bold text-medium-gray py-2">
+                    {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => (
+                      <div key={`${day}-${i}`} className="font-heading font-bold text-medium-gray py-2">
                         {day}
                       </div>
                     ))}
 
-                    {/* Empty cells for days before month starts */}
                     {[...Array(firstDay)].map((_, i) => (
                       <div key={`empty-${i}`} className="py-2" />
                     ))}
 
-                    {/* Days of the month */}
                     {[...Array(daysInMonth)].map((_, i) => {
                       const day = i + 1;
                       const events = getEventsForDay(day);
@@ -257,7 +252,7 @@ const Events = () => {
                       return (
                         <div
                           key={day}
-                          className={`py-2 font-body relative ${
+                          className={`py-2 font-body relative rounded-lg transition-all ${
                             hasEvent
                               ? "bg-electric-cyan text-white font-bold cursor-pointer"
                               : "hover:bg-light-gray"
@@ -273,9 +268,9 @@ const Events = () => {
                     })}
                   </div>
 
-                  <div className="mt-6 pt-6 border-t border-light-gray">
-                    <div className="flex items-center gap-2 text-sm text-dark-gray mb-3">
-                      <span className="w-4 h-4 bg-electric-cyan" />
+                  <div className="mt-6 pt-6 border-t border-steel-gray/10">
+                    <div className="flex items-center gap-2 text-sm text-medium-gray mb-4">
+                      <span className="w-4 h-4 rounded bg-electric-cyan" />
                       <span className="font-body">Session dates</span>
                     </div>
                     <a
@@ -293,12 +288,12 @@ const Events = () => {
         </section>
 
         {/* Past Events */}
-        <section className="section-accent">
+        <section id="past" className="py-24 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">RECENT</span>
               <h2 className="text-racing-black">
-                PAST <span className="text-racing-gold">EVENTS</span>
+                PAST <span className="text-gradient-gold">EVENTS</span>
               </h2>
             </div>
 
@@ -306,12 +301,12 @@ const Events = () => {
               {pastEvents.map((event, index) => (
                 <div
                   key={index}
-                  className="bg-white border-[3px] border-racing-black p-6 opacity-75"
+                  className="bg-white rounded-2xl p-6 shadow-sm border border-steel-gray/10 opacity-80"
                 >
-                  <h4 className="font-heading font-bold text-lg text-racing-black mb-2">
+                  <h4 className="font-heading font-bold text-lg text-racing-black mb-3">
                     {event.title}
                   </h4>
-                  <div className="space-y-1 text-sm text-medium-gray">
+                  <div className="space-y-2 text-sm text-medium-gray">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span className="font-body">{event.date}</span>

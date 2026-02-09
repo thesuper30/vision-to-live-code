@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Plus, Minus } from "lucide-react";
+import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 
 type FAQItem = {
   question: string;
@@ -121,28 +122,34 @@ const FAQ = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="section-dark">
-          <div className="racing-container text-center">
-            <span className="text-pre-heading mb-4 block">FREQUENTLY ASKED</span>
+        <section className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+          
+          <div className="racing-container relative z-10 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-electric-cyan text-sm font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-4 h-4" />
+              FAQ
+            </div>
             <h1 className="text-white mb-6">
-              QUESTIONS <span className="text-electric-cyan">& ANSWERS</span>
+              QUESTIONS <span className="text-gradient-cyan">& ANSWERS</span>
             </h1>
-            <p className="font-body text-xl text-steel-gray max-w-2xl mx-auto">
+            <p className="font-body text-xl text-steel-gray/80 max-w-2xl mx-auto leading-relaxed">
               Everything you need to know about our training programs, safety protocols, and what to expect.
             </p>
           </div>
         </section>
 
         {/* FAQ Accordion */}
-        <section className="section-light">
+        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container max-w-4xl">
             {faqData.map((category, categoryIndex) => (
               <div key={category.title} className="mb-12">
-                <h3 className="font-heading font-bold text-2xl text-racing-black mb-6 pb-4 border-b-4 border-racing-gold">
+                <h3 className="font-heading font-bold text-2xl text-racing-black mb-6 pb-4 border-b-2 border-racing-gold/30">
                   {category.title}
                 </h3>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {category.items.map((item, itemIndex) => {
                     const key = `${categoryIndex}-${itemIndex}`;
                     const isOpen = openItems[key];
@@ -150,11 +157,11 @@ const FAQ = () => {
                     return (
                       <div
                         key={itemIndex}
-                        className="border-b border-light-gray"
+                        className="bg-white rounded-xl border border-steel-gray/10 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md"
                       >
                         <button
                           onClick={() => toggleItem(categoryIndex, itemIndex)}
-                          className="w-full flex items-center justify-between py-5 text-left group"
+                          className="w-full flex items-center justify-between p-5 text-left group"
                         >
                           <span
                             className={`font-heading font-semibold text-lg transition-colors ${
@@ -164,26 +171,28 @@ const FAQ = () => {
                             {item.question}
                           </span>
                           <span
-                            className={`flex-shrink-0 ml-4 transition-colors ${
-                              isOpen ? "text-racing-gold" : "text-racing-black"
+                            className={`flex-shrink-0 ml-4 w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
+                              isOpen ? "bg-electric-cyan text-white" : "bg-light-gray text-racing-black"
                             }`}
                           >
                             {isOpen ? (
-                              <Minus className="w-6 h-6" />
+                              <ChevronUp className="w-5 h-5" />
                             ) : (
-                              <Plus className="w-6 h-6" />
+                              <ChevronDown className="w-5 h-5" />
                             )}
                           </span>
                         </button>
 
                         <div
                           className={`overflow-hidden transition-all duration-300 ${
-                            isOpen ? "max-h-96 opacity-100 pb-5" : "max-h-0 opacity-0"
+                            isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                           }`}
                         >
-                          <p className="font-body text-dark-gray leading-relaxed">
-                            {item.answer}
-                          </p>
+                          <div className="px-5 pb-5">
+                            <p className="font-body text-medium-gray leading-relaxed">
+                              {item.answer}
+                            </p>
+                          </div>
                         </div>
                       </div>
                     );
@@ -195,18 +204,21 @@ const FAQ = () => {
         </section>
 
         {/* Still Have Questions CTA */}
-        <section className="section-accent">
-          <div className="racing-container text-center">
-            <h2 className="text-racing-black mb-6">
-              STILL HAVE <span className="text-electric-cyan">QUESTIONS?</span>
+        <section className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+          
+          <div className="racing-container relative z-10 text-center">
+            <h2 className="text-white mb-6">
+              STILL HAVE <span className="text-gradient-cyan">QUESTIONS?</span>
             </h2>
-            <p className="font-body text-lg text-dark-gray max-w-xl mx-auto mb-8">
+            <p className="font-body text-lg text-steel-gray/80 max-w-xl mx-auto mb-8 leading-relaxed">
               Can't find what you're looking for? Our team is ready to help you with any specific queries.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/contact" className="btn-primary">
+              <Link to="/contact" className="btn-primary">
                 Contact Us
-              </a>
+              </Link>
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
