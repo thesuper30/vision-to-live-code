@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/logo-mrr.png";
 
 const navItems = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#about" },
-  { label: "Programs", href: "#programs" },
-  { label: "Racing Team", href: "#team" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Programs", href: "/programs" },
+  { label: "Events", href: "/events" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
@@ -31,20 +32,20 @@ const Navbar = () => {
     >
       <div className="racing-container flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex-shrink-0">
+        <Link to="/" className="flex-shrink-0">
           <img
             src={logo}
             alt="Mad Rabbit Racing"
             className={`transition-all duration-300 ${scrolled ? "h-12" : "h-14 md:h-16"}`}
           />
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-8">
           {navItems.map((item) => (
-            <a key={item.label} href={item.href} className="nav-link">
+            <Link key={item.label} to={item.href} className="nav-link">
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -53,9 +54,9 @@ const Navbar = () => {
           <a href="tel:+919876543210" className="btn-icon">
             <Phone className="w-5 h-5" />
           </a>
-          <a href="#book" className="btn-primary text-base px-6 py-3">
+          <Link to="/contact" className="btn-primary text-base px-6 py-3">
             Book Now
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -81,21 +82,21 @@ const Navbar = () => {
         <div className="p-6 flex flex-col h-full">
           <div className="flex-1 space-y-1">
             {navItems.map((item, index) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.href}
+                to={item.href}
                 onClick={() => setIsOpen(false)}
                 className={`block py-4 px-6 font-heading font-semibold text-xl uppercase text-racing-black border-b border-light-gray transition-all duration-300 hover:pl-8 hover:text-electric-cyan hover:border-l-4 hover:border-l-electric-cyan`}
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
           <div className="pt-6 border-t border-light-gray">
-            <a href="#book" className="btn-primary w-full justify-center text-base">
+            <Link to="/contact" className="btn-primary w-full justify-center text-base" onClick={() => setIsOpen(false)}>
               Book Your Session
-            </a>
+            </Link>
             <a
               href="tel:+919876543210"
               className="mt-4 flex items-center justify-center gap-2 font-body text-racing-black"
