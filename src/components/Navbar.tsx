@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, forwardRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo-mrr.png";
 
 interface NavSubItem {
@@ -71,7 +72,7 @@ const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-const Navbar = () => {
+const Navbar = forwardRef<HTMLElement>((_, ref) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -110,31 +111,47 @@ const Navbar = () => {
   };
 
   return (
-    <nav
+    <motion.nav
+      ref={ref}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-white/95 backdrop-blur-lg shadow-premium py-2"
           : "bg-white/80 backdrop-blur-md py-3"
       }`}
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
     >
+      {/* Logo underline animation */}
+      <motion.div
+        className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-electric-cyan via-racing-gold to-electric-cyan"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 1.5, delay: 0.5 }}
+      />
+
       <div className="racing-container flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex-shrink-0 relative z-10">
-          <img
+          <motion.img
             src={logo}
             alt="Mad Rabbit Racing"
             className={`transition-all duration-300 ${scrolled ? "h-9" : "h-11 md:h-12"}`}
+            whileHover={{ scale: 1.05 }}
           />
         </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-1" ref={dropdownRef}>
-          {navItems.map((item) => (
-            <div
+          {navItems.map((item, index) => (
+            <motion.div
               key={item.label}
               className="relative"
               onMouseEnter={() => item.subItems && setActiveDropdown(item.label)}
               onMouseLeave={() => setActiveDropdown(null)}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 * index }}
             >
               <Link
                 to={item.href}
@@ -153,148 +170,193 @@ const Navbar = () => {
               </Link>
 
               {/* Dropdown Menu */}
-              {item.subItems && (
-                <div
-                  className={`absolute top-full left-0 pt-2 transition-all duration-300 ${
-                    activeDropdown === item.label
-                      ? "opacity-100 translate-y-0 pointer-events-auto"
-                      : "opacity-0 -translate-y-2 pointer-events-none"
-                  }`}
-                >
-                  <div className="bg-white rounded-2xl shadow-premium-xl border border-steel-gray/10 p-2 min-w-[260px]">
-                    {item.subItems.map((subItem) => (
-                      <Link
-                        key={subItem.label}
-                        to={subItem.href}
-                        className="flex flex-col px-4 py-3 rounded-xl hover:bg-light-gray/50 transition-colors group"
-                      >
-                        <span className="font-heading font-semibold text-sm text-racing-black group-hover:text-electric-cyan transition-colors">
-                          {subItem.label}
-                        </span>
-                        {subItem.description && (
-                          <span className="font-body text-xs text-medium-gray mt-0.5">
-                            {subItem.description}
-                          </span>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+              <AnimatePresence>
+                {item.subItems && activeDropdown === item.label && (
+                  <motion.div
+                    className="absolute top-full left-0 pt-2"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className="bg-white rounded-2xl shadow-premium-xl border border-steel-gray/10 p-2 min-w-[260px]">
+                      {item.subItems.map((subItem, subIndex) => (
+                        <motion.div
+                          key={subItem.label}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: subIndex * 0.05 }}
+                        >
+                          <Link
+                            to={subItem.href}
+                            className="flex flex-col px-4 py-3 rounded-xl hover:bg-light-gray/50 transition-colors group"
+                          >
+                            <span className="font-heading font-semibold text-sm text-racing-black group-hover:text-electric-cyan transition-colors">
+                              {subItem.label}
+                            </span>
+                            {subItem.description && (
+                              <span className="font-body text-xs text-medium-gray mt-0.5">
+                                {subItem.description}
+                              </span>
+                            )}
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           ))}
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          <a href="tel:+919876543210" className="btn-icon">
+        <motion.div 
+          className="hidden lg:flex items-center gap-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+        >
+          <motion.a 
+            href="tel:+919876543210" 
+            className="btn-icon"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+          >
             <Phone className="w-5 h-5" />
-          </a>
-          <Link to="/contact" className="btn-primary text-sm px-6 py-3">
-            Book Now
-          </Link>
-        </div>
+          </motion.a>
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <Link to="/contact" className="btn-primary text-sm px-6 py-3">
+              Book Now
+            </Link>
+          </motion.div>
+        </motion.div>
 
         {/* Mobile Menu Button */}
-        <button
+        <motion.button
           onClick={() => setIsOpen(!isOpen)}
           className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-light-gray/50 hover:bg-light-gray transition-colors relative z-10"
           aria-label="Toggle menu"
+          whileTap={{ scale: 0.95 }}
         >
           {isOpen ? (
             <X className="w-5 h-5 text-racing-black" />
           ) : (
             <Menu className="w-5 h-5 text-racing-black" />
           )}
-        </button>
+        </motion.button>
       </div>
 
       {/* Mobile Menu */}
-      <div
-        className={`lg:hidden fixed inset-0 top-0 bg-white/98 backdrop-blur-xl transform transition-all duration-500 ease-out ${
-          isOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"
-        }`}
-        style={{ paddingTop: "72px" }}
-      >
-        <div className="h-full overflow-y-auto p-6 flex flex-col">
-          <div className="flex-1 space-y-1">
-            {navItems.map((item) => (
-              <div key={item.label}>
-                {item.subItems ? (
-                  <>
-                    <button
-                      onClick={() =>
-                        setMobileExpanded(mobileExpanded === item.label ? null : item.label)
-                      }
-                      className={`w-full flex items-center justify-between py-4 px-5 font-heading font-semibold text-lg uppercase rounded-xl transition-all duration-300 ${
-                        isActive(item.href)
-                          ? "bg-electric-cyan/10 text-electric-cyan"
-                          : "text-racing-black hover:bg-light-gray"
-                      }`}
-                    >
-                      {item.label}
-                      <ChevronDown
-                        className={`w-5 h-5 transition-transform duration-300 ${
-                          mobileExpanded === item.label ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    <div
-                      className={`overflow-hidden transition-all duration-300 ${
-                        mobileExpanded === item.label ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                      }`}
-                    >
-                      <div className="pl-4 py-2 space-y-1">
-                        {item.subItems.map((subItem) => (
-                          <Link
-                            key={subItem.label}
-                            to={subItem.href}
-                            onClick={() => setIsOpen(false)}
-                            className="block py-3 px-5 font-body text-medium-gray hover:text-electric-cyan rounded-lg hover:bg-light-gray/50 transition-colors"
-                          >
-                            {subItem.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <Link
-                    to={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`block py-4 px-5 font-heading font-semibold text-lg uppercase rounded-xl transition-all duration-300 ${
-                      isActive(item.href)
-                        ? "bg-electric-cyan/10 text-electric-cyan"
-                        : "text-racing-black hover:bg-light-gray"
-                    }`}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="lg:hidden fixed inset-0 top-0 bg-white/98 backdrop-blur-xl"
+            style={{ paddingTop: "72px" }}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+          >
+            <div className="h-full overflow-y-auto p-6 flex flex-col">
+              <div className="flex-1 space-y-1">
+                {navItems.map((item, index) => (
+                  <motion.div 
+                    key={item.label}
+                    initial={{ opacity: 0, x: 50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
                   >
-                    {item.label}
-                  </Link>
-                )}
+                    {item.subItems ? (
+                      <>
+                        <button
+                          onClick={() =>
+                            setMobileExpanded(mobileExpanded === item.label ? null : item.label)
+                          }
+                          className={`w-full flex items-center justify-between py-4 px-5 font-heading font-semibold text-lg uppercase rounded-xl transition-all duration-300 ${
+                            isActive(item.href)
+                              ? "bg-electric-cyan/10 text-electric-cyan"
+                              : "text-racing-black hover:bg-light-gray"
+                          }`}
+                        >
+                          {item.label}
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform duration-300 ${
+                              mobileExpanded === item.label ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {mobileExpanded === item.label && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pl-4 py-2 space-y-1">
+                                {item.subItems.map((subItem) => (
+                                  <Link
+                                    key={subItem.label}
+                                    to={subItem.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="block py-3 px-5 font-body text-medium-gray hover:text-electric-cyan rounded-lg hover:bg-light-gray/50 transition-colors"
+                                  >
+                                    {subItem.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    ) : (
+                      <Link
+                        to={item.href}
+                        onClick={() => setIsOpen(false)}
+                        className={`block py-4 px-5 font-heading font-semibold text-lg uppercase rounded-xl transition-all duration-300 ${
+                          isActive(item.href)
+                            ? "bg-electric-cyan/10 text-electric-cyan"
+                            : "text-racing-black hover:bg-light-gray"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </motion.div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          <div className="pt-6 border-t border-steel-gray/20 space-y-4">
-            <Link
-              to="/contact"
-              className="btn-primary w-full justify-center text-base"
-              onClick={() => setIsOpen(false)}
-            >
-              Book Your Session
-            </Link>
-            <a
-              href="tel:+919876543210"
-              className="flex items-center justify-center gap-2 font-body text-medium-gray hover:text-racing-black transition-colors"
-            >
-              <Phone className="w-5 h-5" />
-              +91 98765 43210
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
+              <motion.div 
+                className="pt-6 border-t border-steel-gray/20 space-y-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+              >
+                <Link
+                  to="/contact"
+                  className="btn-primary w-full justify-center text-base"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Book Your Session
+                </Link>
+                <a
+                  href="tel:+919876543210"
+                  className="flex items-center justify-center gap-2 font-body text-medium-gray hover:text-racing-black transition-colors"
+                >
+                  <Phone className="w-5 h-5" />
+                  +91 98765 43210
+                </a>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
   );
-};
+});
+
+Navbar.displayName = "Navbar";
 
 export default Navbar;
