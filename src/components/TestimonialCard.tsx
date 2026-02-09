@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 
 interface TestimonialCardProps {
   quote: string;
@@ -10,15 +10,18 @@ interface TestimonialCardProps {
 
 const TestimonialCard = ({ quote, name, program, rating, image }: TestimonialCardProps) => {
   return (
-    <div className="bg-white border-l-[6px] border-l-electric-cyan border-[3px] border-racing-black p-8 shadow-[8px_8px_0px_hsl(0,0%,0%,0.1)]">
-      {/* Quote Mark */}
-      <div className="text-racing-gold text-6xl font-heading opacity-30 leading-none mb-4">
-        "
+    <div className="bg-white rounded-2xl p-8 shadow-premium hover:shadow-premium-lg transition-all duration-400 relative overflow-hidden group">
+      {/* Decorative gradient */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-electric-cyan to-racing-gold" />
+      
+      {/* Quote Icon */}
+      <div className="w-12 h-12 rounded-xl bg-electric-cyan/10 flex items-center justify-center mb-6">
+        <Quote className="w-6 h-6 text-electric-cyan" />
       </div>
 
       {/* Quote Text */}
-      <p className="font-body text-lg italic text-dark-gray leading-relaxed mb-6">
-        {quote}
+      <p className="font-body text-lg text-dark-gray leading-relaxed mb-6">
+        "{quote}"
       </p>
 
       {/* Rating */}
@@ -27,18 +30,18 @@ const TestimonialCard = ({ quote, name, program, rating, image }: TestimonialCar
           <Star
             key={i}
             className={`w-5 h-5 ${
-              i < rating ? "fill-racing-gold text-racing-gold" : "fill-light-gray text-light-gray"
+              i < rating ? "fill-racing-gold text-racing-gold" : "fill-steel-gray/20 text-steel-gray/20"
             }`}
           />
         ))}
       </div>
 
       {/* Author */}
-      <div className="flex items-center gap-4 pt-6 border-t border-light-gray">
+      <div className="flex items-center gap-4 pt-6 border-t border-steel-gray/10">
         <img
           src={image}
           alt={name}
-          className="w-16 h-16 rounded-full object-cover border-[3px] border-racing-gold"
+          className="w-14 h-14 rounded-xl object-cover ring-2 ring-racing-gold/30"
         />
         <div>
           <div className="font-heading font-bold text-lg text-racing-black">{name}</div>

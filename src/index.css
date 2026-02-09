@@ -4,29 +4,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* MAD RABBIT RACING - Design System
-   NO gradients. NO AI slop. Pure racing aesthetics.
+/* MAD RABBIT RACING - Premium Design System
+   Modern, refined, racing-inspired aesthetics
 */
 
 @layer base {
   :root {
     /* Primary Brand Colors */
     --electric-cyan: 195 100% 45%;
+    --electric-cyan-light: 195 100% 55%;
+    --electric-cyan-dark: 195 100% 35%;
     --racing-gold: 40 92% 48%;
+    --racing-gold-light: 40 92% 58%;
     --neon-yellow: 53 93% 54%;
     --pure-white: 0 0% 100%;
-    --racing-black: 0 0% 0%;
+    --racing-black: 220 20% 10%;
     
     /* Supporting Colors */
-    --steel-gray: 0 0% 82%;
-    --light-gray: 0 0% 96%;
-    --medium-gray: 0 0% 50%;
-    --dark-gray: 0 0% 16%;
+    --steel-gray: 220 10% 82%;
+    --light-gray: 220 20% 97%;
+    --medium-gray: 220 10% 50%;
+    --dark-gray: 220 15% 20%;
     
     /* Functional Colors */
-    --success: 145 100% 39%;
+    --success: 145 72% 40%;
     --warning: 42 100% 50%;
-    --error: 0 100% 42%;
+    --error: 0 84% 50%;
     --info: 202 100% 46%;
     
     /* Semantic Tokens */
@@ -46,10 +49,10 @@
     --accent-foreground: var(--racing-black);
     --destructive: var(--error);
     --destructive-foreground: var(--pure-white);
-    --border: var(--racing-black);
+    --border: 220 15% 88%;
     --input: var(--medium-gray);
     --ring: var(--electric-cyan);
-    --radius: 0px;
+    --radius: 12px;
 
     /* Spacing */
     --space-xs: 8px;
@@ -67,12 +70,29 @@
     --container-padding-tablet: 60px;
     --container-padding-mobile: 24px;
     
-    /* Shadows - Brutalist offset style */
-    --shadow-sm: 4px 4px 0px hsl(0 0% 0%);
-    --shadow-md: 6px 6px 0px hsl(0 0% 0%);
-    --shadow-lg: 8px 8px 0px hsl(0 0% 0% / 0.1);
-    --shadow-cyan: 8px 8px 0px hsl(195 100% 45% / 0.3);
-    --shadow-gold: 8px 8px 0px hsl(40 92% 48% / 0.3);
+    /* Premium Shadows */
+    --shadow-xs: 0 1px 2px hsl(220 20% 10% / 0.04);
+    --shadow-sm: 0 2px 8px hsl(220 20% 10% / 0.06), 0 1px 2px hsl(220 20% 10% / 0.04);
+    --shadow-md: 0 4px 16px hsl(220 20% 10% / 0.08), 0 2px 4px hsl(220 20% 10% / 0.04);
+    --shadow-lg: 0 8px 32px hsl(220 20% 10% / 0.10), 0 4px 8px hsl(220 20% 10% / 0.04);
+    --shadow-xl: 0 16px 48px hsl(220 20% 10% / 0.12), 0 8px 16px hsl(220 20% 10% / 0.06);
+    --shadow-2xl: 0 24px 64px hsl(220 20% 10% / 0.14), 0 12px 24px hsl(220 20% 10% / 0.08);
+    --shadow-cyan: 0 8px 32px hsl(195 100% 45% / 0.25), 0 4px 12px hsl(195 100% 45% / 0.15);
+    --shadow-gold: 0 8px 32px hsl(40 92% 48% / 0.25), 0 4px 12px hsl(40 92% 48% / 0.15);
+    --shadow-inner: inset 0 2px 4px hsl(220 20% 10% / 0.06);
+    
+    /* Gradients */
+    --gradient-cyan: linear-gradient(135deg, hsl(195 100% 45%), hsl(195 100% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 92% 48%), hsl(40 92% 58%));
+    --gradient-dark: linear-gradient(135deg, hsl(220 20% 10%), hsl(220 15% 18%));
+    --gradient-light: linear-gradient(180deg, hsl(220 20% 97%), hsl(0 0% 100%));
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.9), hsl(0 0% 100% / 0.7));
+    --gradient-hero: linear-gradient(180deg, hsl(220 20% 10% / 0.7) 0%, hsl(220 20% 10% / 0.4) 50%, hsl(220 20% 10% / 0.8) 100%);
+    
+    /* Glass Effect */
+    --glass-bg: hsl(0 0% 100% / 0.8);
+    --glass-border: hsl(0 0% 100% / 0.3);
+    --glass-blur: 16px;
     
     /* Timing Functions */
     --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -81,21 +101,21 @@
     --ease-boost: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 0 0% 16%;
+    --sidebar-foreground: 220 15% 20%;
     --sidebar-primary: 195 100% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 96%;
-    --sidebar-accent-foreground: 0 0% 16%;
-    --sidebar-border: 0 0% 0%;
+    --sidebar-accent: 220 20% 97%;
+    --sidebar-accent-foreground: 220 15% 20%;
+    --sidebar-border: 220 15% 88%;
     --sidebar-ring: 195 100% 45%;
   }
 
   .dark {
     --background: var(--racing-black);
     --foreground: var(--pure-white);
-    --card: 0 0% 8%;
+    --card: 220 15% 14%;
     --card-foreground: var(--pure-white);
-    --popover: 0 0% 8%;
+    --popover: 220 15% 14%;
     --popover-foreground: var(--pure-white);
     --primary: var(--electric-cyan);
     --primary-foreground: var(--pure-white);
@@ -105,17 +125,17 @@
     --muted-foreground: var(--steel-gray);
     --accent: var(--racing-gold);
     --accent-foreground: var(--racing-black);
-    --border: var(--dark-gray);
+    --border: 220 15% 25%;
     --input: var(--dark-gray);
     --ring: var(--electric-cyan);
     
-    --sidebar-background: 0 0% 8%;
+    --sidebar-background: 220 15% 14%;
     --sidebar-foreground: var(--pure-white);
     --sidebar-primary: var(--electric-cyan);
     --sidebar-primary-foreground: var(--pure-white);
     --sidebar-accent: var(--dark-gray);
     --sidebar-accent-foreground: var(--pure-white);
-    --sidebar-border: var(--dark-gray);
+    --sidebar-border: 220 15% 25%;
     --sidebar-ring: var(--electric-cyan);
   }
 }
@@ -164,137 +184,212 @@
     @apply w-full max-w-[1440px] mx-auto px-6 md:px-[60px] lg:px-[120px];
   }
   
-  /* Section Patterns */
+  /* Section Patterns - Premium */
   .section-light {
-    @apply bg-background text-foreground py-16 md:py-24;
+    @apply bg-gradient-to-b from-light-gray/50 to-background text-foreground py-20 md:py-28;
   }
   
   .section-dark {
-    @apply bg-racing-black text-white py-16 md:py-24;
+    @apply bg-gradient-to-br from-racing-black via-dark-gray to-racing-black text-white py-20 md:py-28;
   }
   
   .section-accent {
-    @apply bg-light-gray border-y-[6px] border-racing-gold py-16 md:py-24;
+    @apply bg-gradient-to-b from-light-gray to-background py-20 md:py-28 relative overflow-hidden;
   }
   
-  /* Buttons - Brutalist Racing Style */
+  .section-accent::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-1;
+    background: var(--gradient-gold);
+  }
+  
+  /* Buttons - Premium Style */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 
-           bg-electric-cyan text-white 
-           font-heading font-semibold text-lg uppercase tracking-wide
-           px-10 py-4 
-           border-[3px] border-racing-black
-           shadow-[4px_4px_0px_hsl(0,0%,0%)]
-           transition-all duration-200
-           hover:translate-x-[-2px] hover:translate-y-[-2px]
-           hover:shadow-[6px_6px_0px_hsl(0,0%,0%)]
-           active:translate-x-0 active:translate-y-0
-           active:shadow-[2px_2px_0px_hsl(0,0%,0%)]
+    @apply inline-flex items-center justify-center gap-2.5 
+           bg-gradient-to-r from-electric-cyan to-[hsl(195,100%,50%)]
+           text-white 
+           font-heading font-semibold text-base uppercase tracking-wide
+           px-8 py-4 rounded-xl
+           shadow-[0_4px_16px_hsl(195,100%,45%,0.35)]
+           transition-all duration-300 ease-out
+           hover:shadow-[0_8px_32px_hsl(195,100%,45%,0.45)]
+           hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-[0_2px_8px_hsl(195,100%,45%,0.3)]
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2;
   }
   
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 
+    @apply inline-flex items-center justify-center gap-2.5 
            bg-white text-racing-black 
-           font-heading font-semibold text-lg uppercase tracking-wide
-           px-10 py-4 
-           border-[3px] border-racing-black
-           transition-all duration-200
-           hover:bg-light-gray hover:border-electric-cyan
+           font-heading font-semibold text-base uppercase tracking-wide
+           px-8 py-4 rounded-xl
+           border border-steel-gray/50
+           shadow-sm
+           transition-all duration-300 ease-out
+           hover:bg-light-gray hover:border-electric-cyan hover:shadow-md
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2;
   }
   
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 
-           bg-racing-gold text-racing-black 
-           font-heading font-semibold text-lg uppercase tracking-wide
-           px-10 py-4 
-           border-[3px] border-racing-black
-           shadow-[4px_4px_0px_hsl(0,0%,0%)]
-           transition-all duration-200
-           hover:translate-x-[-2px] hover:translate-y-[-2px]
-           hover:shadow-[6px_6px_0px_hsl(0,0%,0%)]
-           active:translate-x-0 active:translate-y-0
-           active:shadow-[2px_2px_0px_hsl(0,0%,0%)];
+    @apply inline-flex items-center justify-center gap-2.5 
+           bg-gradient-to-r from-racing-gold to-[hsl(40,92%,55%)]
+           text-racing-black 
+           font-heading font-semibold text-base uppercase tracking-wide
+           px-8 py-4 rounded-xl
+           shadow-[0_4px_16px_hsl(40,92%,48%,0.35)]
+           transition-all duration-300 ease-out
+           hover:shadow-[0_8px_32px_hsl(40,92%,48%,0.45)]
+           hover:-translate-y-0.5
+           active:translate-y-0;
   }
   
   .btn-icon {
     @apply inline-flex items-center justify-center
-           w-12 h-12 bg-white border-2 border-racing-black
-           transition-all duration-200
-           hover:bg-electric-cyan hover:text-white;
+           w-12 h-12 bg-white/90 backdrop-blur-sm rounded-xl
+           border border-steel-gray/30
+           shadow-sm
+           transition-all duration-300
+           hover:bg-electric-cyan hover:text-white hover:border-electric-cyan hover:shadow-md;
   }
   
-  /* Cards */
+  /* Cards - Premium Glass Effect */
   .racing-card {
-    @apply bg-white border-[3px] border-racing-black p-8
-           shadow-[8px_8px_0px_hsl(0,0%,0%,0.1)]
-           transition-all duration-300
-           hover:translate-y-[-4px]
-           hover:shadow-[12px_12px_0px_hsl(195,100%,45%,0.2)];
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl p-8
+           border border-steel-gray/20
+           shadow-lg
+           transition-all duration-400 ease-out
+           hover:-translate-y-1
+           hover:shadow-xl hover:border-electric-cyan/30;
   }
   
   .racing-card-gold {
-    @apply racing-card border-t-[6px] border-t-racing-gold;
+    @apply racing-card relative overflow-hidden;
+  }
+  
+  .racing-card-gold::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-1 rounded-t-2xl;
+    background: var(--gradient-gold);
   }
   
   .stat-card {
-    @apply bg-racing-black text-white p-10
-           border-[3px] border-electric-cyan
-           transition-all duration-300
-           hover:border-racing-gold hover:shadow-[0_0_20px_hsl(40,92%,48%,0.3)];
+    @apply bg-gradient-to-br from-racing-black via-dark-gray to-racing-black 
+           text-white p-8 rounded-2xl
+           border border-electric-cyan/20
+           shadow-xl
+           transition-all duration-400 ease-out
+           hover:border-racing-gold/40 hover:shadow-2xl;
   }
   
   .testimonial-card {
-    @apply bg-light-gray p-6 border-l-[6px] border-l-electric-cyan;
+    @apply bg-white/90 backdrop-blur-sm p-8 rounded-2xl
+           border-l-4 border-l-electric-cyan
+           shadow-md
+           transition-all duration-300
+           hover:shadow-lg;
+  }
+  
+  /* Glass Card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md rounded-2xl p-6
+           border border-white/40
+           shadow-lg;
   }
   
   /* Navigation Link */
   .nav-link {
-    @apply font-heading font-semibold text-base uppercase tracking-wide
-           text-racing-black
-           relative pb-1
-           after:content-[''] after:absolute after:w-full after:scale-x-0 
-           after:h-[3px] after:bottom-0 after:left-0 
-           after:bg-electric-cyan after:origin-bottom-right 
-           after:transition-transform after:duration-300
-           hover:after:scale-x-100 hover:after:origin-bottom-left;
+    @apply font-heading font-semibold text-sm uppercase tracking-wide
+           text-racing-black/80
+           relative py-2 px-1
+           transition-colors duration-300
+           hover:text-electric-cyan;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 rounded-full
+           bg-electric-cyan origin-left
+           scale-x-0 transition-transform duration-300 ease-out;
+  }
+  
+  .nav-link:hover::after {
+    @apply scale-x-100;
   }
   
   .nav-link-active {
-    @apply nav-link after:scale-x-100 after:bg-racing-gold;
+    @apply text-electric-cyan;
   }
   
-  /* Speed Lines Background */
+  .nav-link-active::after {
+    @apply scale-x-100 bg-racing-gold;
+  }
+  
+  /* Speed Lines Background - Subtle */
   .speed-lines {
     @apply relative overflow-hidden;
   }
   
   .speed-lines::before {
     content: '';
-    @apply absolute inset-0 opacity-10;
+    @apply absolute inset-0 opacity-5 pointer-events-none;
     background-image: repeating-linear-gradient(
-      5deg,
+      -45deg,
       transparent,
-      transparent 40px,
-      hsl(195 100% 45%) 40px,
-      hsl(195 100% 45%) 42px
+      transparent 80px,
+      hsl(195 100% 45%) 80px,
+      hsl(195 100% 45%) 82px
     );
   }
   
-  /* Corner Angles */
-  .corner-cut {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%);
+  /* Premium Divider */
+  .premium-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--electric-cyan) / 0.3), transparent);
   }
   
-  /* Checkered Pattern */
+  /* Checkered Pattern - Refined */
   .checkered-divider {
-    @apply h-5 w-full;
+    @apply h-3 w-full opacity-60;
     background-image: repeating-conic-gradient(
-      hsl(0 0% 0%) 0% 25%,
+      hsl(220 20% 10%) 0% 25%,
       hsl(0 0% 100%) 0% 50%
     );
-    background-size: 20px 20px;
+    background-size: 12px 12px;
+    border-radius: 2px;
+  }
+  
+  /* Premium Hero Overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      hsl(220 20% 10% / 0.6) 0%,
+      hsl(220 20% 10% / 0.3) 40%,
+      hsl(220 20% 10% / 0.5) 70%,
+      hsl(220 20% 10% / 0.85) 100%
+    );
+  }
+  
+  /* Premium Input */
+  .premium-input {
+    @apply w-full px-5 py-4 rounded-xl
+           bg-white/90 backdrop-blur-sm
+           border border-steel-gray/30
+           text-racing-black placeholder:text-medium-gray
+           shadow-sm
+           transition-all duration-300
+           focus:outline-none focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/20 focus:shadow-md;
+  }
+  
+  /* Tag/Badge */
+  .premium-tag {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           text-xs font-medium uppercase tracking-wider
+           bg-electric-cyan/10 text-electric-cyan
+           border border-electric-cyan/20;
+  }
+  
+  .premium-tag-gold {
+    @apply premium-tag bg-racing-gold/10 text-racing-gold border-racing-gold/20;
   }
 }
 
@@ -305,40 +400,64 @@
   }
   
   .text-cta {
-    @apply font-heading font-semibold text-lg uppercase tracking-wider;
+    @apply font-heading font-semibold text-base uppercase tracking-wider;
   }
   
   .text-nav {
-    @apply font-heading font-semibold text-base uppercase tracking-wide;
+    @apply font-heading font-semibold text-sm uppercase tracking-wide;
   }
   
   .text-pre-heading {
-    @apply font-body text-sm uppercase tracking-widest text-electric-cyan font-medium;
+    @apply font-body text-sm uppercase tracking-widest text-electric-cyan font-semibold;
+  }
+  
+  /* Text Gradient */
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(195 100% 45%), hsl(195 100% 55%));
+  }
+  
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(40 92% 48%), hsl(40 92% 58%));
   }
   
   /* Hover Effects */
   .hover-lift {
-    @apply transition-transform duration-200 hover:-translate-y-1;
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
   }
   
   .hover-scale {
-    @apply transition-transform duration-200 hover:scale-105;
+    @apply transition-transform duration-300 hover:scale-105;
   }
   
-  .hover-throttle {
-    @apply transition-transform duration-300 hover:rotate-2 hover:scale-105;
+  .hover-glow {
+    @apply transition-shadow duration-300;
   }
   
-  /* Image Containers */
+  .hover-glow:hover {
+    box-shadow: 0 0 30px hsl(195 100% 45% / 0.3);
+  }
+  
+  /* Image Containers - Premium */
   .racing-image {
-    @apply border-[3px] border-racing-black overflow-hidden
-           shadow-[6px_6px_0px_hsl(0,0%,0%,0.1)]
-           transition-shadow duration-300
-           hover:shadow-[10px_10px_0px_hsl(0,0%,0%,0.1)];
+    @apply rounded-2xl overflow-hidden
+           shadow-lg
+           transition-all duration-500
+           hover:shadow-xl;
   }
   
   .racing-image img {
-    @apply transition-transform duration-500 hover:scale-105;
+    @apply transition-transform duration-700 ease-out hover:scale-105;
+  }
+  
+  /* Backdrop Blur Utilities */
+  .glass-effect {
+    @apply bg-white/70 backdrop-blur-md border border-white/30;
+  }
+  
+  .glass-dark {
+    @apply bg-racing-black/70 backdrop-blur-md border border-white/10;
   }
 }
 
@@ -403,16 +522,25 @@
     box-shadow: 0 0 0 0 hsl(195 100% 45% / 0.4);
   }
   50% {
-    box-shadow: 0 0 20px 10px hsl(195 100% 45% / 0.2);
+    box-shadow: 0 0 30px 15px hsl(195 100% 45% / 0.15);
   }
 }
 
-@keyframes speed-line {
-  from {
-    transform: translateX(-100%);
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
   }
-  to {
-    transform: translateX(100%);
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
@@ -448,7 +576,17 @@
 }
 
 .animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.1), transparent);
+  background-size: 200% 100%;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 .animate-flip-in {
@@ -476,8 +614,30 @@
   }
 }
 
-/* Scroll Progress */
+/* Scroll Progress - Premium */
 .scroll-progress {
-  @apply fixed top-0 left-0 h-1 bg-racing-gold z-[9999];
-  box-shadow: 0 2px 4px hsl(40 92% 48% / 0.3);
+  @apply fixed top-0 left-0 h-0.5 z-[9999];
+  background: var(--gradient-cyan);
+  box-shadow: 0 0 10px hsl(195 100% 45% / 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(220 20% 97%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220 10% 70%);
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(195 100% 45%);
 }

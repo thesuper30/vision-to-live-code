@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 interface TimeLeft {
   days: number;
@@ -42,27 +43,24 @@ const CountdownTimer = ({ targetDate }: CountdownTimerProps) => {
   ];
 
   return (
-    <div className="bg-racing-black p-8 border-4 border-electric-cyan shadow-[8px_8px_0px_hsl(195,100%,45%,0.3)] text-center">
-      <h4 className="font-heading font-bold text-2xl text-white mb-6">
-        NEXT SESSION STARTS IN
+    <div className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-2xl text-center">
+      <h4 className="font-heading font-bold text-xl text-white/80 mb-8 uppercase tracking-wider">
+        Next Session Starts In
       </h4>
 
-      <div className="flex justify-center gap-3 md:gap-6 flex-wrap">
+      <div className="flex justify-center gap-3 md:gap-4 flex-wrap">
         {timeUnits.map((unit, index) => (
           <div key={unit.label} className="flex items-center">
-            <div className="bg-white/10 border-2 border-electric-cyan p-4 min-w-[70px] md:min-w-[100px]">
-              <div
-                className="font-stat text-3xl md:text-5xl text-electric-cyan leading-none"
-                style={{ perspective: "1000px" }}
-              >
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-5 min-w-[80px] md:min-w-[100px] border border-white/10">
+              <div className="font-stat text-4xl md:text-5xl text-gradient-cyan leading-none">
                 {String(unit.value).padStart(2, "0")}
               </div>
-              <div className="font-body text-xs uppercase tracking-widest text-white mt-2">
+              <div className="font-body text-xs uppercase tracking-widest text-steel-gray/70 mt-3">
                 {unit.label}
               </div>
             </div>
             {index < timeUnits.length - 1 && (
-              <span className="font-stat text-3xl md:text-5xl text-white/50 mx-1 md:mx-2 hidden md:block">
+              <span className="font-stat text-3xl md:text-4xl text-white/20 mx-1 hidden md:block">
                 :
               </span>
             )}
@@ -70,9 +68,9 @@ const CountdownTimer = ({ targetDate }: CountdownTimerProps) => {
         ))}
       </div>
 
-      <a href="#book" className="btn-primary mt-8 inline-flex">
+      <Link to="/contact" className="btn-primary mt-10 inline-flex">
         BOOK NOW
-      </a>
+      </Link>
     </div>
   );
 };
