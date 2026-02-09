@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Clock, Users } from "lucide-react";
+import { ArrowRight, Clock, Users, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import programLevel1 from "@/assets/program-level1.jpg";
 import programLevel3 from "@/assets/program-level3.jpg";
@@ -10,44 +9,44 @@ const programs = [
   {
     title: "Level 1 & 2 Foundation",
     subtitle: "Best for beginners",
-    description: "Master track fundamentals: body positioning, braking, cornering, and racing lines. Perfect first step into motorsport.",
+    description: "Master track fundamentals: body positioning, braking, cornering, and racing lines.",
     price: "₹16,000",
     originalPrice: "₹18,000",
     duration: "2 Days",
-    batchSize: "8-10 riders",
+    batchSize: "8-10",
     image: programLevel1,
     popular: true,
-    includes: ["Bike included", "Safety gear", "FMSCI certificate", "Lunch & refreshments"],
+    includes: ["Bike included", "Safety gear", "FMSCI certificate", "Meals"],
   },
   {
     title: "Level 3 Advanced",
     subtitle: "For certified riders",
-    description: "Race craft, overtaking strategies, race starts, and competitive techniques. Prepare for actual racing championships.",
+    description: "Race craft, overtaking strategies, race starts, and competitive techniques.",
     price: "₹19,500",
     originalPrice: "₹22,000",
     duration: "2 Days",
-    batchSize: "6-8 riders",
+    batchSize: "6-8",
     image: programLevel3,
-    includes: ["Bike included", "Video analysis", "Data logging", "Race license guidance"],
+    includes: ["Bike included", "Video analysis", "Data logging", "License guidance"],
   },
   {
     title: "Superbike School",
     subtitle: "Premium experience",
-    description: "High-performance training on 600cc-1000cc superbikes. Advanced suspension, throttle control, and track mastery.",
+    description: "High-performance training on 600cc-1000cc superbikes with full telemetry.",
     price: "₹32,000",
     originalPrice: "₹35,000",
     duration: "1 Day",
-    batchSize: "4-6 riders",
+    batchSize: "4-6",
     image: programSuperbike,
-    includes: ["Premium bike", "Full telemetry", "1-on-1 coaching", "Pro-level debrief"],
+    includes: ["Premium bike", "Full telemetry", "1-on-1 coaching", "Pro debrief"],
   },
   {
     title: "One-on-One Coaching",
     subtitle: "Personalized training",
-    description: "Customized training with a dedicated national champion coach. Tailored to your specific goals and riding style.",
+    description: "Customized training with a dedicated national champion coach.",
     price: "₹45,000",
     duration: "Full Day",
-    batchSize: "Just you",
+    batchSize: "1",
     image: programPersonal,
     includes: ["Personal coach", "Custom curriculum", "Video review", "Ongoing support"],
   },
@@ -55,109 +54,105 @@ const programs = [
 
 const ProgramsSection = () => {
   return (
-    <section id="programs" className="py-24 bg-white">
+    <section id="programs" className="py-20 bg-white">
       <div className="racing-container">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
+        <div className="text-center mb-14">
+          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Training Programs
           </p>
           <h2 className="text-racing-black mb-4">
             Find Your Perfect Program
           </h2>
-          <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
-            From complete beginners to superbike owners – we have a structured path for every rider
+          <p className="font-body text-medium-gray max-w-xl mx-auto">
+            From complete beginners to superbike owners – structured paths for every rider
           </p>
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {programs.map((program, index) => (
-            <motion.div
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          {programs.map((program) => (
+            <div
               key={program.title}
-              className={`group bg-white rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
+              className={`group bg-white rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg ${
                 program.popular 
-                  ? "border-electric-cyan" 
+                  ? "border-electric-cyan ring-1 ring-electric-cyan/20" 
                   : "border-steel-gray/20 hover:border-steel-gray/40"
               }`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
             >
+              {/* Popular Badge */}
               {program.popular && (
-                <div className="bg-electric-cyan text-white text-center py-2 text-sm font-heading font-bold uppercase tracking-wide">
-                  Most Popular Choice
+                <div className="bg-electric-cyan text-white text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide">
+                  Most Popular
                 </div>
               )}
               
-              <div className="grid md:grid-cols-2">
-                {/* Image */}
-                <div className="relative h-64 md:h-full overflow-hidden">
-                  <img
-                    src={program.image}
-                    alt={program.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-8">
-                  <p className="text-sm text-electric-cyan font-medium mb-1">{program.subtitle}</p>
-                  <h3 className="font-heading font-bold text-2xl text-racing-black mb-3">
+              {/* Image */}
+              <div className="relative h-40 overflow-hidden">
+                <img
+                  src={program.image}
+                  alt={program.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-racing-black/60 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3">
+                  <p className="text-xs text-white/80 font-medium">{program.subtitle}</p>
+                  <h3 className="font-heading font-bold text-lg text-white leading-tight">
                     {program.title}
                   </h3>
-                  <p className="font-body text-medium-gray text-sm mb-6 leading-relaxed">
-                    {program.description}
-                  </p>
+                </div>
+              </div>
 
-                  {/* Meta */}
-                  <div className="flex items-center gap-6 mb-6 text-sm text-medium-gray">
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4" />
-                      <span>{program.duration}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4" />
-                      <span>{program.batchSize}</span>
-                    </div>
+              {/* Content */}
+              <div className="p-4">
+                <p className="font-body text-medium-gray text-sm mb-4 leading-relaxed line-clamp-2">
+                  {program.description}
+                </p>
+
+                {/* Meta */}
+                <div className="flex items-center gap-4 mb-4 text-xs text-medium-gray">
+                  <div className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{program.duration}</span>
                   </div>
-
-                  {/* Includes */}
-                  <div className="mb-6">
-                    <div className="flex flex-wrap gap-2">
-                      {program.includes.map((item) => (
-                        <span 
-                          key={item} 
-                          className="px-3 py-1 bg-light-gray rounded-full text-xs text-racing-black font-medium"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="flex items-center gap-1">
+                    <Users className="w-3.5 h-3.5" />
+                    <span>{program.batchSize} riders</span>
                   </div>
+                </div>
 
-                  {/* Price & CTA */}
-                  <div className="flex items-center justify-between pt-6 border-t border-steel-gray/20">
+                {/* Includes */}
+                <div className="mb-4 space-y-1.5">
+                  {program.includes.slice(0, 3).map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-racing-black">
+                      <Check className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Price & CTA */}
+                <div className="pt-4 border-t border-steel-gray/10">
+                  <div className="flex items-center justify-between">
                     <div>
                       {program.originalPrice && (
-                        <span className="text-sm text-medium-gray line-through mr-2">
+                        <span className="text-xs text-medium-gray line-through block">
                           {program.originalPrice}
                         </span>
                       )}
-                      <span className="font-stat text-3xl text-racing-black">{program.price}</span>
+                      <span className="font-stat text-2xl text-racing-black">{program.price}</span>
                     </div>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2 bg-racing-black text-white font-heading font-semibold text-sm uppercase px-6 py-3 rounded-lg hover:bg-racing-black/90 transition-colors"
+                      className="inline-flex items-center gap-1.5 bg-racing-black text-white font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-black/90 transition-colors"
                     >
-                      Book Now
-                      <ArrowRight className="w-4 h-4" />
+                      Book
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -165,7 +160,7 @@ const ProgramsSection = () => {
         <div className="text-center">
           <Link 
             to="/programs" 
-            className="inline-flex items-center gap-2 text-electric-cyan font-heading font-semibold uppercase hover:underline"
+            className="inline-flex items-center gap-2 text-electric-cyan font-heading font-semibold text-sm uppercase hover:underline"
           >
             Compare all programs in detail
             <ArrowRight className="w-4 h-4" />

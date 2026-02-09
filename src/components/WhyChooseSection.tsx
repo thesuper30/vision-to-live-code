@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { Shield, Users, Trophy, Video, Clock, Award, Target, Zap, GraduationCap } from "lucide-react";
+import { Shield, Users, Trophy, Video, Clock, Award } from "lucide-react";
 
 const features = [
   {
@@ -34,58 +33,56 @@ const features = [
   },
 ];
 
+const stats = [
+  { number: "2,500+", label: "Riders Trained" },
+  { number: "47", label: "National Champions" },
+  { number: "94%", label: "Podium Success Rate" },
+  { number: "15+", label: "Years of Excellence" },
+];
+
 const WhyChooseSection = () => {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-20 bg-light-gray">
       <div className="racing-container">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
+        <div className="text-center mb-14">
+          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Why Mad Rabbit Racing
           </p>
           <h2 className="text-racing-black mb-4">
             What Sets Us Apart
           </h2>
-          <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
+          <p className="font-body text-medium-gray max-w-xl mx-auto">
             We don't just teach riding – we build champions with a proven system
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
-            <motion.div
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+          {features.map((feature) => (
+            <div
               key={feature.title}
-              className="bg-white rounded-2xl p-8 border border-steel-gray/10 hover:border-electric-cyan/30 transition-colors"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
+              className="bg-white rounded-xl p-6 border border-steel-gray/10 hover:border-electric-cyan/30 transition-colors"
             >
-              <div className="w-12 h-12 bg-light-gray rounded-xl flex items-center justify-center mb-5">
-                <feature.icon className="w-6 h-6 text-electric-cyan" />
+              <div className="w-11 h-11 bg-light-gray rounded-lg flex items-center justify-center mb-4">
+                <feature.icon className="w-5 h-5 text-electric-cyan" />
               </div>
-              <h4 className="font-heading font-bold text-lg text-racing-black mb-2">
+              <h4 className="font-heading font-bold text-racing-black mb-2">
                 {feature.title}
               </h4>
               <p className="font-body text-medium-gray text-sm leading-relaxed">
                 {feature.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Stats Row */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 p-8 bg-white rounded-2xl border border-steel-gray/10">
-          {[
-            { number: "2,500+", label: "Riders Trained" },
-            { number: "47", label: "National Champions" },
-            { number: "94%", label: "Podium Success Rate" },
-            { number: "15+", label: "Years of Excellence" },
-          ].map((stat) => (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-white rounded-xl border border-steel-gray/10">
+          {stats.map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="font-stat text-4xl text-racing-black mb-1">{stat.number}</div>
-              <div className="text-sm text-medium-gray uppercase tracking-wide">{stat.label}</div>
+              <div className="font-stat text-3xl md:text-4xl text-racing-black mb-1">{stat.number}</div>
+              <div className="text-xs md:text-sm text-medium-gray uppercase tracking-wide">{stat.label}</div>
             </div>
           ))}
         </div>
