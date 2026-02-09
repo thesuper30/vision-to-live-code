@@ -1,31 +1,39 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 interface CountdownTimerProps {
   targetDate: Date;
 }
 
+interface TimeUnit {
+  value: number;
+  label: string;
+}
+
 const CountdownTimer = ({ targetDate }: CountdownTimerProps) => {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState<TimeUnit[]>([
+    { value: 0, label: "Days" },
+    { value: 0, label: "Hours" },
+    { value: 0, label: "Minutes" },
+    { value: 0, label: "Seconds" },
+  ]);
 
   useEffect(() => {
     const calculateTimeLeft = () => {
       const difference = targetDate.getTime() - new Date().getTime();
-
+      
       if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60),
-        });
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / 1000 / 60) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+        
+        setTimeLeft([
+          { value: days, label: "Days" },
+          { value: hours, label: "Hours" },
+          { value: minutes, label: "Minutes" },
+          { value: seconds, label: "Seconds" },
+        ]);
       }
     };
 
@@ -35,42 +43,92 @@ const CountdownTimer = ({ targetDate }: CountdownTimerProps) => {
     return () => clearInterval(timer);
   }, [targetDate]);
 
-  const timeUnits = [
-    { label: "Days", value: timeLeft.days },
-    { label: "Hours", value: timeLeft.hours },
-    { label: "Minutes", value: timeLeft.minutes },
-    { label: "Seconds", value: timeLeft.seconds },
-  ];
-
   return (
-    <div className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-2xl text-center">
-      <h4 className="font-heading font-bold text-xl text-white/80 mb-8 uppercase tracking-wider">
-        Next Session Starts In
-      </h4>
-
-      <div className="flex justify-center gap-3 md:gap-4 flex-wrap">
-        {timeUnits.map((unit, index) => (
-          <div key={unit.label} className="flex items-center">
-            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-5 min-w-[80px] md:min-w-[100px] border border-white/10">
-              <div className="font-stat text-4xl md:text-5xl text-gradient-cyan leading-none">
-                {String(unit.value).padStart(2, "0")}
+    <div className="relative">
+      {/* Glow effect */}
+      <motion.div
+        className="absolute inset-0 rounded-3xl"
+        style={{
+          background: "linear-gradient(135deg, hsl(195 100% 45% / 0.2), hsl(40 92% 48% / 0.2))",
+          filter: "blur(40px)",
+        }}
+        animate={{
+          opacity: [0.5, 0.8, 0.5],
+          scale: [1, 1.02, 1],
+        }}
+        transition={{ duration: 4, repeat: Infinity }}
+      />
+      
+      <div className="relative bg-white/5 backdrop-blur-lg rounded-3xl p-8 md:p-10 border border-white/10">
+        <div className="text-center mb-8">
+          <h3 className="font-heading font-bold text-2xl text-white mb-2">
+            SESSION STARTS IN
+          </h3>
+          <p className="font-body text-steel-gray/70 text-sm">
+            Don't miss the early bird pricing!
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-4 gap-4">
+          {timeLeft.map((unit, index) => (
+            <motion.div
+              key={unit.label}
+              className="relative"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+            >
+              {/* Flip card container */}
+              <div className="relative aspect-square rounded-2xl bg-gradient-to-br from-racing-black to-dark-gray border border-white/10 overflow-hidden shadow-xl">
+                {/* Shimmer effect */}
+                <motion.div
+                  className="absolute inset-0"
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "200%" }}
+                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 4, ease: "linear" }}
+                  style={{
+                    background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)",
+                    width: "50%",
+                  }}
+                />
+                
+                {/* Number */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <motion.span
+                    key={unit.value}
+                    className="font-stat text-4xl md:text-5xl lg:text-6xl text-white"
+                    initial={{ rotateX: -90, opacity: 0 }}
+                    animate={{ rotateX: 0, opacity: 1 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  >
+                    {unit.value.toString().padStart(2, "0")}
+                  </motion.span>
+                </div>
+                
+                {/* Center divider */}
+                <div className="absolute left-0 right-0 top-1/2 h-px bg-white/10" />
               </div>
-              <div className="font-body text-xs uppercase tracking-widest text-steel-gray/70 mt-3">
-                {unit.label}
+              
+              {/* Label */}
+              <div className="mt-3 text-center">
+                <span className="font-body text-xs uppercase tracking-wider text-steel-gray/70">
+                  {unit.label}
+                </span>
               </div>
-            </div>
-            {index < timeUnits.length - 1 && (
-              <span className="font-stat text-3xl md:text-4xl text-white/20 mx-1 hidden md:block">
-                :
-              </span>
-            )}
-          </div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
+        
+        {/* Pulsing indicator */}
+        <motion.div
+          className="mt-8 flex items-center justify-center gap-2"
+          animate={{ opacity: [1, 0.5, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <span className="w-2 h-2 rounded-full bg-electric-cyan" />
+          <span className="font-body text-sm text-electric-cyan">Live countdown</span>
+        </motion.div>
       </div>
-
-      <Link to="/contact" className="btn-primary mt-10 inline-flex">
-        BOOK NOW
-      </Link>
     </div>
   );
 };

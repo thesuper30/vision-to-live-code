@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Target, Eye, Heart, Zap, Shield, Users, Award, Trophy, MapPin, Stethoscope, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import CoachCard from "@/components/CoachCard";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
@@ -231,7 +230,28 @@ const About = () => {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {coaches.map((coach) => (
-                <CoachCard key={coach.name} {...coach} />
+                <div key={coach.name} className="group bg-white rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-xl transition-all duration-400 hover:-translate-y-2">
+                  <div className="relative aspect-[3/4] overflow-hidden">
+                    <img src={coach.image} alt={coach.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent" />
+                    <div className="absolute top-4 right-4 w-12 h-12 bg-gradient-to-br from-racing-gold to-racing-gold/80 rounded-xl flex items-center justify-center shadow-lg">
+                      <Trophy className="w-6 h-6 text-racing-black" />
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h4 className="font-heading font-bold text-2xl text-white mb-1">{coach.name}</h4>
+                      <p className="font-body text-electric-cyan font-medium">{coach.title}</p>
+                    </div>
+                  </div>
+                  <div className="p-6 bg-gradient-to-r from-racing-black to-dark-gray">
+                    <div className="flex justify-between text-center">
+                      <div><div className="font-stat text-2xl text-racing-gold">{coach.championships}</div><div className="font-body text-xs uppercase tracking-wider text-steel-gray">Championships</div></div>
+                      <div className="w-px bg-white/10" />
+                      <div><div className="font-stat text-2xl text-racing-gold">{coach.podiums}+</div><div className="font-body text-xs uppercase tracking-wider text-steel-gray">Podiums</div></div>
+                      <div className="w-px bg-white/10" />
+                      <div><div className="font-stat text-2xl text-racing-gold">{coach.experience}+</div><div className="font-body text-xs uppercase tracking-wider text-steel-gray">Yrs Exp</div></div>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
