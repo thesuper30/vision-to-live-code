@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const contactSchema = z.object({
@@ -54,10 +54,7 @@ const Contact = () => {
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
-    
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    
     setIsSubmitting(false);
     setIsSubmitted(true);
     
@@ -75,35 +72,43 @@ const Contact = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="section-dark">
-          <div className="racing-container text-center">
-            <span className="text-pre-heading mb-4 block">GET IN TOUCH</span>
+        <section className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+          
+          <div className="racing-container relative z-10 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-electric-cyan text-sm font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-4 h-4" />
+              Get In Touch
+            </div>
             <h1 className="text-white mb-6">
-              CONTACT <span className="text-electric-cyan">US</span>
+              CONTACT <span className="text-gradient-cyan">US</span>
             </h1>
-            <p className="font-body text-xl text-steel-gray max-w-2xl mx-auto">
+            <p className="font-body text-xl text-steel-gray/80 max-w-2xl mx-auto leading-relaxed">
               Have questions? Ready to book? Our team is here to help you start your racing journey.
             </p>
           </div>
         </section>
 
         {/* Contact Form & Info */}
-        <section className="section-light">
+        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-12">
               {/* Contact Form */}
-              <div className="bg-white border-[3px] border-racing-black p-8 shadow-[8px_8px_0px_hsl(0,0%,0%,0.1)]">
+              <div className="bg-white rounded-2xl p-8 shadow-premium border border-steel-gray/10">
                 <h3 className="font-heading font-bold text-2xl text-racing-black mb-6">
                   Send Us a Message
                 </h3>
 
                 {isSubmitted ? (
                   <div className="text-center py-12">
-                    <CheckCircle className="w-16 h-16 text-success mx-auto mb-4" />
+                    <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-green-500/10 flex items-center justify-center">
+                      <CheckCircle className="w-10 h-10 text-green-500" />
+                    </div>
                     <h4 className="font-heading font-bold text-xl text-racing-black mb-2">
                       Message Sent!
                     </h4>
-                    <p className="font-body text-dark-gray">
+                    <p className="font-body text-medium-gray">
                       We'll get back to you within 24 hours.
                     </p>
                   </div>
@@ -117,9 +122,7 @@ const Contact = () => {
                         {...register("name")}
                         type="text"
                         placeholder="Your full name"
-                        className={`w-full px-4 py-3 border-2 font-body text-base focus:outline-none focus:border-electric-cyan transition-colors ${
-                          errors.name ? "border-error bg-error/5" : "border-medium-gray"
-                        }`}
+                        className={`premium-input ${errors.name ? "border-error bg-error/5" : ""}`}
                       />
                       {errors.name && (
                         <p className="mt-2 font-body text-sm text-error">{errors.name.message}</p>
@@ -135,9 +138,7 @@ const Contact = () => {
                           {...register("email")}
                           type="email"
                           placeholder="you@example.com"
-                          className={`w-full px-4 py-3 border-2 font-body text-base focus:outline-none focus:border-electric-cyan transition-colors ${
-                            errors.email ? "border-error bg-error/5" : "border-medium-gray"
-                          }`}
+                          className={`premium-input ${errors.email ? "border-error bg-error/5" : ""}`}
                         />
                         {errors.email && (
                           <p className="mt-2 font-body text-sm text-error">{errors.email.message}</p>
@@ -152,9 +153,7 @@ const Contact = () => {
                           {...register("phone")}
                           type="tel"
                           placeholder="+91 98765 43210"
-                          className={`w-full px-4 py-3 border-2 font-body text-base focus:outline-none focus:border-electric-cyan transition-colors ${
-                            errors.phone ? "border-error bg-error/5" : "border-medium-gray"
-                          }`}
+                          className={`premium-input ${errors.phone ? "border-error bg-error/5" : ""}`}
                         />
                         {errors.phone && (
                           <p className="mt-2 font-body text-sm text-error">{errors.phone.message}</p>
@@ -168,7 +167,7 @@ const Contact = () => {
                       </label>
                       <select
                         {...register("program")}
-                        className="w-full px-4 py-3 border-2 border-medium-gray font-body text-base focus:outline-none focus:border-electric-cyan transition-colors bg-white"
+                        className="premium-input"
                       >
                         <option value="">Select a program</option>
                         <option value="level-1-2">Level 1 & 2 - Foundation</option>
@@ -189,9 +188,7 @@ const Contact = () => {
                         {...register("message")}
                         rows={5}
                         placeholder="Tell us about your goals, experience level, or any questions..."
-                        className={`w-full px-4 py-3 border-2 font-body text-base focus:outline-none focus:border-electric-cyan transition-colors resize-none ${
-                          errors.message ? "border-error bg-error/5" : "border-medium-gray"
-                        }`}
+                        className={`premium-input resize-none ${errors.message ? "border-error bg-error/5" : ""}`}
                       />
                       {errors.message && (
                         <p className="mt-2 font-body text-sm text-error">{errors.message.message}</p>
@@ -228,23 +225,27 @@ const Contact = () => {
                   <div className="space-y-4">
                     <a
                       href="tel:+919876543210"
-                      className="flex items-center gap-4 p-4 bg-light-gray border-l-4 border-electric-cyan hover:bg-electric-cyan/10 transition-colors"
+                      className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
-                      <Phone className="w-6 h-6 text-electric-cyan" />
+                      <div className="w-12 h-12 rounded-xl bg-electric-cyan/10 flex items-center justify-center">
+                        <Phone className="w-6 h-6 text-electric-cyan" />
+                      </div>
                       <div>
                         <div className="font-heading font-bold text-racing-black">Call Us</div>
-                        <div className="font-body text-dark-gray">+91 98765 43210</div>
+                        <div className="font-body text-medium-gray">+91 98765 43210</div>
                       </div>
                     </a>
 
                     <a
                       href="mailto:info@madrabbitracing.com"
-                      className="flex items-center gap-4 p-4 bg-light-gray border-l-4 border-racing-gold hover:bg-racing-gold/10 transition-colors"
+                      className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
-                      <Mail className="w-6 h-6 text-racing-gold" />
+                      <div className="w-12 h-12 rounded-xl bg-racing-gold/10 flex items-center justify-center">
+                        <Mail className="w-6 h-6 text-racing-gold" />
+                      </div>
                       <div>
                         <div className="font-heading font-bold text-racing-black">Email Us</div>
-                        <div className="font-body text-dark-gray">info@madrabbitracing.com</div>
+                        <div className="font-body text-medium-gray">info@madrabbitracing.com</div>
                       </div>
                     </a>
 
@@ -252,20 +253,24 @@ const Contact = () => {
                       href="https://wa.me/919876543210"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-4 bg-success/10 border-l-4 border-success hover:bg-success/20 transition-colors"
+                      className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
-                      <MessageCircle className="w-6 h-6 text-success" />
+                      <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                        <MessageCircle className="w-6 h-6 text-green-500" />
+                      </div>
                       <div>
                         <div className="font-heading font-bold text-racing-black">WhatsApp</div>
-                        <div className="font-body text-dark-gray">Quick responses!</div>
+                        <div className="font-body text-medium-gray">Quick responses!</div>
                       </div>
                     </a>
 
-                    <div className="flex items-center gap-4 p-4 bg-light-gray border-l-4 border-medium-gray">
-                      <Clock className="w-6 h-6 text-medium-gray" />
+                    <div className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm">
+                      <div className="w-12 h-12 rounded-xl bg-steel-gray/10 flex items-center justify-center">
+                        <Clock className="w-6 h-6 text-medium-gray" />
+                      </div>
                       <div>
                         <div className="font-heading font-bold text-racing-black">Business Hours</div>
-                        <div className="font-body text-dark-gray">Mon - Sat: 9:00 AM - 6:00 PM</div>
+                        <div className="font-body text-medium-gray">Mon - Sat: 9:00 AM - 6:00 PM</div>
                       </div>
                     </div>
                   </div>
@@ -276,12 +281,12 @@ const Contact = () => {
         </section>
 
         {/* Venue Locations */}
-        <section className="section-accent">
+        <section className="py-24 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">OUR VENUES</span>
               <h2 className="text-racing-black">
-                TRACK <span className="text-racing-gold">LOCATIONS</span>
+                TRACK <span className="text-gradient-gold">LOCATIONS</span>
               </h2>
             </div>
 
@@ -289,13 +294,15 @@ const Contact = () => {
               {venues.map((venue) => (
                 <div
                   key={venue.name}
-                  className="bg-white border-[3px] border-racing-black p-6 shadow-[6px_6px_0px_hsl(0,0%,0%,0.1)]"
+                  className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10"
                 >
-                  <MapPin className="w-8 h-8 text-electric-cyan mb-4" />
+                  <div className="w-12 h-12 rounded-xl bg-electric-cyan/10 flex items-center justify-center mb-4">
+                    <MapPin className="w-6 h-6 text-electric-cyan" />
+                  </div>
                   <h4 className="font-heading font-bold text-lg text-racing-black mb-2">
                     {venue.name}
                   </h4>
-                  <p className="font-body text-sm text-dark-gray mb-4">{venue.address}</p>
+                  <p className="font-body text-sm text-medium-gray mb-4">{venue.address}</p>
                   <p className="font-body text-sm text-medium-gray mb-4">{venue.contact}</p>
                   <a
                     href={venue.mapUrl}
