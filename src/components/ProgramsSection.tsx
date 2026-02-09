@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
+import { ArrowRight, Clock, Users } from "lucide-react";
 import { Link } from "react-router-dom";
-import { RevealOnScroll, ThrottleTwistCard, ShimmerEffect } from "./animations";
-import ProgramCard from "./ProgramCard";
 import programLevel1 from "@/assets/program-level1.jpg";
 import programLevel3 from "@/assets/program-level3.jpg";
 import programSuperbike from "@/assets/program-superbike.jpg";
@@ -9,98 +8,169 @@ import programPersonal from "@/assets/program-personal.jpg";
 
 const programs = [
   {
-    title: "Level 1 & 2",
-    description:
-      "Foundation track school for beginners. Learn track riding basics, body positioning, braking techniques, and corner mastery.",
-    price: "₹18,000",
-    earlyBird: "₹16,000",
+    title: "Level 1 & 2 Foundation",
+    subtitle: "Best for beginners",
+    description: "Master track fundamentals: body positioning, braking, cornering, and racing lines. Perfect first step into motorsport.",
+    price: "₹16,000",
+    originalPrice: "₹18,000",
     duration: "2 Days",
-    level: "Beginner",
+    batchSize: "8-10 riders",
     image: programLevel1,
-    featured: true,
+    popular: true,
+    includes: ["Bike included", "Safety gear", "FMSCI certificate", "Lunch & refreshments"],
   },
   {
     title: "Level 3 Advanced",
-    description:
-      "Advanced race school for certified riders. Master race starts, overtaking, racecraft, and competitive racing tactics.",
-    price: "₹22,000",
-    earlyBird: "₹19,500",
+    subtitle: "For certified riders",
+    description: "Race craft, overtaking strategies, race starts, and competitive techniques. Prepare for actual racing championships.",
+    price: "₹19,500",
+    originalPrice: "₹22,000",
     duration: "2 Days",
-    level: "Advanced",
+    batchSize: "6-8 riders",
     image: programLevel3,
+    includes: ["Bike included", "Video analysis", "Data logging", "Race license guidance"],
   },
   {
     title: "Superbike School",
-    description:
-      "Premium coaching for superbike owners. Advanced suspension setup, bike optimization, and high-speed techniques.",
-    price: "₹35,000",
-    earlyBird: "₹32,000",
+    subtitle: "Premium experience",
+    description: "High-performance training on 600cc-1000cc superbikes. Advanced suspension, throttle control, and track mastery.",
+    price: "₹32,000",
+    originalPrice: "₹35,000",
     duration: "1 Day",
-    level: "Premium",
+    batchSize: "4-6 riders",
     image: programSuperbike,
+    includes: ["Premium bike", "Full telemetry", "1-on-1 coaching", "Pro-level debrief"],
   },
   {
     title: "One-on-One Coaching",
-    description:
-      "Personalized training with dedicated instructor. Custom curriculum based on your goals and skill level.",
+    subtitle: "Personalized training",
+    description: "Customized training with a dedicated national champion coach. Tailored to your specific goals and riding style.",
     price: "₹45,000",
-    duration: "Custom",
-    level: "Personal",
+    duration: "Full Day",
+    batchSize: "Just you",
     image: programPersonal,
+    includes: ["Personal coach", "Custom curriculum", "Video review", "Ongoing support"],
   },
 ];
 
 const ProgramsSection = () => {
   return (
-    <section id="programs" className="py-28 bg-gradient-to-b from-background via-light-gray/30 to-background relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-electric-cyan/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-0 w-[400px] h-[400px] bg-racing-gold/5 rounded-full blur-3xl" />
-      
-      <div className="racing-container relative z-10">
+    <section id="programs" className="py-24 bg-white">
+      <div className="racing-container">
         {/* Section Header */}
-        <RevealOnScroll className="text-center mb-16">
-          <motion.span
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-cyan/10 text-electric-cyan text-sm font-semibold uppercase tracking-wider mb-6"
-            whileHover={{ scale: 1.05 }}
-          >
-            <span className="w-2 h-2 rounded-full bg-electric-cyan" />
+        <div className="text-center mb-16">
+          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
             Training Programs
-          </motion.span>
-          <h2 className="text-racing-black mb-6">
-            CHOOSE YOUR <span className="text-gradient-cyan">PATH</span>
-          </h2>
-          <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto leading-relaxed">
-            From first lap to podium finish – we've got your journey covered
           </p>
-        </RevealOnScroll>
+          <h2 className="text-racing-black mb-4">
+            Find Your Perfect Program
+          </h2>
+          <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
+            From complete beginners to superbike owners – we have a structured path for every rider
+          </p>
+        </div>
 
         {/* Program Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
           {programs.map((program, index) => (
-            <RevealOnScroll key={program.title} delay={index * 0.1}>
-              <ThrottleTwistCard glowColor={program.featured ? "gold" : "cyan"}>
-                <ProgramCard {...program} />
-              </ThrottleTwistCard>
-            </RevealOnScroll>
+            <motion.div
+              key={program.title}
+              className={`group bg-white rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
+                program.popular 
+                  ? "border-electric-cyan" 
+                  : "border-steel-gray/20 hover:border-steel-gray/40"
+              }`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+            >
+              {program.popular && (
+                <div className="bg-electric-cyan text-white text-center py-2 text-sm font-heading font-bold uppercase tracking-wide">
+                  Most Popular Choice
+                </div>
+              )}
+              
+              <div className="grid md:grid-cols-2">
+                {/* Image */}
+                <div className="relative h-64 md:h-full overflow-hidden">
+                  <img
+                    src={program.image}
+                    alt={program.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Content */}
+                <div className="p-8">
+                  <p className="text-sm text-electric-cyan font-medium mb-1">{program.subtitle}</p>
+                  <h3 className="font-heading font-bold text-2xl text-racing-black mb-3">
+                    {program.title}
+                  </h3>
+                  <p className="font-body text-medium-gray text-sm mb-6 leading-relaxed">
+                    {program.description}
+                  </p>
+
+                  {/* Meta */}
+                  <div className="flex items-center gap-6 mb-6 text-sm text-medium-gray">
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4" />
+                      <span>{program.duration}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="w-4 h-4" />
+                      <span>{program.batchSize}</span>
+                    </div>
+                  </div>
+
+                  {/* Includes */}
+                  <div className="mb-6">
+                    <div className="flex flex-wrap gap-2">
+                      {program.includes.map((item) => (
+                        <span 
+                          key={item} 
+                          className="px-3 py-1 bg-light-gray rounded-full text-xs text-racing-black font-medium"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Price & CTA */}
+                  <div className="flex items-center justify-between pt-6 border-t border-steel-gray/20">
+                    <div>
+                      {program.originalPrice && (
+                        <span className="text-sm text-medium-gray line-through mr-2">
+                          {program.originalPrice}
+                        </span>
+                      )}
+                      <span className="font-stat text-3xl text-racing-black">{program.price}</span>
+                    </div>
+                    <Link
+                      to="/contact"
+                      className="inline-flex items-center gap-2 bg-racing-black text-white font-heading font-semibold text-sm uppercase px-6 py-3 rounded-lg hover:bg-racing-black/90 transition-colors"
+                    >
+                      Book Now
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* CTA */}
-        <RevealOnScroll className="text-center" delay={0.4}>
+        {/* Bottom CTA */}
+        <div className="text-center">
           <Link 
             to="/programs" 
-            className="inline-flex items-center gap-2 font-heading font-semibold text-base uppercase tracking-wide text-racing-black hover:text-electric-cyan transition-colors group"
+            className="inline-flex items-center gap-2 text-electric-cyan font-heading font-semibold uppercase hover:underline"
           >
-            Compare All Programs
-            <motion.span
-              animate={{ x: [0, 4, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              →
-            </motion.span>
+            Compare all programs in detail
+            <ArrowRight className="w-4 h-4" />
           </Link>
-        </RevealOnScroll>
+        </div>
       </div>
     </section>
   );

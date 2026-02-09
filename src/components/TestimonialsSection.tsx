@@ -1,214 +1,138 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Star, Quote, Play } from "lucide-react";
-import { RevealOnScroll, MagneticButton } from "./animations";
+import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 import testimonial1 from "@/assets/testimonial-1.jpg";
 import testimonial2 from "@/assets/testimonial-2.jpg";
 import testimonial3 from "@/assets/testimonial-3.jpg";
 
 const testimonials = [
   {
-    quote:
-      "The Level 3 program transformed my riding. Within 6 months, I secured my first podium at the National Championship. The coaches' attention to detail and data-driven approach is unmatched.",
+    quote: "Went from complete beginner to finishing on the podium at the National Championship in under a year. The structured approach and data-driven coaching made all the difference.",
     name: "Amit Sharma",
-    program: "Level 3 Graduate | 2024 Rookie Champion",
-    rating: 5,
+    title: "2024 Rookie Champion",
+    improvement: "Lap time: -12 seconds",
     image: testimonial1,
-    lapImprovement: "8 seconds faster",
   },
   {
-    quote:
-      "As a woman entering a male-dominated sport, I was nervous. But the team at Mad Rabbit made me feel welcome and pushed me to achieve things I never thought possible. Now I'm racing competitively!",
+    quote: "As a woman in motorsport, I was nervous. The Mad Rabbit team treated me like any other rider and pushed me to my limits. Now I'm the first female podium finisher in my category.",
     name: "Sneha Patel",
-    program: "First Female Podium Finisher",
-    rating: 5,
+    title: "First Female Podium",
+    improvement: "Lap time: -15 seconds",
     image: testimonial2,
-    lapImprovement: "12 seconds faster",
   },
   {
-    quote:
-      "I brought my entire corporate team for a team-building event. Not only did we have an incredible time, but the lessons on focus, precision, and teamwork translated directly to our work.",
+    quote: "I brought my corporate team for team-building. The lessons on focus, precision, and split-second decision making have genuinely improved how we work together at the office.",
     name: "Karthik Reddy",
-    program: "From Beginner to Regional Champion",
-    rating: 5,
+    title: "CEO, TechStart India",
+    improvement: "8/10 team satisfaction",
     image: testimonial3,
-    lapImprovement: "15 seconds faster",
+  },
+  {
+    quote: "The Level 3 program is world-class. The video analysis and data logging showed me exactly where I was losing time. Fixed it, and won my first race next month.",
+    name: "Rohan Gupta",
+    title: "Regional Champion 2024",
+    improvement: "Lap time: -8 seconds",
+    image: testimonial1,
+  },
+  {
+    quote: "I've done track schools abroad. Mad Rabbit's quality matches international standards but at a fraction of the cost. The coach-to-student ratio is unbeatable.",
+    name: "Deepak Iyer",
+    title: "Superbike Owner",
+    improvement: "Confidence: 10x",
+    image: testimonial2,
+  },
+  {
+    quote: "From barely able to corner properly to racing competitively in 6 months. The progression system they've built actually works. Worth every rupee.",
+    name: "Meera Krishnan",
+    title: "Level 3 Graduate",
+    improvement: "Lap time: -18 seconds",
+    image: testimonial3,
   },
 ];
 
 const TestimonialsSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  // Double the array for seamless infinite scroll
+  const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <section className="py-28 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-20 left-0 w-80 h-80 bg-racing-gold/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-0 w-96 h-96 bg-electric-cyan/5 rounded-full blur-3xl" />
-      
-      <div className="racing-container relative z-10">
+    <section className="py-24 bg-light-gray overflow-hidden">
+      <div className="racing-container mb-12">
         {/* Section Header */}
-        <RevealOnScroll className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-racing-gold/10 text-racing-gold text-sm font-semibold uppercase tracking-wider mb-6">
+        <div className="text-center">
+          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
             Success Stories
-          </span>
-          <h2 className="text-racing-black mb-6">
-            WHAT OUR <span className="text-gradient-gold">CHAMPIONS</span> SAY
+          </p>
+          <h2 className="text-racing-black mb-4">
+            Hear From Our Champions
           </h2>
-          
-          {/* Google Reviews Badge */}
-          <div className="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white shadow-premium">
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
-              ))}
-            </div>
-            <span className="font-heading font-bold text-racing-black">4.9</span>
-            <span className="text-medium-gray font-body text-sm">from 247 reviews</span>
-          </div>
-        </RevealOnScroll>
+          <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
+            Real results from real riders. 94% of our students achieve podium finishes.
+          </p>
+        </div>
+      </div>
 
-        {/* Testimonial Carousel */}
-        <div className="relative max-w-5xl mx-auto">
-          {/* Navigation Arrows */}
-          <MagneticButton strength={0.3} className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-20 z-10">
-            <motion.button
-              onClick={prevSlide}
-              className="w-14 h-14 bg-white rounded-xl shadow-premium flex items-center justify-center hover:bg-electric-cyan hover:text-white transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Previous testimonial"
+      {/* Infinite Scroll Testimonials */}
+      <div className="relative">
+        {/* Fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-light-gray to-transparent z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-light-gray to-transparent z-10" />
+        
+        <motion.div
+          className="flex gap-6"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+        >
+          {duplicatedTestimonials.map((testimonial, index) => (
+            <div
+              key={`testimonial-${index}`}
+              className="flex-shrink-0 w-[400px] bg-white rounded-2xl p-8 border border-steel-gray/10"
             >
-              <ChevronLeft className="w-6 h-6" />
-            </motion.button>
-          </MagneticButton>
-
-          <MagneticButton strength={0.3} className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-20 z-10">
-            <motion.button
-              onClick={nextSlide}
-              className="w-14 h-14 bg-white rounded-xl shadow-premium flex items-center justify-center hover:bg-electric-cyan hover:text-white transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Next testimonial"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </motion.button>
-          </MagneticButton>
-
-          {/* Testimonial Cards */}
-          <div className="overflow-hidden rounded-2xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, x: 100 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -100 }}
-                transition={{ duration: 0.5, ease: "easeInOut" }}
-              >
-                <div className="bg-white rounded-2xl p-8 md:p-12 shadow-premium-lg relative overflow-hidden">
-                  {/* Decorative gradient */}
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-electric-cyan via-racing-gold to-electric-cyan" />
-                  
-                  {/* Large Quote Mark */}
-                  <div className="absolute top-8 right-8 opacity-10">
-                    <Quote className="w-24 h-24 text-electric-cyan" />
+              {/* Stars */}
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
+                ))}
+              </div>
+              
+              {/* Quote */}
+              <p className="font-body text-racing-black leading-relaxed mb-6">
+                "{testimonial.quote}"
+              </p>
+              
+              {/* Author */}
+              <div className="flex items-center gap-4 pt-6 border-t border-steel-gray/10">
+                <img
+                  src={testimonial.image}
+                  alt={testimonial.name}
+                  className="w-12 h-12 rounded-full object-cover"
+                />
+                <div className="flex-1">
+                  <div className="font-heading font-bold text-racing-black">
+                    {testimonial.name}
                   </div>
-                  
-                  <div className="grid md:grid-cols-3 gap-8 items-center">
-                    {/* Image */}
-                    <div className="relative">
-                      <motion.div
-                        className="aspect-square rounded-2xl overflow-hidden shadow-xl"
-                        whileHover={{ scale: 1.02 }}
-                      >
-                        <img
-                          src={testimonials[currentIndex].image}
-                          alt={testimonials[currentIndex].name}
-                          className="w-full h-full object-cover"
-                        />
-                      </motion.div>
-                      
-                      {/* Lap Improvement Badge */}
-                      <motion.div
-                        className="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl bg-gradient-to-r from-electric-cyan to-blue-500 text-white font-heading font-bold text-sm shadow-lg"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.3 }}
-                      >
-                        {testimonials[currentIndex].lapImprovement}
-                      </motion.div>
-                    </div>
-                    
-                    {/* Content */}
-                    <div className="md:col-span-2">
-                      {/* Stars */}
-                      <motion.div 
-                        className="flex gap-1 mb-6"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.2 }}
-                      >
-                        {[...Array(5)].map((_, i) => (
-                          <motion.div
-                            key={i}
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ delay: 0.3 + i * 0.1 }}
-                          >
-                            <Star
-                              className={`w-6 h-6 ${
-                                i < testimonials[currentIndex].rating 
-                                  ? "fill-racing-gold text-racing-gold" 
-                                  : "fill-steel-gray/20 text-steel-gray/20"
-                              }`}
-                            />
-                          </motion.div>
-                        ))}
-                      </motion.div>
-                      
-                      {/* Quote */}
-                      <p className="font-body text-xl text-dark-gray leading-relaxed mb-8">
-                        "{testimonials[currentIndex].quote}"
-                      </p>
-                      
-                      {/* Author */}
-                      <div>
-                        <div className="font-heading font-bold text-xl text-racing-black">
-                          {testimonials[currentIndex].name}
-                        </div>
-                        <div className="font-body text-electric-cyan font-medium">
-                          {testimonials[currentIndex].program}
-                        </div>
-                      </div>
-                    </div>
+                  <div className="text-sm text-medium-gray">
+                    {testimonial.title}
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                <div className="px-3 py-1 bg-light-gray rounded-full text-xs font-medium text-electric-cyan">
+                  {testimonial.improvement}
+                </div>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
 
-          {/* Dots Pagination */}
-          <div className="flex justify-center gap-3 mt-8">
-            {testimonials.map((_, index) => (
-              <motion.button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex 
-                    ? "bg-electric-cyan w-8" 
-                    : "bg-steel-gray/30 hover:bg-steel-gray/50 w-3"
-                }`}
-                whileHover={{ scale: 1.2 }}
-                aria-label={`Go to testimonial ${index + 1}`}
-              />
-            ))}
+      {/* Trust Badge */}
+      <div className="racing-container mt-12">
+        <div className="flex flex-wrap justify-center items-center gap-8 text-medium-gray">
+          <div className="flex items-center gap-2">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-5 h-5 fill-racing-gold text-racing-gold" />
+              ))}
+            </div>
+            <span className="font-heading font-bold text-racing-black">4.9/5</span>
+            <span className="text-sm">from 247 Google reviews</span>
           </div>
         </div>
       </div>
