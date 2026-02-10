@@ -11,7 +11,6 @@ import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
 
 const motorsportLogos = [
   { name: "FMSCI", type: "Federation of Motor Sports Clubs of India", logo: null },
-  { name: "MMRT", type: "Madras Motor Race Track", logo: null },
   { name: "TVS Racing", type: "Official Partner", logo: tvsRacingLogo },
   { name: "MRF Tyres", type: "Tyre Partner", logo: mrfTyresLogo },
   { name: "Motul", type: "Lubricant Partner", logo: motulLogo },
@@ -30,7 +29,7 @@ const LogoCard = ({ logo }: { logo: typeof motorsportLogos[0] }) => (
       <img
         src={logo.logo}
         alt={logo.name}
-        className="h-10 w-auto max-w-[120px] object-contain"
+        className="h-12 w-auto max-w-[140px] object-contain"
       />
     ) : (
       <div className="w-10 h-10 bg-racing-black/5 rounded-lg flex items-center justify-center">
