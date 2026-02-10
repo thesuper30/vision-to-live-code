@@ -112,8 +112,8 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white shadow-sm py-2"
-          : "bg-white/95 backdrop-blur-sm py-3"
+      ? "bg-white shadow-sm py-3"
+           : "bg-white/95 backdrop-blur-sm py-4"
       }`}
     >
       <div className="racing-container flex items-center justify-between">
@@ -122,7 +122,7 @@ const Navbar = () => {
           <img
             src={logo}
             alt="Mad Rabbit Racing"
-            className={`transition-all duration-300 ${scrolled ? "h-8" : "h-10"}`}
+            className={`transition-all duration-300 ${scrolled ? "h-12" : "h-16"}`}
           />
         </Link>
 
@@ -137,7 +137,7 @@ const Navbar = () => {
             >
               <Link
                 to={item.href}
-                className={`flex items-center gap-1 px-3 py-2 font-heading font-semibold text-sm uppercase tracking-wide transition-colors rounded-lg hover:text-electric-cyan ${
+                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg hover:text-electric-cyan ${
                   isActive(item.href) ? "text-electric-cyan" : "text-racing-black"
                 }`}
               >
