@@ -28,13 +28,13 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-racing-black text-white">
+    <footer className="bg-white border-t border-electric-cyan/10">
       <div className="racing-container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Column 1: Logo & About */}
           <div>
             <img src={logo} alt="Mad Rabbit Racing" className="h-14 mb-6" />
-            <p className="text-steel-gray text-sm leading-relaxed mb-6">
+            <p className="text-medium-gray text-sm leading-relaxed mb-6">
               India's premier FMSCI-certified racing academy. From first lap to championship podium since 2009.
             </p>
             <div className="flex gap-3">
@@ -43,7 +43,7 @@ const Footer = () => {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center hover:bg-electric-cyan transition-colors"
+                  className="w-10 h-10 rounded-lg bg-electric-cyan/10 text-electric-cyan flex items-center justify-center hover:bg-electric-cyan hover:text-white transition-colors"
                 >
                   <social.icon className="w-5 h-5" />
                 </a>
@@ -53,13 +53,13 @@ const Footer = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h4 className="font-heading font-bold text-lg text-white mb-6">Quick Links</h4>
+            <h4 className="font-heading font-bold text-lg text-racing-black mb-6">Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className="text-steel-gray hover:text-white transition-colors text-sm"
+                    className="text-medium-gray hover:text-electric-cyan transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -70,13 +70,13 @@ const Footer = () => {
 
           {/* Column 3: Programs */}
           <div>
-            <h4 className="font-heading font-bold text-lg text-white mb-6">Programs</h4>
+            <h4 className="font-heading font-bold text-lg text-racing-black mb-6">Programs</h4>
             <ul className="space-y-3">
               {programs.map((program) => (
                 <li key={program.label}>
                   <Link
                     to={program.href}
-                    className="text-steel-gray hover:text-white transition-colors text-sm"
+                    className="text-medium-gray hover:text-electric-cyan transition-colors text-sm"
                   >
                     {program.label}
                   </Link>
@@ -87,36 +87,36 @@ const Footer = () => {
 
           {/* Column 4: Contact */}
           <div>
-            <h4 className="font-heading font-bold text-lg text-white mb-6">Contact</h4>
+            <h4 className="font-heading font-bold text-lg text-racing-black mb-6">Contact</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
-                <a href="tel:+919876543210" className="text-steel-gray hover:text-white transition-colors text-sm">
+                <a href="tel:+919876543210" className="text-medium-gray hover:text-electric-cyan transition-colors text-sm">
                   +91 98765 43210
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
-                <a href="mailto:info@madrabbitracing.com" className="text-steel-gray hover:text-white transition-colors text-sm break-all">
+                <a href="mailto:info@madrabbitracing.com" className="text-medium-gray hover:text-electric-cyan transition-colors text-sm break-all">
                   info@madrabbitracing.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
-                <span className="text-steel-gray text-sm">
+                <span className="text-medium-gray text-sm">
                   Madras Motor Race Track, Chennai
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
-                <span className="text-steel-gray text-sm">
+                <span className="text-medium-gray text-sm">
                   Mon-Sat: 9:00 AM - 6:00 PM
                 </span>
               </li>
             </ul>
             <a
               href="https://wa.me/919876543210"
-              className="mt-6 inline-flex items-center gap-2 bg-success text-white font-heading font-semibold uppercase text-sm px-5 py-3 rounded-lg hover:bg-success/90 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 bg-electric-cyan text-white font-heading font-semibold uppercase text-sm px-5 py-3 rounded-lg hover:bg-electric-cyan/90 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               WhatsApp Us
@@ -126,19 +126,19 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      <div className="border-t border-electric-cyan/10">
         <div className="racing-container py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-steel-gray">
+          <p className="text-sm text-medium-gray">
             © 2025 Mad Rabbit Racing Academy. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-sm text-steel-gray hover:text-white transition-colors">
+            <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-sm text-steel-gray hover:text-white transition-colors">
+            <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
               Terms & Conditions
             </a>
-            <a href="#" className="text-sm text-steel-gray hover:text-white transition-colors">
+            <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
               Refund Policy
             </a>
           </div>
