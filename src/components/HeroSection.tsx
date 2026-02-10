@@ -309,20 +309,6 @@ const HeroSection = () => {
               </Link>
             </motion.div>
 
-            {/* Social Proof */}
-            <motion.div
-              className="mt-12 pt-8 border-t border-electric-cyan/10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5 }}
-            >
-              <p className="text-sm text-medium-gray mb-4">Trusted by riders from</p>
-              <div className="flex flex-wrap justify-center lg:justify-start items-center gap-6 text-medium-gray/40">
-                {["TVS Racing", "Bajaj", "Royal Enfield", "KTM", "Hero"].map((brand) => (
-                  <span key={brand} className="font-heading font-bold text-lg hover:text-electric-cyan transition-colors">{brand}</span>
-                ))}
-              </div>
-            </motion.div>
           </motion.div>
 
           {/* Right Image */}

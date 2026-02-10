@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import LogoMarquee from "@/components/LogoMarquee";
+
 import ProgramsSection from "@/components/ProgramsSection";
 import ProcessSection from "@/components/ProcessSection";
 import WhyChooseSection from "@/components/WhyChooseSection";
@@ -19,7 +19,7 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
-        <LogoMarquee />
+        
         <ProgramsSection />
         <ProcessSection />
         <WhyChooseSection />
