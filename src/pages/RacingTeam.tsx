@@ -166,33 +166,18 @@ const RacingTeam = () => {
             </div>
           </div>
 
-          {/* Stacked Scrolling Rows */}
-          <div className="relative space-y-4">
+          <div className="relative">
             <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10" />
             <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
-            {/* Row 1 - scrolls left */}
             <motion.div
               className="flex gap-4"
               animate={{ x: ["0%", "-50%"] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-            >
-              {[winner1, winner2, winner3, winner4, winner5, winner1, winner2, winner3, winner4, winner5].map((img, i) => (
-                <div key={`r1-${i}`} className="flex-shrink-0 w-60 aspect-[4/3] rounded-xl overflow-hidden">
-                  <img src={img} alt={`Winner ${(i % 5) + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Row 2 - scrolls right */}
-            <motion.div
-              className="flex gap-4"
-              animate={{ x: ["-50%", "0%"] }}
               transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
             >
-              {[winner6, winner7, winner8, winner9, winner1, winner6, winner7, winner8, winner9, winner1].map((img, i) => (
-                <div key={`r2-${i}`} className="flex-shrink-0 w-60 aspect-[4/3] rounded-xl overflow-hidden">
-                  <img src={img} alt={`Winner ${(i % 5) + 6}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+              {[winner1, winner2, winner3, winner4, winner5, winner6, winner7, winner8, winner9, winner1, winner2, winner3, winner4, winner5, winner6, winner7, winner8, winner9].map((img, i) => (
+                <div key={i} className="flex-shrink-0 w-60 aspect-[4/3] rounded-xl overflow-hidden">
+                  <img src={img} alt={`Winner ${(i % 9) + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
               ))}
             </motion.div>
