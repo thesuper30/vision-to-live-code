@@ -1,0 +1,228 @@
+import { useState } from "react";
+import { Star, Play, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import testimonial1 from "@/assets/testimonial-1.jpg";
+import testimonial2 from "@/assets/testimonial-2.jpg";
+import testimonial3 from "@/assets/testimonial-3.jpg";
+
+const videoTestimonials = [
+  {
+    id: "dQw4w9WgXcQ",
+    thumbnail: testimonial1,
+    name: "Amit Sharma",
+    title: "2024 Rookie Champion",
+    rating: 5,
+    quote: "This academy completely transformed my riding. From street rider to podium finisher in under a year.",
+    date: "January 2024",
+  },
+  {
+    id: "dQw4w9WgXcQ",
+    thumbnail: testimonial2,
+    name: "Sneha Patel",
+    title: "First Female Podium Finisher",
+    rating: 5,
+    quote: "The coaches pushed me to my limits safely. I'm now the first woman on the podium in my category.",
+    date: "March 2024",
+  },
+  {
+    id: "dQw4w9WgXcQ",
+    thumbnail: testimonial3,
+    name: "Karthik Reddy",
+    title: "CEO, TechStart India",
+    rating: 5,
+    quote: "Brought my team for corporate training. The precision and focus lessons changed how we work together.",
+    date: "February 2024",
+  },
+  {
+    id: "dQw4w9WgXcQ",
+    thumbnail: testimonial1,
+    name: "Rohan Gupta",
+    title: "Regional Champion 2024",
+    rating: 5,
+    quote: "The data-driven coaching showed me exactly where I was losing time. Won my first race the next month.",
+    date: "April 2024",
+  },
+  {
+    id: "dQw4w9WgXcQ",
+    thumbnail: testimonial2,
+    name: "Deepak Iyer",
+    title: "Superbike Owner",
+    rating: 5,
+    quote: "Mad Rabbit matches international track schools at a fraction of the cost. Unbeatable quality.",
+    date: "May 2024",
+  },
+  {
+    id: "dQw4w9WgXcQ",
+    thumbnail: testimonial3,
+    name: "Meera Krishnan",
+    title: "Level 3 Graduate",
+    rating: 5,
+    quote: "From barely cornering to racing competitively in 6 months. The progression system works.",
+    date: "June 2024",
+  },
+];
+
+const VideoTestimonialsSection = () => {
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [startIndex, setStartIndex] = useState(0);
+
+  const visibleCount = 3;
+  const maxStart = videoTestimonials.length - visibleCount;
+
+  const next = () => setStartIndex((i) => Math.min(i + 1, maxStart));
+  const prev = () => setStartIndex((i) => Math.max(i - 1, 0));
+
+  return (
+    <section className="py-20 bg-white overflow-hidden">
+      <div className="racing-container">
+        {/* Header */}
+        <div className="text-center mb-14">
+          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
+            Video Testimonials
+          </p>
+          <h2 className="text-racing-black mb-4">
+            Hear It Straight From Our Riders
+          </h2>
+          <p className="font-body text-medium-gray max-w-xl mx-auto">
+            Real stories from real champions. Watch how Mad Rabbit Racing transformed their riding careers.
+          </p>
+        </div>
+
+        {/* Carousel */}
+        <div className="relative">
+          {/* Navigation Arrows */}
+          <button
+            onClick={prev}
+            disabled={startIndex === 0}
+            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center disabled:opacity-30 hover:bg-electric-cyan transition-colors"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={next}
+            disabled={startIndex >= maxStart}
+            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center disabled:opacity-30 hover:bg-electric-cyan transition-colors"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Cards */}
+          <div className="overflow-hidden">
+            <motion.div
+              className="flex gap-6"
+              animate={{ x: `-${startIndex * (100 / visibleCount)}%` }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            >
+              {videoTestimonials.map((testimonial, index) => (
+                <div
+                  key={index}
+                  className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                >
+                  <div className="bg-white rounded-xl border border-steel-gray/15 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    {/* Thumbnail */}
+                    <div
+                      className="relative aspect-video cursor-pointer group"
+                      onClick={() => setActiveVideo(testimonial.id)}
+                    >
+                      <img
+                        src={testimonial.thumbnail}
+                        alt={testimonial.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-racing-black/30 group-hover:bg-racing-black/50 transition-colors" />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-14 h-14 rounded-full bg-electric-cyan flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <Play className="w-6 h-6 text-white ml-1" fill="white" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Info */}
+                    <div className="p-5">
+                      <div className="flex gap-0.5 mb-3">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
+                        ))}
+                      </div>
+                      <p className="font-body text-sm text-racing-black leading-relaxed mb-4 line-clamp-2">
+                        "{testimonial.quote}"
+                      </p>
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={testimonial.thumbnail}
+                          alt={testimonial.name}
+                          className="w-9 h-9 rounded-full object-cover"
+                        />
+                        <div>
+                          <div className="font-heading font-bold text-sm text-racing-black">
+                            {testimonial.name}
+                          </div>
+                          <div className="text-xs text-medium-gray">
+                            {testimonial.title}
+                          </div>
+                        </div>
+                        <span className="ml-auto text-xs text-medium-gray">
+                          {testimonial.date}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Dot Indicators */}
+          <div className="flex justify-center gap-2 mt-8">
+            {Array.from({ length: maxStart + 1 }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setStartIndex(i)}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  i === startIndex ? "bg-electric-cyan w-6" : "bg-steel-gray/30"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Video Lightbox */}
+      <AnimatePresence>
+        {activeVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-racing-black/90 flex items-center justify-center p-4"
+            onClick={() => setActiveVideo(null)}
+          >
+            <button
+              className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20"
+              onClick={() => setActiveVideo(null)}
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="w-full max-w-4xl aspect-video"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <iframe
+                src={`https://www.youtube.com/embed/${activeVideo}?autoplay=1`}
+                className="w-full h-full rounded-xl"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+                title="Video testimonial"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
+
+export default VideoTestimonialsSection;
