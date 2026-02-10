@@ -121,10 +121,10 @@ const Events = () => {
 
   const getProgramColor = (program: string) => {
     switch (program) {
-      case "Foundation": return "from-electric-cyan to-blue-500";
-      case "Advanced": return "from-racing-gold to-orange-500";
-      case "Premium": return "from-purple-500 to-pink-500";
-      default: return "from-green-500 to-emerald-500";
+      case "Foundation": return "bg-racing-black text-white";
+      case "Advanced": return "bg-racing-gold text-racing-black";
+      case "Premium": return "bg-electric-cyan text-white";
+      default: return "bg-dark-gray text-white";
     }
   };
 
@@ -169,7 +169,7 @@ const Events = () => {
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-3">
-                          <span className={`px-3 py-1 rounded-full bg-gradient-to-r ${getProgramColor(event.program)} text-white font-heading text-xs uppercase shadow-sm`}>
+                          <span className={`px-3 py-1 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase shadow-sm`}>
                             {event.program}
                           </span>
                           {event.spotsLeft <= 5 && (
