@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FounderSection from "@/components/FounderSection";
 import { Target, Eye, Heart, Zap, Shield, Users, Award, Trophy, MapPin, Stethoscope, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import coach1 from "@/assets/coach-1.jpg";
@@ -107,6 +108,9 @@ const About = () => {
             </div>
           </div>
         </section>
+
+        {/* Founder Section */}
+        <FounderSection />
 
         {/* Timeline Section */}
         <section className="py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
