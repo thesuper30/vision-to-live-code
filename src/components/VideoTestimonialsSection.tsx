@@ -73,40 +73,38 @@ const VideoTestimonialsSection = () => {
   const prev = () => setStartIndex((i) => Math.max(i - 1, 0));
 
   return (
-    <section className="py-20 bg-white overflow-hidden">
+    <section className="py-20 bg-dark-gray overflow-hidden">
       <div className="racing-container">
         {/* Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Video Testimonials
           </p>
-          <h2 className="text-racing-black mb-4">
-            Hear It Straight From Our Riders
+          <h2 className="text-white mb-4">
+            Riders. Results. <span className="text-racing-gold">Real Stories.</span>
           </h2>
-          <p className="font-body text-medium-gray max-w-xl mx-auto">
+          <p className="font-body text-steel-gray max-w-xl mx-auto">
             Real stories from real champions. Watch how Mad Rabbit Racing transformed their riding careers.
           </p>
         </div>
 
         {/* Carousel */}
         <div className="relative">
-          {/* Navigation Arrows */}
           <button
             onClick={prev}
             disabled={startIndex === 0}
-            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center disabled:opacity-30 hover:bg-electric-cyan transition-colors"
+            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-light-gray text-electric-cyan flex items-center justify-center disabled:opacity-30 hover:bg-electric-cyan hover:text-racing-black transition-colors border border-white/[0.08]"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={next}
             disabled={startIndex >= maxStart}
-            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center disabled:opacity-30 hover:bg-electric-cyan transition-colors"
+            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-light-gray text-electric-cyan flex items-center justify-center disabled:opacity-30 hover:bg-electric-cyan hover:text-racing-black transition-colors border border-white/[0.08]"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Cards */}
           <div className="overflow-hidden">
             <motion.div
               className="flex gap-6"
@@ -118,8 +116,7 @@ const VideoTestimonialsSection = () => {
                   key={index}
                   className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
                 >
-                  <div className="bg-white rounded-xl border border-steel-gray/15 overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                    {/* Thumbnail */}
+                  <div className="bg-light-gray rounded-xl border border-white/[0.08] overflow-hidden hover:border-electric-cyan/30 hover:shadow-lg transition-all duration-300">
                     <div
                       className="relative aspect-video cursor-pointer group"
                       onClick={() => setActiveVideo(testimonial.id)}
@@ -131,20 +128,19 @@ const VideoTestimonialsSection = () => {
                       />
                       <div className="absolute inset-0 bg-racing-black/30 group-hover:bg-racing-black/50 transition-colors" />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-14 h-14 rounded-full bg-electric-cyan flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                          <Play className="w-6 h-6 text-white ml-1" fill="white" />
+                        <div className="w-14 h-14 rounded-full bg-racing-gold flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <Play className="w-6 h-6 text-racing-black ml-1" fill="currentColor" />
                         </div>
                       </div>
                     </div>
 
-                    {/* Info */}
                     <div className="p-5">
                       <div className="flex gap-0.5 mb-3">
                         {[...Array(testimonial.rating)].map((_, i) => (
                           <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
                         ))}
                       </div>
-                      <p className="font-body text-sm text-racing-black leading-relaxed mb-4 line-clamp-2">
+                      <p className="font-body text-sm text-steel-gray leading-relaxed mb-4 line-clamp-2">
                         "{testimonial.quote}"
                       </p>
                       <div className="flex items-center gap-3">
@@ -154,7 +150,7 @@ const VideoTestimonialsSection = () => {
                           className="w-9 h-9 rounded-full object-cover"
                         />
                         <div>
-                          <div className="font-heading font-bold text-sm text-racing-black">
+                          <div className="font-heading font-bold text-sm text-white">
                             {testimonial.name}
                           </div>
                           <div className="text-xs text-medium-gray">
@@ -172,14 +168,13 @@ const VideoTestimonialsSection = () => {
             </motion.div>
           </div>
 
-          {/* Dot Indicators */}
           <div className="flex justify-center gap-2 mt-8">
             {Array.from({ length: maxStart + 1 }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => setStartIndex(i)}
                 className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  i === startIndex ? "bg-electric-cyan w-6" : "bg-steel-gray/30"
+                  i === startIndex ? "bg-racing-gold w-6" : "bg-medium-gray"
                 }`}
               />
             ))}

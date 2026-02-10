@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, ChevronLeft, ChevronRight, Share2, MapPin } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -45,17 +45,17 @@ const GallerySection = () => {
   const prevImage = () => setLightboxIndex((i) => (i !== null ? (i - 1 + filtered.length) % filtered.length : null));
 
   return (
-    <section className="py-20 bg-light-gray">
+    <section className="py-20 bg-dark-gray">
       <div className="racing-container">
         {/* Header */}
         <div className="text-center mb-10">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Gallery
           </p>
-          <h2 className="text-racing-black mb-4">
+          <h2 className="text-white mb-4">
             Life On The Track
           </h2>
-          <p className="font-body text-medium-gray max-w-xl mx-auto">
+          <p className="font-body text-steel-gray max-w-xl mx-auto">
             Action shots, victories, and behind-the-scenes moments from Mad Rabbit Racing.
           </p>
         </div>
@@ -68,8 +68,8 @@ const GallerySection = () => {
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
                 activeCategory === cat
-                  ? "bg-electric-cyan text-white"
-                  : "bg-white text-medium-gray border border-steel-gray/20 hover:border-electric-cyan hover:text-electric-cyan"
+                  ? "bg-racing-gold text-racing-black"
+                  : "bg-light-gray text-steel-gray border border-white/[0.08] hover:border-racing-gold hover:text-racing-gold"
               }`}
             >
               {cat}
@@ -101,7 +101,7 @@ const GallerySection = () => {
                 />
                 <div className="absolute inset-0 bg-racing-black/0 group-hover:bg-racing-black/50 transition-colors duration-300" />
                 <div className="absolute inset-0 p-4 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="inline-block self-start px-2 py-0.5 text-xs font-semibold bg-electric-cyan text-white rounded mb-2">
+                  <span className="inline-block self-start px-2 py-0.5 text-xs font-semibold bg-electric-cyan text-racing-black rounded mb-2">
                     {item.category}
                   </span>
                   <p className="text-white font-heading font-bold text-sm">{item.caption}</p>
@@ -199,7 +199,7 @@ const MobileGalleryCarousel = ({
             >
               <img src={item.src} alt={item.alt} className="w-full h-full object-cover" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-racing-black/80 to-transparent">
-                <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-electric-cyan text-white rounded mb-1">
+                <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-electric-cyan text-racing-black rounded mb-1">
                   {item.category}
                 </span>
                 <p className="text-white font-heading font-bold text-sm">{item.caption}</p>
@@ -208,12 +208,11 @@ const MobileGalleryCarousel = ({
           ))}
         </motion.div>
       </div>
-      {/* Counter & Progress */}
       <div className="mt-3 flex items-center justify-between">
-        <span className="text-sm text-medium-gray font-heading">{current + 1}/{items.length}</span>
-        <div className="flex-1 mx-4 h-1 bg-steel-gray/20 rounded-full overflow-hidden">
+        <span className="text-sm text-steel-gray font-heading">{current + 1}/{items.length}</span>
+        <div className="flex-1 mx-4 h-1 bg-white/[0.08] rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-electric-cyan rounded-full"
+            className="h-full bg-racing-gold rounded-full"
             animate={{ width: `${((current + 1) / items.length) * 100}%` }}
           />
         </div>

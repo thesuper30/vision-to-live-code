@@ -50,7 +50,6 @@ const CoachesSection = () => {
   const next = useCallback(() => setActiveIndex((i) => (i + 1) % trainers.length), []);
   const prev = useCallback(() => setActiveIndex((i) => (i - 1 + trainers.length) % trainers.length), []);
 
-  // Auto-advance every 5s
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(next, 5000);
@@ -61,7 +60,6 @@ const CoachesSection = () => {
     setFlippedIndex((prev) => (prev === index ? null : index));
   };
 
-  // Show 3 cards on desktop, 1 on mobile
   const getVisibleTrainers = () => {
     const result = [];
     for (let i = 0; i < 3; i++) {
@@ -73,7 +71,7 @@ const CoachesSection = () => {
   return (
     <section
       id="team"
-      className="py-20 bg-white"
+      className="py-20 bg-racing-black"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -83,26 +81,25 @@ const CoachesSection = () => {
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Expert Instructors
           </p>
-          <h2 className="text-racing-black mb-4">
-            Meet Your Racing Mentors
+          <h2 className="text-white mb-4">
+            Expert <span className="text-electric-cyan">Trainers</span>
           </h2>
-          <p className="font-body text-medium-gray max-w-xl mx-auto">
+          <p className="font-body text-steel-gray max-w-xl mx-auto">
             Learn from national champions who've competed at the highest levels and now dedicate themselves to developing the next generation.
           </p>
         </div>
 
         {/* Carousel */}
         <div className="relative">
-          {/* Nav Arrows */}
           <button
             onClick={prev}
-            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center hover:bg-electric-cyan transition-colors"
+            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-dark-gray text-electric-cyan flex items-center justify-center hover:bg-electric-cyan hover:text-racing-black transition-colors border border-white/[0.08]"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={next}
-            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center hover:bg-electric-cyan transition-colors"
+            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-dark-gray text-electric-cyan flex items-center justify-center hover:bg-electric-cyan hover:text-racing-black transition-colors border border-white/[0.08]"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -145,7 +142,7 @@ const CoachesSection = () => {
                 key={i}
                 onClick={() => setActiveIndex(i)}
                 className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  i === activeIndex ? "bg-electric-cyan w-6" : "bg-steel-gray/30"
+                  i === activeIndex ? "bg-racing-gold w-6" : "bg-medium-gray"
                 }`}
               />
             ))}
@@ -187,10 +184,9 @@ const TrainerCard = ({
       >
         {/* Front */}
         <div
-          className="bg-white rounded-xl border border-steel-gray/15 overflow-hidden"
+          className="bg-light-gray rounded-xl border border-white/[0.08] overflow-hidden hover:border-electric-cyan/30 transition-colors"
           style={{ backfaceVisibility: "hidden" }}
         >
-          {/* Photo */}
           <div className="relative aspect-[4/5] overflow-hidden">
             <img
               src={trainer.image}
@@ -209,31 +205,28 @@ const TrainerCard = ({
             </div>
           </div>
 
-          {/* Stats */}
           <div className="p-5 space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-medium-gray">Experience</span>
-              <span className="font-heading font-bold text-racing-black">{trainer.experience}</span>
+              <span className="text-steel-gray">Experience</span>
+              <span className="font-heading font-bold text-white">{trainer.experience}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-medium-gray">Students Trained</span>
-              <span className="font-heading font-bold text-racing-black">{trainer.studentsCount}</span>
+              <span className="text-steel-gray">Students Trained</span>
+              <span className="font-heading font-bold text-white">{trainer.studentsCount}</span>
             </div>
 
-            {/* Credentials */}
-            <ul className="space-y-1 pt-2 border-t border-steel-gray/10">
+            <ul className="space-y-1 pt-2 border-t border-white/[0.08]">
               {trainer.credentials.map((c) => (
-                <li key={c} className="text-sm text-medium-gray flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-electric-cyan flex-shrink-0" />
+                <li key={c} className="text-sm text-steel-gray flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-racing-gold flex-shrink-0" />
                   {c}
                 </li>
               ))}
             </ul>
 
-            {/* Quote */}
-            <div className="pt-3 border-t border-steel-gray/10 flex gap-2">
-              <Quote className="w-4 h-4 text-electric-cyan flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-medium-gray italic leading-relaxed">
+            <div className="pt-3 border-t border-white/[0.08] flex gap-2">
+              <Quote className="w-4 h-4 text-racing-gold flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-steel-gray italic leading-relaxed">
                 "{trainer.quote}"
               </p>
             </div>
@@ -246,18 +239,18 @@ const TrainerCard = ({
 
         {/* Back */}
         <div
-          className="absolute inset-0 bg-racing-black rounded-xl p-6 flex flex-col justify-center items-center text-center"
+          className="absolute inset-0 bg-dark-gray rounded-xl p-6 flex flex-col justify-center items-center text-center border border-white/[0.08]"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
           <img
             src={trainer.image}
             alt={trainer.name}
-            className="w-20 h-20 rounded-full object-cover border-2 border-electric-cyan mb-4"
+            className="w-20 h-20 rounded-full object-cover border-2 border-racing-gold mb-4"
           />
           <h4 className="font-heading font-bold text-xl text-white mb-1">{trainer.name}</h4>
           <p className="text-electric-cyan text-sm mb-6">{trainer.specialty}</p>
 
-          <h5 className="text-white/60 text-xs uppercase tracking-widest mb-3">Certifications</h5>
+          <h5 className="text-steel-gray text-xs uppercase tracking-widest mb-3">Certifications</h5>
           <div className="space-y-2 mb-6">
             {trainer.certifications.map((cert) => (
               <div key={cert} className="px-4 py-2 rounded-full bg-white/10 text-white text-sm">
@@ -268,7 +261,7 @@ const TrainerCard = ({
 
           <div className="flex flex-wrap justify-center gap-3">
             {trainer.credentials.map((c) => (
-              <span key={c} className="px-3 py-1 rounded-full bg-electric-cyan/20 text-electric-cyan text-xs font-medium">
+              <span key={c} className="px-3 py-1 rounded-full bg-racing-gold/20 text-racing-gold text-xs font-medium">
                 {c}
               </span>
             ))}

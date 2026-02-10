@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Users, ArrowRight, Clock, CheckCircle2 } from "lucide-react";
+import { MapPin, Calendar, Users, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -31,7 +31,7 @@ const UpcomingSessionSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-white border-y border-steel-gray/10">
+    <section className="py-24 bg-dark-gray border-y border-white/[0.08]">
       <div className="racing-container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
@@ -39,44 +39,44 @@ const UpcomingSessionSection = () => {
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
               Next Available Session
             </p>
-            <h2 className="text-racing-black mb-6">
-              Level 1 & 2 Foundation Training
+            <h2 className="text-white mb-6">
+              Upcoming <span className="text-racing-gold">Batches</span>
             </h2>
 
             {/* Session Details */}
             <div className="space-y-4 mb-8">
-              <div className="flex items-center gap-4 p-4 bg-light-gray rounded-xl">
+              <div className="flex items-center gap-4 p-4 bg-light-gray rounded-xl border border-white/[0.08]">
                 <Calendar className="w-6 h-6 text-electric-cyan" />
                 <div>
-                  <div className="font-heading font-bold text-racing-black">March 15-16, 2025</div>
-                  <div className="text-sm text-medium-gray">Saturday & Sunday • 8:00 AM - 5:00 PM</div>
+                  <div className="font-heading font-bold text-white">March 15-16, 2025</div>
+                  <div className="text-sm text-steel-gray">Saturday & Sunday • 8:00 AM - 5:00 PM</div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-light-gray rounded-xl">
+              <div className="flex items-center gap-4 p-4 bg-light-gray rounded-xl border border-white/[0.08]">
                 <MapPin className="w-6 h-6 text-electric-cyan" />
                 <div>
-                  <div className="font-heading font-bold text-racing-black">Madras Motor Race Track</div>
-                  <div className="text-sm text-medium-gray">Irungattukottai, Chennai</div>
+                  <div className="font-heading font-bold text-white">Madras Motor Race Track</div>
+                  <div className="text-sm text-steel-gray">Irungattukottai, Chennai</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 p-4 bg-racing-gold/10 rounded-xl border border-racing-gold/30">
                 <Users className="w-6 h-6 text-racing-gold" />
                 <div>
-                  <div className="font-heading font-bold text-racing-black">Only 5 spots remaining</div>
-                  <div className="text-sm text-medium-gray">7 of 12 spots already booked</div>
+                  <div className="font-heading font-bold text-white">Only 5 spots remaining</div>
+                  <div className="text-sm text-steel-gray">7 of 12 spots already booked</div>
                 </div>
               </div>
             </div>
 
             {/* What's Included */}
             <div className="mb-8">
-              <p className="font-heading font-bold text-racing-black mb-4">What's included:</p>
+              <p className="font-heading font-bold text-white mb-4">What's included:</p>
               <div className="grid grid-cols-2 gap-3">
                 {includes.map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-sm text-medium-gray">
-                    <CheckCircle2 className="w-4 h-4 text-electric-cyan flex-shrink-0" />
+                  <div key={item} className="flex items-center gap-2 text-sm text-steel-gray">
+                    <CheckCircle2 className="w-4 h-4 text-racing-gold flex-shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -87,16 +87,16 @@ const UpcomingSessionSection = () => {
             <div className="flex items-end gap-4 mb-8">
               <div>
                 <span className="text-sm text-medium-gray line-through">₹18,000</span>
-                <div className="font-stat text-5xl text-racing-black">₹16,000</div>
+                <div className="font-stat text-5xl text-racing-gold">₹16,000</div>
               </div>
-              <span className="px-3 py-1 bg-electric-cyan/10 text-electric-cyan text-sm font-semibold rounded-full mb-2">
+              <span className="px-3 py-1 bg-electric-cyan/15 text-electric-cyan text-sm font-semibold rounded-full mb-2">
                 Save ₹2,000 • Early Bird
               </span>
             </div>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-electric-cyan text-white font-heading font-bold text-lg uppercase tracking-wide px-10 py-5 rounded-xl hover:bg-electric-cyan/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-lg uppercase tracking-wide px-10 py-5 rounded-xl hover:bg-racing-gold/90 transition-colors"
             >
               Reserve Your Spot Now
               <ArrowRight className="w-5 h-5" />
@@ -105,8 +105,8 @@ const UpcomingSessionSection = () => {
 
           {/* Right - Countdown */}
           <div>
-            <div className="bg-light-gray rounded-2xl p-10 text-center">
-              <p className="text-sm uppercase tracking-widest text-medium-gray font-medium mb-6">
+            <div className="bg-light-gray rounded-2xl p-10 text-center border border-white/[0.08]">
+              <p className="text-sm uppercase tracking-widest text-steel-gray font-medium mb-6">
                 Early bird pricing ends in
               </p>
               
@@ -117,34 +117,34 @@ const UpcomingSessionSection = () => {
                   { value: timeLeft.minutes, label: "Mins" },
                   { value: timeLeft.seconds, label: "Secs" },
                 ].map((unit) => (
-                  <div key={unit.label} className="bg-white rounded-xl p-6 border border-steel-gray/10">
+                  <div key={unit.label} className="bg-dark-gray rounded-xl p-6 border border-white/[0.08]">
                     <motion.div
                       key={unit.value}
-                      className="font-stat text-4xl md:text-5xl text-racing-black"
+                      className="font-stat text-4xl md:text-5xl text-racing-gold"
                       initial={{ scale: 1.1 }}
                       animate={{ scale: 1 }}
                       transition={{ duration: 0.2 }}
                     >
                       {String(unit.value).padStart(2, "0")}
                     </motion.div>
-                    <div className="text-xs text-medium-gray uppercase tracking-wide mt-2">
+                    <div className="text-xs text-steel-gray uppercase tracking-wide mt-2">
                       {unit.label}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <p className="text-sm text-medium-gray">
+              <p className="text-sm text-steel-gray">
                 After this, price goes back to ₹18,000
               </p>
             </div>
 
             {/* Guarantee */}
-            <div className="mt-6 p-6 bg-white rounded-xl border border-steel-gray/10 text-center">
-              <p className="font-heading font-bold text-racing-black mb-2">
+            <div className="mt-6 p-6 bg-light-gray rounded-xl border border-white/[0.08] text-center">
+              <p className="font-heading font-bold text-white mb-2">
                 100% Money-Back Guarantee
               </p>
-              <p className="text-sm text-medium-gray">
+              <p className="text-sm text-steel-gray">
                 Not satisfied? Get a full refund within 24 hours of the first day. No questions asked.
               </p>
             </div>

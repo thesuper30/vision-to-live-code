@@ -3,7 +3,6 @@ import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from
 import { X, ZoomIn, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-// Gallery images
 import action1 from "@/assets/gallery/action-1.jpg";
 import action2 from "@/assets/gallery/action-2.jpg";
 import action3 from "@/assets/gallery/action-3.jpg";
@@ -26,7 +25,6 @@ const galleryItems = [
   { id: 9, src: team, caption: "Mad Rabbit family", category: "Community", size: "wide" },
 ];
 
-// Magnetic image card component
 const MagneticCard = ({ 
   item, 
   onClick 
@@ -59,7 +57,6 @@ const MagneticCard = ({
     setIsHovered(false);
   }, [mouseX, mouseY]);
 
-  // Grid sizing classes
   const sizeClasses = {
     large: "md:col-span-2 md:row-span-2",
     tall: "md:row-span-2",
@@ -83,8 +80,7 @@ const MagneticCard = ({
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
-      {/* Image with loading skeleton */}
-      <div className="relative w-full h-full min-h-[200px] md:min-h-[250px] bg-light-gray">
+      <div className="relative w-full h-full min-h-[200px] md:min-h-[250px] bg-dark-gray">
         <motion.img
           src={item.src}
           alt={item.caption}
@@ -95,7 +91,6 @@ const MagneticCard = ({
           loading="lazy"
         />
         
-        {/* Gradient overlay */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent"
           initial={{ opacity: 0 }}
@@ -103,17 +98,15 @@ const MagneticCard = ({
           transition={{ duration: 0.4 }}
         />
 
-        {/* Electric cyan accent border on hover */}
         <motion.div
-          className="absolute inset-0 border-2 border-electric-cyan rounded-2xl"
+          className="absolute inset-0 border-2 border-racing-gold rounded-2xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: isHovered ? 1 : 0 }}
           transition={{ duration: 0.3 }}
         />
 
-        {/* Category badge */}
         <motion.div
-          className="absolute top-4 left-4 px-3 py-1 rounded-full bg-electric-cyan/90 backdrop-blur-sm text-white text-xs font-heading font-semibold uppercase tracking-wider"
+          className="absolute top-4 left-4 px-3 py-1 rounded-full bg-electric-cyan/90 backdrop-blur-sm text-racing-black text-xs font-heading font-semibold uppercase tracking-wider"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : -20 }}
           transition={{ duration: 0.3, delay: 0.1 }}
@@ -121,7 +114,6 @@ const MagneticCard = ({
           {item.category}
         </motion.div>
 
-        {/* Caption */}
         <motion.div
           className="absolute bottom-0 left-0 right-0 p-5"
           initial={{ opacity: 0, y: 20 }}
@@ -131,13 +123,12 @@ const MagneticCard = ({
           <p className="font-heading font-bold text-white text-lg leading-tight mb-2">
             {item.caption}
           </p>
-          <div className="flex items-center gap-2 text-electric-cyan text-sm font-medium">
+          <div className="flex items-center gap-2 text-racing-gold text-sm font-medium">
             <ZoomIn className="w-4 h-4" />
             <span>View full image</span>
           </div>
         </motion.div>
 
-        {/* Ripple effect on hover */}
         <AnimatePresence>
           {isHovered && (
             <motion.div
@@ -149,7 +140,7 @@ const MagneticCard = ({
               {[...Array(3)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="absolute top-1/2 left-1/2 w-4 h-4 rounded-full bg-electric-cyan/20"
+                  className="absolute top-1/2 left-1/2 w-4 h-4 rounded-full bg-racing-gold/20"
                   initial={{ scale: 0, x: "-50%", y: "-50%" }}
                   animate={{ scale: [0, 8, 16], opacity: [0.6, 0.3, 0] }}
                   transition={{ 
@@ -168,7 +159,6 @@ const MagneticCard = ({
   );
 };
 
-// Lightbox component
 const Lightbox = ({ 
   item, 
   onClose 
@@ -187,7 +177,7 @@ const Lightbox = ({
       onClick={onClose}
     >
       <motion.button
-        className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-electric-cyan transition-colors z-10"
+        className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-racing-gold hover:text-racing-black transition-colors z-10"
         onClick={onClose}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -209,7 +199,7 @@ const Lightbox = ({
           className="w-full h-full object-contain"
         />
         <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-racing-black/90 to-transparent">
-          <span className="inline-block px-3 py-1 rounded-full bg-electric-cyan text-white text-xs font-heading font-semibold uppercase mb-2">
+          <span className="inline-block px-3 py-1 rounded-full bg-electric-cyan text-racing-black text-xs font-heading font-semibold uppercase mb-2">
             {item.category}
           </span>
           <p className="font-heading font-bold text-white text-xl">
@@ -221,13 +211,12 @@ const Lightbox = ({
   );
 };
 
-// Floating particles component
 const FloatingParticles = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
     {[...Array(15)].map((_, i) => (
       <motion.div
         key={i}
-        className="absolute w-1.5 h-1.5 rounded-full bg-electric-cyan/20"
+        className="absolute w-1.5 h-1.5 rounded-full bg-racing-gold/20"
         style={{
           left: `${Math.random() * 100}%`,
           top: `${Math.random() * 100}%`,
@@ -253,14 +242,12 @@ const MagneticGallery = () => {
   const [selectedItem, setSelectedItem] = useState<typeof galleryItems[0] | null>(null);
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
+    <section className="py-24 bg-racing-black relative overflow-hidden">
+      <div className="absolute -top-40 -right-40 w-80 h-80 border border-racing-gold/10 rounded-full" />
       <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
       <FloatingParticles />
 
       <div className="racing-container relative z-10">
-        {/* Section Header */}
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
@@ -271,15 +258,14 @@ const MagneticGallery = () => {
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
             Gallery
           </p>
-          <h2 className="text-racing-black mb-4">
+          <h2 className="text-white mb-4">
             Capturing <span className="text-electric-cyan">Speed</span>
           </h2>
-          <p className="font-body text-medium-gray max-w-2xl mx-auto">
+          <p className="font-body text-steel-gray max-w-2xl mx-auto">
             Moments of precision, passion, and pure adrenaline from our track sessions
           </p>
         </motion.div>
 
-        {/* Masonry Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[200px] md:auto-rows-[220px]">
           {galleryItems.map((item) => (
             <MagneticCard
@@ -290,7 +276,6 @@ const MagneticGallery = () => {
           ))}
         </div>
 
-        {/* View All Link */}
         <motion.div
           className="text-center mt-12"
           initial={{ opacity: 0 }}
@@ -308,7 +293,6 @@ const MagneticGallery = () => {
         </motion.div>
       </div>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {selectedItem && (
           <Lightbox item={selectedItem} onClose={() => setSelectedItem(null)} />

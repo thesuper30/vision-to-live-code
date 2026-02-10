@@ -16,6 +16,8 @@ const programs = [
     batchSize: "8-10",
     image: programLevel1,
     popular: true,
+    badge: "FOUNDATION",
+    badgeColor: "bg-electric-cyan text-racing-black",
     includes: ["Bike included", "Safety gear", "FMSCI certificate", "Meals"],
   },
   {
@@ -27,6 +29,8 @@ const programs = [
     duration: "2 Days",
     batchSize: "6-8",
     image: programLevel3,
+    badge: "ADVANCED",
+    badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Bike included", "Video analysis", "Data logging", "License guidance"],
   },
   {
@@ -38,6 +42,8 @@ const programs = [
     duration: "1 Day",
     batchSize: "4-6",
     image: programSuperbike,
+    badge: "PREMIUM",
+    badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Premium bike", "Full telemetry", "1-on-1 coaching", "Pro debrief"],
   },
   {
@@ -48,23 +54,25 @@ const programs = [
     duration: "Full Day",
     batchSize: "1",
     image: programPersonal,
+    badge: "EXCLUSIVE",
+    badgeColor: "bg-electric-cyan text-racing-black",
     includes: ["Personal coach", "Custom curriculum", "Video review", "Ongoing support"],
   },
 ];
 
 const ProgramsSection = () => {
   return (
-    <section id="programs" className="py-20 bg-white">
+    <section id="programs" className="py-20 bg-racing-black">
       <div className="racing-container">
         {/* Section Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Training Programs
           </p>
-          <h2 className="text-racing-black mb-4">
-            Find Your Perfect Program
+          <h2 className="text-white mb-4">
+            Our <span className="text-racing-gold">Training Programs</span>
           </h2>
-          <p className="font-body text-medium-gray max-w-xl mx-auto">
+          <p className="font-body text-steel-gray max-w-xl mx-auto">
             From complete beginners to superbike owners – structured paths for every rider
           </p>
         </div>
@@ -74,18 +82,16 @@ const ProgramsSection = () => {
           {programs.map((program) => (
             <div
               key={program.title}
-              className={`group bg-white rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg ${
+              className={`group bg-light-gray rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
                 program.popular 
-                  ? "border-electric-cyan ring-1 ring-electric-cyan/20" 
-                  : "border-steel-gray/20 hover:border-steel-gray/40"
+                  ? "border-racing-gold/30 ring-1 ring-racing-gold/20" 
+                  : "border-white/[0.08] hover:border-racing-gold/30"
               }`}
             >
-              {/* Popular Badge */}
-              {program.popular && (
-                <div className="bg-electric-cyan text-white text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide">
-                  Most Popular
-                </div>
-              )}
+              {/* Badge */}
+              <div className={`${program.badgeColor} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide`}>
+                {program.badge}
+              </div>
               
               {/* Image */}
               <div className="relative h-48 overflow-hidden">
@@ -105,18 +111,18 @@ const ProgramsSection = () => {
 
               {/* Content */}
               <div className="p-4">
-                <p className="font-body text-medium-gray text-sm mb-4 leading-relaxed line-clamp-2">
+                <p className="font-body text-steel-gray text-sm mb-4 leading-relaxed line-clamp-2">
                   {program.description}
                 </p>
 
                 {/* Meta */}
-                <div className="flex items-center gap-4 mb-4 text-xs text-medium-gray">
+                <div className="flex items-center gap-4 mb-4 text-xs text-steel-gray">
                   <div className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" />
+                    <Clock className="w-3.5 h-3.5 text-electric-cyan" />
                     <span>{program.duration}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5" />
+                    <Users className="w-3.5 h-3.5 text-electric-cyan" />
                     <span>{program.batchSize} riders</span>
                   </div>
                 </div>
@@ -124,15 +130,15 @@ const ProgramsSection = () => {
                 {/* Includes */}
                 <div className="mb-4 space-y-1.5">
                   {program.includes.slice(0, 3).map((item) => (
-                    <div key={item} className="flex items-center gap-2 text-xs text-racing-black">
-                      <Check className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
+                    <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
+                      <Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* Price & CTA */}
-                <div className="pt-4 border-t border-steel-gray/10">
+                <div className="pt-4 border-t border-white/[0.08]">
                   <div className="flex items-center justify-between">
                     <div>
                       {program.originalPrice && (
@@ -140,11 +146,11 @@ const ProgramsSection = () => {
                           {program.originalPrice}
                         </span>
                       )}
-                      <span className="font-stat text-2xl text-racing-black">{program.price}</span>
+                      <span className="font-stat text-2xl text-racing-gold">{program.price}</span>
                     </div>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-1.5 bg-racing-black text-white font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-black/90 transition-colors"
+                      className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                     >
                       Book
                       <ArrowRight className="w-3.5 h-3.5" />
