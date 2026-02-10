@@ -8,14 +8,16 @@ import goproLogo from "@/assets/logos/gopro.png";
 import motulLogo from "@/assets/logos/motul.png";
 import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
+import pirelliLogo from "@/assets/logos/pirelli.png";
+import alpinestarsLogo from "@/assets/logos/alpinestars.jpg";
 
 const motorsportLogos = [
   { name: "FMSCI", type: "Federation of Motor Sports Clubs of India", logo: null },
   { name: "TVS Racing", type: "Official Partner", logo: tvsRacingLogo },
   { name: "MRF Tyres", type: "Tyre Partner", logo: mrfTyresLogo },
   { name: "Motul", type: "Lubricant Partner", logo: motulLogo },
-  { name: "Alpinestars", type: "Gear Partner", logo: null },
-  { name: "Pirelli", type: "Performance Partner", logo: null },
+  { name: "Alpinestars", type: "Gear Partner", logo: alpinestarsLogo },
+  { name: "Pirelli", type: "Performance Partner", logo: pirelliLogo },
   { name: "Akrapovic", type: "Exhaust Partner", logo: akrapovicLogo },
   { name: "Dainese", type: "Safety Partner", logo: daineseLogo },
   { name: "GoPro", type: "Technology Partner", logo: goproLogo },
