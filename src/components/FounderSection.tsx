@@ -1,4 +1,4 @@
-import { Award, Flag, Users, Flame, Star } from "lucide-react";
+import { Award, Flag, Users, Star } from "lucide-react";
 import founderImage from "@/assets/founder.jpg";
 
 const achievements = [
@@ -70,26 +70,6 @@ const FounderSection = () => {
               ))}
             </div>
 
-            {/* Coaching Philosophy */}
-            <div className="bg-gradient-to-br from-racing-black to-dark-gray rounded-2xl p-8 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-racing-gold to-orange-500" />
-              <div className="flex items-center gap-3 mb-4">
-                <Flame className="w-6 h-6 text-racing-gold" />
-                <h4 className="font-heading font-bold text-lg text-white">Coaching Philosophy</h4>
-              </div>
-              <p className="font-body text-steel-gray/80 leading-relaxed italic">
-                "Racing isn't about recklessness — it's about control, precision, and pushing your limits safely. At Mad Rabbit Racing, we don't just teach people to go fast; we teach them to ride smart, respect the machine, and come back to the track better every single time."
-              </p>
-              <p className="font-body text-racing-gold text-sm mt-3 font-medium">— Abhishek Vasudev</p>
-            </div>
-
-            {/* Vision */}
-            <div className="p-6 rounded-xl bg-electric-cyan/5 border border-electric-cyan/10">
-              <h4 className="font-heading font-bold text-lg text-racing-black mb-2">Vision for the Future</h4>
-              <p className="font-body text-medium-gray leading-relaxed">
-                Abhishek envisions Mad Rabbit Racing as Asia's leading motorsport academy — a launchpad for India's next generation of world-class racers. His goal is to make professional-grade track training accessible to every rider in the country, fostering a culture of safety, skill, and competitive excellence in Indian motorsport.
-              </p>
-            </div>
           </div>
         </div>
       </div>
