@@ -43,11 +43,13 @@ const Safety = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="py-16 bg-racing-black text-white">
-          <div className="racing-container text-center">
+        <section className="py-24 bg-white relative overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
+          <div className="racing-container relative z-10 text-center">
             <Shield className="w-12 h-12 text-electric-cyan mx-auto mb-6" />
-            <h1 className="text-white mb-4">Safety First, Always</h1>
-            <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto">
+            <h1 className="text-racing-black mb-4">Safety First, <span className="text-electric-cyan">Always</span></h1>
+            <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
               Your safety is our top priority. We maintain the highest standards of safety 
               protocols and equipment to ensure you can focus on learning.
             </p>
