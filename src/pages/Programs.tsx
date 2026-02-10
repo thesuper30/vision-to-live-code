@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Clock, Users, Check, X, ArrowRight, ChevronRight, Sparkles } from "lucide-react";
-import programLevel1 from "@/assets/program-level1.jpg";
-import programLevel3 from "@/assets/program-level3.jpg";
-import programSuperbike from "@/assets/program-superbike.jpg";
-import programPersonal from "@/assets/program-personal.jpg";
+import programLevel1 from "@/assets/program-level1-new.jpg";
+import programLevel3 from "@/assets/program-level3-new.jpg";
+import programSuperbike from "@/assets/program-superbike-new.jpg";
+import programPersonal from "@/assets/program-personal-new.jpg";
 
 const programs = [
   {
@@ -104,17 +104,17 @@ const Programs = () => {
         {/* Programs Grid */}
         <section id="programs" className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
-            <div className="grid md:grid-cols-2 gap-8">
-              {programs.map((program) => (
+            <div className="grid md:grid-cols-2 gap-10">
+              {programs.map((program, index) => (
                 <div
                   key={program.id}
                   id={program.id}
                   className={`group bg-white rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2 shadow-premium hover:shadow-premium-xl ${
                     program.featured ? "ring-2 ring-racing-gold" : "border border-steel-gray/10"
-                  }`}
+                  } ${index % 2 === 1 ? "md:mt-12" : ""}`}
                 >
                   {/* Image */}
-                  <div className="relative h-56 overflow-hidden">
+                  <div className="relative h-64 overflow-hidden">
                     <img
                       src={program.image}
                       alt={program.title}
