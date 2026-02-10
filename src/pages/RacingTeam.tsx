@@ -166,33 +166,33 @@ const RacingTeam = () => {
             </div>
           </div>
 
-          {/* Stacked Scrolling Rows */}
-          <div className="relative space-y-4">
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10" />
+          {/* Overlapping Stacked Scrolling Rows */}
+          <div className="relative" style={{ height: "340px" }}>
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-20" />
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-20" />
 
-            {/* Row 1 - scrolls left */}
+            {/* Row 1 (back) - scrolls left */}
             <motion.div
-              className="flex gap-4"
+              className="absolute top-0 left-0 flex gap-4"
               animate={{ x: ["0%", "-50%"] }}
-              transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
             >
               {[winner1, winner2, winner3, winner4, winner5, winner1, winner2, winner3, winner4, winner5].map((img, i) => (
-                <div key={`r1-${i}`} className="flex-shrink-0 w-60 aspect-[4/3] rounded-xl overflow-hidden">
-                  <img src={img} alt={`Winner ${(i % 5) + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div key={`r1-${i}`} className="flex-shrink-0 w-56 aspect-[4/3] rounded-xl overflow-hidden shadow-lg opacity-60">
+                  <img src={img} alt={`Winner ${(i % 5) + 1}`} className="w-full h-full object-cover" loading="lazy" />
                 </div>
               ))}
             </motion.div>
 
-            {/* Row 2 - scrolls right */}
+            {/* Row 2 (front) - scrolls right, overlaps row 1 */}
             <motion.div
-              className="flex gap-4"
+              className="absolute top-16 left-0 flex gap-4 z-10"
               animate={{ x: ["-50%", "0%"] }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
             >
               {[winner6, winner7, winner8, winner9, winner1, winner6, winner7, winner8, winner9, winner1].map((img, i) => (
-                <div key={`r2-${i}`} className="flex-shrink-0 w-60 aspect-[4/3] rounded-xl overflow-hidden">
-                  <img src={img} alt={`Winner ${(i % 5) + 6}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div key={`r2-${i}`} className="flex-shrink-0 w-64 aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border-2 border-white">
+                  <img src={img} alt={`Winner ${(i % 5) + 6}`} className="w-full h-full object-cover" loading="lazy" />
                 </div>
               ))}
             </motion.div>
