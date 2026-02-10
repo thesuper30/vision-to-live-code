@@ -112,8 +112,8 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-      ? "bg-white shadow-sm py-3"
-           : "bg-white/95 backdrop-blur-sm py-4"
+          ? "bg-dark-gray shadow-lg py-3"
+          : "bg-dark-gray/95 backdrop-blur-sm py-4"
       }`}
     >
       <div className="racing-container flex items-center justify-between">
@@ -137,8 +137,8 @@ const Navbar = () => {
             >
               <Link
                 to={item.href}
-                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg hover:text-electric-cyan ${
-                  isActive(item.href) ? "text-electric-cyan" : "text-racing-black"
+                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg ${
+                  isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
                 }`}
               >
                 {item.label}
@@ -154,14 +154,14 @@ const Navbar = () => {
               {/* Dropdown Menu */}
               {item.subItems && activeDropdown === item.label && (
                 <div className="absolute top-full left-0 pt-2">
-                  <div className="bg-white rounded-xl shadow-lg border border-steel-gray/10 py-2 min-w-[240px]">
+                  <div className="bg-light-gray rounded-xl shadow-lg border border-white/[0.08] py-2 min-w-[240px]">
                     {item.subItems.map((subItem) => (
                       <Link
                         key={subItem.label}
                         to={subItem.href}
-                        className="block px-4 py-2.5 hover:bg-light-gray transition-colors group"
+                        className="block px-4 py-2.5 hover:bg-dark-gray transition-colors group"
                       >
-                        <span className="font-heading font-semibold text-sm text-racing-black group-hover:text-electric-cyan transition-colors">
+                        <span className="font-heading font-semibold text-sm text-white group-hover:text-racing-gold transition-colors">
                           {subItem.label}
                         </span>
                         {subItem.description && (
@@ -182,13 +182,13 @@ const Navbar = () => {
         <div className="hidden xl:flex items-center gap-3">
           <a 
             href="tel:+919876543210" 
-            className="w-10 h-10 flex items-center justify-center rounded-lg border border-steel-gray/20 hover:border-electric-cyan hover:text-electric-cyan transition-colors"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-racing-gold hover:text-racing-gold transition-colors"
           >
             <Phone className="w-4 h-4" />
           </a>
           <Link 
             to="/contact" 
-            className="bg-electric-cyan text-white font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-electric-cyan/90 transition-colors"
+            className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
           >
             Book Now
           </Link>
@@ -197,7 +197,7 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="xl:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-steel-gray/20"
+          className="xl:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-electric-cyan"
           aria-label="Toggle menu"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -206,7 +206,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="xl:hidden fixed inset-0 top-[56px] bg-white z-40">
+        <div className="xl:hidden fixed inset-0 top-[56px] bg-light-gray z-40">
           <div className="h-full overflow-y-auto p-6 flex flex-col">
             <div className="flex-1 space-y-1">
               {navItems.map((item) => (
@@ -218,7 +218,7 @@ const Navbar = () => {
                           setMobileExpanded(mobileExpanded === item.label ? null : item.label)
                         }
                         className={`w-full flex items-center justify-between py-3 px-4 font-heading font-semibold text-lg uppercase rounded-lg ${
-                          isActive(item.href) ? "text-electric-cyan" : "text-racing-black"
+                          isActive(item.href) ? "text-electric-cyan" : "text-white"
                         }`}
                       >
                         {item.label}
@@ -235,11 +235,11 @@ const Navbar = () => {
                               key={subItem.label}
                               to={subItem.href}
                               onClick={() => setIsOpen(false)}
-                              className="block py-2.5 px-4 text-medium-gray hover:text-electric-cyan rounded-lg"
+                              className="block py-2.5 px-4 text-steel-gray hover:text-racing-gold rounded-lg"
                             >
                               <span className="font-medium">{subItem.label}</span>
                               {subItem.description && (
-                                <span className="block text-xs text-steel-gray mt-0.5">{subItem.description}</span>
+                                <span className="block text-xs text-medium-gray mt-0.5">{subItem.description}</span>
                               )}
                             </Link>
                           ))}
@@ -251,7 +251,7 @@ const Navbar = () => {
                       to={item.href}
                       onClick={() => setIsOpen(false)}
                       className={`block py-3 px-4 font-heading font-semibold text-lg uppercase rounded-lg ${
-                        isActive(item.href) ? "text-electric-cyan" : "text-racing-black"
+                        isActive(item.href) ? "text-electric-cyan" : "text-white"
                       }`}
                     >
                       {item.label}
@@ -261,17 +261,17 @@ const Navbar = () => {
               ))}
             </div>
 
-            <div className="pt-6 border-t border-steel-gray/20 space-y-4">
+            <div className="pt-6 border-t border-white/[0.08] space-y-4">
               <Link
                 to="/contact"
-                className="block w-full text-center bg-electric-cyan text-white font-heading font-bold uppercase py-4 rounded-xl"
+                className="block w-full text-center bg-racing-gold text-racing-black font-heading font-bold uppercase py-4 rounded-xl"
                 onClick={() => setIsOpen(false)}
               >
                 Book Your Session
               </Link>
               <a
                 href="tel:+919876543210"
-                className="flex items-center justify-center gap-2 text-medium-gray"
+                className="flex items-center justify-center gap-2 text-steel-gray"
               >
                 <Phone className="w-5 h-5" />
                 +91 98765 43210

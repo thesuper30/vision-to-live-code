@@ -42,17 +42,17 @@ const stats = [
 
 const WhyChooseSection = () => {
   return (
-    <section className="py-20 bg-light-gray">
+    <section className="py-20 bg-dark-gray">
       <div className="racing-container">
         {/* Section Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Why Mad Rabbit Racing
           </p>
-          <h2 className="text-racing-black mb-4">
-            What Sets Us Apart
+          <h2 className="text-white mb-4">
+            Transform <span className="text-racing-gold">into a Racer</span>
           </h2>
-          <p className="font-body text-medium-gray max-w-xl mx-auto">
+          <p className="font-body text-steel-gray max-w-xl mx-auto">
             We don't just teach riding – we build champions with a proven system
           </p>
         </div>
@@ -62,15 +62,15 @@ const WhyChooseSection = () => {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="bg-white rounded-xl p-6 border border-steel-gray/10 hover:border-electric-cyan/30 transition-colors"
+              className="bg-light-gray rounded-xl p-6 border border-white/[0.08] hover:border-racing-gold/30 transition-colors"
             >
-              <div className="w-11 h-11 bg-light-gray rounded-lg flex items-center justify-center mb-4">
-                <feature.icon className="w-5 h-5 text-electric-cyan" />
+              <div className="w-11 h-11 bg-racing-gold rounded-lg flex items-center justify-center mb-4">
+                <feature.icon className="w-5 h-5 text-racing-black" />
               </div>
-              <h4 className="font-heading font-bold text-racing-black mb-2">
+              <h4 className="font-heading font-bold text-white mb-2">
                 {feature.title}
               </h4>
-              <p className="font-body text-medium-gray text-sm leading-relaxed">
+              <p className="font-body text-steel-gray text-sm leading-relaxed">
                 {feature.description}
               </p>
             </div>
@@ -78,11 +78,11 @@ const WhyChooseSection = () => {
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-white rounded-xl border border-steel-gray/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-light-gray rounded-xl border border-white/[0.08]">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="font-stat text-3xl md:text-4xl text-racing-black mb-1">{stat.number}</div>
-              <div className="text-xs md:text-sm text-medium-gray uppercase tracking-wide">{stat.label}</div>
+              <div className="font-stat text-3xl md:text-4xl text-racing-gold mb-1">{stat.number}</div>
+              <div className="text-xs md:text-sm text-steel-gray uppercase tracking-wide">{stat.label}</div>
             </div>
           ))}
         </div>

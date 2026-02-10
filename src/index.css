@@ -11,47 +11,47 @@
 @layer base {
   :root {
     /* Primary Brand Colors */
-    --electric-cyan: 195 100% 45%;
-    --electric-cyan-light: 195 100% 55%;
-    --electric-cyan-dark: 195 100% 35%;
-    --racing-gold: 40 92% 48%;
-    --racing-gold-light: 40 92% 58%;
-    --neon-yellow: 53 93% 54%;
+    --electric-cyan: 191 100% 50%;
+    --electric-cyan-light: 191 100% 60%;
+    --electric-cyan-dark: 191 100% 40%;
+    --racing-gold: 42 98% 55%;
+    --racing-gold-light: 42 98% 65%;
+    --neon-yellow: 42 98% 55%;
     --pure-white: 0 0% 100%;
-    --racing-black: 220 20% 10%;
+    --racing-black: 225 30% 5%;
     
     /* Supporting Colors */
-    --steel-gray: 220 10% 82%;
-    --light-gray: 220 20% 97%;
-    --medium-gray: 220 10% 50%;
-    --dark-gray: 220 15% 20%;
+    --steel-gray: 225 8% 69%;
+    --light-gray: 225 25% 10%;
+    --medium-gray: 220 5% 46%;
+    --dark-gray: 225 27% 14%;
     
     /* Functional Colors */
     --success: 145 72% 40%;
     --warning: 42 100% 50%;
     --error: 0 84% 50%;
-    --info: 202 100% 46%;
+    --info: 191 100% 50%;
     
-    /* Semantic Tokens */
-    --background: var(--pure-white);
-    --foreground: var(--racing-black);
-    --card: var(--pure-white);
-    --card-foreground: var(--racing-black);
-    --popover: var(--pure-white);
-    --popover-foreground: var(--racing-black);
-    --primary: var(--electric-cyan);
-    --primary-foreground: var(--pure-white);
-    --secondary: var(--light-gray);
-    --secondary-foreground: var(--racing-black);
-    --muted: var(--light-gray);
-    --muted-foreground: var(--medium-gray);
-    --accent: var(--racing-gold);
+    /* Semantic Tokens - Dark Theme Default */
+    --background: var(--racing-black);
+    --foreground: var(--pure-white);
+    --card: 225 25% 10%;
+    --card-foreground: var(--pure-white);
+    --popover: 225 27% 14%;
+    --popover-foreground: var(--pure-white);
+    --primary: var(--racing-gold);
+    --primary-foreground: 225 30% 5%;
+    --secondary: var(--electric-cyan);
+    --secondary-foreground: 225 30% 5%;
+    --muted: var(--dark-gray);
+    --muted-foreground: var(--steel-gray);
+    --accent: var(--electric-cyan);
     --accent-foreground: var(--racing-black);
     --destructive: var(--error);
     --destructive-foreground: var(--pure-white);
-    --border: 220 15% 88%;
-    --input: var(--medium-gray);
-    --ring: var(--electric-cyan);
+    --border: 225 15% 15%;
+    --input: var(--dark-gray);
+    --ring: var(--racing-gold);
     --radius: 12px;
 
     /* Spacing */
@@ -71,27 +71,27 @@
     --container-padding-mobile: 24px;
     
     /* Premium Shadows */
-    --shadow-xs: 0 1px 2px hsl(220 20% 10% / 0.04);
-    --shadow-sm: 0 2px 8px hsl(220 20% 10% / 0.06), 0 1px 2px hsl(220 20% 10% / 0.04);
-    --shadow-md: 0 4px 16px hsl(220 20% 10% / 0.08), 0 2px 4px hsl(220 20% 10% / 0.04);
-    --shadow-lg: 0 8px 32px hsl(220 20% 10% / 0.10), 0 4px 8px hsl(220 20% 10% / 0.04);
-    --shadow-xl: 0 16px 48px hsl(220 20% 10% / 0.12), 0 8px 16px hsl(220 20% 10% / 0.06);
-    --shadow-2xl: 0 24px 64px hsl(220 20% 10% / 0.14), 0 12px 24px hsl(220 20% 10% / 0.08);
-    --shadow-cyan: 0 8px 32px hsl(195 100% 45% / 0.25), 0 4px 12px hsl(195 100% 45% / 0.15);
-    --shadow-gold: 0 8px 32px hsl(40 92% 48% / 0.25), 0 4px 12px hsl(40 92% 48% / 0.15);
-    --shadow-inner: inset 0 2px 4px hsl(220 20% 10% / 0.06);
+    --shadow-xs: 0 1px 2px hsl(225 30% 3% / 0.3);
+    --shadow-sm: 0 2px 8px hsl(225 30% 3% / 0.4), 0 1px 2px hsl(225 30% 3% / 0.3);
+    --shadow-md: 0 4px 16px hsl(225 30% 3% / 0.5), 0 2px 4px hsl(225 30% 3% / 0.3);
+    --shadow-lg: 0 8px 32px hsl(225 30% 3% / 0.5), 0 4px 8px hsl(225 30% 3% / 0.3);
+    --shadow-xl: 0 16px 48px hsl(225 30% 3% / 0.6), 0 8px 16px hsl(225 30% 3% / 0.4);
+    --shadow-2xl: 0 24px 64px hsl(225 30% 3% / 0.7), 0 12px 24px hsl(225 30% 3% / 0.5);
+    --shadow-cyan: 0 8px 32px hsl(191 100% 50% / 0.25), 0 4px 12px hsl(191 100% 50% / 0.15);
+    --shadow-gold: 0 8px 32px hsl(42 98% 55% / 0.25), 0 4px 12px hsl(42 98% 55% / 0.15);
+    --shadow-inner: inset 0 2px 4px hsl(225 30% 3% / 0.3);
     
     /* Gradients */
-    --gradient-cyan: linear-gradient(135deg, hsl(195 100% 45%), hsl(195 100% 55%));
-    --gradient-gold: linear-gradient(135deg, hsl(40 92% 48%), hsl(40 92% 58%));
-    --gradient-dark: linear-gradient(135deg, hsl(220 20% 10%), hsl(220 15% 18%));
-    --gradient-light: linear-gradient(180deg, hsl(220 20% 97%), hsl(0 0% 100%));
-    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.9), hsl(0 0% 100% / 0.7));
-    --gradient-hero: linear-gradient(180deg, hsl(220 20% 10% / 0.7) 0%, hsl(220 20% 10% / 0.4) 50%, hsl(220 20% 10% / 0.8) 100%);
+    --gradient-cyan: linear-gradient(135deg, hsl(191 100% 50%), hsl(191 100% 60%));
+    --gradient-gold: linear-gradient(135deg, hsl(42 98% 55%), hsl(42 98% 65%));
+    --gradient-dark: linear-gradient(135deg, hsl(225 30% 5%), hsl(225 27% 14%));
+    --gradient-light: linear-gradient(180deg, hsl(225 25% 10%), hsl(225 30% 5%));
+    --gradient-glass: linear-gradient(135deg, hsl(225 27% 14% / 0.9), hsl(225 25% 10% / 0.7));
+    --gradient-hero: linear-gradient(180deg, hsl(225 30% 5% / 0.7) 0%, hsl(225 30% 5% / 0.4) 50%, hsl(225 30% 5% / 0.8) 100%);
     
     /* Glass Effect */
-    --glass-bg: hsl(0 0% 100% / 0.8);
-    --glass-border: hsl(0 0% 100% / 0.3);
+    --glass-bg: hsl(225 27% 14% / 0.8);
+    --glass-border: hsl(0 0% 100% / 0.08);
     --glass-blur: 16px;
     
     /* Timing Functions */
@@ -100,43 +100,20 @@
     --ease-drift: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-boost: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 15% 20%;
-    --sidebar-primary: 195 100% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 20% 97%;
-    --sidebar-accent-foreground: 220 15% 20%;
-    --sidebar-border: 220 15% 88%;
-    --sidebar-ring: 195 100% 45%;
+    --sidebar-background: 225 27% 14%;
+    --sidebar-foreground: var(--pure-white);
+    --sidebar-primary: var(--racing-gold);
+    --sidebar-primary-foreground: 225 30% 5%;
+    --sidebar-accent: var(--dark-gray);
+    --sidebar-accent-foreground: var(--pure-white);
+    --sidebar-border: 225 15% 15%;
+    --sidebar-ring: var(--racing-gold);
   }
 
   .dark {
+    /* Dark mode is now the default, so this is identical */
     --background: var(--racing-black);
     --foreground: var(--pure-white);
-    --card: 220 15% 14%;
-    --card-foreground: var(--pure-white);
-    --popover: 220 15% 14%;
-    --popover-foreground: var(--pure-white);
-    --primary: var(--electric-cyan);
-    --primary-foreground: var(--pure-white);
-    --secondary: var(--dark-gray);
-    --secondary-foreground: var(--pure-white);
-    --muted: var(--dark-gray);
-    --muted-foreground: var(--steel-gray);
-    --accent: var(--racing-gold);
-    --accent-foreground: var(--racing-black);
-    --border: 220 15% 25%;
-    --input: var(--dark-gray);
-    --ring: var(--electric-cyan);
-    
-    --sidebar-background: 220 15% 14%;
-    --sidebar-foreground: var(--pure-white);
-    --sidebar-primary: var(--electric-cyan);
-    --sidebar-primary-foreground: var(--pure-white);
-    --sidebar-accent: var(--dark-gray);
-    --sidebar-accent-foreground: var(--pure-white);
-    --sidebar-border: 220 15% 25%;
-    --sidebar-ring: var(--electric-cyan);
   }
 }
 
@@ -186,15 +163,15 @@
   
   /* Section Patterns - Premium */
   .section-light {
-    @apply bg-gradient-to-b from-light-gray/50 to-background text-foreground py-20 md:py-28;
+    @apply bg-dark-gray text-white py-20 md:py-28;
   }
   
   .section-dark {
-    @apply bg-gradient-to-br from-racing-black via-dark-gray to-racing-black text-white py-20 md:py-28;
+    @apply bg-racing-black text-white py-20 md:py-28;
   }
   
   .section-accent {
-    @apply bg-gradient-to-b from-light-gray to-background py-20 md:py-28 relative overflow-hidden;
+    @apply bg-dark-gray py-20 md:py-28 relative overflow-hidden;
   }
   
   .section-accent::before {
@@ -206,60 +183,58 @@
   /* Buttons - Premium Style */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2.5 
-           bg-gradient-to-r from-electric-cyan to-[hsl(195,100%,50%)]
-           text-white 
+           bg-racing-gold text-racing-black
            font-heading font-semibold text-base uppercase tracking-wide
            px-8 py-4 rounded-xl
-           shadow-[0_4px_16px_hsl(195,100%,45%,0.35)]
+           shadow-[0_4px_16px_hsl(42,98%,55%,0.35)]
            transition-all duration-300 ease-out
-           hover:shadow-[0_8px_32px_hsl(195,100%,45%,0.45)]
+           hover:shadow-[0_8px_32px_hsl(42,98%,55%,0.45)]
            hover:-translate-y-0.5
-           active:translate-y-0 active:shadow-[0_2px_8px_hsl(195,100%,45%,0.3)]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2;
+           active:translate-y-0 active:shadow-[0_2px_8px_hsl(42,98%,55%,0.3)]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-racing-gold focus-visible:ring-offset-2;
   }
   
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2.5 
-           bg-white text-racing-black 
+           bg-transparent text-electric-cyan
            font-heading font-semibold text-base uppercase tracking-wide
            px-8 py-4 rounded-xl
-           border border-steel-gray/50
-           shadow-sm
+           border-2 border-electric-cyan
            transition-all duration-300 ease-out
-           hover:bg-light-gray hover:border-electric-cyan hover:shadow-md
+           hover:bg-electric-cyan hover:text-racing-black
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2;
   }
   
   .btn-accent {
     @apply inline-flex items-center justify-center gap-2.5 
-           bg-gradient-to-r from-racing-gold to-[hsl(40,92%,55%)]
-           text-racing-black 
+           bg-electric-cyan text-racing-black
            font-heading font-semibold text-base uppercase tracking-wide
            px-8 py-4 rounded-xl
-           shadow-[0_4px_16px_hsl(40,92%,48%,0.35)]
+           shadow-[0_4px_16px_hsl(191,100%,50%,0.35)]
            transition-all duration-300 ease-out
-           hover:shadow-[0_8px_32px_hsl(40,92%,48%,0.45)]
+           hover:shadow-[0_8px_32px_hsl(191,100%,50%,0.45)]
            hover:-translate-y-0.5
            active:translate-y-0;
   }
   
   .btn-icon {
     @apply inline-flex items-center justify-center
-           w-12 h-12 bg-white/90 backdrop-blur-sm rounded-xl
-           border border-steel-gray/30
+           w-12 h-12 bg-dark-gray rounded-xl
+           border border-white/10
            shadow-sm
+           text-white
            transition-all duration-300
-           hover:bg-electric-cyan hover:text-white hover:border-electric-cyan hover:shadow-md;
+           hover:bg-racing-gold hover:text-racing-black hover:border-racing-gold hover:shadow-md;
   }
   
-  /* Cards - Premium Glass Effect */
+  /* Cards - Dark Theme */
   .racing-card {
-    @apply bg-white/80 backdrop-blur-sm rounded-2xl p-8
-           border border-steel-gray/20
+    @apply bg-light-gray rounded-2xl p-8
+           border border-white/[0.08]
            shadow-lg
            transition-all duration-400 ease-out
            hover:-translate-y-1
-           hover:shadow-xl hover:border-electric-cyan/30;
+           hover:shadow-xl hover:border-racing-gold/30;
   }
   
   .racing-card-gold {
@@ -273,17 +248,16 @@
   }
   
   .stat-card {
-    @apply bg-gradient-to-br from-racing-black via-dark-gray to-racing-black 
-           text-white p-8 rounded-2xl
-           border border-electric-cyan/20
+    @apply bg-dark-gray text-white p-8 rounded-2xl
+           border border-white/[0.08]
            shadow-xl
            transition-all duration-400 ease-out
            hover:border-racing-gold/40 hover:shadow-2xl;
   }
   
   .testimonial-card {
-    @apply bg-white/90 backdrop-blur-sm p-8 rounded-2xl
-           border-l-4 border-l-electric-cyan
+    @apply bg-light-gray p-8 rounded-2xl
+           border-l-4 border-l-racing-gold
            shadow-md
            transition-all duration-300
            hover:shadow-lg;
@@ -291,24 +265,24 @@
   
   /* Glass Card */
   .glass-card {
-    @apply bg-white/70 backdrop-blur-md rounded-2xl p-6
-           border border-white/40
+    @apply bg-dark-gray/70 backdrop-blur-md rounded-2xl p-6
+           border border-white/[0.08]
            shadow-lg;
   }
   
   /* Navigation Link */
   .nav-link {
     @apply font-heading font-semibold text-sm uppercase tracking-wide
-           text-racing-black/80
+           text-white/80
            relative py-2 px-1
            transition-colors duration-300
-           hover:text-electric-cyan;
+           hover:text-racing-gold;
   }
   
   .nav-link::after {
     content: '';
     @apply absolute bottom-0 left-0 w-full h-0.5 rounded-full
-           bg-electric-cyan origin-left
+           bg-racing-gold origin-left
            scale-x-0 transition-transform duration-300 ease-out;
   }
   
@@ -321,7 +295,7 @@
   }
   
   .nav-link-active::after {
-    @apply scale-x-100 bg-racing-gold;
+    @apply scale-x-100 bg-electric-cyan;
   }
   
   /* Speed Lines Background - Subtle */
@@ -336,15 +310,15 @@
       -45deg,
       transparent,
       transparent 80px,
-      hsl(195 100% 45%) 80px,
-      hsl(195 100% 45%) 82px
+      hsl(42 98% 55%) 80px,
+      hsl(42 98% 55%) 82px
     );
   }
   
   /* Premium Divider */
   .premium-divider {
     @apply h-px w-full;
-    background: linear-gradient(90deg, transparent, hsl(var(--electric-cyan) / 0.3), transparent);
+    background: linear-gradient(90deg, transparent, hsl(var(--racing-gold) / 0.3), transparent);
   }
   
   /* Checkered Pattern - Refined */
@@ -362,19 +336,19 @@
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      hsl(220 20% 10% / 0.6) 0%,
-      hsl(220 20% 10% / 0.3) 40%,
-      hsl(220 20% 10% / 0.5) 70%,
-      hsl(220 20% 10% / 0.85) 100%
+      hsl(225 30% 5% / 0.6) 0%,
+      hsl(225 30% 5% / 0.3) 40%,
+      hsl(225 30% 5% / 0.5) 70%,
+      hsl(225 30% 5% / 0.85) 100%
     );
   }
   
   /* Premium Input */
   .premium-input {
     @apply w-full px-5 py-4 rounded-xl
-           bg-white/90 backdrop-blur-sm
-           border border-steel-gray/30
-           text-racing-black placeholder:text-medium-gray
+           bg-dark-gray
+           border border-white/10
+           text-white placeholder:text-medium-gray
            shadow-sm
            transition-all duration-300
            focus:outline-none focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/20 focus:shadow-md;
@@ -384,12 +358,12 @@
   .premium-tag {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
            text-xs font-medium uppercase tracking-wider
-           bg-electric-cyan/10 text-electric-cyan
+           bg-electric-cyan/15 text-electric-cyan
            border border-electric-cyan/20;
   }
   
   .premium-tag-gold {
-    @apply premium-tag bg-racing-gold/10 text-racing-gold border-racing-gold/20;
+    @apply premium-tag bg-racing-gold/15 text-racing-gold border-racing-gold/20;
   }
 }
 
@@ -419,7 +393,7 @@
   
   .text-gradient-gold {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(40 92% 48%), hsl(40 92% 58%));
+    background-image: linear-gradient(135deg, hsl(42 98% 55%), hsl(42 98% 65%));
   }
   
   /* Hover Effects */
@@ -436,7 +410,7 @@
   }
   
   .hover-glow:hover {
-    box-shadow: 0 0 30px hsl(195 100% 45% / 0.3);
+    box-shadow: 0 0 30px hsl(42 98% 55% / 0.3);
   }
   
   /* Image Containers - Premium */
@@ -453,11 +427,11 @@
   
   /* Backdrop Blur Utilities */
   .glass-effect {
-    @apply bg-white/70 backdrop-blur-md border border-white/30;
+    @apply bg-dark-gray/70 backdrop-blur-md border border-white/[0.08];
   }
   
   .glass-dark {
-    @apply bg-racing-black/70 backdrop-blur-md border border-white/10;
+    @apply bg-racing-black/70 backdrop-blur-md border border-white/[0.08];
   }
 }
 
@@ -519,10 +493,10 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 0 0 hsl(195 100% 45% / 0.4);
+    box-shadow: 0 0 0 0 hsl(42 98% 55% / 0.4);
   }
   50% {
-    box-shadow: 0 0 30px 15px hsl(195 100% 45% / 0.15);
+    box-shadow: 0 0 30px 15px hsl(42 98% 55% / 0.15);
   }
 }
 
@@ -617,8 +591,8 @@
 /* Scroll Progress - Premium */
 .scroll-progress {
   @apply fixed top-0 left-0 h-0.5 z-[9999];
-  background: var(--gradient-cyan);
-  box-shadow: 0 0 10px hsl(195 100% 45% / 0.5);
+  background: var(--gradient-gold);
+  box-shadow: 0 0 10px hsl(42 98% 55% / 0.5);
 }
 
 /* Custom Scrollbar */
@@ -628,16 +602,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(220 20% 97%);
+  background: hsl(225 30% 5%);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(220 10% 70%);
+  background: hsl(225 27% 20%);
   border-radius: 4px;
   transition: background 0.3s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(195 100% 45%);
+  background: hsl(42 98% 55%);
 }

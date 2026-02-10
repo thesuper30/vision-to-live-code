@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ProcessSection = () => {
@@ -27,17 +27,17 @@ const ProcessSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-dark-gray">
       <div className="racing-container">
         {/* Section Header */}
         <div className="text-center mb-16">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
             How It Works
           </p>
-          <h2 className="text-racing-black mb-4">
-            From Booking to Podium in 4 Steps
+          <h2 className="text-white mb-4">
+            From Booking to <span className="text-racing-gold">Podium</span> in 4 Steps
           </h2>
-          <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
+          <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto">
             We've made the process as smooth as possible. No complicated requirements.
           </p>
         </div>
@@ -55,17 +55,17 @@ const ProcessSection = () => {
             >
               {/* Connector line */}
               {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-8 left-full w-full h-px bg-steel-gray/20 -translate-x-4" />
+                <div className="hidden lg:block absolute top-8 left-full w-full h-px bg-white/[0.08] -translate-x-4" />
               )}
               
               <div className="text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-electric-cyan text-white font-heading font-bold text-xl mb-6">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xl mb-6">
                   {step.number}
                 </div>
-                <h4 className="font-heading font-bold text-lg text-racing-black mb-3">
+                <h4 className="font-heading font-bold text-lg text-white mb-3">
                   {step.title}
                 </h4>
-                <p className="font-body text-medium-gray text-sm leading-relaxed">
+                <p className="font-body text-steel-gray text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -77,7 +77,7 @@ const ProcessSection = () => {
         <div className="text-center">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-racing-black text-white font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl hover:bg-racing-black/90 transition-colors"
+            className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl hover:bg-racing-gold/90 transition-colors"
           >
             Start Your Journey Today
             <ArrowRight className="w-5 h-5" />
