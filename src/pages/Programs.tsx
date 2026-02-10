@@ -309,23 +309,28 @@ const Programs = () => {
         </section>
 
         {/* CTA */}
-        <section className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+        <section className="py-24 bg-white relative overflow-hidden">
+          {/* Subtle geometric accents */}
+          <div className="absolute top-0 left-0 w-full h-1 bg-electric-cyan" />
+          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
           
           <div className="racing-container relative z-10 text-center">
-            <h2 className="text-white mb-6">
-              READY TO <span className="text-gradient-cyan">BEGIN?</span>
+            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
+              Start Your Journey
+            </p>
+            <h2 className="text-racing-black mb-6">
+              READY TO <span className="text-electric-cyan">BEGIN?</span>
             </h2>
-            <p className="font-body text-lg text-steel-gray/80 max-w-2xl mx-auto mb-8 leading-relaxed">
+            <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto mb-10 leading-relaxed">
               Still not sure which program is right for you? Contact us for a free consultation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact" className="btn-primary">
+              <Link to="/contact" className="inline-flex items-center gap-2 bg-electric-cyan text-white font-heading font-bold text-sm uppercase tracking-wide px-8 py-4 rounded-lg hover:bg-electric-cyan/90 transition-colors">
                 Book a Session
                 <ChevronRight className="w-5 h-5" />
               </Link>
-              <a href="https://wa.me/919876543210" className="btn-accent">
+              <a href="https://wa.me/919876543210" className="inline-flex items-center gap-2 border-2 border-electric-cyan text-electric-cyan font-heading font-bold text-sm uppercase tracking-wide px-8 py-4 rounded-lg hover:bg-electric-cyan/5 transition-colors">
                 WhatsApp Us
               </a>
             </div>
