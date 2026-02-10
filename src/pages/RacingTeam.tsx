@@ -51,15 +51,17 @@ const RacingTeam = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="py-20 bg-racing-black text-white">
-          <div className="racing-container text-center">
+        <section className="py-24 bg-white relative overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
+          <div className="racing-container relative z-10 text-center">
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
               Mad Rabbit Racing Team
             </p>
-            <h1 className="text-white mb-6">
+            <h1 className="text-racing-black mb-6">
               From Students to <span className="text-electric-cyan">Champions</span>
             </h1>
-            <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto">
+            <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto">
               Our racing team represents the pinnacle of what Mad Rabbit graduates can achieve. 
               Many started as complete beginners in our Level 1 program.
             </p>

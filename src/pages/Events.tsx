@@ -133,19 +133,18 @@ const Events = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section id="upcoming" className="py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
+        <section id="upcoming" className="py-24 bg-white relative overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
           
           <div className="racing-container relative z-10 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-electric-cyan text-sm font-semibold uppercase tracking-wider mb-6">
-              <Sparkles className="w-4 h-4" />
+            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
               Events & Schedule
-            </div>
-            <h1 className="text-white mb-6">
-              UPCOMING <span className="text-gradient-cyan">SESSIONS</span>
+            </p>
+            <h1 className="text-racing-black mb-6">
+              UPCOMING <span className="text-electric-cyan">SESSIONS</span>
             </h1>
-            <p className="font-body text-xl text-steel-gray/80 max-w-2xl mx-auto leading-relaxed">
+            <p className="font-body text-xl text-medium-gray max-w-2xl mx-auto leading-relaxed">
               Book your spot in our upcoming training sessions. Limited seats available for each batch.
             </p>
           </div>

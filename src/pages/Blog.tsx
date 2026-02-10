@@ -48,8 +48,10 @@ const Blog = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="py-16 bg-light-gray">
-          <div className="racing-container text-center">
+        <section className="py-24 bg-white relative overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
+          <div className="racing-container relative z-10 text-center">
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
               Blog & Resources
             </p>
