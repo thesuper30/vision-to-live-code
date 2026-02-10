@@ -5,6 +5,8 @@ import ProgramsSection from "@/components/ProgramsSection";
 import ProcessSection from "@/components/ProcessSection";
 import WhyChooseSection from "@/components/WhyChooseSection";
 import CoachesSection from "@/components/CoachesSection";
+import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
+import GallerySection from "@/components/GallerySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import UpcomingSessionSection from "@/components/UpcomingSessionSection";
 import CTASection from "@/components/CTASection";
@@ -21,6 +23,8 @@ const Index = () => {
         <ProcessSection />
         <WhyChooseSection />
         <CoachesSection />
+        <VideoTestimonialsSection />
+        <GallerySection />
         <TestimonialsSection />
         <UpcomingSessionSection />
         <CTASection />

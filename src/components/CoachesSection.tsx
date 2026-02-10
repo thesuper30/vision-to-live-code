@@ -1,93 +1,283 @@
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
 
-const coaches = [
+const trainers = [
   {
     name: "Rajesh Kumar",
     title: "Head Coach & Founder",
-    credentials: "3x National Champion • 47 Podiums",
-    experience: "15 Years",
+    specialty: "Track Racing Specialist",
     image: coach1,
+    experience: "15+ years",
+    credentials: ["3x National Champion", "47 Podium Finishes", "FMSCI Licensed Pro"],
+    studentsCount: "2,500+",
+    quote: "Racing is not just speed — it's reading the track, feeling the machine, and executing with precision.",
+    certifications: ["FMSCI Level A", "Advanced Race Instructor"],
   },
   {
     name: "Priya Menon",
     title: "Superbike Specialist",
-    credentials: "International Racer • 28 Podiums",
-    experience: "8 Years",
+    specialty: "High-Performance Riding Coach",
     image: coach2,
+    experience: "8+ years",
+    credentials: ["International Racer", "28 Podium Finishes", "Women in Motorsport Ambassador"],
+    studentsCount: "1,200+",
+    quote: "Confidence on the track comes from technique, not bravado. We build riders who trust their skill.",
+    certifications: ["FIM Certified", "Sports Psychology Diploma"],
   },
   {
     name: "Arjun Singh",
     title: "Track Safety Expert",
-    credentials: "Former MotoGP Marshal",
-    experience: "10 Years",
+    specialty: "Race Craft & Safety Specialist",
     image: coach3,
+    experience: "10+ years",
+    credentials: ["Former MotoGP Marshal", "Safety Course Designer", "Emergency Response Certified"],
+    studentsCount: "1,800+",
+    quote: "The fastest riders aren't the bravest — they're the smartest. Safety unlocks true speed.",
+    certifications: ["MotoGP Safety Marshal", "Advanced First Responder"],
   },
 ];
 
 const CoachesSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const next = useCallback(() => setActiveIndex((i) => (i + 1) % trainers.length), []);
+  const prev = useCallback(() => setActiveIndex((i) => (i - 1 + trainers.length) % trainers.length), []);
+
+  // Auto-advance every 5s
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(next, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused, next]);
+
+  const toggleFlip = (index: number) => {
+    setFlippedIndex((prev) => (prev === index ? null : index));
+  };
+
+  // Show 3 cards on desktop, 1 on mobile
+  const getVisibleTrainers = () => {
+    const result = [];
+    for (let i = 0; i < 3; i++) {
+      result.push(trainers[(activeIndex + i) % trainers.length]);
+    }
+    return result;
+  };
+
   return (
-    <section id="team" className="py-20 bg-white">
+    <section
+      id="team"
+      className="py-20 bg-white"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="racing-container">
-        {/* Section Header */}
+        {/* Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
-            Expert Coaches
+            Expert Instructors
           </p>
           <h2 className="text-racing-black mb-4">
-            Learn From National Champions
+            Meet Your Racing Mentors
           </h2>
           <p className="font-body text-medium-gray max-w-xl mx-auto">
-            Collectively won 6 national championships and trained over 2,500 riders
+            Learn from national champions who've competed at the highest levels and now dedicate themselves to developing the next generation.
           </p>
         </div>
 
-        {/* Coach Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {coaches.map((coach) => (
-            <div
-              key={coach.name}
-              className="group bg-white rounded-xl overflow-hidden border border-steel-gray/20 hover:border-steel-gray/40 transition-all duration-300 hover:shadow-lg"
-            >
-              {/* Image */}
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <img
-                  src={coach.image}
-                  alt={coach.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        {/* Carousel */}
+        <div className="relative">
+          {/* Nav Arrows */}
+          <button
+            onClick={prev}
+            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center hover:bg-electric-cyan transition-colors"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={next}
+            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-racing-black text-white flex items-center justify-center hover:bg-electric-cyan transition-colors"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Desktop: 3 cards */}
+          <div className="hidden lg:grid grid-cols-3 gap-6">
+            {getVisibleTrainers().map((trainer, i) => (
+              <TrainerCard
+                key={`${trainer.name}-${i}`}
+                trainer={trainer}
+                isFlipped={flippedIndex === i}
+                onFlip={() => toggleFlip(i)}
+              />
+            ))}
+          </div>
+
+          {/* Mobile: Single card */}
+          <div className="lg:hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -50 }}
+                transition={{ duration: 0.3 }}
+              >
+                <TrainerCard
+                  trainer={trainers[activeIndex]}
+                  isFlipped={flippedIndex === 0}
+                  onFlip={() => toggleFlip(0)}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent" />
-                
-                {/* Info Overlay */}
-                <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <p className="text-electric-cyan font-semibold text-sm mb-1">
-                    {coach.title}
-                  </p>
-                  <h4 className="font-heading font-bold text-xl text-white mb-2">
-                    {coach.name}
-                  </h4>
-                  <p className="text-white/80 text-sm mb-1">
-                    {coach.credentials}
-                  </p>
-                  <p className="text-white/60 text-xs">
-                    {coach.experience} Experience
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Dots */}
+          <div className="flex justify-center gap-2 mt-8">
+            {trainers.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveIndex(i)}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  i === activeIndex ? "bg-electric-cyan w-6" : "bg-steel-gray/30"
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* CTA */}
-        <div className="text-center">
+        <div className="text-center mt-10">
           <Link to="/about#coaches" className="btn-secondary">
             Meet The Full Team
           </Link>
         </div>
       </div>
     </section>
+  );
+};
+
+/* Flip Card Component */
+const TrainerCard = ({
+  trainer,
+  isFlipped,
+  onFlip,
+}: {
+  trainer: (typeof trainers)[0];
+  isFlipped: boolean;
+  onFlip: () => void;
+}) => {
+  return (
+    <div
+      className="relative cursor-pointer"
+      style={{ perspective: "1000px" }}
+      onClick={onFlip}
+    >
+      <motion.div
+        className="relative w-full"
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: 0.6 }}
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {/* Front */}
+        <div
+          className="bg-white rounded-xl border border-steel-gray/15 overflow-hidden"
+          style={{ backfaceVisibility: "hidden" }}
+        >
+          {/* Photo */}
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <img
+              src={trainer.image}
+              alt={trainer.name}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-5">
+              <p className="text-electric-cyan font-semibold text-sm mb-1">
+                {trainer.specialty}
+              </p>
+              <h4 className="font-heading font-bold text-xl text-white mb-1">
+                {trainer.name}
+              </h4>
+              <p className="text-white/70 text-sm">{trainer.title}</p>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="p-5 space-y-3">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-medium-gray">Experience</span>
+              <span className="font-heading font-bold text-racing-black">{trainer.experience}</span>
+            </div>
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-medium-gray">Students Trained</span>
+              <span className="font-heading font-bold text-racing-black">{trainer.studentsCount}</span>
+            </div>
+
+            {/* Credentials */}
+            <ul className="space-y-1 pt-2 border-t border-steel-gray/10">
+              {trainer.credentials.map((c) => (
+                <li key={c} className="text-sm text-medium-gray flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-electric-cyan flex-shrink-0" />
+                  {c}
+                </li>
+              ))}
+            </ul>
+
+            {/* Quote */}
+            <div className="pt-3 border-t border-steel-gray/10 flex gap-2">
+              <Quote className="w-4 h-4 text-electric-cyan flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-medium-gray italic leading-relaxed">
+                "{trainer.quote}"
+              </p>
+            </div>
+
+            <p className="text-xs text-electric-cyan text-center pt-2">
+              Tap to see certifications →
+            </p>
+          </div>
+        </div>
+
+        {/* Back */}
+        <div
+          className="absolute inset-0 bg-racing-black rounded-xl p-6 flex flex-col justify-center items-center text-center"
+          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+        >
+          <img
+            src={trainer.image}
+            alt={trainer.name}
+            className="w-20 h-20 rounded-full object-cover border-2 border-electric-cyan mb-4"
+          />
+          <h4 className="font-heading font-bold text-xl text-white mb-1">{trainer.name}</h4>
+          <p className="text-electric-cyan text-sm mb-6">{trainer.specialty}</p>
+
+          <h5 className="text-white/60 text-xs uppercase tracking-widest mb-3">Certifications</h5>
+          <div className="space-y-2 mb-6">
+            {trainer.certifications.map((cert) => (
+              <div key={cert} className="px-4 py-2 rounded-full bg-white/10 text-white text-sm">
+                {cert}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-3">
+            {trainer.credentials.map((c) => (
+              <span key={c} className="px-3 py-1 rounded-full bg-electric-cyan/20 text-electric-cyan text-xs font-medium">
+                {c}
+              </span>
+            ))}
+          </div>
+
+          <p className="text-xs text-white/40 mt-6">Tap to flip back</p>
+        </div>
+      </motion.div>
+    </div>
   );
 };
 
