@@ -1,9 +1,9 @@
 import { ArrowRight, Clock, Users, Check } from "lucide-react";
 import { Link } from "react-router-dom";
-import programLevel1 from "@/assets/program-level1.jpg";
-import programLevel3 from "@/assets/program-level3.jpg";
-import programSuperbike from "@/assets/program-superbike.jpg";
-import programPersonal from "@/assets/program-personal.jpg";
+import programLevel1 from "@/assets/program-level1-new.jpg";
+import programLevel3 from "@/assets/program-level3-new.jpg";
+import programSuperbike from "@/assets/program-superbike-new.jpg";
+import programPersonal from "@/assets/program-personal-new.jpg";
 
 const programs = [
   {
@@ -70,7 +70,7 @@ const ProgramsSection = () => {
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {programs.map((program) => (
             <div
               key={program.title}
@@ -88,7 +88,7 @@ const ProgramsSection = () => {
               )}
               
               {/* Image */}
-              <div className="relative h-40 overflow-hidden">
+              <div className="relative h-48 overflow-hidden">
                 <img
                   src={program.image}
                   alt={program.title}
