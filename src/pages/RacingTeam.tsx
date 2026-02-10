@@ -2,9 +2,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Trophy, Medal, Target, Users, Calendar, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
+import winner1 from "@/assets/winners/winner-1.jpg";
+import winner2 from "@/assets/winners/winner-2.jpg";
+import winner3 from "@/assets/winners/winner-3.jpg";
+import winner4 from "@/assets/winners/winner-4.jpg";
+import winner5 from "@/assets/winners/winner-5.jpg";
+import winner6 from "@/assets/winners/winner-6.jpg";
+import winner7 from "@/assets/winners/winner-7.jpg";
+import winner8 from "@/assets/winners/winner-8.jpg";
+import winner9 from "@/assets/winners/winner-9.jpg";
 
 const racers = [
   {
@@ -142,13 +152,45 @@ const RacingTeam = () => {
           </div>
         </section>
 
+        {/* Winners Gallery Marquee */}
+        <section className="py-20 bg-white overflow-hidden">
+          <div className="racing-container mb-10">
+            <div className="text-center">
+              <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
+                Our Champions
+              </p>
+              <h2 className="text-racing-black mb-4">Winners Gallery</h2>
+              <p className="font-body text-medium-gray max-w-xl mx-auto">
+                Celebrating the achievements of our riders who completed their training with flying colors.
+              </p>
+            </div>
+          </div>
+
+          {/* Scrolling Row */}
+          <div className="relative">
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10" />
+            <motion.div
+              className="flex gap-4"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            >
+              {[winner1, winner2, winner3, winner4, winner5, winner6, winner7, winner8, winner9, winner1, winner2, winner3, winner4, winner5, winner6, winner7, winner8, winner9].map((img, i) => (
+                <div key={i} className="flex-shrink-0 w-72 aspect-[4/3] rounded-xl overflow-hidden">
+                  <img src={img} alt={`Winner ${(i % 9) + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
         {/* Join CTA */}
         <section id="join" className="py-20 bg-white scroll-mt-20">
           <div className="racing-container">
-            <div className="bg-racing-black rounded-2xl p-10 md:p-16 text-center">
+            <div className="bg-white rounded-2xl p-10 md:p-16 text-center border border-electric-cyan/20 shadow-sm">
               <Target className="w-12 h-12 text-electric-cyan mx-auto mb-6" />
-              <h2 className="text-white mb-4">Want to Join Our Racing Team?</h2>
-              <p className="font-body text-steel-gray max-w-xl mx-auto mb-8">
+              <h2 className="text-racing-black mb-4">Want to Join Our Racing Team?</h2>
+              <p className="font-body text-medium-gray max-w-xl mx-auto mb-8">
                 Start with our training programs and prove yourself on the track. 
                 Top performers get invited to join the official Mad Rabbit Racing Team.
               </p>
@@ -156,7 +198,7 @@ const RacingTeam = () => {
                 <Link to="/programs" className="btn-primary">
                   Start Training
                 </Link>
-                <Link to="/contact" className="btn-secondary">
+                <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-electric-cyan text-electric-cyan font-heading font-semibold text-sm uppercase tracking-wider hover:bg-electric-cyan/5 transition-colors">
                   Contact Us
                 </Link>
               </div>
