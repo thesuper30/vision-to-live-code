@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FounderSection from "@/components/FounderSection";
-import { Target, Eye, Heart, Zap, Shield, Users, Award, Trophy, MapPin, Stethoscope, Sparkles } from "lucide-react";
+import { Target, Eye, Zap, Shield, Users, Award, Trophy, MapPin, Stethoscope, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
@@ -91,13 +91,13 @@ const About = () => {
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                   <p>
-                    Mad Rabbit Racing was founded in 2014 by Rajesh Kumar, a 5-time national champion with an unwavering belief that every rider deserves access to world-class track training.
+                    Mad Rabbit Racing exists for one purpose: to transform passionate street riders into disciplined, track-ready champions. We bridge the gap between raw talent and professional racing through structured, world-class training on India's finest circuits.
                   </p>
                   <p>
-                    What started as weekend coaching sessions with a handful of enthusiasts has grown into India's most trusted motorsport academy, with operations across four major racing circuits.
+                    Established by Abhishek Vasudev — a multiple-time national champion and FMSCI-licensed racer — the academy was born from a simple observation: India had no shortage of talented riders, but lacked a structured pathway to channel that talent safely onto the racetrack.
                   </p>
                   <p>
-                    Our name "Mad Rabbit" embodies our philosophy: quick, agile, and fearlessly chasing the racing line. We teach our students to ride with precision and confidence, not recklessness.
+                    What sets us apart is our uncompromising focus on precision over speed, technique over bravado. Our name "Mad Rabbit" embodies agility, quick reflexes, and fearless pursuit of the perfect racing line — qualities we instill in every rider who trains with us.
                   </p>
                 </div>
               </div>
@@ -156,62 +156,36 @@ const About = () => {
         </section>
 
         {/* Mission & Vision */}
-        <section id="mission" className="py-24 bg-gradient-to-b from-background to-light-gray/30">
+        <section id="mission" className="py-24 bg-white">
           <div className="racing-container">
+            <div className="text-center mb-12">
+              <span className="text-pre-heading mb-4 block text-electric-cyan">WHAT DRIVES US</span>
+              <h2 className="text-racing-black">
+                MISSION & <span className="text-electric-cyan">VISION</span>
+              </h2>
+            </div>
             <div className="grid md:grid-cols-2 gap-8">
               {/* Mission */}
-              <div className="bg-gradient-to-br from-racing-black to-dark-gray p-10 rounded-2xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-electric-cyan to-blue-500" />
-                <div className="w-14 h-14 bg-gradient-to-br from-electric-cyan to-blue-500 rounded-xl flex items-center justify-center mb-6 shadow-lg">
-                  <Target className="w-7 h-7 text-white" />
+              <div className="bg-white p-10 rounded-2xl border border-electric-cyan/20 shadow-sm">
+                <div className="absolute top-0 left-0 w-full h-1 bg-electric-cyan rounded-t-2xl" />
+                <div className="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-6">
+                  <Target className="w-7 h-7 text-electric-cyan" />
                 </div>
-                <h3 className="text-white mb-4">OUR MISSION</h3>
-                <p className="font-body text-steel-gray/80 leading-relaxed text-lg">
+                <h3 className="text-racing-black mb-4">OUR MISSION</h3>
+                <p className="font-body text-medium-gray leading-relaxed text-lg">
                   To democratize motorsport education in India by providing world-class track training that is accessible, safe, and transformative. We believe every passionate rider deserves the opportunity to master their craft.
                 </p>
               </div>
 
               {/* Vision */}
-              <div className="bg-gradient-to-br from-racing-black to-dark-gray p-10 rounded-2xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-racing-gold to-orange-500" />
-                <div className="w-14 h-14 bg-gradient-to-br from-racing-gold to-orange-500 rounded-xl flex items-center justify-center mb-6 shadow-lg">
-                  <Eye className="w-7 h-7 text-white" />
+              <div className="bg-white p-10 rounded-2xl border border-electric-cyan/20 shadow-sm">
+                <div className="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-6">
+                  <Eye className="w-7 h-7 text-electric-cyan" />
                 </div>
-                <h3 className="text-white mb-4">OUR VISION</h3>
-                <p className="font-body text-steel-gray/80 leading-relaxed text-lg">
-                  To be Asia's leading motorsport academy, producing world-class racers and creating a thriving community of skilled, safety-conscious riders who push the boundaries of two-wheeled performance.
+                <h3 className="text-racing-black mb-4">OUR VISION</h3>
+                <p className="font-body text-medium-gray leading-relaxed text-lg">
+                  To develop India's next generation of world-class racing champions by building Asia's leading motorsport academy — a thriving community of skilled, safety-conscious riders who push the boundaries of two-wheeled performance.
                 </p>
-              </div>
-            </div>
-
-            {/* Core Values */}
-            <div className="mt-20">
-              <div className="text-center mb-12">
-                <span className="text-pre-heading mb-4 block">WHAT DRIVES US</span>
-                <h2 className="text-racing-black">
-                  CORE <span className="text-gradient-cyan">VALUES</span>
-                </h2>
-              </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {[
-                  { icon: Shield, title: "Safety First", desc: "Uncompromising commitment to rider safety", color: "from-blue-500 to-cyan-500" },
-                  { icon: Zap, title: "Excellence", desc: "Pursuing the highest standards in everything", color: "from-yellow-500 to-orange-500" },
-                  { icon: Heart, title: "Passion", desc: "Genuine love for motorsport and teaching", color: "from-red-500 to-rose-500" },
-                  { icon: Users, title: "Community", desc: "Building a supportive rider family", color: "from-purple-500 to-pink-500" },
-                ].map((value) => (
-                  <div
-                    key={value.title}
-                    className="text-center p-8 rounded-2xl bg-white shadow-premium hover:shadow-premium-lg transition-all duration-300 border border-steel-gray/10 hover:-translate-y-1"
-                  >
-                    <div className={`w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br ${value.color} flex items-center justify-center shadow-lg`}>
-                      <value.icon className="w-7 h-7 text-white" />
-                    </div>
-                    <h5 className="font-heading font-bold text-lg text-racing-black mb-2">
-                      {value.title}
-                    </h5>
-                    <p className="font-body text-sm text-medium-gray">{value.desc}</p>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
