@@ -1,19 +1,54 @@
 import { motion } from "framer-motion";
 
+import kariSpeedwayLogo from "@/assets/logos/kari-speedway.png";
+import akrapovicLogo from "@/assets/logos/akrapovic.png";
+import daineseLogo from "@/assets/logos/dainese.png";
+import raceDynamicsLogo from "@/assets/logos/race-dynamics.png";
+import goproLogo from "@/assets/logos/gopro.png";
+import motulLogo from "@/assets/logos/motul.png";
+import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
+import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
+
 const motorsportLogos = [
-  { name: "FMSCI", type: "Federation of Motor Sports Clubs of India" },
-  { name: "MMRT", type: "Madras Motor Race Track" },
-  { name: "TVS Racing", type: "Official Partner" },
-  { name: "MRF Tyres", type: "Tyre Partner" },
-  { name: "Motul", type: "Lubricant Partner" },
-  { name: "Alpinestars", type: "Gear Partner" },
-  { name: "Pirelli", type: "Performance Partner" },
-  { name: "Akrapovic", type: "Exhaust Partner" },
-  { name: "Dainese", type: "Safety Partner" },
-  { name: "GoPro", type: "Technology Partner" },
-  { name: "Race Dynamics", type: "Technical Partner" },
-  { name: "Kari Speedway", type: "Track Partner" },
+  { name: "FMSCI", type: "Federation of Motor Sports Clubs of India", logo: null },
+  { name: "MMRT", type: "Madras Motor Race Track", logo: null },
+  { name: "TVS Racing", type: "Official Partner", logo: tvsRacingLogo },
+  { name: "MRF Tyres", type: "Tyre Partner", logo: mrfTyresLogo },
+  { name: "Motul", type: "Lubricant Partner", logo: motulLogo },
+  { name: "Alpinestars", type: "Gear Partner", logo: null },
+  { name: "Pirelli", type: "Performance Partner", logo: null },
+  { name: "Akrapovic", type: "Exhaust Partner", logo: akrapovicLogo },
+  { name: "Dainese", type: "Safety Partner", logo: daineseLogo },
+  { name: "GoPro", type: "Technology Partner", logo: goproLogo },
+  { name: "Race Dynamics", type: "Technical Partner", logo: raceDynamicsLogo },
+  { name: "Kari Speedway", type: "Track Partner", logo: kariSpeedwayLogo },
 ];
+
+const LogoCard = ({ logo }: { logo: typeof motorsportLogos[0] }) => (
+  <div className="flex-shrink-0 flex items-center gap-3 px-8 py-4 bg-white rounded-xl border border-steel-gray/10">
+    {logo.logo ? (
+      <img
+        src={logo.logo}
+        alt={logo.name}
+        className="h-10 w-auto max-w-[120px] object-contain"
+      />
+    ) : (
+      <div className="w-10 h-10 bg-racing-black/5 rounded-lg flex items-center justify-center">
+        <span className="font-heading font-bold text-racing-black text-sm">
+          {logo.name.substring(0, 2).toUpperCase()}
+        </span>
+      </div>
+    )}
+    <div>
+      <div className="font-heading font-bold text-racing-black text-sm whitespace-nowrap">
+        {logo.name}
+      </div>
+      <div className="text-xs text-medium-gray whitespace-nowrap">
+        {logo.type}
+      </div>
+    </div>
+  </div>
+);
 
 const LogoMarquee = () => {
   const firstRow = motorsportLogos.slice(0, 6);
@@ -38,24 +73,7 @@ const LogoMarquee = () => {
           transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
         >
           {[...firstRow, ...firstRow].map((logo, index) => (
-            <div
-              key={`row1-${index}`}
-              className="flex-shrink-0 flex items-center gap-3 px-8 py-4 bg-white rounded-xl border border-steel-gray/10"
-            >
-              <div className="w-10 h-10 bg-racing-black/5 rounded-lg flex items-center justify-center">
-                <span className="font-heading font-bold text-racing-black text-sm">
-                  {logo.name.substring(0, 2).toUpperCase()}
-                </span>
-              </div>
-              <div>
-                <div className="font-heading font-bold text-racing-black text-sm whitespace-nowrap">
-                  {logo.name}
-                </div>
-                <div className="text-xs text-medium-gray whitespace-nowrap">
-                  {logo.type}
-                </div>
-              </div>
-            </div>
+            <LogoCard key={`row1-${index}`} logo={logo} />
           ))}
         </motion.div>
       </div>
@@ -71,24 +89,7 @@ const LogoMarquee = () => {
           transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
         >
           {[...secondRow, ...secondRow].map((logo, index) => (
-            <div
-              key={`row2-${index}`}
-              className="flex-shrink-0 flex items-center gap-3 px-8 py-4 bg-white rounded-xl border border-steel-gray/10"
-            >
-              <div className="w-10 h-10 bg-racing-black/5 rounded-lg flex items-center justify-center">
-                <span className="font-heading font-bold text-racing-black text-sm">
-                  {logo.name.substring(0, 2).toUpperCase()}
-                </span>
-              </div>
-              <div>
-                <div className="font-heading font-bold text-racing-black text-sm whitespace-nowrap">
-                  {logo.name}
-                </div>
-                <div className="text-xs text-medium-gray whitespace-nowrap">
-                  {logo.type}
-                </div>
-              </div>
-            </div>
+            <LogoCard key={`row2-${index}`} logo={logo} />
           ))}
         </motion.div>
       </div>
