@@ -111,7 +111,7 @@ const Programs = () => {
                   id={program.id}
                   className={`group bg-white rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2 shadow-premium hover:shadow-premium-xl ${
                     program.featured ? "ring-2 ring-racing-gold" : "border border-steel-gray/10"
-                  } ${index % 2 === 1 ? "md:mt-12" : ""}`}
+                  }`}
                 >
                   {/* Image */}
                   <div className="relative h-64 overflow-hidden">
