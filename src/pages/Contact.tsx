@@ -4,9 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LocationSection from "@/components/racing-team/LocationSection";
+import CertificateBadges from "@/components/racing-team/CertificateBadges";
+import RaceGalleryPreview from "@/components/racing-team/RaceGalleryPreview";
 import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100, "Name is too long"),
   email: z.string().trim().email("Please enter a valid email").max(255, "Email is too long"),
@@ -81,7 +83,7 @@ const Contact = () => {
               Get In Touch
             </p>
             <h1 className="text-racing-black mb-6">
-              CONTACT <span className="text-electric-cyan">US</span>
+              JOIN OUR <span className="text-electric-cyan">RACING TEAM</span>
             </h1>
             <p className="font-body text-xl text-medium-gray max-w-2xl mx-auto leading-relaxed">
               Have questions? Ready to book? Our team is here to help you start your racing journey.
@@ -279,43 +281,9 @@ const Contact = () => {
           </div>
         </section>
 
-        {/* Venue Locations */}
-        <section className="py-24 bg-gradient-to-b from-light-gray/30 to-background">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <span className="text-pre-heading mb-4 block">OUR VENUES</span>
-              <h2 className="text-racing-black">
-                TRACK <span className="text-gradient-gold">LOCATIONS</span>
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {venues.map((venue) => (
-                <div
-                  key={venue.name}
-                  className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-electric-cyan/10 flex items-center justify-center mb-4">
-                    <MapPin className="w-6 h-6 text-electric-cyan" />
-                  </div>
-                  <h4 className="font-heading font-bold text-lg text-racing-black mb-2">
-                    {venue.name}
-                  </h4>
-                  <p className="font-body text-sm text-medium-gray mb-4">{venue.address}</p>
-                  <p className="font-body text-sm text-medium-gray mb-4">{venue.contact}</p>
-                  <a
-                    href={venue.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-heading font-semibold text-sm uppercase text-electric-cyan hover:text-racing-gold transition-colors"
-                  >
-                    Get Directions →
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <LocationSection />
+        <CertificateBadges />
+        <RaceGalleryPreview />
       </main>
       <Footer />
     </div>
