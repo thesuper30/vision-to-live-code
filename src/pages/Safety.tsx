@@ -139,7 +139,7 @@ const Safety = () => {
         {/* CTA */}
         <section className="py-16 bg-light-gray">
           <div className="racing-container text-center">
-            <h2 className="text-racing-black mb-4">Questions About Safety?</h2>
+            <h2 className="text-white mb-4">Questions About Safety?</h2>
             <p className="font-body text-medium-gray mb-8 max-w-xl mx-auto">
               Our team is happy to address any concerns you may have
             </p>

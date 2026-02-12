@@ -115,7 +115,7 @@ const About = () => {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <span className="text-pre-heading mb-4 block">THE BEGINNING</span>
-                <h2 className="text-racing-black mb-6">
+                <h2 className="text-white mb-6">
                   BORN FROM <span className="text-racing-gold">PASSION</span>
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
@@ -145,7 +145,7 @@ const About = () => {
           <div className="racing-container relative z-10">
             <div className="text-center mb-16">
               <span className="text-pre-heading mb-4 block">OUR JOURNEY</span>
-              <h2 className="text-racing-black">
+              <h2 className="text-white">
                 MILESTONES <span className="text-racing-gold">ACHIEVED</span>
               </h2>
             </div>
@@ -222,7 +222,7 @@ const About = () => {
           <div className="racing-container relative z-10">
             <div className="text-center mb-16">
               <span className="text-pre-heading mb-4 block">EXPERT INSTRUCTION</span>
-              <h2 className="text-racing-black mb-6">
+              <h2 className="text-white mb-6">
                 MEET OUR <span className="text-racing-gold">COACHES</span>
               </h2>
               <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto leading-relaxed">
@@ -265,7 +265,7 @@ const About = () => {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="order-2 lg:order-1">
                 <span className="text-pre-heading mb-4 block">WORLD-CLASS VENUES</span>
-                <h2 className="text-racing-black mb-6">
+                <h2 className="text-white mb-6">
                   OUR <span className="text-racing-gold">FACILITIES</span>
                 </h2>
                 <p className="font-body text-medium-gray mb-8 leading-relaxed">
