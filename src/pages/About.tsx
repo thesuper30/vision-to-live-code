@@ -81,7 +81,7 @@ const About = () => {
               About Us
             </p>
             <h1 className="text-racing-black mb-6">
-              ABOUT <span className="text-electric-cyan">MAD RABBIT RACING</span>
+              ABOUT <span className="text-racing-gold">MAD RABBIT RACING</span>
             </h1>
             <p className="font-body text-xl text-medium-gray max-w-3xl mx-auto leading-relaxed">
               Learn about Mad Rabbit Racing's journey in transforming motorcycle enthusiasts into professional racers. Discover our mission to nurture racing talent in India with experienced instructors and championship-winning training programs.
@@ -116,7 +116,7 @@ const About = () => {
               <div>
                 <span className="text-pre-heading mb-4 block">THE BEGINNING</span>
                 <h2 className="text-racing-black mb-6">
-                  BORN FROM <span className="text-electric-cyan">PASSION</span>
+                  BORN FROM <span className="text-racing-gold">PASSION</span>
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                   <p>
@@ -146,7 +146,7 @@ const About = () => {
             <div className="text-center mb-16">
               <span className="text-pre-heading mb-4 block">OUR JOURNEY</span>
               <h2 className="text-racing-black">
-                MILESTONES <span className="text-electric-cyan">ACHIEVED</span>
+                MILESTONES <span className="text-racing-gold">ACHIEVED</span>
               </h2>
             </div>
             <div className="relative">
@@ -186,7 +186,7 @@ const About = () => {
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block text-electric-cyan">WHAT DRIVES US</span>
               <h2 className="text-racing-black">
-                MISSION & <span className="text-electric-cyan">VISION</span>
+                MISSION & <span className="text-racing-gold">VISION</span>
               </h2>
             </div>
             <div className="grid md:grid-cols-2 gap-8">
@@ -194,7 +194,7 @@ const About = () => {
               <div className="bg-white rounded-2xl border border-electric-cyan/20 shadow-sm overflow-hidden">
                 <img src={missionImage} alt="Coach mentoring a rider" className="w-full h-56 object-cover" />
                 <div className="p-8">
-                  <h3 className="text-racing-black mb-4">OUR <span className="text-electric-cyan">MISSION</span></h3>
+                  <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">MISSION</span></h3>
                   <p className="font-body text-medium-gray leading-relaxed text-lg">
                     To make professional motorsport training accessible to every passionate rider in India. Through FMSCI-certified programs, world-class safety standards, and championship-proven coaching, we turn raw talent into podium-ready racers.
                   </p>
@@ -205,7 +205,7 @@ const About = () => {
               <div className="bg-white rounded-2xl border border-electric-cyan/20 shadow-sm overflow-hidden">
                 <img src={visionImage} alt="Ducati racer at Mad Rabbit Racing event" className="w-full h-56 object-cover" />
                 <div className="p-8">
-                  <h3 className="text-racing-black mb-4">OUR <span className="text-electric-cyan">VISION</span></h3>
+                  <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">VISION</span></h3>
                   <p className="font-body text-medium-gray leading-relaxed text-lg">
                     To build Asia's leading motorsport academy and develop India's next generation of world-class racing champions — a thriving community of skilled, safety-conscious riders who compete on the global stage.
                   </p>
@@ -223,7 +223,7 @@ const About = () => {
             <div className="text-center mb-16">
               <span className="text-pre-heading mb-4 block">EXPERT INSTRUCTION</span>
               <h2 className="text-racing-black mb-6">
-                MEET OUR <span className="text-electric-cyan">COACHES</span>
+                MEET OUR <span className="text-racing-gold">COACHES</span>
               </h2>
               <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto leading-relaxed">
                 Learn from national champions who've competed at the highest levels and now dedicate themselves to developing the next generation.
@@ -266,7 +266,7 @@ const About = () => {
               <div className="order-2 lg:order-1">
                 <span className="text-pre-heading mb-4 block">WORLD-CLASS VENUES</span>
                 <h2 className="text-racing-black mb-6">
-                  OUR <span className="text-electric-cyan">FACILITIES</span>
+                  OUR <span className="text-racing-gold">FACILITIES</span>
                 </h2>
                 <p className="font-body text-medium-gray mb-8 leading-relaxed">
                   We partner with India's premier racing circuits to provide the ultimate training environment. Our facilities include professional medical support, state-of-the-art equipment, and dedicated classroom spaces.
