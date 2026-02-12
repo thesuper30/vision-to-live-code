@@ -335,53 +335,53 @@ const HeroSection = () => {
                   }}
                 />
               </div>
-
-              {/* Stats Card with tilt */}
-              <motion.div
-                ref={statsRef}
-                className="absolute bottom-6 left-6 right-6 bg-dark-gray/95 backdrop-blur-sm rounded-xl p-6 border border-white/[0.08] cursor-default"
-                style={{ rotateX, rotateY, transformPerspective: 600 }}
-                onMouseMove={handleStatsTilt}
-                onMouseLeave={handleStatsLeave}
-                whileHover={{ boxShadow: "0 20px 60px hsl(42 98% 55% / 0.15)" }}
-              >
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <motion.div
-                      className="font-stat text-3xl text-racing-gold"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={statsInView ? { scale: 1, opacity: 1 } : {}}
-                      transition={{ delay: 0.2, type: "spring" }}
-                    >
-                      {championsCount}
-                    </motion.div>
-                    <div className="text-xs text-steel-gray uppercase tracking-wide">National Champions</div>
-                  </div>
-                  <div className="border-l border-r border-white/[0.08]">
-                    <motion.div
-                      className="font-stat text-3xl text-racing-gold"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={statsInView ? { scale: 1, opacity: 1 } : {}}
-                      transition={{ delay: 0.4, type: "spring" }}
-                    >
-                      {yearsCount}+
-                    </motion.div>
-                    <div className="text-xs text-steel-gray uppercase tracking-wide">Years Experience</div>
-                  </div>
-                  <div>
-                    <motion.div
-                      className="font-stat text-3xl text-racing-gold"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={statsInView ? { scale: 1, opacity: 1 } : {}}
-                      transition={{ delay: 0.6, type: "spring" }}
-                    >
-                      {podiumCount}%
-                    </motion.div>
-                    <div className="text-xs text-steel-gray uppercase tracking-wide">Podium Rate</div>
-                  </div>
-                </div>
-              </motion.div>
             </div>
+
+            {/* Stats Card below video */}
+            <motion.div
+              ref={statsRef}
+              className="mt-4 bg-dark-gray/95 backdrop-blur-sm rounded-xl p-6 border border-white/[0.08] cursor-default"
+              style={{ rotateX, rotateY, transformPerspective: 600 }}
+              onMouseMove={handleStatsTilt}
+              onMouseLeave={handleStatsLeave}
+              whileHover={{ boxShadow: "0 20px 60px hsl(42 98% 55% / 0.15)" }}
+            >
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <motion.div
+                    className="font-stat text-3xl text-racing-gold"
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={statsInView ? { scale: 1, opacity: 1 } : {}}
+                    transition={{ delay: 0.2, type: "spring" }}
+                  >
+                    {championsCount}
+                  </motion.div>
+                  <div className="text-xs text-steel-gray uppercase tracking-wide">National Champions</div>
+                </div>
+                <div className="border-l border-r border-white/[0.08]">
+                  <motion.div
+                    className="font-stat text-3xl text-racing-gold"
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={statsInView ? { scale: 1, opacity: 1 } : {}}
+                    transition={{ delay: 0.4, type: "spring" }}
+                  >
+                    {yearsCount}+
+                  </motion.div>
+                  <div className="text-xs text-steel-gray uppercase tracking-wide">Years Experience</div>
+                </div>
+                <div>
+                  <motion.div
+                    className="font-stat text-3xl text-racing-gold"
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={statsInView ? { scale: 1, opacity: 1 } : {}}
+                    transition={{ delay: 0.6, type: "spring" }}
+                  >
+                    {podiumCount}%
+                  </motion.div>
+                  <div className="text-xs text-steel-gray uppercase tracking-wide">Podium Rate</div>
+                </div>
+              </div>
+            </motion.div>
 
             {/* Floating Badge with pulse glow */}
             <motion.div
