@@ -222,7 +222,7 @@ const HeroSection = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.7, ease: "easeOut" }}
               >
-                Transform Your
+                Premier Motorcycle
               </motion.span>
               <motion.span
                 className="block font-heading font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
@@ -230,7 +230,7 @@ const HeroSection = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5, duration: 0.7, ease: "easeOut" }}
               >
-                <GlitchText>Racing Skills</GlitchText>
+                <GlitchText>Racing Academy</GlitchText>
               </motion.span>
               <motion.span
                 className="block text-white leading-[1.05] font-heading font-bold text-5xl md:text-6xl lg:text-7xl"
@@ -238,7 +238,7 @@ const HeroSection = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7, duration: 0.5, type: "spring", stiffness: 200 }}
               >
-                In Just <span className="text-electric-cyan">2 Days</span>
+                & <span className="text-electric-cyan">Training in India</span>
               </motion.span>
             </div>
 
@@ -249,8 +249,7 @@ const HeroSection = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
             >
-              India's only FMSCI-certified track school with a 94% podium success rate.
-              Join 2,500+ riders who've accelerated their motorsport journey with us.
+              Mad Rabbit Racing offers professional motorcycle racing training, track days, and racing programs for beginners to advanced riders. Join India's leading racing academy with expert instructors and world-class facilities.
             </motion.p>
 
             {/* Benefits List */}
