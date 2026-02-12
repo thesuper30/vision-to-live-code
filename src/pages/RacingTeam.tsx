@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RacingTeamHero from "@/components/racing-team/RacingTeamHero";
-import StudentShowcase from "@/components/racing-team/StudentShowcase";
 import ChampionshipsTable from "@/components/racing-team/ChampionshipsTable";
 import WinnersMarquee from "@/components/racing-team/WinnersMarquee";
 import RacingTeamGallery from "@/components/racing-team/RacingTeamGallery";
@@ -13,7 +12,6 @@ const RacingTeam = () => {
       <Navbar />
       <main className="pt-20">
         <RacingTeamHero />
-        <StudentShowcase />
         <ChampionshipsTable />
         <WinnersMarquee />
         <RacingTeamGallery />
