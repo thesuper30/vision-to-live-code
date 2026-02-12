@@ -8,8 +8,9 @@ import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, CalendarPlus
 import eventImg1 from "@/assets/events/event-1.jpg";
 import eventImg6 from "@/assets/events/event-6.jpg";
 import eventImg7 from "@/assets/events/event-7.jpg";
-import eventImg8 from "@/assets/events/event-8.jpg";
 import eventImg9 from "@/assets/events/event-9.jpg";
+import eventImg10 from "@/assets/events/event-10.jpg";
+import eventImg11 from "@/assets/events/event-11.jpg";
 
 type Event = {
   id: string;
@@ -116,8 +117,9 @@ const corporatePackages = [
 
 const galleryImages = [
   { src: eventImg1, alt: "Track training session" },
-  { src: eventImg8, alt: "Rider cornering at speed" },
   { src: eventImg9, alt: "KTM rider on track" },
+  { src: eventImg10, alt: "KTM RC390 rider in action" },
+  { src: eventImg11, alt: "KTM RC390 cornering" },
   { src: eventImg6, alt: "Riders on starting grid" },
   { src: eventImg7, alt: "Superbike group at track" },
 ];
