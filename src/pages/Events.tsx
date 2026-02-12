@@ -228,115 +228,73 @@ const Events = () => {
           </div>
         </section>
 
-        {/* Level 1 Events */}
+        {/* Calendar Widget */}
         <section className="py-16 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
-            <div className="grid lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 space-y-6">
-                {level1Events.map((event) => (
-                  <EventCard key={event.id} event={event} />
-                ))}
-              </div>
+            <div className="max-w-md mx-auto">
+              <div id="calendar" className="bg-dark-gray rounded-2xl p-6 shadow-premium border border-steel-gray/10">
+                <div className="flex items-center justify-between mb-6">
+                  <button onClick={prevMonth} className="btn-icon w-10 h-10">
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <h4 className="font-heading font-bold text-lg text-white">
+                    {currentMonth.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
+                  </h4>
+                  <button onClick={nextMonth} className="btn-icon w-10 h-10">
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
 
-              {/* Calendar Widget */}
-              <div id="calendar" className="lg:col-span-1 lg:row-span-2">
-                <div className="bg-dark-gray rounded-2xl p-6 shadow-premium sticky top-24 border border-steel-gray/10">
-                  <div className="flex items-center justify-between mb-6">
-                    <button onClick={prevMonth} className="btn-icon w-10 h-10">
-                      <ChevronLeft className="w-5 h-5" />
-                    </button>
-                   <h4 className="font-heading font-bold text-lg text-white">
-                      {currentMonth.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
-                    </h4>
-                    <button onClick={nextMonth} className="btn-icon w-10 h-10">
-                      <ChevronRight className="w-5 h-5" />
-                    </button>
-                  </div>
+                <div className="grid grid-cols-7 gap-1 text-center text-sm">
+                  {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => (
+                    <div key={`${day}-${i}`} className="font-heading font-bold text-medium-gray py-2">{day}</div>
+                  ))}
+                  {[...Array(firstDay)].map((_, i) => (
+                    <div key={`empty-${i}`} className="py-2" />
+                  ))}
+                  {[...Array(daysInMonth)].map((_, i) => {
+                    const day = i + 1;
+                    const events = getEventsForDay(day);
+                    const hasEvent = events.length > 0;
+                    return (
+                      <div
+                        key={day}
+                        className={`py-2 font-body relative rounded-lg transition-all ${
+                          hasEvent
+                            ? "bg-electric-cyan text-[#F5F5F5] font-bold cursor-pointer"
+                            : "text-[#F5F5F5] hover:bg-light-gray"
+                        }`}
+                        title={hasEvent ? events[0].title : undefined}
+                      >
+                        {day}
+                        {hasEvent && (
+                          <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-racing-gold rounded-full" />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
 
-                  <div className="grid grid-cols-7 gap-1 text-center text-sm">
-                    {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => (
-                      <div key={`${day}-${i}`} className="font-heading font-bold text-medium-gray py-2">{day}</div>
-                    ))}
-                    {[...Array(firstDay)].map((_, i) => (
-                      <div key={`empty-${i}`} className="py-2" />
-                    ))}
-                    {[...Array(daysInMonth)].map((_, i) => {
-                      const day = i + 1;
-                      const events = getEventsForDay(day);
-                      const hasEvent = events.length > 0;
-                      return (
-                        <div
-                          key={day}
-                          className={`py-2 font-body relative rounded-lg transition-all ${
-                            hasEvent
-                              ? "bg-electric-cyan text-[#F5F5F5] font-bold cursor-pointer"
-                              : "text-[#F5F5F5] hover:bg-light-gray"
-                          }`}
-                          title={hasEvent ? events[0].title : undefined}
-                        >
-                          {day}
-                          {hasEvent && (
-                            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-racing-gold rounded-full" />
-                          )}
-                        </div>
-                      );
-                    })}
+                <div className="mt-6 pt-6 border-t border-white/10">
+                  <div className="flex items-center gap-2 text-sm text-steel-gray mb-4">
+                    <span className="w-4 h-4 rounded bg-electric-cyan" />
+                    <span className="font-body">Session dates</span>
                   </div>
-
-                  <div className="mt-6 pt-6 border-t border-white/10">
-                    <div className="flex items-center gap-2 text-sm text-steel-gray mb-4">
-                      <span className="w-4 h-4 rounded bg-electric-cyan" />
-                      <span className="font-body">Session dates</span>
-                    </div>
-                    <a href="#" className="inline-flex items-center gap-2 font-heading font-semibold text-sm uppercase text-electric-cyan hover:text-racing-gold transition-colors">
-                      <CalendarPlus className="w-4 h-4" />
-                      Add to Calendar
-                    </a>
-                  </div>
+                  <a href="#" className="inline-flex items-center gap-2 font-heading font-semibold text-sm uppercase text-electric-cyan hover:text-racing-gold transition-colors">
+                    <CalendarPlus className="w-4 h-4" />
+                    Add to Calendar
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Level 2 Events */}
+        {/* All Events */}
         <section className="py-16 bg-white">
           <div className="racing-container">
-            <div className="lg:max-w-[66%] space-y-6">
-              {level2Events.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Level 3 Events */}
-        <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
-          <div className="racing-container">
-            <div className="lg:max-w-[66%] space-y-6">
-              {level3Events.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Superbike School */}
-        <section className="py-16 bg-white">
-          <div className="racing-container">
-            <div className="lg:max-w-[66%] space-y-6">
-              {superbikeEvents.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* One-on-One Coaching */}
-        <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
-          <div className="racing-container">
-            <div className="lg:max-w-[66%] space-y-6">
-              {oneOnOneEvents.map((event) => (
+            <div className="space-y-6">
+              {allEvents.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
             </div>
