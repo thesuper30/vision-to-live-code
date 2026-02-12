@@ -222,9 +222,9 @@ const Events = () => {
           <div className="racing-container">
             <div className="grid lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-6">
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="px-3 py-1 rounded-full bg-electric-cyan text-racing-black font-heading text-xs uppercase font-bold">Level 1</span>
-                  <h3 className="font-heading font-bold text-2xl text-racing-black">Foundation Sessions</h3>
+                <div className="mb-6">
+                  <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Beginner Friendly</p>
+                  <h3 className="font-heading font-bold text-2xl text-racing-black">Level 1 Foundation Sessions</h3>
                 </div>
                 {level1Events.map((event) => (
                   <EventCard key={event.id} event={event} />
@@ -233,12 +233,12 @@ const Events = () => {
 
               {/* Calendar Widget */}
               <div id="calendar" className="lg:col-span-1 lg:row-span-2">
-                <div className="bg-white rounded-2xl p-6 shadow-premium sticky top-24 border border-steel-gray/10">
+                <div className="bg-dark-gray rounded-2xl p-6 shadow-premium sticky top-24 border border-steel-gray/10">
                   <div className="flex items-center justify-between mb-6">
                     <button onClick={prevMonth} className="btn-icon w-10 h-10">
                       <ChevronLeft className="w-5 h-5" />
                     </button>
-                    <h4 className="font-heading font-bold text-lg text-racing-black">
+                   <h4 className="font-heading font-bold text-lg text-white">
                       {currentMonth.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
                     </h4>
                     <button onClick={nextMonth} className="btn-icon w-10 h-10">
@@ -276,8 +276,8 @@ const Events = () => {
                     })}
                   </div>
 
-                  <div className="mt-6 pt-6 border-t border-steel-gray/10">
-                    <div className="flex items-center gap-2 text-sm text-medium-gray mb-4">
+                  <div className="mt-6 pt-6 border-t border-white/10">
+                    <div className="flex items-center gap-2 text-sm text-steel-gray mb-4">
                       <span className="w-4 h-4 rounded bg-electric-cyan" />
                       <span className="font-body">Session dates</span>
                     </div>
@@ -295,12 +295,18 @@ const Events = () => {
         {/* Level 2 Events */}
         <section className="py-16 bg-white">
           <div className="racing-container">
-            <div className="lg:max-w-[66%] space-y-6">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading text-xs uppercase font-bold">Level 2</span>
-                <h3 className="font-heading font-bold text-2xl text-racing-black">Advanced Foundation Sessions</h3>
-              </div>
-              <p className="font-body text-medium-gray text-sm mb-4">Requires Level 1 certification</p>
+            <div className="text-center mb-10">
+              <p className="text-sm uppercase tracking-widest text-racing-gold font-semibold mb-4">
+                Advanced Training
+              </p>
+              <h2 className="text-racing-black mb-4">
+                LEVEL 2 <span className="text-racing-gold">FOUNDATION</span>
+              </h2>
+              <p className="font-body text-medium-gray max-w-xl mx-auto">
+                Take your skills to the next level. Requires Level 1 certification.
+              </p>
+            </div>
+            <div className="lg:max-w-[66%] mx-auto space-y-6">
               {level2Events.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
