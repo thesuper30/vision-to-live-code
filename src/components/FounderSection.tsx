@@ -17,20 +17,20 @@ const FounderSection = () => {
         <div className="text-center mb-16">
           <span className="text-pre-heading mb-4 block">THE MAN BEHIND THE MISSION</span>
           <h2 className="text-racing-black">
-            MEET THE <span className="text-gradient-gold">FOUNDER</span>
+            MEET THE <span className="text-electric-cyan">FOUNDER</span>
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Founder Image */}
-          <div className="relative">
+          <div className="relative flex justify-center">
             <div className="absolute -inset-4 bg-gradient-to-br from-racing-gold/20 to-electric-cyan/20 rounded-3xl blur-2xl" />
             <img
               src={founderImage}
               alt="Abhishek Vasudev – Founder of Mad Rabbit Racing"
-              className="relative w-full h-auto rounded-2xl shadow-2xl object-cover aspect-[3/4]"
+              className="relative w-full max-w-md h-auto rounded-2xl shadow-2xl object-cover aspect-[3/4]"
             />
-            <div className="absolute bottom-6 left-6 right-6 bg-racing-black/80 backdrop-blur-md rounded-xl p-4">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-[calc(28rem-3rem)] bg-racing-black/80 backdrop-blur-md rounded-xl p-4 text-center">
               <h4 className="font-heading font-bold text-xl text-white">Abhishek Vasudev</h4>
               <p className="font-body text-electric-cyan text-sm font-medium">Founder & Head Coach, Mad Rabbit Racing</p>
             </div>
@@ -40,17 +40,14 @@ const FounderSection = () => {
           <div className="space-y-6">
             <div>
               <h3 className="font-heading font-bold text-2xl text-racing-black mb-4">
-                From Street Rider to Racing Champion
+                From Street Rider to <span className="text-electric-cyan">Racing Champion</span>
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
-                  Abhishek Vasudev's journey into motorsport began on the streets of India, where his passion for two wheels was ignited at an early age. What started as weekend rides quickly evolved into a relentless pursuit of speed, precision, and mastery on the racetrack.
+                  Abhishek Vasudev's motorsport journey began on the streets of India, evolving from weekend rides into a relentless pursuit of speed and mastery on the racetrack. After earning multiple championship titles and an FMSCI racing license, he founded Mad Rabbit Racing to bridge the gap between street riding and professional racing.
                 </p>
                 <p>
-                  After years of competing at the national level — earning multiple championship titles, podium finishes, and an FMSCI racing license — Abhishek realized that India's motorsport ecosystem lacked structured, accessible training for aspiring riders. The gap between street riding and professional racing was vast, and few had the guidance to bridge it safely.
-                </p>
-                <p>
-                  This realization became the spark behind <strong className="text-racing-black">Mad Rabbit Racing</strong>. Founded with the mission to democratize track training, the academy was built on Abhishek's core belief: every passionate rider deserves the chance to learn from the best, on real circuits, with world-class safety standards.
+                  Built on the belief that every passionate rider deserves world-class training, the academy delivers structured, safe, and transformative track experiences on India's premier circuits.
                 </p>
               </div>
             </div>
@@ -62,14 +59,13 @@ const FounderSection = () => {
                   key={item.label}
                   className="flex items-start gap-3 p-4 rounded-xl bg-white shadow-sm border border-steel-gray/10"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-racing-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <item.icon className="w-5 h-5 text-racing-gold" />
+                  <div className="w-9 h-9 rounded-lg bg-electric-cyan/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <item.icon className="w-5 h-5 text-electric-cyan" />
                   </div>
                   <span className="font-body text-sm text-racing-black font-medium leading-snug">{item.label}</span>
                 </div>
               ))}
             </div>
-
           </div>
         </div>
       </div>

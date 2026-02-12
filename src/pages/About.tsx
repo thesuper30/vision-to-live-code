@@ -1,14 +1,16 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FounderSection from "@/components/FounderSection";
-import { Target, Eye, Zap, Shield, Users, Award, Trophy, MapPin, Stethoscope, Sparkles } from "lucide-react";
+import { Trophy, MapPin, Stethoscope, Shield, Award } from "lucide-react";
 import { Link } from "react-router-dom";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
 import trackImage from "@/assets/track-mmrt.jpg";
-import victoryImage from "@/assets/victory-celebration.jpg";
-import classroomImage from "@/assets/classroom-training.jpg";
+import ourStoryImage from "@/assets/our-story.jpg";
+import ourPassionImage from "@/assets/our-passion.jpg";
+import missionImage from "@/assets/mission.jpg";
+import visionImage from "@/assets/vision.jpg";
 
 const coaches = [
   {
@@ -53,12 +55,23 @@ const facilities = [
   { name: "CoASTT Motorsport", location: "Hyderabad, Telangana" },
 ];
 
+const aboutNavItems = [
+  { label: "Our Story", href: "#story" },
+  { label: "Our Passion", href: "#passion" },
+  { label: "Founder", href: "#founder" },
+  { label: "Milestones", href: "#milestones" },
+  { label: "Mission & Vision", href: "#mission" },
+  { label: "Coaches", href: "#coaches" },
+  { label: "Facilities", href: "#facilities" },
+  { label: "Achievements", href: "#achievements" },
+];
+
 const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-20">
-        {/* Hero Section */}
+        {/* Hero / Our Story Section */}
         <section id="story" className="py-24 bg-white relative overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
           <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
@@ -68,38 +81,55 @@ const About = () => {
               About Us
             </p>
             <h1 className="text-racing-black mb-6">
-              OUR <span className="text-electric-cyan">STORY</span>
+              ABOUT <span className="text-electric-cyan">MAD RABBIT RACING</span>
             </h1>
             <p className="font-body text-xl text-medium-gray max-w-3xl mx-auto leading-relaxed">
-              From a passion project to India's premier racing academy. We've trained over 7,000 riders and produced 50+ national champions.
+              Learn about Mad Rabbit Racing's journey in transforming motorcycle enthusiasts into professional racers. Discover our mission to nurture racing talent in India with experienced instructors and championship-winning training programs.
             </p>
+          </div>
+
+          {/* Sub-navigation for About sections */}
+          <div className="racing-container mt-12">
+            <div className="flex flex-wrap justify-center gap-3">
+              {aboutNavItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="px-4 py-2 rounded-full text-sm font-medium font-body border border-steel-gray/20 text-medium-gray hover:text-electric-cyan hover:border-electric-cyan/40 transition-all duration-300"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Our Story Section */}
-        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
+        {/* Full-width Story Image */}
+        <section className="w-full">
+          <img src={ourStoryImage} alt="Racing riders on track" className="w-full h-64 md:h-80 object-cover" />
+        </section>
+
+        {/* Our Passion Section */}
+        <section id="passion" className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <span className="text-pre-heading mb-4 block">THE BEGINNING</span>
                 <h2 className="text-racing-black mb-6">
-                  BORN FROM <span className="text-gradient-gold">PASSION</span>
+                  BORN FROM <span className="text-electric-cyan">PASSION</span>
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                   <p>
-                    Mad Rabbit Racing exists for one purpose: to transform passionate street riders into disciplined, track-ready champions. We bridge the gap between raw talent and professional racing through structured, world-class training on India's finest circuits.
+                    Mad Rabbit Racing was born to bridge the gap between street riding and professional racing. Founded by Abhishek Vasudev — a multiple-time national champion — the academy provides structured, FMSCI-certified training on India's finest circuits.
                   </p>
                   <p>
-                    Established by Abhishek Vasudev — a multiple-time national champion and FMSCI-licensed racer — the academy was born from a simple observation: India had no shortage of talented riders, but lacked a structured pathway to channel that talent safely onto the racetrack.
-                  </p>
-                  <p>
-                    What sets us apart is our uncompromising focus on precision over speed, technique over bravado. Our name "Mad Rabbit" embodies agility, quick reflexes, and fearless pursuit of the perfect racing line — qualities we instill in every rider who trains with us.
+                    Our name embodies agility, quick reflexes, and the fearless pursuit of the perfect racing line — qualities we instill in every rider who trains with us.
                   </p>
                 </div>
               </div>
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-to-br from-electric-cyan/20 to-racing-gold/20 rounded-3xl blur-2xl" />
-                <img src={classroomImage} alt="Racing classroom session" className="relative w-full h-auto rounded-2xl shadow-2xl" />
+                <img src={ourPassionImage} alt="Mad Rabbit Racing community group photo" className="relative w-full h-auto rounded-2xl shadow-2xl" />
               </div>
             </div>
           </div>
@@ -109,18 +139,17 @@ const About = () => {
         <FounderSection />
 
         {/* Timeline Section */}
-        <section className="py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
+        <section id="milestones" className="py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
           <div className="absolute top-20 right-0 w-80 h-80 bg-racing-gold/5 rounded-full blur-3xl" />
           
           <div className="racing-container relative z-10">
             <div className="text-center mb-16">
               <span className="text-pre-heading mb-4 block">OUR JOURNEY</span>
               <h2 className="text-racing-black">
-                MILESTONES <span className="text-gradient-gold">ACHIEVED</span>
+                MILESTONES <span className="text-electric-cyan">ACHIEVED</span>
               </h2>
             </div>
             <div className="relative">
-              {/* Timeline Line */}
               <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-electric-cyan via-racing-gold to-electric-cyan rounded-full" />
               
               <div className="space-y-8 lg:space-y-12">
@@ -162,26 +191,25 @@ const About = () => {
             </div>
             <div className="grid md:grid-cols-2 gap-8">
               {/* Mission */}
-              <div className="bg-white p-10 rounded-2xl border border-electric-cyan/20 shadow-sm">
-                <div className="absolute top-0 left-0 w-full h-1 bg-electric-cyan rounded-t-2xl" />
-                <div className="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-6">
-                  <Target className="w-7 h-7 text-electric-cyan" />
+              <div className="bg-white rounded-2xl border border-electric-cyan/20 shadow-sm overflow-hidden">
+                <img src={missionImage} alt="Coach mentoring a rider" className="w-full h-56 object-cover" />
+                <div className="p-8">
+                  <h3 className="text-racing-black mb-4">OUR <span className="text-electric-cyan">MISSION</span></h3>
+                  <p className="font-body text-medium-gray leading-relaxed text-lg">
+                    To make professional motorsport training accessible to every passionate rider in India. Through FMSCI-certified programs, world-class safety standards, and championship-proven coaching, we turn raw talent into podium-ready racers.
+                  </p>
                 </div>
-                <h3 className="text-racing-black mb-4">OUR MISSION</h3>
-                <p className="font-body text-medium-gray leading-relaxed text-lg">
-                  To democratize motorsport education in India by providing world-class track training that is accessible, safe, and transformative. We believe every passionate rider deserves the opportunity to master their craft.
-                </p>
               </div>
 
               {/* Vision */}
-              <div className="bg-white p-10 rounded-2xl border border-electric-cyan/20 shadow-sm">
-                <div className="w-14 h-14 bg-electric-cyan/10 rounded-xl flex items-center justify-center mb-6">
-                  <Eye className="w-7 h-7 text-electric-cyan" />
+              <div className="bg-white rounded-2xl border border-electric-cyan/20 shadow-sm overflow-hidden">
+                <img src={visionImage} alt="Ducati racer at Mad Rabbit Racing event" className="w-full h-56 object-cover" />
+                <div className="p-8">
+                  <h3 className="text-racing-black mb-4">OUR <span className="text-electric-cyan">VISION</span></h3>
+                  <p className="font-body text-medium-gray leading-relaxed text-lg">
+                    To build Asia's leading motorsport academy and develop India's next generation of world-class racing champions — a thriving community of skilled, safety-conscious riders who compete on the global stage.
+                  </p>
                 </div>
-                <h3 className="text-racing-black mb-4">OUR VISION</h3>
-                <p className="font-body text-medium-gray leading-relaxed text-lg">
-                  To develop India's next generation of world-class racing champions by building Asia's leading motorsport academy — a thriving community of skilled, safety-conscious riders who push the boundaries of two-wheeled performance.
-                </p>
               </div>
             </div>
           </div>
@@ -195,7 +223,7 @@ const About = () => {
             <div className="text-center mb-16">
               <span className="text-pre-heading mb-4 block">EXPERT INSTRUCTION</span>
               <h2 className="text-racing-black mb-6">
-                MEET OUR <span className="text-gradient-cyan">COACHES</span>
+                MEET OUR <span className="text-electric-cyan">COACHES</span>
               </h2>
               <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto leading-relaxed">
                 Learn from national champions who've competed at the highest levels and now dedicate themselves to developing the next generation.
@@ -232,13 +260,13 @@ const About = () => {
         </section>
 
         {/* Facilities & Tracks */}
-        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
+        <section id="facilities" className="py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="order-2 lg:order-1">
                 <span className="text-pre-heading mb-4 block">WORLD-CLASS VENUES</span>
                 <h2 className="text-racing-black mb-6">
-                  OUR <span className="text-gradient-gold">FACILITIES</span>
+                  OUR <span className="text-electric-cyan">FACILITIES</span>
                 </h2>
                 <p className="font-body text-medium-gray mb-8 leading-relaxed">
                   We partner with India's premier racing circuits to provide the ultimate training environment. Our facilities include professional medical support, state-of-the-art equipment, and dedicated classroom spaces.
