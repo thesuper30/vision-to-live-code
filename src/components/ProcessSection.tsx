@@ -35,10 +35,10 @@ const ProcessSection = () => {
             How It Works
           </p>
           <h2 className="text-white mb-4">
-            From Booking to <span className="text-racing-gold">Podium</span> in 4 Steps
+            Your Journey: From Track School to <span className="text-racing-gold">Racing Champion</span>
           </h2>
           <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto">
-            We've made the process as smooth as possible. No complicated requirements.
+            Our proven 4-step methodology has produced 47 national champions
           </p>
         </div>
 

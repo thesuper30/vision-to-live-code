@@ -7,18 +7,34 @@ import programPersonal from "@/assets/program-personal-new.jpg";
 
 const programs = [
   {
-    title: "Level 1 & 2 Foundation",
-    subtitle: "Best for beginners",
-    description: "Master track fundamentals: body positioning, braking, cornering, and racing lines.",
-    price: "₹16,000",
-    originalPrice: "₹18,000",
+    title: "Level 1 Foundation",
+    subtitle: "Best for complete beginners",
+    description: "Master essential track basics: body positioning, braking fundamentals, and racing lines.",
+    price: "₹12,000",
+    originalPrice: "₹15,000",
     duration: "2 Days",
     batchSize: "8-10",
     image: programLevel1,
     popular: true,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan text-racing-black",
-    includes: ["Bike included", "Safety gear", "FMSCI certificate", "Meals"],
+    includes: ["Bike included", "Safety gear", "FMSCI Level 1 cert"],
+    progression: true,
+  },
+  {
+    title: "Level 2 Foundation",
+    subtitle: "Advance your fundamentals",
+    description: "Build on Level 1 with trail braking, aggressive lean angles, and race craft introduction.",
+    price: "₹14,000",
+    originalPrice: "₹17,000",
+    duration: "2 Days",
+    batchSize: "8-10",
+    image: programLevel1,
+    badge: "FOUNDATION",
+    badgeColor: "bg-electric-cyan text-racing-black",
+    includes: ["Bike included", "Video analysis", "FMSCI Level 2 cert"],
+    requiresLevel: "Requires Level 1",
+    progression: true,
   },
   {
     title: "Level 3 Advanced",
@@ -31,7 +47,7 @@ const programs = [
     image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Bike included", "Video analysis", "Data logging", "License guidance"],
+    includes: ["Bike included", "Data logging", "License guidance"],
   },
   {
     title: "Superbike School",
@@ -44,7 +60,7 @@ const programs = [
     image: programSuperbike,
     badge: "PREMIUM",
     badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Premium bike", "Full telemetry", "1-on-1 coaching", "Pro debrief"],
+    includes: ["Premium bike", "Full telemetry", "1-on-1 coaching"],
   },
   {
     title: "One-on-One Coaching",
@@ -56,7 +72,7 @@ const programs = [
     image: programPersonal,
     badge: "EXCLUSIVE",
     badgeColor: "bg-electric-cyan text-racing-black",
-    includes: ["Personal coach", "Custom curriculum", "Video review", "Ongoing support"],
+    includes: ["Personal coach", "Custom curriculum", "Video review"],
   },
 ];
 
@@ -67,10 +83,10 @@ const ProgramsSection = () => {
         {/* Section Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
-            Training Programs
+            FMSCI Certified Training
           </p>
           <h2 className="text-white mb-4">
-            Our <span className="text-racing-gold">Training Programs</span>
+            Professional Motorcycle <span className="text-racing-gold">Racing Programs</span>
           </h2>
           <p className="font-body text-steel-gray max-w-xl mx-auto">
             From complete beginners to superbike owners – structured paths for every rider
@@ -78,16 +94,27 @@ const ProgramsSection = () => {
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          {programs.map((program) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-10">
+          {programs.map((program, index) => (
             <div
               key={program.title}
-              className={`group bg-light-gray rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${
+              className={`group bg-light-gray rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative ${
                 program.popular 
                   ? "border-racing-gold/30 ring-1 ring-racing-gold/20" 
                   : "border-white/[0.08] hover:border-racing-gold/30"
               }`}
             >
+              {/* Progression connector */}
+              {program.progression && index < programs.length - 1 && programs[index + 1]?.progression && (
+                <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-electric-cyan text-racing-black items-center justify-center text-xs font-bold">
+                  →
+                </div>
+              )}
+              {program.requiresLevel && (
+                <div className="bg-racing-gold/20 text-racing-gold text-[10px] font-heading font-bold text-center py-1 uppercase tracking-wide">
+                  {program.requiresLevel}
+                </div>
+              )}
               {/* Badge */}
               <div className={`${program.badgeColor} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide`}>
                 {program.badge}

@@ -50,10 +50,10 @@ const WhyChooseSection = () => {
             Why Mad Rabbit Racing
           </p>
           <h2 className="text-white mb-4">
-            Transform <span className="text-racing-gold">into a Racer</span>
+            Transform From Street Rider to <span className="text-racing-gold">Track Champion</span>
           </h2>
           <p className="font-body text-steel-gray max-w-xl mx-auto">
-            We don't just teach riding – we build champions with a proven system
+            Comprehensive training that develops racecraft, technique, and champion mindset
           </p>
         </div>
 
