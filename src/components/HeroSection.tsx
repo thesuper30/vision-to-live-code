@@ -320,9 +320,12 @@ const HeroSection = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border border-white/[0.08]">
               <div className="relative">
-                <img
-                  src={heroImage}
-                  alt="Professional track training at MMRT"
+                <video
+                  src="/videos/hero-video.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                   className="w-full h-auto aspect-[4/3] object-cover"
                 />
                 {/* Subtle edge overlay */}
