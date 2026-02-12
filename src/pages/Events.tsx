@@ -66,6 +66,21 @@ const level2Events: Event[] = [
   },
 ];
 
+const level3Events: Event[] = [
+  {
+    id: "6",
+    title: "Level 3 Advanced Track School",
+    program: "Level 3",
+    date: "2026-03-28",
+    endDate: "2026-03-29",
+    location: "MMRT, Chennai",
+    spotsLeft: 5,
+    totalSpots: 8,
+    price: "₹18,000",
+    earlyBird: "₹14,999",
+  },
+];
+
 const otherEvents: Event[] = [
   {
     id: "3",
@@ -90,11 +105,12 @@ const otherEvents: Event[] = [
   },
 ];
 
-const allEvents = [...level1Events, ...level2Events, ...otherEvents];
+const allEvents = [...level1Events, ...level2Events, ...level3Events, ...otherEvents];
 
 const pastEvents = [
   { title: "Level 1 Foundation", date: "Jan 20-21, 2026", location: "MMRT", students: 12 },
   { title: "Level 2 Foundation", date: "Jan 13-14, 2026", location: "Kari", students: 10 },
+  { title: "Level 3 Advanced", date: "Jan 8-9, 2026", location: "MMRT", students: 6 },
   { title: "Open Track Day", date: "Jan 6, 2026", location: "MMRT", students: 18 },
   { title: "Corporate Training - TechCorp", date: "Dec 15, 2025", location: "BIC", students: 25 },
 ];
@@ -127,6 +143,7 @@ const getProgramColor = (program: string) => {
   switch (program) {
     case "Level 1": return "bg-electric-cyan text-racing-black";
     case "Level 2": return "bg-racing-gold text-racing-black";
+    case "Level 3": return "bg-purple-500 text-white";
     case "Premium": return "bg-purple-500 text-white";
     default: return "bg-dark-gray text-white";
   }
@@ -314,12 +331,34 @@ const Events = () => {
           </div>
         </section>
 
+        {/* Level 3 Events */}
+        <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
+          <div className="racing-container">
+            <div className="text-center mb-10">
+              <p className="text-sm uppercase tracking-widest text-purple-500 font-semibold mb-4">
+                Expert Level
+              </p>
+              <h2 className="text-racing-black mb-4">
+                LEVEL 3 <span className="text-purple-500">ADVANCED</span>
+              </h2>
+              <p className="font-body text-medium-gray max-w-xl mx-auto">
+                Master advanced racing techniques. Requires Level 2 certification.
+              </p>
+            </div>
+            <div className="lg:max-w-[66%] mx-auto space-y-6">
+              {level3Events.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Other Events */}
         {otherEvents.length > 0 && (
-          <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
+          <section className="py-16 bg-white">
             <div className="racing-container">
-              <div className="lg:max-w-[66%] space-y-6">
-                <h3 className="font-heading font-bold text-2xl text-racing-black mb-6">More Sessions</h3>
+              <div className="lg:max-w-[66%] mx-auto space-y-6">
+                <h3 className="font-heading font-bold text-2xl text-racing-black mb-6 text-center">More Sessions</h3>
                 {otherEvents.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
