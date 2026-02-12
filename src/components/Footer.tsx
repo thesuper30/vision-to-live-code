@@ -13,7 +13,8 @@ const Footer = () => {
   ];
 
   const programs = [
-    { label: "Level 1 & 2 Foundation", href: "/programs" },
+    { label: "Level 1 Foundation", href: "/programs" },
+    { label: "Level 2 Foundation", href: "/programs" },
     { label: "Level 3 Advanced", href: "/programs" },
     { label: "Superbike School", href: "/programs" },
     { label: "One-on-One Coaching", href: "/programs" },
