@@ -144,7 +144,7 @@ const FAQ = () => {
           <div className="racing-container max-w-4xl">
             {faqData.map((category, categoryIndex) => (
               <div key={category.title} className="mb-12">
-                <h3 className="font-heading font-bold text-2xl text-racing-black mb-6 pb-4 border-b-2 border-racing-gold/30">
+                <h3 className="font-heading font-bold text-2xl text-white mb-6 pb-4 border-b-2 border-racing-gold/30">
                   {category.title}
                 </h3>
 
@@ -171,7 +171,7 @@ const FAQ = () => {
                           </span>
                           <span
                             className={`flex-shrink-0 ml-4 w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-                              isOpen ? "bg-electric-cyan text-white" : "bg-light-gray text-racing-black"
+                              isOpen ? "bg-electric-cyan text-white" : "bg-light-gray text-white"
                             }`}
                           >
                             {isOpen ? (

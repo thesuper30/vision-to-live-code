@@ -128,7 +128,7 @@ const Testimonials = () => {
         {/* CTA */}
         <section className="py-16 bg-light-gray">
           <div className="racing-container text-center">
-            <h2 className="text-racing-black mb-4">Ready to Write Your Success Story?</h2>
+            <h2 className="text-white mb-4">Ready to Write Your Success Story?</h2>
             <p className="font-body text-medium-gray mb-8 max-w-xl mx-auto">
               Join the 2,500+ riders who've transformed their skills with us
             </p>
