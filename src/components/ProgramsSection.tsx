@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, Users, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import programLevel1 from "@/assets/program-level1-new.jpg";
+import programLevel2 from "@/assets/program-level2.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
 import programPersonal from "@/assets/program-personal-new.jpg";
@@ -29,7 +30,7 @@ const programs = [
     originalPrice: "₹17,000",
     duration: "2 Days",
     batchSize: "8-10",
-    image: programLevel1,
+    image: programLevel2,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan text-racing-black",
     includes: ["Bike included", "Video analysis", "FMSCI Level 2 cert"],

@@ -36,8 +36,11 @@ const navItems: NavItem[] = [
       { label: "Level 3 Advanced", href: "/programs#level-3", description: "Advanced Racing" },
       { label: "Superbike School", href: "/programs#superbike", description: "Premium Track Experience" },
       { label: "One-on-One Coaching", href: "/programs#one-on-one", description: "Personalized Training" },
-      { label: "Open Track Days", href: "/events#track-days", description: "Practice Sessions" },
-      { label: "Corporate Training", href: "/contact", description: "Team Building & OEM" },
+      { label: "---", href: "" },
+      { label: "Corporate Training", href: "/programs#corporate", description: "Team Building Programs" },
+      { label: "Open Track Days", href: "/programs#track-days", description: "Bring Your Own Bike" },
+      { label: "---", href: "" },
+      { label: "View All Programs", href: "/programs", description: "Compare all options" },
     ],
   },
   {
@@ -156,21 +159,25 @@ const Navbar = () => {
               {item.subItems && activeDropdown === item.label && (
                 <div className="absolute top-full left-0 pt-2">
                   <div className="bg-light-gray rounded-xl shadow-lg border border-white/[0.08] py-2 min-w-[240px]">
-                    {item.subItems.map((subItem) => (
-                      <Link
-                        key={subItem.label}
-                        to={subItem.href}
-                        className="block px-4 py-2.5 hover:bg-dark-gray transition-colors group"
-                      >
-                        <span className="font-heading font-semibold text-sm text-white group-hover:text-racing-gold transition-colors">
-                          {subItem.label}
-                        </span>
-                        {subItem.description && (
-                          <span className="block text-xs text-medium-gray mt-0.5">
-                            {subItem.description}
+                    {item.subItems.map((subItem, idx) => (
+                      subItem.label === "---" ? (
+                        <div key={`divider-${idx}`} className="my-1 border-t border-white/[0.08]" />
+                      ) : (
+                        <Link
+                          key={subItem.label}
+                          to={subItem.href}
+                          className="block px-4 py-2.5 hover:bg-dark-gray transition-colors group"
+                        >
+                          <span className="font-heading font-semibold text-sm text-white group-hover:text-racing-gold transition-colors">
+                            {subItem.label}
                           </span>
-                        )}
-                      </Link>
+                          {subItem.description && (
+                            <span className="block text-xs text-medium-gray mt-0.5">
+                              {subItem.description}
+                            </span>
+                          )}
+                        </Link>
+                      )
                     ))}
                   </div>
                 </div>
@@ -231,7 +238,10 @@ const Navbar = () => {
                       </button>
                       {mobileExpanded === item.label && (
                         <div className="pl-4 space-y-1 pb-2">
-                          {item.subItems.map((subItem) => (
+                        {item.subItems.map((subItem, idx) => (
+                          subItem.label === "---" ? (
+                            <div key={`m-divider-${idx}`} className="my-1 border-t border-white/[0.08] mx-4" />
+                          ) : (
                             <Link
                               key={subItem.label}
                               to={subItem.href}
@@ -243,7 +253,8 @@ const Navbar = () => {
                                 <span className="block text-xs text-medium-gray mt-0.5">{subItem.description}</span>
                               )}
                             </Link>
-                          ))}
+                          )
+                        ))}
                         </div>
                       )}
                     </>

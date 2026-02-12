@@ -3,9 +3,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Clock, Users, Check, X, ArrowRight, ChevronRight, Shield, Calendar, Zap } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
+import programLevel2 from "@/assets/program-level2.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
 import programPersonal from "@/assets/program-personal-new.jpg";
+import programsHero from "@/assets/programs-hero.jpg";
 
 const programs = [
   {
@@ -37,7 +39,7 @@ const programs = [
     duration: "2 Days",
     batchSize: "8-10",
     level: "Intermediate",
-    image: programLevel1,
+    image: programLevel2,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan",
     requiresLevel: "Requires Level 1 Completion",
@@ -126,18 +128,25 @@ const Programs = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="py-24 bg-racing-black relative overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-racing-gold/10 rounded-full" />
+        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+          {/* Background Image with Parallax */}
+          <div className="absolute inset-0">
+            <img
+              src={programsHero}
+              alt="Professional motorcycle track training"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-racing-black/70 via-racing-black/60 to-racing-black/90" />
+          </div>
           
-          <div className="racing-container relative z-10 text-center">
+          <div className="racing-container relative z-10 text-center py-32">
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
               FMSCI Certified Training
             </p>
             <h1 className="text-white mb-6">
               Professional Motorcycle <span className="text-racing-gold">Track Training</span> Programs
             </h1>
-            <p className="font-body text-xl text-steel-gray max-w-3xl mx-auto leading-relaxed">
+            <p className="font-body text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
               FMSCI-certified courses designed for every skill level – from your first track day to championship podiums.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
