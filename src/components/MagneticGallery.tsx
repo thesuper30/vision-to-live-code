@@ -12,17 +12,29 @@ import group1 from "@/assets/gallery/group-1.jpg";
 import group2 from "@/assets/gallery/group-2.jpg";
 import bikes from "@/assets/gallery/bikes.jpg";
 import team from "@/assets/gallery/team.jpg";
+import racing5 from "@/assets/gallery/racing-5.jpg";
+import racing6 from "@/assets/gallery/racing-6.jpg";
+import racing7 from "@/assets/gallery/racing-7.jpg";
+import racing8 from "@/assets/gallery/racing-8.jpg";
+import racing9 from "@/assets/gallery/racing-9.jpg";
+import racing10 from "@/assets/gallery/racing-10.jpg";
 
 const galleryItems = [
   { id: 1, src: action1, caption: "High-speed cornering mastery", category: "Action", size: "large" },
-  { id: 2, src: action2, caption: "Group track session", category: "Training", size: "medium" },
+  { id: 2, src: racing5, caption: "Blue machine attacking the apex", category: "Action", size: "medium" },
   { id: 3, src: bikes, caption: "Premium racing fleet", category: "Equipment", size: "tall" },
-  { id: 4, src: action3, caption: "Perfect lean angle technique", category: "Action", size: "medium" },
+  { id: 4, src: racing6, caption: "Leaning into the curve", category: "Action", size: "medium" },
   { id: 5, src: certificate, caption: "Celebrating graduates", category: "Community", size: "medium" },
   { id: 6, src: group1, caption: "Batch ready for the track", category: "Training", size: "wide" },
-  { id: 7, src: action4, caption: "Professional racing form", category: "Action", size: "medium" },
-  { id: 8, src: group2, caption: "Learning together", category: "Training", size: "medium" },
+  { id: 7, src: racing7, caption: "Green suit, full send", category: "Action", size: "medium" },
+  { id: 8, src: racing8, caption: "KTM Super Duke on the straight", category: "Action", size: "tall" },
   { id: 9, src: team, caption: "Mad Rabbit family", category: "Community", size: "wide" },
+  { id: 10, src: racing9, caption: "Mad Rabbit livery in action", category: "Action", size: "medium" },
+  { id: 11, src: racing10, caption: "Aprilia RSV4 at full tilt", category: "Action", size: "large" },
+  { id: 12, src: action3, caption: "Perfect lean angle technique", category: "Action", size: "medium" },
+  { id: 13, src: group2, caption: "Learning together", category: "Training", size: "medium" },
+  { id: 14, src: action4, caption: "Professional racing form", category: "Action", size: "medium" },
+  { id: 15, src: action2, caption: "Group track session", category: "Training", size: "wide" },
 ];
 
 const MagneticCard = ({ 

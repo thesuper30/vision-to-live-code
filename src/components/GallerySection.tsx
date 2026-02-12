@@ -5,6 +5,12 @@ import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
+import racing5 from "@/assets/gallery/racing-5.jpg";
+import racing6 from "@/assets/gallery/racing-6.jpg";
+import racing7 from "@/assets/gallery/racing-7.jpg";
+import racing8 from "@/assets/gallery/racing-8.jpg";
+import racing9 from "@/assets/gallery/racing-9.jpg";
+import racing10 from "@/assets/gallery/racing-10.jpg";
 
 const categories = ["All", "Track Days", "Student Wins", "Training Sessions", "Facilities"] as const;
 
@@ -22,13 +28,17 @@ interface GalleryItem {
 
 const galleryItems: GalleryItem[] = [
   { src: gallery1, alt: "Track day action", category: "Track Days", caption: "Full throttle into turn 3", location: "MMRT, Chennai", date: "Jan 2024", span: "tall" },
-  { src: gallery2, alt: "Student celebration", category: "Student Wins", caption: "Podium finish – National Championship", location: "BIC, Greater Noida", date: "Mar 2024", span: "normal" },
+  { src: racing5, alt: "Blue bike cornering", category: "Track Days", caption: "Yamaha attacking the apex", location: "MMRT, Chennai", date: "Feb 2024", span: "normal" },
   { src: gallery3, alt: "Training session", category: "Training Sessions", caption: "Cornering masterclass in session", location: "Kari Speedway, Coimbatore", date: "Feb 2024", span: "wide" },
+  { src: racing6, alt: "Close-up lean", category: "Track Days", caption: "Perfect body positioning through the bend", location: "MMRT, Chennai", date: "Mar 2024", span: "normal" },
+  { src: gallery2, alt: "Student celebration", category: "Student Wins", caption: "Podium finish – National Championship", location: "BIC, Greater Noida", date: "Mar 2024", span: "normal" },
+  { src: racing7, alt: "Green suit rider", category: "Training Sessions", caption: "Full commitment on the straight", location: "Kari Speedway, Coimbatore", date: "Apr 2024", span: "tall" },
+  { src: racing10, alt: "Aprilia superbike", category: "Track Days", caption: "Aprilia RSV4 at full speed", location: "MMRT, Chennai", date: "May 2024", span: "wide" },
   { src: gallery4, alt: "Pit facilities", category: "Facilities", caption: "State-of-the-art pit lane setup", location: "MMRT, Chennai", date: "Dec 2023", span: "normal" },
+  { src: racing8, alt: "KTM Super Duke", category: "Track Days", caption: "KTM powering through the crest", location: "MMRT, Chennai", date: "Jun 2024", span: "normal" },
+  { src: racing9, alt: "Mad Rabbit livery", category: "Track Days", caption: "Official Mad Rabbit racing livery", location: "MMRT, Chennai", date: "Jul 2024", span: "normal" },
   { src: gallery1, alt: "Race start", category: "Track Days", caption: "Grid start at dawn", location: "BIC, Greater Noida", date: "Apr 2024", span: "normal" },
-  { src: gallery3, alt: "Classroom training", category: "Training Sessions", caption: "Video analysis & data review", location: "Kari Speedway, Coimbatore", date: "May 2024", span: "tall" },
-  { src: gallery2, alt: "Trophy ceremony", category: "Student Wins", caption: "Regional championship trophy", location: "MMRT, Chennai", date: "Jun 2024", span: "normal" },
-  { src: gallery4, alt: "Track view", category: "Facilities", caption: "Aerial view of the circuit", location: "MMRT, Chennai", date: "Jan 2024", span: "wide" },
+  { src: gallery3, alt: "Classroom training", category: "Training Sessions", caption: "Video analysis & data review", location: "Kari Speedway, Coimbatore", date: "May 2024", span: "wide" },
 ];
 
 const GallerySection = () => {
