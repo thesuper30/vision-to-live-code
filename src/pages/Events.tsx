@@ -10,6 +10,8 @@ import eventImg2 from "@/assets/events/event-2.jpg";
 import eventImg3 from "@/assets/events/event-3.jpg";
 import eventImg4 from "@/assets/events/event-4.jpg";
 import eventImg5 from "@/assets/events/event-5.jpg";
+import eventImg6 from "@/assets/events/event-6.jpg";
+import eventImg7 from "@/assets/events/event-7.jpg";
 
 type Event = {
   id: string;
@@ -117,9 +119,9 @@ const corporatePackages = [
 const galleryImages = [
   { src: eventImg1, alt: "Track training session" },
   { src: eventImg2, alt: "Racing on track" },
-  { src: eventImg3, alt: "Rider cornering" },
   { src: eventImg4, alt: "Riders on grid" },
-  { src: eventImg5, alt: "Superbike gathering" },
+  { src: eventImg6, alt: "Riders on starting grid" },
+  { src: eventImg7, alt: "Superbike group at track" },
 ];
 
 const formatDateRange = (start: string, end?: string) => {
