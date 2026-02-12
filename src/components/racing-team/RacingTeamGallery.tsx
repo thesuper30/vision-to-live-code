@@ -21,6 +21,18 @@ import actionTraining from "@/assets/racing-team/action-training.jpg";
 import behindScenes from "@/assets/racing-team/behind-scenes.jpg";
 import pitLane from "@/assets/racing-team/pit-lane.jpg";
 
+// New Uploaded Images
+import coachingMentorship1 from "@/assets/racing-team/coaching-mentorship-1.jpg";
+import behindScenes1 from "@/assets/racing-team/behind-scenes-1.jpg";
+import behindScenes2 from "@/assets/racing-team/behind-scenes-2.jpg";
+import behindScenes3 from "@/assets/racing-team/behind-scenes-3.jpg";
+import studentSpotlight1 from "@/assets/racing-team/student-spotlight-1.jpg";
+import studentSpotlight2 from "@/assets/racing-team/student-spotlight-2.jpg";
+import studentSpotlight3 from "@/assets/racing-team/student-spotlight-3.jpg";
+import actionShot1 from "@/assets/racing-team/action-shot-1.jpg";
+import actionShot2 from "@/assets/racing-team/action-shot-2.jpg";
+import actionShot3 from "@/assets/racing-team/action-shot-3.jpg";
+
 // Existing gallery images
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -63,27 +75,35 @@ const galleryImages: GalleryImage[] = [
   { src: certificate, alt: "Certificate ceremony", category: "Winners Gallery" },
 
   // Action Shots
+  { src: actionShot1, alt: "Lean angle mastery", category: "Action Shots" },
+  { src: actionShot2, alt: "Track focus", category: "Action Shots" },
+  { src: actionShot3, alt: "High speed cornering", category: "Action Shots" },
   { src: actionTraining, alt: "Track training session", category: "Action Shots" },
   { src: gallery1, alt: "Full throttle racing", category: "Action Shots" },
   { src: galleryAction1, alt: "Cornering at speed", category: "Action Shots" },
-  { src: galleryAction2, alt: "Race start", category: "Action Shots" },
-  { src: pitLane, alt: "Riders on grid", category: "Action Shots" },
 
-  // Coaching
+  // Coaching & Mentorship
+  { src: coachingMentorship1, alt: "Expert guidance", category: "Coaching & Mentorship" },
   { src: coaching, alt: "Coach mentoring rider", category: "Coaching & Mentorship" },
   { src: gallery3, alt: "Classroom training session", category: "Coaching & Mentorship" },
   { src: galleryGroup1, alt: "Group coaching", category: "Coaching & Mentorship" },
 
   // Behind the Scenes
+  { src: behindScenes1, alt: "Pit strategy", category: "Behind the Scenes" },
+  { src: behindScenes2, alt: "Bike maintenance", category: "Behind the Scenes" },
+  { src: behindScenes3, alt: "Race prep", category: "Behind the Scenes" },
   { src: behindScenes, alt: "Bike preparation in pit", category: "Behind the Scenes" },
   { src: gallery4, alt: "Pit lane setup", category: "Behind the Scenes" },
   { src: teamBriefing, alt: "Team briefing before race", category: "Behind the Scenes" },
 
   // Student Spotlights
+  { src: studentSpotlight1, alt: "Student preparation", category: "Student Spotlights" },
+  { src: studentSpotlight2, alt: "Race focus", category: "Student Spotlights" },
+  { src: studentSpotlight3, alt: "Ready to race", category: "Student Spotlights" },
   { src: gallery2, alt: "Student achievement", category: "Student Spotlights" },
   { src: galleryGroup2, alt: "Student group photo", category: "Student Spotlights" },
 
-  // Fitness
+  // Fitness (Keeping existing placeholder for 6th category)
   { src: galleryAction1, alt: "Physical training", category: "Fitness & Gym Work" },
   { src: galleryAction2, alt: "Endurance session", category: "Fitness & Gym Work" },
 ];
