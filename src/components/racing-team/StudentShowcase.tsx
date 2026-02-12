@@ -26,24 +26,6 @@ const students = [
     achievements: "2x Regional Champion • 15 Podiums",
     image: coach3,
   },
-  {
-    name: "Raj Menon",
-    title: "Rising Star 2024",
-    achievements: "3 Race Wins • Fastest Lap",
-    image: teamBriefing,
-  },
-  {
-    name: "Deepak Kumar",
-    title: "Certified Graduate",
-    achievements: "Level 3 Certified • 5 Podiums",
-    image: certificate,
-  },
-  {
-    name: "Arjun Nair",
-    title: "Track Day Champion",
-    achievements: "Best Lap Time • 7 Podiums",
-    image: coaching,
-  },
 ];
 
 const StudentShowcase = () => {
