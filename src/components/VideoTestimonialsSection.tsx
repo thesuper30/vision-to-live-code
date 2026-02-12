@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Star, Play, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useRef } from "react";
+import { Star, Play, X, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import testimonial1 from "@/assets/testimonial-1.jpg";
 import testimonial2 from "@/assets/testimonial-2.jpg";
@@ -7,7 +7,8 @@ import testimonial3 from "@/assets/testimonial-3.jpg";
 
 const videoTestimonials = [
   {
-    id: "dQw4w9WgXcQ",
+    id: "local-1",
+    videoSrc: "/videos/video-102.mp4",
     thumbnail: testimonial1,
     name: "Amit Sharma",
     title: "2024 Rookie Champion",
@@ -16,7 +17,8 @@ const videoTestimonials = [
     date: "January 2024",
   },
   {
-    id: "dQw4w9WgXcQ",
+    id: "local-2",
+    videoSrc: "/videos/video-291.mp4",
     thumbnail: testimonial2,
     name: "Sneha Patel",
     title: "First Female Podium Finisher",
@@ -25,7 +27,8 @@ const videoTestimonials = [
     date: "March 2024",
   },
   {
-    id: "dQw4w9WgXcQ",
+    id: "local-3",
+    videoSrc: "/videos/video-802.mp4",
     thumbnail: testimonial3,
     name: "Karthik Reddy",
     title: "CEO, TechStart India",
@@ -34,7 +37,7 @@ const videoTestimonials = [
     date: "February 2024",
   },
   {
-    id: "dQw4w9WgXcQ",
+    id: "yt-1",
     thumbnail: testimonial1,
     name: "Rohan Gupta",
     title: "Regional Champion 2024",
@@ -43,7 +46,7 @@ const videoTestimonials = [
     date: "April 2024",
   },
   {
-    id: "dQw4w9WgXcQ",
+    id: "yt-2",
     thumbnail: testimonial2,
     name: "Deepak Iyer",
     title: "Superbike Owner",
@@ -52,7 +55,7 @@ const videoTestimonials = [
     date: "May 2024",
   },
   {
-    id: "dQw4w9WgXcQ",
+    id: "yt-3",
     thumbnail: testimonial3,
     name: "Meera Krishnan",
     title: "Level 3 Graduate",
@@ -63,14 +66,21 @@ const videoTestimonials = [
 ];
 
 const VideoTestimonialsSection = () => {
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ id: string; videoSrc?: string } | null>(null);
   const [startIndex, setStartIndex] = useState(0);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const visibleCount = 3;
   const maxStart = videoTestimonials.length - visibleCount;
 
   const next = () => setStartIndex((i) => Math.min(i + 1, maxStart));
   const prev = () => setStartIndex((i) => Math.max(i - 1, 0));
+
+  const openVideo = (testimonial: typeof videoTestimonials[0]) => {
+    setActiveVideo({ id: testimonial.id, videoSrc: testimonial.videoSrc });
+    setIsMuted(false);
+  };
 
   return (
     <section className="py-20 bg-dark-gray overflow-hidden">
@@ -119,13 +129,23 @@ const VideoTestimonialsSection = () => {
                   <div className="bg-light-gray rounded-xl border border-white/[0.08] overflow-hidden hover:border-electric-cyan/30 hover:shadow-lg transition-all duration-300">
                     <div
                       className="relative aspect-video cursor-pointer group"
-                      onClick={() => setActiveVideo(testimonial.id)}
+                      onClick={() => openVideo(testimonial)}
                     >
-                      <img
-                        src={testimonial.thumbnail}
-                        alt={testimonial.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+                      {testimonial.videoSrc ? (
+                        <video
+                          src={testimonial.videoSrc}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          muted
+                          playsInline
+                          preload="metadata"
+                        />
+                      ) : (
+                        <img
+                          src={testimonial.thumbnail}
+                          alt={testimonial.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-racing-black/30 group-hover:bg-racing-black/50 transition-colors" />
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-14 h-14 rounded-full bg-racing-gold flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
@@ -192,12 +212,26 @@ const VideoTestimonialsSection = () => {
             className="fixed inset-0 z-50 bg-racing-black/90 flex items-center justify-center p-4"
             onClick={() => setActiveVideo(null)}
           >
-            <button
-              className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20"
-              onClick={() => setActiveVideo(null)}
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="absolute top-6 right-6 flex gap-3">
+              {activeVideo.videoSrc && (
+                <button
+                  className="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsMuted(!isMuted);
+                    if (videoRef.current) videoRef.current.muted = !isMuted;
+                  }}
+                >
+                  {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                </button>
+              )}
+              <button
+                className="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20"
+                onClick={() => setActiveVideo(null)}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -205,13 +239,25 @@ const VideoTestimonialsSection = () => {
               className="w-full max-w-4xl aspect-video"
               onClick={(e) => e.stopPropagation()}
             >
-              <iframe
-                src={`https://www.youtube.com/embed/${activeVideo}?autoplay=1`}
-                className="w-full h-full rounded-xl"
-                allow="autoplay; encrypted-media"
-                allowFullScreen
-                title="Video testimonial"
-              />
+              {activeVideo.videoSrc ? (
+                <video
+                  ref={videoRef}
+                  src={activeVideo.videoSrc}
+                  className="w-full h-full rounded-xl bg-black"
+                  autoPlay
+                  controls
+                  muted={isMuted}
+                  playsInline
+                />
+              ) : (
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1`}
+                  className="w-full h-full rounded-xl"
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                  title="Video testimonial"
+                />
+              )}
             </motion.div>
           </motion.div>
         )}

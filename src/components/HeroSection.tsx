@@ -297,13 +297,13 @@ const HeroSection = () => {
                   <ArrowRight className="w-5 h-5 relative z-10" />
                 </motion.div>
               </Link>
-              <Link to="/programs">
+              <Link to="/events">
                 <motion.div
                   className="inline-flex items-center justify-center gap-2 font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl border-2 border-electric-cyan text-electric-cyan cursor-pointer transition-all duration-300 hover:bg-electric-cyan hover:text-racing-black"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  View All Programs
+                  Upcoming Events
                 </motion.div>
               </Link>
             </motion.div>

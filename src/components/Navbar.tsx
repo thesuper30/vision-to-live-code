@@ -41,10 +41,6 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: "Upcoming Events",
-    href: "/events",
-  },
-  {
     label: "Racing Team",
     href: "/racing-team",
     subItems: [
