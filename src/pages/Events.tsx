@@ -37,18 +37,6 @@ const level1Events: Event[] = [
     price: "₹12,000",
     earlyBird: "₹9,999",
   },
-  {
-    id: "5",
-    title: "Level 1 Foundation Track School",
-    program: "Level 1",
-    date: "2026-04-05",
-    endDate: "2026-04-06",
-    location: "Kari Motor Speedway",
-    spotsLeft: 10,
-    totalSpots: 12,
-    price: "₹12,000",
-    earlyBird: "₹9,999",
-  },
 ];
 
 const level2Events: Event[] = [
@@ -81,11 +69,11 @@ const level3Events: Event[] = [
   },
 ];
 
-const otherEvents: Event[] = [
+const superbikeEvents: Event[] = [
   {
     id: "3",
     title: "Superbike School Premium",
-    program: "Premium",
+    program: "Superbike",
     date: "2026-03-15",
     endDate: "2026-03-16",
     location: "BIC, Greater Noida",
@@ -93,19 +81,23 @@ const otherEvents: Event[] = [
     totalSpots: 8,
     price: "₹44,999",
   },
+];
+
+const oneOnOneEvents: Event[] = [
   {
     id: "4",
-    title: "Open Track Day",
-    program: "Practice",
+    title: "One-on-One Personal Coaching",
+    program: "1-on-1",
     date: "2026-03-22",
     location: "MMRT, Chennai",
-    spotsLeft: 12,
-    totalSpots: 20,
-    price: "₹7,999",
+    spotsLeft: 2,
+    totalSpots: 4,
+    price: "₹25,000",
+    earlyBird: "₹19,999",
   },
 ];
 
-const allEvents = [...level1Events, ...level2Events, ...level3Events, ...otherEvents];
+const allEvents = [...level1Events, ...level2Events, ...level3Events, ...superbikeEvents, ...oneOnOneEvents];
 
 const pastEvents = [
   { title: "Level 1 Foundation", date: "Jan 20-21, 2026", location: "MMRT", students: 12 },
@@ -144,6 +136,8 @@ const getProgramColor = (program: string) => {
     case "Level 1": return "bg-electric-cyan text-racing-black";
     case "Level 2": return "bg-racing-gold text-racing-black";
     case "Level 3": return "bg-purple-500 text-white";
+    case "Superbike": return "bg-red-500 text-white";
+    case "1-on-1": return "bg-green-500 text-white";
     case "Premium": return "bg-purple-500 text-white";
     default: return "bg-dark-gray text-white";
   }
@@ -353,19 +347,49 @@ const Events = () => {
           </div>
         </section>
 
-        {/* Other Events */}
-        {otherEvents.length > 0 && (
-          <section className="py-16 bg-white">
-            <div className="racing-container">
-              <div className="lg:max-w-[66%] mx-auto space-y-6">
-                <h3 className="font-heading font-bold text-2xl text-racing-black mb-6 text-center">More Sessions</h3>
-                {otherEvents.map((event) => (
-                  <EventCard key={event.id} event={event} />
-                ))}
-              </div>
+        {/* Superbike School */}
+        <section className="py-16 bg-white">
+          <div className="racing-container">
+            <div className="text-center mb-10">
+              <p className="text-sm uppercase tracking-widest text-red-500 font-semibold mb-4">
+                Premium Experience
+              </p>
+              <h2 className="text-racing-black mb-4">
+                SUPERBIKE <span className="text-red-500">SCHOOL</span>
+              </h2>
+              <p className="font-body text-medium-gray max-w-xl mx-auto">
+                Experience the thrill of riding premium superbikes on a professional track.
+              </p>
             </div>
-          </section>
-        )}
+            <div className="lg:max-w-[66%] mx-auto space-y-6">
+              {superbikeEvents.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* One-on-One Coaching */}
+        <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
+          <div className="racing-container">
+            <div className="text-center mb-10">
+              <p className="text-sm uppercase tracking-widest text-green-500 font-semibold mb-4">
+                Personalized Training
+              </p>
+              <h2 className="text-racing-black mb-4">
+                ONE-ON-ONE <span className="text-green-500">COACHING</span>
+              </h2>
+              <p className="font-body text-medium-gray max-w-xl mx-auto">
+                Get dedicated personal attention from our expert coaches for accelerated improvement.
+              </p>
+            </div>
+            <div className="lg:max-w-[66%] mx-auto space-y-6">
+              {oneOnOneEvents.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Events Gallery */}
         <section className="py-24 bg-racing-black">
