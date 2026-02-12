@@ -233,10 +233,6 @@ const Events = () => {
           <div className="racing-container">
             <div className="grid lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-6">
-                <div className="mb-6">
-                  <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Beginner Friendly</p>
-                  <h3 className="font-heading font-bold text-2xl text-racing-black">Level 1 Foundation Sessions</h3>
-                </div>
                 {level1Events.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
@@ -307,11 +303,6 @@ const Events = () => {
         <section className="py-16 bg-white">
           <div className="racing-container">
             <div className="lg:max-w-[66%] space-y-6">
-              <div className="mb-6">
-                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Advanced Training</p>
-                <h3 className="font-heading font-bold text-2xl text-racing-black">Level 2 Foundation Sessions</h3>
-                <p className="font-body text-medium-gray text-sm mt-1">Requires Level 1 certification</p>
-              </div>
               {level2Events.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
@@ -323,11 +314,6 @@ const Events = () => {
         <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="lg:max-w-[66%] space-y-6">
-              <div className="mb-6">
-                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Expert Level</p>
-                <h3 className="font-heading font-bold text-2xl text-racing-black">Level 3 Advanced Sessions</h3>
-                <p className="font-body text-medium-gray text-sm mt-1">Requires Level 2 certification</p>
-              </div>
               {level3Events.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
@@ -339,10 +325,6 @@ const Events = () => {
         <section className="py-16 bg-white">
           <div className="racing-container">
             <div className="lg:max-w-[66%] space-y-6">
-              <div className="mb-6">
-                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Premium Experience</p>
-                <h3 className="font-heading font-bold text-2xl text-racing-black">Superbike School</h3>
-              </div>
               {superbikeEvents.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
@@ -354,10 +336,6 @@ const Events = () => {
         <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="lg:max-w-[66%] space-y-6">
-              <div className="mb-6">
-                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Personalized Training</p>
-                <h3 className="font-heading font-bold text-2xl text-racing-black">One-on-One Coaching</h3>
-              </div>
               {oneOnOneEvents.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
