@@ -4,7 +4,7 @@ import RacingTeamHero from "@/components/racing-team/RacingTeamHero";
 import CoachesSection from "@/components/CoachesSection";
 import ProgramCards from "@/components/racing-team/ProgramCards";
 import ChampionshipsTable from "@/components/racing-team/ChampionshipsTable";
-import WinnersMarquee from "@/components/racing-team/WinnersMarquee";
+import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCategories";
 import RacingTeamCTA from "@/components/racing-team/RacingTeamCTA";
 
 const RacingTeam = () => {
@@ -16,7 +16,7 @@ const RacingTeam = () => {
         <CoachesSection />
         <ProgramCards />
         <ChampionshipsTable />
-        <WinnersMarquee />
+        <RacingGalleryCategories />
         <RacingTeamCTA />
       </main>
       <Footer />
