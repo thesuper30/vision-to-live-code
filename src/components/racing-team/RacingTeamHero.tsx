@@ -30,8 +30,8 @@ const RacingTeamHero = () => {
             <span className="text-pre-heading">Mad Rabbit Racing Team</span>
           </div>
           <h1 className="text-foreground mb-5">
-            From Students to{" "}
-            <span className="text-gradient-gold">Champions</span>
+            Join Our{" "}
+            <span className="text-gradient-gold">Racing Team</span>
           </h1>
           <p className="font-body text-lg md:text-xl text-steel-gray max-w-2xl mb-8 leading-relaxed">
             Our racing team represents the pinnacle of what Mad Rabbit graduates
