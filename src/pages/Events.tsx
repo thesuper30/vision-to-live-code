@@ -306,18 +306,12 @@ const Events = () => {
         {/* Level 2 Events */}
         <section className="py-16 bg-white">
           <div className="racing-container">
-            <div className="text-center mb-10">
-              <p className="text-sm uppercase tracking-widest text-racing-gold font-semibold mb-4">
-                Advanced Training
-              </p>
-              <h2 className="text-racing-black mb-4">
-                LEVEL 2 <span className="text-racing-gold">FOUNDATION</span>
-              </h2>
-              <p className="font-body text-medium-gray max-w-xl mx-auto">
-                Take your skills to the next level. Requires Level 1 certification.
-              </p>
-            </div>
-            <div className="lg:max-w-[66%] mx-auto space-y-6">
+            <div className="lg:max-w-[66%] space-y-6">
+              <div className="mb-6">
+                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Advanced Training</p>
+                <h3 className="font-heading font-bold text-2xl text-racing-black">Level 2 Foundation Sessions</h3>
+                <p className="font-body text-medium-gray text-sm mt-1">Requires Level 1 certification</p>
+              </div>
               {level2Events.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
@@ -328,18 +322,12 @@ const Events = () => {
         {/* Level 3 Events */}
         <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
-            <div className="text-center mb-10">
-              <p className="text-sm uppercase tracking-widest text-purple-500 font-semibold mb-4">
-                Expert Level
-              </p>
-              <h2 className="text-racing-black mb-4">
-                LEVEL 3 <span className="text-purple-500">ADVANCED</span>
-              </h2>
-              <p className="font-body text-medium-gray max-w-xl mx-auto">
-                Master advanced racing techniques. Requires Level 2 certification.
-              </p>
-            </div>
-            <div className="lg:max-w-[66%] mx-auto space-y-6">
+            <div className="lg:max-w-[66%] space-y-6">
+              <div className="mb-6">
+                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Expert Level</p>
+                <h3 className="font-heading font-bold text-2xl text-racing-black">Level 3 Advanced Sessions</h3>
+                <p className="font-body text-medium-gray text-sm mt-1">Requires Level 2 certification</p>
+              </div>
               {level3Events.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
@@ -350,18 +338,11 @@ const Events = () => {
         {/* Superbike School */}
         <section className="py-16 bg-white">
           <div className="racing-container">
-            <div className="text-center mb-10">
-              <p className="text-sm uppercase tracking-widest text-red-500 font-semibold mb-4">
-                Premium Experience
-              </p>
-              <h2 className="text-racing-black mb-4">
-                SUPERBIKE <span className="text-red-500">SCHOOL</span>
-              </h2>
-              <p className="font-body text-medium-gray max-w-xl mx-auto">
-                Experience the thrill of riding premium superbikes on a professional track.
-              </p>
-            </div>
-            <div className="lg:max-w-[66%] mx-auto space-y-6">
+            <div className="lg:max-w-[66%] space-y-6">
+              <div className="mb-6">
+                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Premium Experience</p>
+                <h3 className="font-heading font-bold text-2xl text-racing-black">Superbike School</h3>
+              </div>
               {superbikeEvents.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
@@ -372,18 +353,11 @@ const Events = () => {
         {/* One-on-One Coaching */}
         <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
-            <div className="text-center mb-10">
-              <p className="text-sm uppercase tracking-widest text-green-500 font-semibold mb-4">
-                Personalized Training
-              </p>
-              <h2 className="text-racing-black mb-4">
-                ONE-ON-ONE <span className="text-green-500">COACHING</span>
-              </h2>
-              <p className="font-body text-medium-gray max-w-xl mx-auto">
-                Get dedicated personal attention from our expert coaches for accelerated improvement.
-              </p>
-            </div>
-            <div className="lg:max-w-[66%] mx-auto space-y-6">
+            <div className="lg:max-w-[66%] space-y-6">
+              <div className="mb-6">
+                <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-2">Personalized Training</p>
+                <h3 className="font-heading font-bold text-2xl text-racing-black">One-on-One Coaching</h3>
+              </div>
               {oneOnOneEvents.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
