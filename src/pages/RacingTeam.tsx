@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RacingTeamHero from "@/components/racing-team/RacingTeamHero";
@@ -8,6 +10,19 @@ import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCateg
 import RacingTeamCTA from "@/components/racing-team/RacingTeamCTA";
 
 const RacingTeam = () => {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [hash]);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />

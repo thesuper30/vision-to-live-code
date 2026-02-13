@@ -197,22 +197,6 @@ const HeroSection = () => {
             className="text-center lg:text-left"
             style={{ y: textY }}
           >
-            {/* Trust Badge */}
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-racing-gold/10 border border-racing-gold/20 mb-8"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <div className="flex -space-x-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
-                ))}
-              </div>
-              <span className="text-sm font-medium text-steel-gray">
-                Rated 4.9/5 by 247 graduates
-              </span>
-            </motion.div>
 
             {/* Main Headline */}
             <div className="mb-6">

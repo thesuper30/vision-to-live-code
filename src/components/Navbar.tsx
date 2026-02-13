@@ -46,7 +46,7 @@ const navItems: NavItem[] = [
     label: "Racing Team",
     href: "/racing-team",
     subItems: [
-      { label: "Our Racers", href: "/racing-team#racers", description: "Meet the team" },
+      { label: "Our Racers", href: "/racing-team#team", description: "Meet the team" },
       { label: "Championships", href: "/racing-team#championships", description: "Our victories" },
       { label: "Join Our Team", href: "/contact", description: "Become a racer" },
     ],
