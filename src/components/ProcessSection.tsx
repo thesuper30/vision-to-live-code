@@ -27,7 +27,7 @@ const ProcessSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-dark-gray">
+    <section className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
       <div className="racing-container">
         {/* Section Header */}
         <div className="text-center mb-16">

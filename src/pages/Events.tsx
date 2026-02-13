@@ -225,7 +225,7 @@ const Events = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section id="upcoming" className="py-24 bg-white relative overflow-hidden">
+        <section id="upcoming" className="py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
           <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
           <div className="racing-container relative z-10 text-center">
@@ -315,7 +315,7 @@ const Events = () => {
         </section>
 
         {/* Events Gallery */}
-        <section className="py-24 bg-racing-black">
+        <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block text-electric-cyan">Gallery</span>
@@ -340,7 +340,7 @@ const Events = () => {
         </section>
 
         {/* Corporate Events */}
-        <section id="corporate" className="py-24 bg-dark-gray">
+        <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 font-heading font-bold text-xs uppercase tracking-wide mb-4">
@@ -384,7 +384,7 @@ const Events = () => {
         </section>
 
         {/* Past Events */}
-        <section id="past" className="py-24 bg-gradient-to-b from-light-gray/30 to-background">
+        <section id="past" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">RECENT</span>

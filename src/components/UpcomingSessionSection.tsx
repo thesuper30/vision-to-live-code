@@ -31,9 +31,9 @@ const UpcomingSessionSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-dark-gray border-y border-white/[0.08]">
+    <section className="py-12 sm:py-16 lg:py-24 bg-dark-gray border-y border-white/[0.08]">
       <div className="racing-container">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Left Content */}
           <div>
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
@@ -87,7 +87,7 @@ const UpcomingSessionSection = () => {
             <div className="flex items-end gap-4 mb-8">
               <div>
                 <span className="text-sm text-medium-gray line-through">₹18,000</span>
-                <div className="font-stat text-5xl text-racing-gold">₹16,000</div>
+                <div className="font-stat text-3xl sm:text-5xl text-racing-gold">₹16,000</div>
               </div>
               <span className="px-3 py-1 bg-electric-cyan/15 text-electric-cyan text-sm font-semibold rounded-full mb-2">
                 Save ₹2,000 • Early Bird
@@ -96,7 +96,7 @@ const UpcomingSessionSection = () => {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-lg uppercase tracking-wide px-10 py-5 rounded-xl hover:bg-racing-gold/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base sm:text-lg uppercase tracking-wide px-6 sm:px-10 py-4 sm:py-5 rounded-xl hover:bg-racing-gold/90 transition-colors w-full sm:w-auto justify-center"
             >
               Reserve Your Spot Now
               <ArrowRight className="w-5 h-5" />
@@ -110,17 +110,17 @@ const UpcomingSessionSection = () => {
                 Early bird pricing ends in
               </p>
               
-              <div className="grid grid-cols-4 gap-4 mb-8">
+              <div className="grid grid-cols-4 gap-2 sm:gap-4 mb-8">
                 {[
                   { value: timeLeft.days, label: "Days" },
                   { value: timeLeft.hours, label: "Hours" },
                   { value: timeLeft.minutes, label: "Mins" },
                   { value: timeLeft.seconds, label: "Secs" },
                 ].map((unit) => (
-                  <div key={unit.label} className="bg-dark-gray rounded-xl p-6 border border-white/[0.08]">
+                  <div key={unit.label} className="bg-dark-gray rounded-xl p-3 sm:p-6 border border-white/[0.08]">
                     <motion.div
                       key={unit.value}
-                      className="font-stat text-4xl md:text-5xl text-racing-gold"
+                      className="font-stat text-2xl sm:text-4xl md:text-5xl text-racing-gold"
                       initial={{ scale: 1.1 }}
                       animate={{ scale: 1 }}
                       transition={{ duration: 0.2 }}

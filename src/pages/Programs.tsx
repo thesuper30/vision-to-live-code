@@ -170,9 +170,9 @@ const Programs = () => {
         </section>
 
         {/* Programs Grid */}
-        <section id="programs" className="py-24 bg-dark-gray">
+        <section id="programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
-            <div className="grid md:grid-cols-2 gap-10">
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-10">
               {programs.map((program) => (
                 <div
                   key={program.id}
@@ -207,7 +207,7 @@ const Programs = () => {
                     </div>
                   </div>
 
-                  <div className="p-8">
+                  <div className="p-5 sm:p-8">
                     <h3 className="font-heading font-bold text-2xl text-white mb-1 group-hover:text-electric-cyan transition-colors">
                       {program.title}
                     </h3>
@@ -306,7 +306,7 @@ const Programs = () => {
         </section>
 
         {/* Comparison Table */}
-        <section id="compare" className="py-24 bg-racing-black">
+        <section id="compare" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">COMPARE PROGRAMS</span>
@@ -362,7 +362,7 @@ const Programs = () => {
         </section>
 
         {/* Open Track Days */}
-        <section id="track-days" className="py-24 bg-dark-gray">
+        <section id="track-days" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="inline-block px-3 py-1 rounded-full bg-error/20 text-error font-heading font-bold text-xs uppercase tracking-wide mb-4">
@@ -421,7 +421,7 @@ const Programs = () => {
         </section>
 
         {/* Corporate Training */}
-        <section id="corporate" className="py-24 bg-racing-black">
+        <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 font-heading font-bold text-xs uppercase tracking-wide mb-4">
@@ -466,7 +466,7 @@ const Programs = () => {
         </section>
 
         {/* Final CTA */}
-        <section className="py-24 bg-dark-gray relative overflow-hidden">
+        <section className="py-12 sm:py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-racing-gold to-transparent" />
           
           <div className="racing-container relative z-10 text-center">

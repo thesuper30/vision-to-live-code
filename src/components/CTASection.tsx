@@ -10,9 +10,9 @@ const benefits = [
 
 const CTASection = () => {
   return (
-    <section className="py-24 bg-racing-black">
+    <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
       <div className="racing-container">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Left Content */}
           <div>
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
@@ -57,7 +57,7 @@ const CTASection = () => {
           </div>
 
           {/* Right - Contact Info */}
-          <div className="bg-light-gray rounded-2xl p-10 border border-white/[0.08]">
+          <div className="bg-light-gray rounded-2xl p-6 sm:p-10 border border-white/[0.08]">
             <h3 className="font-heading font-bold text-2xl text-white mb-8">
               Get In Touch
             </h3>
