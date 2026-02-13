@@ -32,7 +32,7 @@ const ProcessSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-            How It Works
+            How We Work
           </p>
           <h2 className="text-white mb-4">
             Your Journey: From Track School to <span className="text-racing-gold">Racing Champion</span>

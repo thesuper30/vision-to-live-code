@@ -18,7 +18,7 @@ const programs = [
     image: programLevel1,
     popular: true,
     badge: "FOUNDATION",
-    badgeColor: "bg-electric-cyan text-racing-black",
+    badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Bike included", "Safety gear", "FMSCI Level 1 & 2 cert"],
   },
   {
@@ -34,19 +34,6 @@ const programs = [
     badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Bike included", "Data logging", "License guidance"],
     requiresLevel: "Requires Level 1 & 2",
-  },
-  {
-    title: "Superbike School",
-    subtitle: "Premium experience",
-    description: "High-performance training on 600cc-1000cc superbikes with full telemetry.",
-    price: "₹32,000",
-    originalPrice: "₹35,000",
-    duration: "1 Day",
-    batchSize: "4-6",
-    image: programSuperbike,
-    badge: "PREMIUM",
-    badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Premium bike", "Full telemetry", "1-on-1 coaching"],
   },
   {
     title: "One-on-One Coaching",
@@ -80,7 +67,7 @@ const ProgramsSection = () => {
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
           {programs.map((program) => (
             <div
               key={program.title}
