@@ -10,7 +10,7 @@ const championships = [
 
 const ChampionshipsTable = () => {
   return (
-    <section className="section-accent">
+    <section id="championships" className="section-accent">
       <div className="racing-container">
         <div className="text-center mb-14">
           <div className="flex items-center justify-center gap-2 mb-3">
