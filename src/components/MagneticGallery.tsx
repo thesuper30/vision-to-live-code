@@ -254,7 +254,7 @@ const MagneticGallery = () => {
   const [selectedItem, setSelectedItem] = useState<typeof galleryItems[0] | null>(null);
 
   return (
-    <section className="py-24 bg-racing-black relative overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-24 bg-racing-black relative overflow-hidden">
       <div className="absolute -top-40 -right-40 w-80 h-80 border border-racing-gold/10 rounded-full" />
       <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
       <FloatingParticles />

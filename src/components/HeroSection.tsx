@@ -147,7 +147,7 @@ const HeroSection = () => {
   }, [mouseX, mouseY]);
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen bg-racing-black pt-24 lg:pt-0 overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen bg-racing-black pt-20 lg:pt-0 overflow-hidden">
       {/* Animated gradient background */}
       <motion.div
         className="absolute inset-0"
@@ -191,7 +191,7 @@ const HeroSection = () => {
       <div className="absolute top-0 left-0 right-0 h-1 bg-racing-gold" />
 
       <div className="racing-container relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center min-h-screen py-20 lg:py-0">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center min-h-screen py-12 lg:py-0">
           {/* Left Content */}
           <motion.div
             className="text-center lg:text-left"
@@ -233,16 +233,16 @@ const HeroSection = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
             >
-              <div className="flex items-center gap-2 px-5 py-3 rounded-xl bg-racing-gold/10 border border-racing-gold/30">
+              <div className="flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-3 rounded-xl bg-racing-gold/10 border border-racing-gold/30">
                 <div className="flex -space-x-0.5">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-racing-gold text-racing-gold" />
+                    <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-racing-gold text-racing-gold" />
                   ))}
                 </div>
-                <span className="font-stat text-2xl text-racing-gold ml-1">4.9</span>
-                <span className="text-steel-gray text-sm">/5</span>
+                <span className="font-stat text-xl sm:text-2xl text-racing-gold ml-1">4.9</span>
+                <span className="text-steel-gray text-xs sm:text-sm">/5</span>
               </div>
-              <span className="text-sm text-steel-gray font-medium">Based on 2,500+ riders</span>
+              <span className="text-xs sm:text-sm text-steel-gray font-medium">Based on 2,500+ riders</span>
             </motion.div>
 
             {/* Benefits List */}
@@ -342,39 +342,39 @@ const HeroSection = () => {
               onMouseLeave={handleStatsLeave}
               whileHover={{ boxShadow: "0 20px 60px hsl(42 98% 55% / 0.15)" }}
             >
-              <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
                 <div>
                   <motion.div
-                    className="font-stat text-3xl text-racing-gold"
+                    className="font-stat text-2xl sm:text-3xl text-racing-gold"
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={statsInView ? { scale: 1, opacity: 1 } : {}}
                     transition={{ delay: 0.2, type: "spring" }}
                   >
                     {championsCount}
                   </motion.div>
-                  <div className="text-xs text-steel-gray uppercase tracking-wide">National Champions</div>
+                  <div className="text-[10px] sm:text-xs text-steel-gray uppercase tracking-wide">National Champions</div>
                 </div>
                 <div className="border-l border-r border-white/[0.08]">
                   <motion.div
-                    className="font-stat text-3xl text-racing-gold"
+                    className="font-stat text-2xl sm:text-3xl text-racing-gold"
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={statsInView ? { scale: 1, opacity: 1 } : {}}
                     transition={{ delay: 0.4, type: "spring" }}
                   >
                     {yearsCount}+
                   </motion.div>
-                  <div className="text-xs text-steel-gray uppercase tracking-wide">Years Experience</div>
+                  <div className="text-[10px] sm:text-xs text-steel-gray uppercase tracking-wide">Years Experience</div>
                 </div>
                 <div>
                   <motion.div
-                    className="font-stat text-3xl text-racing-gold"
+                    className="font-stat text-2xl sm:text-3xl text-racing-gold"
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={statsInView ? { scale: 1, opacity: 1 } : {}}
                     transition={{ delay: 0.6, type: "spring" }}
                   >
                     {podiumCount}%
                   </motion.div>
-                  <div className="text-xs text-steel-gray uppercase tracking-wide">Podium Rate</div>
+                  <div className="text-[10px] sm:text-xs text-steel-gray uppercase tracking-wide">Podium Rate</div>
                 </div>
               </div>
             </motion.div>

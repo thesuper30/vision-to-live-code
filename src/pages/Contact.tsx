@@ -74,7 +74,7 @@ const Contact = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="py-24 bg-white relative overflow-hidden">
+        <section className="py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
           <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
           
@@ -92,11 +92,11 @@ const Contact = () => {
         </section>
 
         {/* Contact Form & Info */}
-        <section className="py-24 bg-gradient-to-b from-background to-light-gray/30">
+        <section className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
-            <div className="grid lg:grid-cols-2 gap-12">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
               {/* Contact Form */}
-              <div className="bg-white rounded-2xl p-8 shadow-premium border border-steel-gray/10">
+              <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-premium border border-steel-gray/10">
                 <h3 className="font-heading font-bold text-2xl text-racing-black mb-6">
                   Send Us a Message
                 </h3>

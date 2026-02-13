@@ -53,7 +53,7 @@ const TestimonialsSection = () => {
   const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <section className="py-24 bg-racing-black overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-24 bg-racing-black overflow-hidden">
       <div className="racing-container mb-12">
         <div className="text-center">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">

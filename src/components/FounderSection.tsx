@@ -10,7 +10,7 @@ const achievements = [
 
 const FounderSection = () => {
   return (
-    <section id="founder" className="py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
+    <section id="founder" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
       <div className="absolute top-20 right-0 w-80 h-80 bg-racing-gold/5 rounded-full blur-3xl" />
 
       <div className="racing-container relative z-10">
@@ -21,7 +21,7 @@ const FounderSection = () => {
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Founder Image */}
           <div className="relative flex justify-center">
             <div className="absolute -inset-4 bg-gradient-to-br from-racing-gold/20 to-electric-cyan/20 rounded-3xl blur-2xl" />
