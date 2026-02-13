@@ -205,7 +205,7 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="xl:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-electric-cyan"
+          className="xl:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-electric-cyan z-50"
           aria-label="Toggle menu"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -214,7 +214,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="xl:hidden fixed inset-0 top-[56px] bg-light-gray z-40">
+        <div className="xl:hidden fixed inset-0 top-0 bg-light-gray z-40 pt-20">
           <div className="h-full overflow-y-auto p-6 flex flex-col">
             <div className="flex-1 space-y-1">
               {navItems.map((item) => (
