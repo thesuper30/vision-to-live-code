@@ -217,7 +217,7 @@ const HeroSection = () => {
             {/* Main Headline */}
             <div className="mb-6">
               <motion.span
-                className="block text-white leading-[1.05] font-heading font-bold text-5xl md:text-6xl lg:text-7xl"
+                className="block text-white leading-[1.05] font-heading font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
                 initial={{ opacity: 0, x: -40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.7, ease: "easeOut" }}
@@ -225,7 +225,7 @@ const HeroSection = () => {
                 Premier Motorcycle
               </motion.span>
               <motion.span
-                className="block font-heading font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
+                className="block font-heading font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05]"
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5, duration: 0.7, ease: "easeOut" }}
@@ -233,7 +233,7 @@ const HeroSection = () => {
                 <GlitchText>Racing Academy</GlitchText>
               </motion.span>
               <motion.span
-                className="block text-white leading-[1.05] font-heading font-bold text-5xl md:text-6xl lg:text-7xl"
+                className="block text-white leading-[1.05] font-heading font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7, duration: 0.5, type: "spring", stiffness: 200 }}
@@ -244,7 +244,7 @@ const HeroSection = () => {
 
             {/* Subheadline */}
             <motion.p
-              className="font-body text-lg md:text-xl text-steel-gray mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed"
+              className="font-body text-base sm:text-lg md:text-xl text-steel-gray mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
@@ -282,7 +282,7 @@ const HeroSection = () => {
             >
               <Link to="/contact">
                 <motion.div
-                  className="inline-flex items-center justify-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl relative overflow-hidden group cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm sm:text-base uppercase tracking-wide px-6 sm:px-8 py-3 sm:py-4 rounded-xl relative overflow-hidden group cursor-pointer w-full sm:w-auto"
                   whileHover={{ scale: 1.03, boxShadow: "0 0 40px hsl(42 98% 55% / 0.4)" }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -299,7 +299,7 @@ const HeroSection = () => {
               </Link>
               <Link to="/events">
                 <motion.div
-                  className="inline-flex items-center justify-center gap-2 font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl border-2 border-electric-cyan text-electric-cyan cursor-pointer transition-all duration-300 hover:bg-electric-cyan hover:text-racing-black"
+                  className="inline-flex items-center justify-center gap-2 font-heading font-semibold text-sm sm:text-base uppercase tracking-wide px-6 sm:px-8 py-3 sm:py-4 rounded-xl border-2 border-electric-cyan text-electric-cyan cursor-pointer transition-all duration-300 hover:bg-electric-cyan hover:text-racing-black w-full sm:w-auto"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                 >

@@ -76,12 +76,12 @@ const TestimonialsSection = () => {
         <motion.div
           className="flex gap-6"
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
         >
           {duplicatedTestimonials.map((testimonial, index) => (
             <div
               key={`testimonial-${index}`}
-              className="flex-shrink-0 w-[400px] bg-light-gray rounded-2xl p-8 border border-white/[0.08]"
+              className="flex-shrink-0 w-[320px] sm:w-[400px] bg-light-gray rounded-2xl p-6 sm:p-8 border border-white/[0.08]"
             >
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
