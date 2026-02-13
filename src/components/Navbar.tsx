@@ -31,9 +31,8 @@ const navItems: NavItem[] = [
     label: "Programs",
     href: "/programs",
     subItems: [
-      { label: "Level 1 Foundation", href: "/programs#level-1", description: "Complete Beginners" },
-      { label: "Level 2 Foundation", href: "/programs#level-2", description: "Advance Your Fundamentals" },
-      { label: "Level 3 Advanced", href: "/programs#level-3", description: "Advanced Racing" },
+      { label: "Level 1 & 2 Foundation", href: "/programs#level-1-2", description: "Beginner to Intermediate" },
+      { label: "Level 3 & 4 Advanced", href: "/programs#level-3-4", description: "Competitive Racing" },
       { label: "Superbike School", href: "/programs#superbike", description: "Premium Track Experience" },
       { label: "One-on-One Coaching", href: "/programs#one-on-one", description: "Personalized Training" },
       { label: "---", href: "" },

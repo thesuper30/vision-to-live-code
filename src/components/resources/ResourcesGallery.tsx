@@ -33,9 +33,9 @@ import winner3 from "@/assets/winners/winner-3.jpg";
 
 const photos = [
   // Training Sessions
-  { id: 1, src: programLevel1, category: "training", caption: "Level 1 Foundation training" },
-  { id: 2, src: programLevel2, category: "training", caption: "Level 2 advanced techniques" },
-  { id: 3, src: programLevel3, category: "training", caption: "Level 3 racing session" },
+  { id: 1, src: programLevel1, category: "training", caption: "Level 1 & 2 Foundation training" },
+  { id: 2, src: programLevel2, category: "training", caption: "Foundation advanced techniques" },
+  { id: 3, src: programLevel3, category: "training", caption: "Level 3 & 4 Advanced session" },
   { id: 4, src: programSuperbike, category: "training", caption: "Superbike School high-performance training" },
   { id: 5, src: programPersonal, category: "training", caption: "One-on-One personalized coaching" },
   { id: 6, src: coaching1, category: "training", caption: "Coaching and instruction moment" },

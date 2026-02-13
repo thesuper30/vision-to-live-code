@@ -20,12 +20,12 @@ const Footer = () => {
   ];
 
   const programs = [
-    { label: "Level 1 Foundation", href: "/programs" },
-    { label: "Level 2 Foundation", href: "/programs" },
-    { label: "Level 3 Advanced", href: "/programs" },
+    { label: "Level 1 & 2 Foundation", href: "/programs" },
+    { label: "Level 3 & 4 Advanced", href: "/programs" },
     { label: "Superbike School", href: "/programs" },
     { label: "One-on-One Coaching", href: "/programs" },
     { label: "Corporate Training", href: "/programs" },
+    { label: "Open Track Days", href: "/programs" },
   ];
 
   const socialLinks = [
@@ -129,7 +129,7 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
                 <span className="text-steel-gray text-sm">
-                  Madras Motor Race Track, Chennai
+                  Sv no: 26, Mylapanahaili Village, Hesaraghatta Hobali, Shivakote Post, Bengaluru - 560089
                 </span>
               </li>
               <li className="flex items-start gap-3">

@@ -10,7 +10,7 @@ import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
 
 const filterOptions = [
-  "All Testimonials", "Level 1 Foundation", "Level 2 Foundation", "Level 3 Advanced",
+  "All Testimonials", "Level 1 & 2 Foundation", "Level 3 & 4 Advanced",
   "Superbike School", "One-on-One Coaching", "Corporate Training", "Open Track Days",
 ];
 
@@ -19,7 +19,7 @@ const testimonials = [
     quote: "I was nervous about my first track day but the Mad Rabbit coaches made me feel completely comfortable. Within two days I understood body positioning, proper braking, and racing lines. The FMSCI-certified training gave me confidence to push my limits safely. Best decision I made for my riding journey!",
     name: "Arjun Mehta",
     location: "Bangalore",
-    program: "Level 1 Foundation",
+    program: "Level 1 & 2 Foundation",
     rating: 5,
     date: "January 2026",
     image: testimonial1,
@@ -28,7 +28,7 @@ const testimonials = [
     quote: "After completing Level 1, I knew I wanted more. Level 2 took my skills to another level. The advanced techniques in threshold braking and cornering precision were game-changing. The coaches' attention to detail and personalized feedback helped me shave seconds off my lap times.",
     name: "Priya Sharma",
     location: "Chennai",
-    program: "Level 2 Foundation",
+    program: "Level 1 & 2 Foundation",
     rating: 5,
     date: "December 2025",
     image: testimonial2,
@@ -37,7 +37,7 @@ const testimonials = [
     quote: "Mad Rabbit's Level 3 program prepared me for competitive racing. Learning race craft, overtaking strategies, and competitive starts gave me the edge I needed. Three months after completing the course, I finished on the podium in my first national race!",
     name: "Rohan Singh",
     location: "Mumbai",
-    program: "Level 3 Advanced",
+    program: "Level 3 & 4 Advanced",
     rating: 5,
     date: "November 2025",
     achievement: "Now competing in National Championships",

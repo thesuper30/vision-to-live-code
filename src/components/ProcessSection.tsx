@@ -7,7 +7,7 @@ const ProcessSection = () => {
     {
       number: "01",
       title: "Choose Your Program",
-      description: "Select from Level 1-2 Foundation, Level 3 Advanced, Superbike School, or 1-on-1 coaching based on your experience.",
+      description: "Select from Level 1 & 2 Foundation, Level 3 & 4 Advanced, Superbike School, or 1-on-1 coaching based on your experience.",
     },
     {
       number: "02",
