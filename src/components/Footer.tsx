@@ -8,8 +8,15 @@ const Footer = () => {
     { label: "Track Days", href: "/events" },
     { label: "Our Coaches", href: "/about" },
     { label: "About Us", href: "/about" },
-    { label: "Gallery", href: "/gallery" },
-    { label: "FAQ", href: "/faq" },
+    { label: "Resources", href: "/resources" },
+  ];
+
+  const resources = [
+    { label: "Photo Gallery", href: "/resources#gallery" },
+    { label: "Racing Blog", href: "/resources#blog" },
+    { label: "Success Stories", href: "/resources#testimonials" },
+    { label: "FAQ", href: "/resources#faq" },
+    { label: "Safety Guidelines", href: "/resources#safety-guidelines" },
   ];
 
   const programs = [
@@ -31,7 +38,7 @@ const Footer = () => {
   return (
     <footer className="bg-light-gray border-t border-white/[0.08]">
       <div className="racing-container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Column 1: Logo & About */}
           <div>
             <img src={logo} alt="Mad Rabbit Racing" className="h-14 mb-6" />
@@ -86,7 +93,24 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Contact */}
+          {/* Column 4: Resources */}
+          <div>
+            <h4 className="font-heading font-bold text-lg text-white mb-6">Resources</h4>
+            <ul className="space-y-3">
+              {resources.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.href}
+                    className="text-steel-gray hover:text-electric-cyan transition-colors text-sm"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 5: Contact */}
           <div>
             <h4 className="font-heading font-bold text-lg text-white mb-6">Contact</h4>
             <ul className="space-y-4">
