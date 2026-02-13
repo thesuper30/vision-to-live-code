@@ -114,7 +114,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
         scrolled
           ? "bg-dark-gray shadow-lg py-3"
           : "bg-dark-gray/95 backdrop-blur-sm py-4"
@@ -214,7 +214,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="xl:hidden fixed inset-0 top-0 bg-light-gray z-40 pt-20">
+        <div className="xl:hidden fixed inset-0 bg-dark-gray z-[60] pt-24 overflow-hidden">
           <div className="h-full overflow-y-auto p-6 flex flex-col">
             <div className="flex-1 space-y-1">
               {navItems.map((item) => (
