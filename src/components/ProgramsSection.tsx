@@ -1,54 +1,39 @@
 import { ArrowRight, Clock, Users, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import programLevel1 from "@/assets/program-level1-new.jpg";
-import programLevel2 from "@/assets/program-level2.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
 import programPersonal from "@/assets/program-personal-new.jpg";
 
 const programs = [
   {
-    title: "Level 1 Foundation",
-    subtitle: "Best for complete beginners",
-    description: "Master essential track basics: body positioning, braking fundamentals, and racing lines.",
+    title: "Level 1 & 2 Foundation",
+    subtitle: "Beginner to intermediate",
+    description: "Master essential track basics through to advanced fundamentals: body positioning, braking, racing lines, and race craft introduction.",
     price: "₹12,000",
     originalPrice: "₹15,000",
-    duration: "2 Days",
+    priceNote: "Level 1 | Level 2: ₹14,000",
+    duration: "4 Days",
     batchSize: "8-10",
     image: programLevel1,
     popular: true,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan text-racing-black",
-    includes: ["Bike included", "Safety gear", "FMSCI Level 1 cert"],
-    progression: true,
+    includes: ["Bike included", "Safety gear", "FMSCI Level 1 & 2 cert"],
   },
   {
-    title: "Level 2 Foundation",
-    subtitle: "Advance your fundamentals",
-    description: "Build on Level 1 with trail braking, aggressive lean angles, and race craft introduction.",
-    price: "₹14,000",
-    originalPrice: "₹17,000",
-    duration: "2 Days",
-    batchSize: "8-10",
-    image: programLevel2,
-    badge: "FOUNDATION",
-    badgeColor: "bg-electric-cyan text-racing-black",
-    includes: ["Bike included", "Video analysis", "FMSCI Level 2 cert"],
-    requiresLevel: "Requires Level 1",
-    progression: true,
-  },
-  {
-    title: "Level 3 Advanced",
-    subtitle: "For certified riders",
-    description: "Race craft, overtaking strategies, race starts, and competitive techniques.",
+    title: "Level 3 & 4 Advanced",
+    subtitle: "Competitive racing skills",
+    description: "Race craft, overtaking strategies, race starts, competitive positioning, and championship-level techniques.",
     price: "₹19,500",
-    originalPrice: "₹22,000",
+    originalPrice: "₹34,999",
     duration: "2 Days",
     batchSize: "6-8",
     image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Bike included", "Data logging", "License guidance"],
+    requiresLevel: "Requires Level 1 & 2",
   },
   {
     title: "Superbike School",
@@ -95,8 +80,8 @@ const ProgramsSection = () => {
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-10">
-          {programs.map((program, index) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          {programs.map((program) => (
             <div
               key={program.title}
               className={`group bg-light-gray rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative ${
@@ -105,12 +90,6 @@ const ProgramsSection = () => {
                   : "border-white/[0.08] hover:border-racing-gold/30"
               }`}
             >
-              {/* Progression connector */}
-              {program.progression && index < programs.length - 1 && programs[index + 1]?.progression && (
-                <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-electric-cyan text-racing-black items-center justify-center text-xs font-bold">
-                  →
-                </div>
-              )}
               {program.requiresLevel && (
                 <div className="bg-racing-gold/20 text-racing-gold text-[10px] font-heading font-bold text-center py-1 uppercase tracking-wide">
                   {program.requiresLevel}

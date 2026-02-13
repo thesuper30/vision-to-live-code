@@ -3,7 +3,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Clock, Users, Check, X, ArrowRight, ChevronRight, Shield, Calendar, Zap } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
-import programLevel2 from "@/assets/program-level2.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
 import programPersonal from "@/assets/program-personal-new.jpg";
@@ -11,47 +10,29 @@ import programsHero from "@/assets/programs-hero.jpg";
 
 const programs = [
   {
-    id: "level-1",
-    title: "Level 1 Foundation",
-    subtitle: "Your First Track Experience",
-    description: "Master essential track basics in a safe, controlled environment. Learn positioning, braking, and safety from FMSCI instructors.",
-    price: "₹15,000",
-    earlyBird: "₹12,000",
-    duration: "2 Days",
+    id: "level-1-2",
+    title: "Level 1 & 2 Foundation",
+    subtitle: "Complete Beginner to Intermediate Training",
+    description: "Our foundational program takes you from your first track day to confident intermediate riding. Level 1 covers essential basics including body positioning, braking fundamentals, and cornering introduction. Level 2 builds on this with advanced techniques in threshold braking, precise racing lines, and race craft.",
+    price: "₹24,000",
+    earlyBird: "Level 1: ₹12,000 | Level 2: ₹14,000",
+    duration: "4 Days (2 per level)",
     batchSize: "8-10",
-    level: "Beginner",
+    level: "Beginner → Intermediate",
     image: programLevel1,
     featured: true,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan",
-    includes: ["Professional coaching", "Bike rental", "FMSCI Level 1 certificate", "Safety gear provided", "Meals included"],
+    includes: ["Professional coaching", "Bike rental", "FMSCI Level 1 & 2 certificate", "Safety gear provided", "Meals included", "Video analysis (Level 2)"],
     excludes: ["Accommodation", "Transport"],
-    learns: ["Body positioning", "Braking fundamentals", "Racing lines", "Track safety", "Bike control", "Mental prep"],
+    learns: ["Body positioning & weight transfer", "Braking fundamentals & trail braking", "Racing lines & apex hunting", "Track safety & flag signals", "Aggressive lean angles", "Race craft introduction", "Consistency & lap improvement", "Overtaking introduction"],
     prerequisites: ["Valid driving license", "1+ year street experience", "Age 18+", "Medically fit"],
   },
   {
-    id: "level-2",
-    title: "Level 2 Foundation",
-    subtitle: "Advance Your Fundamentals",
-    description: "Build on your Level 1 skills with threshold braking, precise apex hunting, and race craft introduction.",
-    price: "₹17,000",
-    earlyBird: "₹14,000",
-    duration: "2 Days",
-    batchSize: "8-10",
-    level: "Intermediate",
-    image: programLevel2,
-    badge: "FOUNDATION",
-    badgeColor: "bg-electric-cyan",
-    requiresLevel: "Requires Level 1 Completion",
-    includes: ["Professional coaching", "Training bike & gear", "FMSCI Level 2 certificate", "Video analysis (1 session)", "Meals included"],
-    excludes: ["Accommodation", "Transport"],
-    learns: ["Aggressive lean angles", "Trail braking", "Precise lines", "Overtaking intro", "Consistency", "Lap time improvement"],
-  },
-  {
-    id: "level-3",
-    title: "Level 3 Advanced",
-    subtitle: "Advanced Race School",
-    description: "Master race starts, overtaking, racecraft strategies, and competitive racing techniques.",
+    id: "level-3-4",
+    title: "Level 3 & 4 Advanced",
+    subtitle: "Competitive Racing Skills",
+    description: "Our advanced program develops competitive racing skills for riders ready to enter championships. Learn advanced race craft, overtaking strategies, race starts, competitive positioning, and championship-level techniques.",
     price: "₹34,999",
     earlyBird: "₹19,500",
     duration: "2 Days",
@@ -62,6 +43,8 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Advanced coaching", "Bike rental", "FMSCI certificate", "Data telemetry", "1-on-1 review"],
     excludes: ["Riding gear (rental available)", "Accommodation", "Transport"],
+    learns: ["Race starts & grid positioning", "Overtaking strategies", "Competitive race craft", "Championship techniques", "Data analysis", "Mental race preparation"],
+    requiresLevel: "Requires Level 1 & 2 Foundation",
   },
   {
     id: "superbike",
@@ -98,20 +81,20 @@ const programs = [
 ];
 
 const comparisonData = [
-  { feature: "Price", level1: "₹12,000", level2: "₹14,000", level3: "₹19,500", superbike: "₹32,000", oneOnOne: "₹45,000" },
-  { feature: "Skill Level", level1: "Beginner", level2: "Intermediate", level3: "Advanced", superbike: "All Levels", oneOnOne: "Custom" },
-  { feature: "Duration", level1: "2 Days", level2: "2 Days", level3: "2 Days", superbike: "1 Day", oneOnOne: "Flexible" },
-  { feature: "Batch Size", level1: "8-10", level2: "8-10", level3: "6-8", superbike: "4-6", oneOnOne: "1" },
-  { feature: "Bike Included", level1: true, level2: true, level3: true, superbike: false, oneOnOne: "Optional" },
-  { feature: "FMSCI Certificate", level1: true, level2: true, level3: true, superbike: true, oneOnOne: false },
-  { feature: "Video Analysis", level1: false, level2: "Basic", level3: "Advanced", superbike: "Full Session", oneOnOne: "Comprehensive" },
-  { feature: "Data Logging", level1: false, level2: false, level3: true, superbike: "Telemetry", oneOnOne: true },
-  { feature: "Best For", level1: "First Track Day", level2: "Foundation", level3: "Pro Racing", superbike: "SBK Owners", oneOnOne: "Personal Goals" },
+  { feature: "Price", foundation: "₹12,000 + ₹14,000", advanced: "₹19,500", superbike: "₹32,000", oneOnOne: "₹45,000" },
+  { feature: "Skill Level", foundation: "Beginner → Intermediate", advanced: "Advanced", superbike: "All Levels", oneOnOne: "Custom" },
+  { feature: "Duration", foundation: "4 Days (2+2)", advanced: "2 Days", superbike: "1 Day", oneOnOne: "Flexible" },
+  { feature: "Batch Size", foundation: "8-10", advanced: "6-8", superbike: "4-6", oneOnOne: "1" },
+  { feature: "Bike Included", foundation: true, advanced: true, superbike: false, oneOnOne: "Optional" },
+  { feature: "FMSCI Certificate", foundation: true, advanced: true, superbike: true, oneOnOne: false },
+  { feature: "Video Analysis", foundation: "Level 2", advanced: "Advanced", superbike: "Full Session", oneOnOne: "Comprehensive" },
+  { feature: "Data Logging", foundation: false, advanced: true, superbike: "Telemetry", oneOnOne: true },
+  { feature: "Best For", foundation: "First Track Day", advanced: "Pro Racing", superbike: "SBK Owners", oneOnOne: "Personal Goals" },
 ];
 
 const trackDaySessions = [
-  { date: "March 15, 2026", slots: 15, track: "MMRT Chennai" },
-  { date: "March 29, 2026", slots: 22, track: "MMRT Chennai" },
+  { date: "March 15, 2026", slots: 15, track: "Bengaluru Track" },
+  { date: "March 29, 2026", slots: 22, track: "Bengaluru Track" },
   { date: "April 12, 2026", slots: 20, track: "Kari Speedway" },
 ];
 
@@ -129,7 +112,6 @@ const Programs = () => {
       <main className="pt-20">
         {/* Hero Section */}
         <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-          {/* Background Image with Parallax */}
           <div className="absolute inset-0">
             <img
               src={programsHero}
@@ -185,14 +167,12 @@ const Programs = () => {
                     program.featured ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"
                   }`}
                 >
-                  {/* Requires Level Badge */}
                   {program.requiresLevel && (
                     <div className="bg-racing-gold/20 text-racing-gold text-xs font-heading font-bold text-center py-1.5 uppercase tracking-wide">
                       ⚡ {program.requiresLevel}
                     </div>
                   )}
 
-                  {/* Image */}
                   <div className="relative h-64 overflow-hidden">
                     <img
                       src={program.image}
@@ -213,7 +193,6 @@ const Programs = () => {
                     </div>
                   </div>
 
-                  {/* Content */}
                   <div className="p-8">
                     <h3 className="font-heading font-bold text-2xl text-white mb-1 group-hover:text-electric-cyan transition-colors">
                       {program.title}
@@ -223,7 +202,6 @@ const Programs = () => {
                       {program.description}
                     </p>
 
-                    {/* What You'll Learn */}
                     {program.learns && (
                       <div className="mb-6">
                         <h5 className="font-heading font-bold text-white text-sm mb-3 uppercase tracking-wide">What You'll Learn</h5>
@@ -238,7 +216,6 @@ const Programs = () => {
                       </div>
                     )}
 
-                    {/* Prerequisites */}
                     {program.prerequisites && (
                       <div className="mb-6 p-3 rounded-lg bg-dark-gray border border-white/[0.08]">
                         <h5 className="font-heading font-bold text-white text-xs mb-2 uppercase tracking-wide">Prerequisites</h5>
@@ -250,7 +227,6 @@ const Programs = () => {
                       </div>
                     )}
 
-                    {/* Meta */}
                     <div className="flex items-center gap-6 mb-6 text-steel-gray">
                       <div className="flex items-center gap-2">
                         <Clock className="w-4 h-4 text-electric-cyan" />
@@ -262,7 +238,6 @@ const Programs = () => {
                       </div>
                     </div>
 
-                    {/* Includes/Excludes */}
                     <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
                       <div>
                         <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">Includes:</h5>
@@ -288,16 +263,15 @@ const Programs = () => {
                       </div>
                     </div>
 
-                    {/* Price & CTA */}
                     <div className="flex items-center justify-between pt-6 border-t border-white/[0.08]">
                       <div>
                         {program.earlyBird && (
-                          <span className="font-body text-sm text-medium-gray line-through block">
-                            {program.price}
+                          <span className="font-body text-sm text-medium-gray block">
+                            {program.earlyBird}
                           </span>
                         )}
                         <div className="font-stat text-3xl text-racing-gold">
-                          {program.earlyBird || program.price}
+                          {program.earlyBird ? program.price : program.price}
                         </div>
                       </div>
                       <div className="flex gap-2">
@@ -335,9 +309,8 @@ const Programs = () => {
                 <thead>
                   <tr className="bg-dark-gray text-white">
                     <th className="p-5 text-left font-heading font-bold uppercase text-sm">Feature</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 1</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 2</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 3</th>
+                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 1 & 2</th>
+                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 3 & 4</th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm relative">
                       <span className="absolute -top-2 right-4 px-2 py-0.5 rounded-full bg-racing-gold text-racing-black text-xs transform rotate-12">
                         Premium
@@ -354,7 +327,7 @@ const Programs = () => {
                       className={`border-t border-white/[0.05] ${index % 2 === 0 ? "bg-light-gray" : "bg-dark-gray/50"}`}
                     >
                       <td className="p-5 font-body font-semibold text-white">{row.feature}</td>
-                      {["level1", "level2", "level3", "superbike", "oneOnOne"].map((key) => {
+                      {["foundation", "advanced", "superbike", "oneOnOne"].map((key) => {
                         const val = row[key as keyof typeof row];
                         return (
                           <td key={key} className={`p-5 text-center ${key === "superbike" ? "bg-racing-gold/5" : ""}`}>
@@ -389,7 +362,6 @@ const Programs = () => {
               </p>
             </div>
 
-            {/* Pricing Cards */}
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
                 <h4 className="font-heading font-bold text-white text-xl mb-2">Single Session</h4>
@@ -414,7 +386,6 @@ const Programs = () => {
               </div>
             </div>
 
-            {/* Upcoming Sessions */}
             <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08]">
               <h4 className="font-heading font-bold text-white text-lg mb-6">Upcoming Sessions</h4>
               <div className="grid md:grid-cols-3 gap-4">
@@ -495,7 +466,6 @@ const Programs = () => {
               Join 2,500+ riders who've transformed their skills at India's premier FMSCI-certified track school.
             </p>
 
-            {/* Stats */}
             <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto mb-10">
               <div className="text-center">
                 <div className="font-stat text-3xl text-racing-gold">47</div>

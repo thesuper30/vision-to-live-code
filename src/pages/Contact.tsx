@@ -171,8 +171,8 @@ const Contact = () => {
                         className="premium-input"
                       >
                         <option value="">Select a program</option>
-                        <option value="level-1-2">Level 1 & 2 - Foundation</option>
-                        <option value="level-3">Level 3 - Advanced</option>
+                        <option value="level-1-2">Level 1 & 2 Foundation</option>
+                        <option value="level-3-4">Level 3 & 4 Advanced</option>
                         <option value="superbike">Superbike School</option>
                         <option value="one-on-one">One-on-One Coaching</option>
                         <option value="track-day">Open Track Days</option>

@@ -28,11 +28,11 @@ type Event = {
 const level1Events: Event[] = [
   {
     id: "1",
-    title: "Level 1 Foundation Track School",
-    program: "Level 1",
+    title: "Level 1 & 2 Foundation Track School",
+    program: "Level 1 & 2",
     date: "2026-02-24",
     endDate: "2026-02-25",
-    location: "MMRT, Chennai",
+    location: "Bengaluru Track",
     spotsLeft: 4,
     totalSpots: 12,
     price: "₹12,000",
@@ -43,8 +43,8 @@ const level1Events: Event[] = [
 const level2Events: Event[] = [
   {
     id: "2",
-    title: "Level 2 Foundation Track School",
-    program: "Level 2",
+    title: "Level 1 & 2 Foundation Track School",
+    program: "Level 1 & 2",
     date: "2026-03-08",
     endDate: "2026-03-09",
     location: "Kari Motor Speedway",
@@ -58,11 +58,11 @@ const level2Events: Event[] = [
 const level3Events: Event[] = [
   {
     id: "6",
-    title: "Level 3 Advanced Track School",
-    program: "Level 3",
+    title: "Level 3 & 4 Advanced Track School",
+    program: "Level 3 & 4",
     date: "2026-03-28",
     endDate: "2026-03-29",
-    location: "MMRT, Chennai",
+    location: "Bengaluru Track",
     spotsLeft: 5,
     totalSpots: 8,
     price: "₹18,000",
@@ -101,9 +101,9 @@ const oneOnOneEvents: Event[] = [
 const allEvents = [...level1Events, ...level2Events, ...level3Events, ...superbikeEvents, ...oneOnOneEvents];
 
 const pastEvents = [
-  { title: "Level 1 Foundation", date: "Jan 20-21, 2026", location: "MMRT", students: 12 },
-  { title: "Level 2 Foundation", date: "Jan 13-14, 2026", location: "Kari", students: 10 },
-  { title: "Level 3 Advanced", date: "Jan 8-9, 2026", location: "MMRT", students: 6 },
+  { title: "Level 1 & 2 Foundation", date: "Jan 20-21, 2026", location: "Bengaluru", students: 12 },
+  { title: "Level 1 & 2 Foundation", date: "Jan 13-14, 2026", location: "Kari", students: 10 },
+  { title: "Level 3 & 4 Advanced", date: "Jan 8-9, 2026", location: "Bengaluru", students: 6 },
   { title: "Open Track Day", date: "Jan 6, 2026", location: "MMRT", students: 18 },
   { title: "Corporate Training - TechCorp", date: "Dec 15, 2025", location: "BIC", students: 25 },
 ];
@@ -135,9 +135,8 @@ const formatDateRange = (start: string, end?: string) => {
 
 const getProgramColor = (program: string) => {
   switch (program) {
-    case "Level 1": return "bg-electric-cyan text-racing-black";
-    case "Level 2": return "bg-racing-gold text-racing-black";
-    case "Level 3": return "bg-purple-500 text-white";
+    case "Level 1 & 2": return "bg-electric-cyan text-racing-black";
+    case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
     case "1-on-1": return "bg-green-500 text-white";
     case "Premium": return "bg-purple-500 text-white";

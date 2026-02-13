@@ -17,11 +17,11 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "Do I need racing experience to join Mad Rabbit Racing?",
-        answer: "No racing experience is required! Our Level 1 Foundation program is specifically designed for complete beginners with just basic street riding experience. Our FMSCI-certified coaches will guide you through every step. All you need is a valid motorcycle license and one year of street riding experience.",
+        answer: "No racing experience is required! Our Level 1 & 2 Foundation program is specifically designed for complete beginners with just basic street riding experience. Our FMSCI-certified coaches will guide you through every step. All you need is a valid motorcycle license and one year of street riding experience.",
       },
       {
         question: "How do I choose the right program for my skill level?",
-        answer: "Start with Level 1 Foundation if you've never been on a track before. After completing Level 1, progress to Level 2 Foundation. Level 3 Advanced is for those who've completed Levels 1 and 2. Superbike School is for 600cc+ bike owners. One-on-One Coaching is for riders with specific goals. Contact us if you're unsure.",
+        answer: "Start with Level 1 & 2 Foundation if you've never been on a track before. After completing the Foundation, progress to Level 3 & 4 Advanced for competitive racing skills. Superbike School is for 600cc+ bike owners. One-on-One Coaching is for riders with specific goals. Contact us if you're unsure.",
       },
       {
         question: "What's the minimum age requirement for track training?",
@@ -29,7 +29,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "Can I bring my own motorcycle or do you provide bikes?",
-        answer: "For structured training programs (Level 1-3 and Superbike School), we provide appropriate track bikes. For Open Track Days, you must bring your own bike. For One-on-One Coaching, both options are available.",
+        answer: "For structured training programs (Level 1 & 2 Foundation, Level 3 & 4 Advanced, and Superbike School), we provide appropriate track bikes. For Open Track Days, you must bring your own bike. For One-on-One Coaching, both options are available.",
       },
     ],
   },
@@ -87,19 +87,19 @@ const faqData: FAQCategory[] = [
     items: [
       {
         question: "How long does each training program take?",
-        answer: "Level 1, 2, and 3 are 2-day programs (morning to evening). Superbike School is an intensive 1-day program. One-on-One Coaching is a full day but customizable. Open Track Days run 8 AM to 5 PM.",
+        answer: "Level 1 & 2 Foundation is a 4-day program (2 days per level). Level 3 & 4 Advanced is a 2-day program. Superbike School is an intensive 1-day program. One-on-One Coaching is a full day but customizable. Open Track Days run 8 AM to 5 PM.",
       },
       {
-        question: "What will I learn in Level 1 Foundation?",
-        answer: "Level 1 covers proper body positioning, braking techniques, basic cornering and racing lines, track safety protocols, bike control at speed, mental preparation, and track etiquette. You'll receive FMSCI Level 1 certification upon completion.",
+        question: "What will I learn in Level 1 & 2 Foundation?",
+        answer: "Level 1 & 2 Foundation covers proper body positioning, braking techniques, cornering and racing lines, track safety protocols, bike control at speed, mental preparation, trail braking, and race craft introduction. You'll receive FMSCI Level 1 & 2 certification upon completion.",
       },
       {
         question: "Do I need to complete levels in sequence?",
-        answer: "Yes for structured programs. Level 1 before Level 2, and both before Level 3. This ensures foundational skills and maintains safety. Superbike School and One-on-One Coaching have more flexible entry requirements.",
+        answer: "Yes for structured programs. You must complete Level 1 & 2 Foundation before Level 3 & 4 Advanced. This ensures foundational skills and maintains safety. Superbike School and One-on-One Coaching have more flexible entry requirements.",
       },
       {
         question: "Can I become a professional racer through your programs?",
-        answer: "Absolutely! Our training takes riders from beginners to competitive racers. Many students compete nationally — 47 have become national champions. After completing Levels 1-3, you'll have skills for racing competitions.",
+        answer: "Absolutely! Our training takes riders from beginners to competitive racers. Many students compete nationally — 47 have become national champions. After completing Level 1 & 2 Foundation and Level 3 & 4 Advanced, you'll have skills for racing competitions.",
       },
     ],
   },
@@ -109,7 +109,7 @@ const faqData: FAQCategory[] = [
     items: [
       {
         question: "Where is Mad Rabbit Racing located?",
-        answer: "Our primary training facility is at Kari Motor Speedway, Coimbatore, Tamil Nadu — one of India's premier FIA and FMSCI-certified racing circuits with international-standard safety features.",
+        answer: "Our primary training facility is at Sv no: 26, Mylapanahaili Village, Hesaraghatta Hobali, Shivakote Post, Bengaluru - 560089. Contact us for directions and detailed location information.",
       },
       {
         question: "What amenities are available at the track?",
@@ -131,11 +131,11 @@ const faqData: FAQCategory[] = [
     items: [
       {
         question: "What motorcycles are used for training?",
-        answer: "We maintain a fleet of track-ready motorcycles: Level 1-2 use 150-250cc bikes, Level 3 uses 300-400cc machines, Superbike School uses 600-1000cc superbikes. All bikes are regularly serviced and inspected.",
+        answer: "We maintain a fleet of track-ready motorcycles: Level 1 & 2 Foundation uses 150-250cc bikes, Level 3 & 4 Advanced uses 300-400cc machines, Superbike School uses 600-1000cc superbikes. All bikes are regularly serviced and inspected.",
       },
       {
         question: "Can I use my own bike for training programs?",
-        answer: "For structured programs (Levels 1-3), we require our provided training bikes for safety. For Open Track Days, you must bring your own bike. One-on-One Coaching offers flexibility for either.",
+        answer: "For structured programs (Level 1 & 2 Foundation, Level 3 & 4 Advanced), we require our provided training bikes for safety. For Open Track Days, you must bring your own bike. One-on-One Coaching offers flexibility for either.",
       },
       {
         question: "What technical requirements does my bike need for Open Track Days?",
