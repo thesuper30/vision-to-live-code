@@ -1,14 +1,9 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import heroImage from "@/assets/hero-racing.jpg";
 
 const ResourcesHero = () => {
   return (
-    <section className="relative min-h-[60vh] flex items-center overflow-hidden">
-      <div className="absolute inset-0">
-        <img src={heroImage} alt="Track racing resource hub" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-racing-black/90 via-racing-black/70 to-racing-black/50" />
-      </div>
+    <section className="relative min-h-[60vh] flex items-center overflow-hidden bg-gradient-to-br from-racing-black via-dark-gray to-racing-black">
+      <div className="absolute inset-0 bg-gradient-to-r from-racing-black/90 via-racing-black/70 to-racing-black/50" />
       
       <div className="racing-container relative z-10 py-24 md:py-32">
         <motion.div
