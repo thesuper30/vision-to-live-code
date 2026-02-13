@@ -54,13 +54,13 @@ const navItems: NavItem[] = [
   },
   {
     label: "Resources",
-    href: "/gallery",
+    href: "/resources",
     subItems: [
-      { label: "Gallery", href: "/gallery", description: "Photos & Videos" },
-      { label: "Blog", href: "/blog", description: "Tips & Updates" },
-      { label: "Testimonials", href: "/testimonials", description: "Success Stories" },
-      { label: "FAQ", href: "/faq", description: "Common Questions" },
-      { label: "Safety Guidelines", href: "/safety", description: "Riding Safe" },
+      { label: "Gallery", href: "/resources#gallery", description: "Photos & Videos" },
+      { label: "Blog & Articles", href: "/resources#blog", description: "Tips & Updates" },
+      { label: "Rider Testimonials", href: "/resources#testimonials", description: "Success Stories" },
+      { label: "FAQ", href: "/resources#faq", description: "Common Questions" },
+      { label: "Safety Guidelines", href: "/resources#safety-guidelines", description: "Riding Safe" },
     ],
   },
   {

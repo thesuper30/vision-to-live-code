@@ -14,6 +14,7 @@ import RacingTeam from "./pages/RacingTeam";
 import Blog from "./pages/Blog";
 import Testimonials from "./pages/Testimonials";
 import Safety from "./pages/Safety";
+import Resources from "./pages/Resources";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/blog" element={<Blog />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/safety" element={<Safety />} />
+          <Route path="/resources" element={<Resources />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
