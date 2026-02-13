@@ -314,13 +314,16 @@ const HeroSection = () => {
             <div className="relative rounded-2xl overflow-hidden border border-white/[0.08]">
               <div className="relative">
                 <video
-                  src="/videos/hero-video.mp4"
                   autoPlay
                   loop
                   muted
                   playsInline
+                  preload="auto"
+                  poster={heroImage}
                   className="w-full h-auto aspect-[4/3] object-cover"
-                />
+                >
+                  <source src="/videos/hero-video.mp4" type="video/mp4" />
+                </video>
                 {/* Subtle edge overlay */}
                 <div className="absolute inset-0 pointer-events-none"
                   style={{
