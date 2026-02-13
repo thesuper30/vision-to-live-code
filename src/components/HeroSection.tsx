@@ -242,15 +242,24 @@ const HeroSection = () => {
               </motion.span>
             </div>
 
-            {/* Subheadline */}
-            <motion.p
-              className="font-body text-base sm:text-lg md:text-xl text-steel-gray mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed"
+            {/* Rating Badge */}
+            <motion.div
+              className="flex items-center gap-3 mb-8 justify-center lg:justify-start"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
             >
-              Mad Rabbit Racing offers professional motorcycle racing training, track days, and racing programs for beginners to advanced riders. Join India's leading racing academy with expert instructors and world-class facilities.
-            </motion.p>
+              <div className="flex items-center gap-2 px-5 py-3 rounded-xl bg-racing-gold/10 border border-racing-gold/30">
+                <div className="flex -space-x-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-racing-gold text-racing-gold" />
+                  ))}
+                </div>
+                <span className="font-stat text-2xl text-racing-gold ml-1">4.9</span>
+                <span className="text-steel-gray text-sm">/5</span>
+              </div>
+              <span className="text-sm text-steel-gray font-medium">Based on 2,500+ riders</span>
+            </motion.div>
 
             {/* Benefits List */}
             <motion.div
