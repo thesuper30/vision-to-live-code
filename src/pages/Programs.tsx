@@ -325,10 +325,7 @@ const Programs = () => {
                     <th className="p-5 text-left font-heading font-bold uppercase text-sm">Feature</th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 1 & 2</th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 3 & 4</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm relative">
-                      <span className="absolute -top-2 right-4 px-2 py-0.5 rounded-full bg-racing-gold text-racing-black text-xs transform rotate-12">
-                        Premium
-                      </span>
+                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">
                       Superbike
                     </th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm">One-on-One</th>
