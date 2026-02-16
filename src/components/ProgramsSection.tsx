@@ -35,18 +35,6 @@ const programs = [
     includes: ["Bike included", "Data logging", "License guidance"],
     requiresLevel: "Requires Level 1 & 2",
   },
-  {
-    title: "One-on-One Coaching",
-    subtitle: "Personalized training",
-    description: "Customized training with a dedicated national champion coach.",
-    price: "₹45,000",
-    duration: "Full Day",
-    batchSize: "1",
-    image: programPersonal,
-    badge: "EXCLUSIVE",
-    badgeColor: "bg-electric-cyan text-racing-black",
-    includes: ["Personal coach", "Custom curriculum", "Video review"],
-  },
 ];
 
 const ProgramsSection = () => {
@@ -67,7 +55,7 @@ const ProgramsSection = () => {
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+        <div className="grid sm:grid-cols-2 gap-5 mb-10 max-w-4xl mx-auto">
           {programs.map((program) => (
             <div
               key={program.title}
