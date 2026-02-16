@@ -2,23 +2,19 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Clock, Users, Check, ArrowRight, Flag } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
-import programLevel2 from "@/assets/program-level2.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
-import programSuperbike from "@/assets/program-superbike-new.jpg";
-import programPersonal from "@/assets/program-personal-new.jpg";
-import classroomTraining from "@/assets/classroom-training.jpg";
 
 const programs = [
   {
-    title: "Level 1 - Beginner Racing",
-    subtitle: "Best for complete beginners",
+    title: "Level 1 & 2 - Foundation Racing",
+    subtitle: "Best for complete beginners to intermediate",
     description:
-      "Master essential track basics including body positioning, braking fundamentals, and racing lines. Perfect for riders aged 16+ with zero track experience.",
-    price: "₹12,000",
-    originalPrice: "₹15,000",
-    duration: "2 Days",
+      "Master essential track basics and advance your fundamentals. Complete beginner program covering body positioning, braking, racing lines, trail braking, aggressive lean angles, and race craft introduction. Perfect for riders aged 16+ with zero to basic track experience.",
+    price: "₹26,000",
+    originalPrice: "₹32,000",
+    duration: "4 Days",
     ageGroup: "16+ years",
-    skillLevel: "No experience required",
+    skillLevel: "No experience required for Level 1",
     batchSize: "8-10",
     image: programLevel1,
     badge: "FOUNDATION",
@@ -26,112 +22,33 @@ const programs = [
     includes: [
       "Bike included",
       "Safety gear provided",
-      "FMSCI Level 1 certification",
+      "FMSCI Level 1 & 2 certification",
+      "Video analysis session",
+      "Data logging review",
       "Track lunch & refreshments",
     ],
   },
   {
-    title: "Level 2 - Advanced Beginner",
-    subtitle: "Advance your fundamentals",
+    title: "Level 3 & 4 - Advanced Racing",
+    subtitle: "Race-ready performance for serious competitors",
     description:
-      "Build on Level 1 with trail braking, aggressive lean angles, and race craft introduction. Ideal for riders who've completed Level 1.",
-    price: "₹14,000",
-    originalPrice: "₹17,000",
-    duration: "2 Days",
+      "Advanced race craft, overtaking strategies, and competition preparation. Master race starts, defensive riding, qualifying techniques, and championship-level performance. For serious riders aiming to compete at national and international level.",
+    price: "₹33,500",
+    originalPrice: "₹41,000",
+    duration: "5 Days",
     ageGroup: "16+ years",
-    skillLevel: "Level 1 certified",
-    batchSize: "8-10",
-    image: programLevel2,
+    skillLevel: "Level 2 certified required",
+    batchSize: "6-8",
+    image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold text-racing-black",
     includes: [
-      "Bike included",
-      "Video analysis session",
-      "FMSCI Level 2 certification",
-      "Data logging review",
-    ],
-  },
-  {
-    title: "Level 3 - Advanced Racing",
-    subtitle: "Race-ready performance",
-    description:
-      "Advanced race craft, overtaking strategies, and competition preparation. For serious riders aiming to compete at national level.",
-    price: "₹19,500",
-    originalPrice: "₹24,000",
-    duration: "3 Days",
-    ageGroup: "16+ years",
-    skillLevel: "Level 2 certified",
-    batchSize: "6-8",
-    image: programLevel3,
-    badge: "PRO",
-    badgeColor: "bg-electric-cyan text-racing-black",
-    includes: [
       "Race-spec bike provided",
       "Professional data analysis",
-      "FMSCI Level 3 certification",
+      "FMSCI Level 3 & 4 certification",
       "Race simulation sessions",
-    ],
-  },
-  {
-    title: "Superbike School",
-    subtitle: "Master high-performance machines",
-    description:
-      "Learn to handle 600cc-1000cc superbikes on track with expert guidance. Advanced throttle control, electronics management, and high-speed cornering.",
-    price: "₹32,000",
-    originalPrice: "₹38,000",
-    duration: "2 Days",
-    ageGroup: "18+ years",
-    skillLevel: "Level 2+ certified",
-    batchSize: "4-6",
-    image: programSuperbike,
-    badge: "ELITE",
-    badgeColor: "bg-racing-gold text-racing-black",
-    includes: [
-      "Superbike provided",
-      "Tyre & suspension setup",
-      "On-board camera footage",
-      "1-on-1 debrief sessions",
-    ],
-  },
-  {
-    title: "One-on-One Coaching",
-    subtitle: "Personalized track mastery",
-    description:
-      "Dedicated private sessions with a national champion coach. Fully customized curriculum based on your skill level, goals, and riding style.",
-    price: "₹45,000",
-    duration: "Full Day",
-    ageGroup: "16+ years",
-    skillLevel: "Any level",
-    batchSize: "1",
-    image: programPersonal,
-    badge: "PERSONAL",
-    badgeColor: "bg-electric-cyan text-racing-black",
-    includes: [
-      "Private track time",
-      "Custom training plan",
-      "Video & data analysis",
-      "Follow-up progress report",
-    ],
-  },
-  {
-    title: "Corporate Training",
-    subtitle: "Team building on the track",
-    description:
-      "Adrenaline-fueled corporate experiences combining motorsport thrills with leadership development. Custom packages for teams of all sizes.",
-    price: "₹25,000",
-    originalPrice: "From",
-    duration: "1-3 Days",
-    ageGroup: "18+ years",
-    skillLevel: "No experience required",
-    batchSize: "10-30",
-    image: classroomTraining,
-    badge: "CORPORATE",
-    badgeColor: "bg-racing-gold text-racing-black",
-    includes: [
-      "All equipment provided",
-      "Team competition format",
-      "Professional photography",
-      "Certificates for all participants",
+      "Advanced telemetry",
+      "Competition strategy coaching",
     ],
   },
 ];
@@ -143,7 +60,7 @@ const ProgramCards = () => {
         <div className="text-center mb-14">
           <div className="flex items-center justify-center gap-2 mb-3">
             <Flag className="w-5 h-5 text-racing-gold" />
-            <span className="text-pre-heading">Programs Interested In</span>
+            <span className="text-pre-heading">Training Programs</span>
           </div>
           <h2 className="text-foreground mb-4">
             Choose Your <span className="text-gradient-gold">Racing Path</span>
@@ -153,7 +70,7 @@ const ProgramCards = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {programs.map((program, index) => (
             <motion.div
               key={program.title}
