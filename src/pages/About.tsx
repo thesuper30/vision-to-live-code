@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FounderSection from "@/components/FounderSection";
-import { Trophy, MapPin, Stethoscope, Shield, Award, ArrowRight, Handshake, ChevronLeft, ChevronRight } from "lucide-react";
+import { Trophy, MapPin, Stethoscope, Shield, Award, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import galleryImage from "@/assets/gallery-1.jpg";
 import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
@@ -312,7 +312,7 @@ const About = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {coaches.map((coach) => (
                 <div key={coach.name} className="group bg-white rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-xl transition-all duration-400 hover:-translate-y-2">
                   <div className="relative aspect-[3/4] overflow-hidden">
@@ -338,24 +338,6 @@ const About = () => {
                 </div>
               ))}
 
-              {/* Become a Partner Card */}
-              <Link to="/partnership" className="group bg-gradient-to-br from-racing-black to-dark-gray rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-xl transition-all duration-400 hover:-translate-y-2 border border-white/[0.08] hover:border-racing-gold/30 flex flex-col">
-                <div className="relative aspect-[3/4] overflow-hidden flex flex-col items-center justify-center bg-gradient-to-br from-racing-gold/10 to-electric-cyan/5 p-8">
-                  <div className="w-20 h-20 rounded-full bg-racing-gold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <Handshake className="w-10 h-10 text-racing-gold" />
-                  </div>
-                  <h4 className="font-heading font-bold text-2xl text-white mb-2 text-center">Become a Partner</h4>
-                  <p className="font-body text-steel-gray text-sm text-center leading-relaxed">
-                    Partner with India's premier FMSCI-certified racing academy and reach 7,000+ passionate motorsport enthusiasts.
-                  </p>
-                </div>
-                <div className="p-6 bg-gradient-to-r from-racing-black to-dark-gray mt-auto">
-                  <div className="flex items-center justify-center gap-2 text-racing-gold font-heading font-semibold text-sm uppercase">
-                    Explore Partnership
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </Link>
             </div>
           </div>
         </section>
