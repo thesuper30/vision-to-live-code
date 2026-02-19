@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import logo from "@/assets/logo-mrr.png";
+import BookingFormModal from "@/components/BookingFormModal";
 
 interface NavSubItem {
   label: string;
@@ -78,6 +79,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
@@ -198,12 +200,12 @@ const Navbar = () => {
           >
             Upcoming Events
           </Link>
-          <Link 
-            to="/contact" 
-            className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors animate-pulse-subtle"
+          <button 
+            onClick={() => setBookingOpen(true)}
+            className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
           >
             Book Now
-          </Link>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -296,6 +298,7 @@ const Navbar = () => {
           </div>
         </div>
       )}
+      <BookingFormModal open={bookingOpen} onOpenChange={setBookingOpen} />
     </nav>
   );
 };

@@ -12,6 +12,7 @@ import GallerySection from "@/components/GallerySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import EventsListSection from "@/components/EventsListSection";
 import UpcomingSessionSection from "@/components/UpcomingSessionSection";
+import LogoMarquee from "@/components/LogoMarquee";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
@@ -32,6 +33,7 @@ const Index = () => {
         <TestimonialsSection />
         <EventsListSection />
         <UpcomingSessionSection />
+        <LogoMarquee />
         <CTASection />
       </main>
       <Footer />
