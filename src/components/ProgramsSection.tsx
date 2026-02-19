@@ -45,7 +45,7 @@ const programs = [
     batchSize: "15-20",
     image: programSuperbike,
     badge: "OPEN",
-    badgeColor: "bg-electric-cyan text-racing-black",
+    badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Safety marshals", "Medical standby", "Track briefing"],
   },
 ];

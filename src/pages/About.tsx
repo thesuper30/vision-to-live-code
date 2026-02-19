@@ -3,8 +3,9 @@ import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FounderSection from "@/components/FounderSection";
-import { Trophy, MapPin, Stethoscope, Shield, Award } from "lucide-react";
+import { Trophy, MapPin, Stethoscope, Shield, Award, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import galleryImage from "@/assets/gallery-1.jpg";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
@@ -270,6 +271,34 @@ const About = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Become Our Partners */}
+        <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+          <div className="racing-container">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-to-br from-racing-gold/20 to-electric-cyan/20 rounded-3xl blur-2xl" />
+                <img src={galleryImage} alt="Mad Rabbit Racing partnership event" className="relative w-full h-auto rounded-2xl shadow-2xl" />
+              </div>
+              <div>
+                <span className="text-pre-heading mb-4 block">COLLABORATE WITH US</span>
+                <h2 className="text-white mb-6">
+                  BECOME OUR <span className="text-racing-gold">PARTNERS</span>
+                </h2>
+                <p className="font-body text-medium-gray leading-relaxed mb-4">
+                  Partner with Mad Rabbit Racing and gain brand visibility at India's top racing events. Reach a passionate community of 7,000+ motorsport enthusiasts through on-ground activations, digital exposure, and association with an FMSCI-certified academy.
+                </p>
+                <p className="font-body text-medium-gray leading-relaxed mb-8">
+                  Whether you're a gear brand, tyre company, technology provider, or media house — there's a partnership opportunity tailored for you.
+                </p>
+                <Link to="/partnership" className="btn-primary">
+                  Become a Partner
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
