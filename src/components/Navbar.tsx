@@ -25,6 +25,7 @@ const navItems: NavItem[] = [
       { label: "Mission & Vision", href: "/about#mission", description: "What drives us" },
       { label: "Meet Our Coaches", href: "/about#coaches", description: "Learn from champions" },
       { label: "Our Track Record", href: "/about#achievements", description: "Achievements unlocked" },
+      { label: "Partnership", href: "/partnership", description: "Partner with us" },
     ],
   },
   {
