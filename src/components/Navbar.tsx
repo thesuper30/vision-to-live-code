@@ -16,7 +16,6 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
   {
     label: "About Us",
     href: "/about",
@@ -194,8 +193,14 @@ const Navbar = () => {
             <Phone className="w-4 h-4" />
           </a>
           <Link 
-            to="/contact" 
+            to="/events#upcoming" 
             className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
+          >
+            Upcoming Events
+          </Link>
+          <Link 
+            to="/contact" 
+            className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors animate-pulse-subtle"
           >
             Book Now
           </Link>

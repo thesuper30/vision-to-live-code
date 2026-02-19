@@ -32,8 +32,21 @@ const programs = [
     image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Bike included", "Data logging", "License guidance"],
     requiresLevel: "Requires Level 1 & 2",
+    includes: ["Bike included", "Data logging", "License guidance"],
+  },
+  {
+    title: "Open Track",
+    subtitle: "Bring your own bike",
+    description: "Open track sessions for experienced riders. Bring your own motorcycle and enjoy unstructured track time with safety marshals.",
+    price: "₹5,000",
+    originalPrice: "₹7,000",
+    duration: "1 Day",
+    batchSize: "15-20",
+    image: programSuperbike,
+    badge: "OPEN",
+    badgeColor: "bg-electric-cyan text-racing-black",
+    includes: ["Safety marshals", "Medical standby", "Track briefing"],
   },
 ];
 
@@ -55,7 +68,7 @@ const ProgramsSection = () => {
         </div>
 
         {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 gap-5 mb-10 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10 max-w-5xl mx-auto">
           {programs.map((program) => (
             <div
               key={program.title}
@@ -131,7 +144,7 @@ const ProgramsSection = () => {
                       <span className="font-stat text-2xl text-racing-gold">{program.price}</span>
                     </div>
                     <Link
-                      to="/contact"
+                      to="/events#upcoming"
                       className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                     >
                       Book

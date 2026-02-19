@@ -147,7 +147,7 @@ const HeroSection = () => {
   }, [mouseX, mouseY]);
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen bg-racing-black pt-20 lg:pt-0 overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen bg-racing-black pt-28 lg:pt-24 overflow-hidden">
       {/* Animated gradient background */}
       <motion.div
         className="absolute inset-0"
@@ -191,7 +191,7 @@ const HeroSection = () => {
       <div className="absolute top-0 left-0 right-0 h-1 bg-racing-gold" />
 
       <div className="racing-container relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center min-h-screen py-12 lg:py-0">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center min-h-screen py-8 lg:py-24">
           {/* Left Content */}
           <motion.div
             className="text-center lg:text-left"

@@ -181,7 +181,7 @@ const EventCard = ({ event }: { event: Event }) => (
           )}
           <span className="font-stat text-2xl text-gradient-gold">{event.earlyBird || event.price}</span>
         </div>
-        <Link to="/contact" className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
+        <Link to={`/events/${event.id}`} className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
       </div>
     </div>
   </div>

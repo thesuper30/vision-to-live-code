@@ -15,6 +15,7 @@ import Blog from "./pages/Blog";
 import Testimonials from "./pages/Testimonials";
 import Safety from "./pages/Safety";
 import Resources from "./pages/Resources";
+import EventDetail from "./pages/EventDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/events" element={<Events />} />
           <Route path="/racing-team" element={<RacingTeam />} />
+          <Route path="/events/:id" element={<EventDetail />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/safety" element={<Safety />} />

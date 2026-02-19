@@ -10,6 +10,7 @@ import MagneticGallery from "@/components/MagneticGallery";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import GallerySection from "@/components/GallerySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import EventsListSection from "@/components/EventsListSection";
 import UpcomingSessionSection from "@/components/UpcomingSessionSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -29,6 +30,7 @@ const Index = () => {
         <VideoTestimonialsSection />
         <MagneticGallery />
         <TestimonialsSection />
+        <EventsListSection />
         <UpcomingSessionSection />
         <CTASection />
       </main>
