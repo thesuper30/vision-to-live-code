@@ -110,35 +110,36 @@ const Partnership = () => {
               <h2 className="text-white">Current & Past <span className="text-racing-gold">Partners</span></h2>
             </div>
 
-            {partnershipTypes.map((type) => {
-              const typePartners = partners.filter((p) => p.type === type);
-              if (typePartners.length === 0) return null;
-              return (
-                <div key={type} className="mb-10">
-                  <h5 className="font-heading font-bold text-racing-gold uppercase tracking-wide mb-4">{type}</h5>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {typePartners.map((p) => (
-                      <div key={p.name} className="bg-light-gray rounded-xl border border-white/[0.08] p-5 flex flex-col">
-                        <div className="flex items-center gap-4 mb-3">
-                          <img src={p.logo} alt={p.name} className="h-12 w-auto max-w-[100px] object-contain rounded" />
-                          <div>
-                            <h6 className="font-heading font-bold text-white text-lg">{p.name}</h6>
-                            <span className={`text-xs font-medium ${p.active ? "text-racing-gold" : "text-medium-gray"}`}>
-                              {p.active ? "Active Partner" : "Past Partner"}
-                            </span>
-                          </div>
-                        </div>
-                        <p className="text-sm text-steel-gray mb-1">{p.description}</p>
-                        <p className="text-xs text-medium-gray mb-4">{p.event}</p>
-                        <button className="mt-auto inline-flex items-center gap-1.5 text-xs text-electric-cyan font-medium hover:underline">
-                          Visit Website <ExternalLink className="w-3 h-3" />
-                        </button>
+            {/* Flat 3×4 grid of all partners */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[...partners, ...Array(Math.max(0, 12 - partners.length)).fill(null)].slice(0, 12).map((p, i) => (
+                p ? (
+                  <div key={p.name} className="bg-light-gray rounded-xl border border-white/[0.08] p-5 flex flex-col">
+                    <div className="flex items-center gap-4 mb-3">
+                      <img src={p.logo} alt={p.name} className="h-12 w-auto max-w-[100px] object-contain rounded" />
+                      <div>
+                        <h6 className="font-heading font-bold text-white text-lg">{p.name}</h6>
+                        <span className="text-xs font-medium text-racing-gold">{p.type}</span>
                       </div>
-                    ))}
+                    </div>
+                    <p className="text-sm text-steel-gray mb-1">{p.description}</p>
+                    <p className="text-xs text-medium-gray mb-4">{p.event}</p>
+                    <div className="mt-auto flex items-center justify-between">
+                      <span className={`text-xs font-medium ${p.active ? "text-racing-gold" : "text-medium-gray"}`}>
+                        {p.active ? "Active Partner" : "Past Partner"}
+                      </span>
+                      <button className="inline-flex items-center gap-1.5 text-xs text-electric-cyan font-medium hover:underline">
+                        Visit Website <ExternalLink className="w-3 h-3" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                ) : (
+                  <div key={`placeholder-${i}`} className="bg-light-gray/50 rounded-xl border border-white/[0.05] border-dashed p-5 flex items-center justify-center min-h-[180px]">
+                    <span className="text-medium-gray text-sm font-body">Partner Slot Available</span>
+                  </div>
+                )
+              ))}
+            </div>
           </div>
         </section>
 

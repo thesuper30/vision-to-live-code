@@ -1,11 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FounderSection from "@/components/FounderSection";
-import { Trophy, MapPin, Stethoscope, Shield, Award, ArrowRight } from "lucide-react";
+import { Trophy, MapPin, Stethoscope, Shield, Award, ArrowRight, Handshake, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import galleryImage from "@/assets/gallery-1.jpg";
+import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
+import partnerCarousel2 from "@/assets/partner-carousel-2.jpg";
+import partnerCarousel3 from "@/assets/partner-carousel-3.jpg";
+import partnerCarousel4 from "@/assets/partner-carousel-4.jpg";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
@@ -68,6 +72,68 @@ const aboutNavItems = [
   { label: "Facilities", href: "#facilities" },
   { label: "Achievements", href: "#achievements" },
 ];
+
+const partnerImages = [partnerCarousel1, partnerCarousel2, partnerCarousel3, partnerCarousel4];
+
+const PartnerCarouselSection = () => {
+  const [current, setCurrent] = useState(0);
+  const nextSlide = useCallback(() => setCurrent((c) => (c + 1) % partnerImages.length), []);
+  const prevSlide = useCallback(() => setCurrent((c) => (c - 1 + partnerImages.length) % partnerImages.length), []);
+
+  useEffect(() => {
+    const timer = setInterval(nextSlide, 4000);
+    return () => clearInterval(timer);
+  }, [nextSlide]);
+
+  return (
+    <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+      <div className="racing-container">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="relative">
+            <div className="absolute -inset-4 bg-gradient-to-br from-racing-gold/20 to-electric-cyan/20 rounded-3xl blur-2xl" />
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+              {partnerImages.map((img, i) => (
+                <img
+                  key={i}
+                  src={img}
+                  alt={`Partnership event ${i + 1}`}
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+                />
+              ))}
+              <button onClick={prevSlide} className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-racing-black/60 text-white flex items-center justify-center hover:bg-racing-black/80 transition-colors z-10">
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button onClick={nextSlide} className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-racing-black/60 text-white flex items-center justify-center hover:bg-racing-black/80 transition-colors z-10">
+                <ChevronRight className="w-4 h-4" />
+              </button>
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                {partnerImages.map((_, i) => (
+                  <button key={i} onClick={() => setCurrent(i)} className={`w-2 h-2 rounded-full transition-all ${i === current ? "bg-racing-gold w-5" : "bg-white/50"}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div>
+            <span className="text-pre-heading mb-4 block">COLLABORATE WITH US</span>
+            <h2 className="text-white mb-6">
+              BECOME OUR <span className="text-racing-gold">PARTNERS</span>
+            </h2>
+            <p className="font-body text-medium-gray leading-relaxed mb-4">
+              Partner with Mad Rabbit Racing and gain brand visibility at India's top racing events. Reach a passionate community of 7,000+ motorsport enthusiasts through on-ground activations, digital exposure, and association with an FMSCI-certified academy.
+            </p>
+            <p className="font-body text-medium-gray leading-relaxed mb-8">
+              Whether you're a gear brand, tyre company, technology provider, or media house — there's a partnership opportunity tailored for you.
+            </p>
+            <Link to="/partnership" className="btn-primary">
+              Become a Partner
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const About = () => {
   const { hash } = useLocation();
@@ -246,7 +312,7 @@ const About = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {coaches.map((coach) => (
                 <div key={coach.name} className="group bg-white rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-xl transition-all duration-400 hover:-translate-y-2">
                   <div className="relative aspect-[3/4] overflow-hidden">
@@ -271,37 +337,32 @@ const About = () => {
                   </div>
                 </div>
               ))}
+
+              {/* Become a Partner Card */}
+              <Link to="/partnership" className="group bg-gradient-to-br from-racing-black to-dark-gray rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-xl transition-all duration-400 hover:-translate-y-2 border border-white/[0.08] hover:border-racing-gold/30 flex flex-col">
+                <div className="relative aspect-[3/4] overflow-hidden flex flex-col items-center justify-center bg-gradient-to-br from-racing-gold/10 to-electric-cyan/5 p-8">
+                  <div className="w-20 h-20 rounded-full bg-racing-gold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <Handshake className="w-10 h-10 text-racing-gold" />
+                  </div>
+                  <h4 className="font-heading font-bold text-2xl text-white mb-2 text-center">Become a Partner</h4>
+                  <p className="font-body text-steel-gray text-sm text-center leading-relaxed">
+                    Partner with India's premier FMSCI-certified racing academy and reach 7,000+ passionate motorsport enthusiasts.
+                  </p>
+                </div>
+                <div className="p-6 bg-gradient-to-r from-racing-black to-dark-gray mt-auto">
+                  <div className="flex items-center justify-center gap-2 text-racing-gold font-heading font-semibold text-sm uppercase">
+                    Explore Partnership
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
             </div>
           </div>
         </section>
 
         {/* Become Our Partners */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
-          <div className="racing-container">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-br from-racing-gold/20 to-electric-cyan/20 rounded-3xl blur-2xl" />
-                <img src={galleryImage} alt="Mad Rabbit Racing partnership event" className="relative w-full h-auto rounded-2xl shadow-2xl" />
-              </div>
-              <div>
-                <span className="text-pre-heading mb-4 block">COLLABORATE WITH US</span>
-                <h2 className="text-white mb-6">
-                  BECOME OUR <span className="text-racing-gold">PARTNERS</span>
-                </h2>
-                <p className="font-body text-medium-gray leading-relaxed mb-4">
-                  Partner with Mad Rabbit Racing and gain brand visibility at India's top racing events. Reach a passionate community of 7,000+ motorsport enthusiasts through on-ground activations, digital exposure, and association with an FMSCI-certified academy.
-                </p>
-                <p className="font-body text-medium-gray leading-relaxed mb-8">
-                  Whether you're a gear brand, tyre company, technology provider, or media house — there's a partnership opportunity tailored for you.
-                </p>
-                <Link to="/partnership" className="btn-primary">
-                  Become a Partner
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PartnerCarouselSection />
+
 
         {/* Facilities & Tracks */}
         <section id="facilities" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-background to-light-gray/30">
