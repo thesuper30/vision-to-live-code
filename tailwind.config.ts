@@ -154,6 +154,10 @@ export default {
           from: { transform: "rotateX(90deg)", opacity: "0" },
           to: { transform: "rotateX(0)", opacity: "1" },
         },
+        "pulse-subtle": {
+          "0%, 100%": { transform: "scale(1)", boxShadow: "0 0 0 0 hsl(42 98% 55% / 0.4)" },
+          "50%": { transform: "scale(1.05)", boxShadow: "0 0 20px 5px hsl(42 98% 55% / 0.2)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.3s ease-out",
@@ -167,6 +171,7 @@ export default {
         "shimmer": "shimmer 2s linear infinite",
         "float": "float 4s ease-in-out infinite",
         "flip-in": "flip-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+        "pulse-subtle": "pulse-subtle 2s ease-in-out infinite",
       },
     },
   },

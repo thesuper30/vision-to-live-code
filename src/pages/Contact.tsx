@@ -14,7 +14,6 @@ const contactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email").max(255, "Email is too long"),
   phone: z.string().trim().min(10, "Phone must be at least 10 digits").max(15, "Phone is too long"),
   program: z.string().optional(),
-  message: z.string().trim().min(10, "Message must be at least 10 characters").max(1000, "Message is too long"),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -181,20 +180,6 @@ const Contact = () => {
                       </select>
                     </div>
 
-                    <div>
-                      <label className="font-body font-semibold text-sm uppercase tracking-wide text-racing-black block mb-2">
-                        Message <span className="text-racing-gold">*</span>
-                      </label>
-                      <textarea
-                        {...register("message")}
-                        rows={5}
-                        placeholder="Tell us about your goals, experience level, or any questions..."
-                        className={`premium-input resize-none ${errors.message ? "border-error bg-error/5" : ""}`}
-                      />
-                      {errors.message && (
-                        <p className="mt-2 font-body text-sm text-error">{errors.message.message}</p>
-                      )}
-                    </div>
 
                     <button
                       type="submit"
