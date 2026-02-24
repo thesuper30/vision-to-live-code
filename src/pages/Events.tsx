@@ -399,7 +399,7 @@ const Events = () => {
         <section id="past" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
-              <span className="text-pre-heading mb-4 block text-electric-cyan">RECENT</span>
+              <span className="text-pre-heading mb-4 block text-electric-cyan">EVENTS</span>
               <h2 className="text-white">
                 PAST <span className="text-racing-gold">EVENTS</span>
               </h2>
