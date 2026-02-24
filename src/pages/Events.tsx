@@ -396,19 +396,19 @@ const Events = () => {
         </section>
 
         {/* Past Events */}
-        <section id="past" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background">
+        <section id="past" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
-              <span className="text-pre-heading mb-4 block">RECENT</span>
-              <h2 className="text-racing-black">
-                PAST <span className="text-gradient-gold">EVENTS</span>
+              <span className="text-pre-heading mb-4 block text-electric-cyan">RECENT</span>
+              <h2 className="text-white">
+                PAST <span className="text-racing-gold">EVENTS</span>
               </h2>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {pastEvents.map((event, index) => (
-                <div key={index} className="bg-white rounded-2xl p-6 shadow-sm border border-steel-gray/10 opacity-80">
-                  <h4 className="font-heading font-bold text-lg text-racing-black mb-3">{event.title}</h4>
-                  <div className="space-y-2 text-sm text-medium-gray">
+                <div key={index} className="bg-dark-gray rounded-2xl p-6 shadow-sm border border-steel-gray/10">
+                  <h4 className="font-heading font-bold text-lg text-white mb-3">{event.title}</h4>
+                  <div className="space-y-2 text-sm text-steel-gray">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span className="font-body">{event.date}</span>
