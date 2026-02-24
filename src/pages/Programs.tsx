@@ -12,6 +12,7 @@ import programsHero from "@/assets/programs-hero.jpg";
 const programs = [
   {
     id: "level-1-2",
+    detailRoute: "/courses/street-riding-foundation",
     title: "Level 1 & 2 Foundation",
     subtitle: "Complete Beginner to Intermediate Training",
     description: "Our foundational program takes you from your first track day to confident intermediate riding. Level 1 covers essential basics including body positioning, braking fundamentals, and cornering introduction. Level 2 builds on this with advanced techniques in threshold braking, precise racing lines, and race craft.",
@@ -31,6 +32,7 @@ const programs = [
   },
   {
     id: "level-3-4",
+    detailRoute: "/track-riding-training",
     title: "Level 3 & 4 Advanced",
     subtitle: "Competitive Racing Skills",
     description: "Our advanced program develops competitive racing skills for riders ready to enter championships. Learn advanced race craft, overtaking strategies, race starts, competitive positioning, and championship-level techniques.",
@@ -290,7 +292,7 @@ const Programs = () => {
                       </div>
                       <div className="flex gap-2">
                         <Link
-                          to="/contact"
+                          to={program.detailRoute || "/contact"}
                           className="btn-primary text-xs px-5 py-3"
                         >
                           Book Now

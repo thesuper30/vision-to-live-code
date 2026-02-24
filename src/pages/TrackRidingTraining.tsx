@@ -23,7 +23,7 @@ const TrackRidingTraining = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Track Riding Training | Level 3";
+    document.title = "Track Riding Training | Level 3 & 4";
   }, []);
 
   return (
@@ -72,7 +72,7 @@ const TrackRidingTraining = () => {
               <h1 className="text-racing-gold font-heading font-bold text-4xl md:text-6xl uppercase tracking-tight mb-3">
                 Track Riding Training
               </h1>
-              <p className="text-foreground text-lg uppercase tracking-wide mb-4">(Level 3)</p>
+              <p className="text-foreground text-lg uppercase tracking-wide mb-4">(Level 3 & 4)</p>
 
               {/* Red divider */}
               <div className="flex items-center justify-center gap-2 mb-6">
