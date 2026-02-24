@@ -282,10 +282,14 @@ const Events = () => {
                         key={day}
                         className={`py-2 font-body relative rounded-lg transition-all ${
                           hasEvent
-                            ? "bg-electric-cyan text-[#F5F5F5] font-bold cursor-pointer"
+                            ? "bg-electric-cyan text-[#F5F5F5] font-bold cursor-pointer hover:bg-electric-cyan/80"
                             : "text-[#F5F5F5] hover:bg-light-gray"
                         }`}
                         title={hasEvent ? events[0].title : undefined}
+                        onClick={hasEvent ? () => {
+                          const el = document.getElementById("upcoming");
+                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                        } : undefined}
                       >
                         {day}
                         {hasEvent && (
