@@ -18,6 +18,7 @@ import Resources from "./pages/Resources";
 import EventDetail from "./pages/EventDetail";
 import Partnership from "./pages/Partnership";
 import StreetRidingFoundation from "./pages/StreetRidingFoundation";
+import TrackRidingTraining from "./pages/TrackRidingTraining";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ const App = () => (
           <Route path="/resources" element={<Resources />} />
           <Route path="/partnership" element={<Partnership />} />
           <Route path="/courses/street-riding-foundation" element={<StreetRidingFoundation />} />
+          <Route path="/track-riding-training" element={<TrackRidingTraining />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -33,6 +33,7 @@ const programs = [
     image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold text-racing-black",
+    detailRoute: "/track-riding-training",
     requiresLevel: "Requires Level 1 & 2",
     includes: ["Bike included", "Data logging", "License guidance"],
   },
