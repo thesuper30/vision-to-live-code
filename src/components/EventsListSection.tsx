@@ -82,6 +82,14 @@ const getProgramColor = (program: string) => {
   }
 };
 
+const getProgramRoute = (program: string) => {
+  switch (program) {
+    case "Level 1 & 2": return "/courses/street-riding-foundation";
+    case "Level 3 & 4": return "/track-riding-training";
+    default: return "/contact";
+  }
+};
+
 const EventsListSection = () => {
   return (
     <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
@@ -140,7 +148,7 @@ const EventsListSection = () => {
                     <span className="font-stat text-2xl text-racing-gold">{event.earlyBird || event.price}</span>
                   </div>
                   <Link
-                    to={`/events/${event.id}`}
+                    to={getProgramRoute(event.program)}
                     className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                   >
                     Book Now
