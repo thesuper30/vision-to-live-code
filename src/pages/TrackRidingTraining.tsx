@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Settings, Target, Gauge, Eye, Shield, Flag, Users, Timer, CornerDownRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -20,7 +20,6 @@ const modules = [
 ];
 
 const TrackRidingTraining = () => {
-  const navigate = useNavigate();
 
   useEffect(() => {
     document.title = "Track Riding Training | Level 3 & 4";
@@ -53,12 +52,6 @@ const TrackRidingTraining = () => {
           </div>
 
           <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-            <button
-              onClick={() => navigate(-1)}
-              className="inline-flex items-center gap-1.5 text-racing-gold text-sm mb-8 hover:underline"
-            >
-              <ArrowLeft className="w-4 h-4" /> Back to Courses
-            </button>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
