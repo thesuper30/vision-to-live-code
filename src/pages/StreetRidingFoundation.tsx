@@ -105,7 +105,7 @@ const StreetRidingFoundation = () => {
                 className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200"
               >
                 <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center" style={{ backgroundColor: "#8B0000" }}>
-                  <mod.icon className="w-6 h-6 text-foreground" />
+                  <mod.icon className="w-6 h-6 text-racing-gold" />
                 </div>
                 <h4 className="text-foreground font-heading font-bold text-sm uppercase tracking-wider mb-3">
                   {mod.title}
