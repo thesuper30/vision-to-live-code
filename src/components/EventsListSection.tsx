@@ -148,7 +148,7 @@ const EventsListSection = () => {
                     <span className="font-stat text-2xl text-racing-gold">{event.earlyBird || event.price}</span>
                   </div>
                   <Link
-                    to={getProgramRoute(event.program)}
+                    to="/events#upcoming"
                     className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                   >
                     Book Now
