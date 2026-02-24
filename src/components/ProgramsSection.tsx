@@ -17,6 +17,7 @@ const programs = [
     batchSize: "8-10",
     image: programLevel1,
     popular: true,
+    detailRoute: "/courses/street-riding-foundation",
     badge: "FOUNDATION",
     badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Bike included", "Safety gear", "FMSCI Level 1 & 2 cert"],
@@ -144,7 +145,7 @@ const ProgramsSection = () => {
                       <span className="font-stat text-2xl text-racing-gold">{program.price}</span>
                     </div>
                     <Link
-                      to="/events#upcoming"
+                      to={program.detailRoute || "/events#upcoming"}
                       className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                     >
                       Book
