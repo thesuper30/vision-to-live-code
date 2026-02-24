@@ -27,12 +27,11 @@ const Index = () => {
         <FounderSection />
         <ProcessSection />
         <WhyChooseSection />
+        <EventsListSection />
         <CoachesSection />
         <VideoTestimonialsSection />
         <MagneticGallery />
         <TestimonialsSection />
-        <EventsListSection />
-        <UpcomingSessionSection />
         <LogoMarquee />
         <CTASection />
       </main>
