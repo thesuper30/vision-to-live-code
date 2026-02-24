@@ -40,18 +40,12 @@ const StreetRidingFoundation = () => {
       <main className="max-w-[1200px] mx-auto">
         {/* SECTION 1 — HEADER */}
         <section className="pt-28 pb-16 px-6 text-center">
-          <button
-            onClick={() => navigate(-1)}
-            className="inline-flex items-center gap-1.5 text-racing-gold text-sm mb-10 hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Courses
-          </button>
 
           <div className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase tracking-widest px-5 py-1.5 rounded-full mb-6">
             FOUNDATION
           </div>
 
-          <h1 className="text-foreground font-heading font-bold text-4xl md:text-5xl uppercase tracking-tight mb-2">
+          <h1 className="text-racing-gold font-heading font-bold text-4xl md:text-5xl uppercase tracking-tight mb-2">
             Street Riding Training
           </h1>
           <p className="text-foreground text-lg uppercase tracking-wide mb-6">(Level 1 & Level 2)</p>
@@ -84,7 +78,7 @@ const StreetRidingFoundation = () => {
 
         {/* SECTION 3 — CURRICULUM HEADING */}
         <section className="text-center mb-10 px-6">
-          <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-3">
+          <h2 className="text-racing-gold font-heading font-bold text-2xl md:text-3xl uppercase mb-3">
             What You Will Learn
           </h2>
           <p className="text-muted-foreground text-sm max-w-md mx-auto">
