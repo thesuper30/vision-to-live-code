@@ -38,9 +38,9 @@ const programs = [
     includes: ["Bike included", "Data logging", "License guidance"],
   },
   {
-    title: "Open Track Day Mentorship",
+    title: "Open Track",
     subtitle: "Bring your own bike",
-    description: "Our national champions are on track with you — offering real-time tips, answering questions, and guiding every lap. Beginner or advanced, this is your chance to learn from the best. An open track, with champion-level support at every turn.",
+    description: "Our national champions ride with you — on track and off. Get real-time tips, personalized guidance, and champion-level mentorship in an open, relaxed track environment. Whether you're just starting out or fine-tuning advanced skills, this is your chance to ride alongside India's best.",
     price: "₹5,000",
     originalPrice: "₹7,000",
     duration: "1 Day",
