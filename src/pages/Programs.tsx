@@ -30,6 +30,11 @@ const programs = [
     learns: ["Basic body position", "Racing lines & cornering arcs", "Vision and target focus", "Counter steering mechanics", "Throttle and brake control fundamentals"],
     closingLine: "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your MadRabbit journey begins.",
     prerequisites: ["Valid driving license", "1+ year street experience", "Age 18+", "Medically fit"],
+    videoAnalysis: {
+      subHeading: "What Sets Our Foundation Apart — Structured Progression",
+      description: "Unlike generic riding courses, our Level 1 & 2 program follows a battle-tested curriculum refined over years of national-level coaching. Every drill is sequenced to build on the last — so your skills compound, not just accumulate. We use real-time coach feedback, structured lap reviews, and progressive challenges to ensure you don't just learn skills — you own them. By the end, you'll ride with the confidence and control of someone who's been doing this far longer.",
+      covers: ["Progressive skill-building drills", "Real-time coach feedback each session", "Structured lap reviews and debrief", "Confidence-building track exercises", "Foundation for advanced certifications"],
+    },
   },
   {
     id: "level-3-4",
