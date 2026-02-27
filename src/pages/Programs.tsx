@@ -13,9 +13,9 @@ const programs = [
   {
     id: "level-1-2",
     detailRoute: "/courses/street-riding-foundation",
-    title: "Level 1, Level 2 – Riding Foundations",
+    title: "Level 1 & Level 2 — Riding Foundations",
     subtitle: "Reset Your Riding Fundamentals",
-    description: "This is where we reset your riding fundamentals. We drill into core skills — body position, racing lines, vision, counter steering, throttle and brake control to ensure you learn (or relearn) them correctly. Each skill is broken down into practical drills and real-time coaching. This is the launchpad for every rider who's serious about improvement.",
+    description: "This is where we reset your riding fundamentals. We drill into core skills — body position, racing lines, vision, counter steering, throttle and brake control — so you learn them right the first time. Every skill is broken down into practical drills with real-time coaching. This is the launchpad for every rider serious about improvement.",
     price: "₹24,000",
     earlyBird: "Level 1: ₹12,000 | Level 2: ₹14,000",
     duration: "4 Days (2 per level)",
@@ -28,20 +28,15 @@ const programs = [
     includes: ["Professional coaching", "Bike rental", "FMSCI Level 1 & 2 certificate", "Safety gear provided", "Meals included"],
     excludes: ["Accommodation", "Transport"],
     learns: ["Basic body position", "Racing lines & cornering arcs", "Vision and target focus", "Counter steering mechanics", "Throttle and brake control fundamentals"],
-    closingLine: "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your MadRabbit journey begins.",
+    closingLine: "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your Mad Rabbit journey begins.",
     prerequisites: ["Valid driving license", "1+ year street experience", "Age 18+", "Medically fit"],
-    videoAnalysis: {
-      subHeading: "What Sets Our Foundation Apart — Structured Progression",
-      description: "Unlike generic riding courses, our Level 1 & 2 program follows a battle-tested curriculum refined over years of national-level coaching. Every drill is sequenced to build on the last — so your skills compound, not just accumulate. We use real-time coach feedback, structured lap reviews, and progressive challenges to ensure you don't just learn skills — you own them. By the end, you'll ride with the confidence and control of someone who's been doing this far longer.",
-      covers: ["Progressive skill-building drills", "Real-time coach feedback each session", "Structured lap reviews and debrief", "Confidence-building track exercises", "Foundation for advanced certifications"],
-    },
   },
   {
     id: "level-3-4",
     detailRoute: "/track-riding-training",
-    title: "Level Three – Advanced Riding Techniques",
+    title: "Level 3 — Advanced Riding Techniques",
     subtitle: "Personalized Advanced Training",
-    description: "Level Three is all about refining your control, but it's never one-size-fits-all. We personalize this stage for every rider, knowing you come from different schools, backgrounds, and experiences. We step into your riding shoes to guide you toward becoming the best track rider you can be. We sharpen advanced body position, teach trail braking, explore varied lines, and introduce racecraft, so you're prepared, not just for speed, but for full control in any scenario.",
+    description: "Level 3 is all about refining your control — and it's never one-size-fits-all. We personalize this stage for every rider, accounting for different backgrounds, schools, and experience levels. We sharpen advanced body position, teach trail braking, explore varied lines, and introduce racecraft — preparing you not just for speed, but for full control in every scenario.",
     price: "₹34,999",
     earlyBird: "₹19,500",
     duration: "2 Days",
@@ -52,20 +47,20 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Advanced coaching", "Bike rental", "FMSCI certificate", "Data telemetry", "1-on-1 review"],
     excludes: ["Riding gear (rental available)", "Accommodation", "Transport"],
-    learns: ["Personalized advanced body position work", "Trail braking mastery", "Multiple line options for different corners", "Racecraft fundamentals adapted to your style", "Consistency and precision under all conditions"],
-    closingLine: "No matter where you start, we help you master the next level of your riding.",
+    learns: ["Personalized advanced body positioning", "Trail braking mastery", "Multiple line options for different corners", "Racecraft fundamentals adapted to your style", "Consistency and precision under all conditions"],
+    closingLine: "No matter where you start, we guide you to master the next level of your riding.",
     requiresLevel: "Requires Level 1 & 2 Foundation",
     videoAnalysis: {
-      subHeading: "What Makes It Different — Video Analysis",
-      description: "Level Three isn't just about what you feel — it's about what you see. Alongside advanced body positioning, trail braking, line exploration, and racecraft foundations, we incorporate personalized video sessions. Our coaches follow you, record your rides, and break down exactly what you're doing. Seeing yourself from a third-person perspective accelerates your learning. The goal? To make you the best track version of yourself as quickly as possible.",
-      covers: ["Personalized advanced body positioning", "Trail braking mastery", "Varied line choices", "Racecraft fundamentals tailored to you", "Video analysis for rapid improvement"],
+      subHeading: "Level 3 — Riding with Video Analysis",
+      description: "Level 3 here goes beyond feel — it's about what you see. Alongside advanced body positioning, trail braking, line exploration, and racecraft, we incorporate personalized video sessions. Our coaches follow you on track, record your rides, and break down exactly what you're doing. Seeing yourself from a third-person perspective accelerates your learning faster than anything else.",
+      covers: ["Personalized advanced body positioning", "Trail braking mastery", "Varied line choices per corner", "Racecraft fundamentals tailored to your style", "Video analysis for rapid, measurable improvement"],
     },
   },
   {
     id: "one-on-one",
-    title: "One-on-One: Personalized Sessions at Technical Circuits",
+    title: "One-on-One — Personalized Sessions at Technical Circuits",
     subtitle: "Intensive Personalized Training",
-    description: "Here, your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days. At technical circuits, we ride closely with you, offering constant feedback. Through rigorous technical drills, we help you develop strong muscle memory for the right techniques — accelerating your progression toward expert-level riding. Expect video reviews, real-time adjustments, and rapid improvement. We prepare you to channel these refined skills onto bigger circuits. Whether you aim to be a better road rider or pursue racing, we offer packages for continuous training, pushing you to achieve your goals with speed and precision.",
+    description: "This is where your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days at technical circuits. We ride closely with you, delivering constant feedback, video reviews, and real-time adjustments. Rigorous technical drills build strong muscle memory — accelerating your progression toward expert-level riding. Whether your goal is better road riding or competitive racing, we offer continuous training packages built around your ambitions.",
     price: "₹45,000",
     earlyBird: null,
     duration: "2-3 Days",
@@ -76,14 +71,14 @@ const programs = [
     badgeColor: "bg-electric-cyan",
     includes: ["Dedicated instructor", "Custom curriculum", "Flexible scheduling", "Video analysis", "Progress tracking"],
     excludes: ["Bike rental (optional)", "Riding gear", "Track fees (varies)"],
-    learns: ["Dedicated 1-on-1 coach pairing", "Custom drills for your skill gaps", "Video review after every session", "Muscle memory development focus", "Progressive multi-day improvement plan"],
-    closingLine: "Your goals. Your pace. Your breakthrough — with a champion coach by your side every lap.",
+    learns: ["Intensive multi-day coaching at technical circuits", "Real-time feedback and constant coach presence", "Video reviews and ride analysis", "Technical drills for muscle memory development", "Custom packages for road riders and racers alike"],
+    closingLine: "Speed, precision, and rapid improvement — this is one-on-one, Mad Rabbit style.",
   },
   {
     id: "private-track",
-    title: "Private Track Days – MadRabbit Style",
+    title: "Private Track Days — Mad Rabbit Style",
     subtitle: "Your Track Day, Made Effortless",
-    description: "This is your track day, made effortless. We host and execute your entire private track experience — MadRabbit style. Just arrive and ride; we handle everything. From hospitality to track setup, we ensure ultimate fun, consistency, safety, and satisfaction. You focus on your ride — we'll focus on the rest. This is track day, elevated.",
+    description: "This is your track day, made effortless. We host and execute your entire private track experience from start to finish — Mad Rabbit style. Just arrive and ride. We handle everything: hospitality, track setup, safety, consistency, and satisfaction. You focus entirely on your ride. We focus on the rest. Fun, seamless, and elevated — this is what a private track day should feel like.",
     price: "Custom",
     earlyBird: null,
     duration: "Full Day",
@@ -94,14 +89,14 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Full track setup", "Hospitality", "Safety marshals", "Medical standby", "Custom experience"],
     excludes: ["Bring your own bike", "Riding gear"],
-    learns: ["Complete track-day logistics handled", "Professional safety & marshal setup", "Hospitality and catering included", "Flexible group size accommodations", "Custom event branding options"],
-    closingLine: "Arrive. Ride. Enjoy. We handle everything else — that's the MadRabbit promise.",
+    learns: ["Full track day hosting and execution", "Complete hospitality and logistics management", "Safety and marshal setup handled by our team", "Consistent track conditions throughout the day", "Fully personalized experience from start to finish"],
+    closingLine: "Your track day, your way. We take care of everything else.",
   },
   {
     id: "superbike",
-    title: "Superbike School",
+    title: "Superbike School — Built for High-Performance Riders",
     subtitle: "High-Performance Machine Training",
-    description: "Our superbike training program is built exclusively for high-performance machine riders. Here, we dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds. We tailor every drill to the precision and control these machines require. Expect specialized body positioning, throttle finesse, braking precision, and line selection — all aligned to the power of a superbike. This is where superbike riders transform raw speed into elite control.",
+    description: "Our superbike program is built exclusively for high-performance machine riders. We dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds. Every drill is tailored to the precision and control these machines demand. Specialized body positioning, throttle finesse, braking precision, and line selection — all aligned to the raw power of a superbike. This is where speed becomes elite control.",
     price: "₹35,000",
     earlyBird: "₹32,000",
     duration: "1 Day",
@@ -113,13 +108,13 @@ const programs = [
     includes: ["Premium coaching", "Suspension workshop", "FMSCI certificate", "Pro video package", "VIP treatment"],
     excludes: ["Bring your own superbike", "Riding gear", "Accommodation"],
     learns: ["Precision throttle control at high RPM", "Advanced braking stability at speed", "High-speed line selection and corner exits", "Body positioning for superbike aerodynamics", "Managing bike stability at extreme lean angles"],
-    closingLine: "This is where superbike riders refine their edge — power and precision in perfect harmony.",
+    closingLine: "Power and precision in perfect harmony — this is where superbike riders sharpen their edge.",
   },
   {
     id: "open-track-mentorship",
-    title: "Open Track Day Mentorship",
+    title: "Open Track Day Mentorship — Learn from Champions",
     subtitle: "Champion-Level Support on Track",
-    description: "On these open track days, our esteemed national champions are at your service. They'll be right there with you, accessible on track and off — providing tips, answering questions, and offering guidance. Whether you're a beginner looking for key insights or an advanced rider aiming to fine-tune, this is your chance to learn from the best. It's an open track, but with champion-level support at every turn.",
+    description: "On these open track days, our national champions are right there with you — on track and off. They provide tips, answer questions, and offer guidance tailored to wherever you are in your riding journey. Whether you're a beginner looking for key insights or an advanced rider aiming to fine-tune specific skills, this is your chance to learn directly from the best in Indian motorsport. Open track, champion-level support at every turn.",
     price: "₹8,000",
     earlyBird: null,
     duration: "1 Day",
@@ -130,8 +125,8 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Safety marshals", "Medical standby", "Track briefing", "Champion mentorship"],
     excludes: ["Bring your own bike", "Riding gear"],
-    learns: ["Direct access to national champions", "On-track tips and riding feedback", "Personalized corner-by-corner guidance", "Safe and structured open sessions", "Mentorship for all skill levels"],
-    closingLine: "An open track with closed-door mentorship — learn from the best while you ride your best.",
+    learns: ["Direct access to national champion coaches on and off track", "Real-time tips and guidance throughout your session", "Beginner-friendly orientation and track insights", "Advanced fine-tuning for experienced riders", "Open, relaxed atmosphere with elite-level mentorship"],
+    closingLine: "An open track day — with champion-level support at every corner.",
   },
 ];
 
@@ -231,7 +226,7 @@ const Programs = () => {
                 <div
                   key={program.id}
                   id={program.id}
-                  className={`group bg-light-gray rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2 shadow-lg hover:shadow-xl border ${
+                  className={`group bg-light-gray rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2 shadow-lg hover:shadow-xl border flex flex-col ${
                     program.featured ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"
                   }`}
                 >
@@ -261,7 +256,7 @@ const Programs = () => {
                     </div>
                   </div>
 
-                  <div className="p-5 sm:p-8">
+                  <div className="p-5 sm:p-8 flex flex-col flex-1">
                     <h3 className="font-heading font-bold text-2xl text-white mb-1 group-hover:text-electric-cyan transition-colors">
                       {program.title}
                     </h3>
@@ -354,7 +349,7 @@ const Programs = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-6 border-t border-white/[0.08]">
+                    <div className="flex items-center justify-between pt-6 border-t border-white/[0.08] mt-auto">
                       <div>
                         {program.earlyBird && (
                           <span className="font-body text-sm text-medium-gray block">
