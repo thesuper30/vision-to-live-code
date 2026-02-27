@@ -48,7 +48,7 @@ const programs = [
     includes: ["Advanced coaching", "Bike rental", "FMSCI certificate", "Data telemetry", "1-on-1 review"],
     excludes: ["Riding gear (rental available)", "Accommodation", "Transport"],
     learns: ["Personalized advanced body position work", "Trail braking mastery", "Multiple line options for different corners", "Racecraft fundamentals adapted to your style", "Consistency and precision under all conditions"],
-    closingLine: "We meet you where you are, and we guide you to where you want to be — riding with confidence and precision, your way.",
+    closingLine: "No matter where you start, we help you master the next level of your riding.",
     requiresLevel: "Requires Level 1 & 2 Foundation",
     videoAnalysis: {
       subHeading: "What Makes It Different — Video Analysis",
