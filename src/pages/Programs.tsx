@@ -71,6 +71,8 @@ const programs = [
     badgeColor: "bg-electric-cyan",
     includes: ["Dedicated instructor", "Custom curriculum", "Flexible scheduling", "Video analysis", "Progress tracking"],
     excludes: ["Bike rental (optional)", "Riding gear", "Track fees (varies)"],
+    learns: ["Dedicated 1-on-1 coach pairing", "Custom drills for your skill gaps", "Video review after every session", "Muscle memory development focus", "Progressive multi-day improvement plan"],
+    closingLine: "Your goals. Your pace. Your breakthrough — with a champion coach by your side every lap.",
   },
   {
     id: "private-track",
@@ -87,6 +89,8 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Full track setup", "Hospitality", "Safety marshals", "Medical standby", "Custom experience"],
     excludes: ["Bring your own bike", "Riding gear"],
+    learns: ["Complete track-day logistics handled", "Professional safety & marshal setup", "Hospitality and catering included", "Flexible group size accommodations", "Custom event branding options"],
+    closingLine: "Arrive. Ride. Enjoy. We handle everything else — that's the MadRabbit promise.",
   },
   {
     id: "superbike",
@@ -121,6 +125,8 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Safety marshals", "Medical standby", "Track briefing", "Champion mentorship"],
     excludes: ["Bring your own bike", "Riding gear"],
+    learns: ["Direct access to national champions", "On-track tips and riding feedback", "Personalized corner-by-corner guidance", "Safe and structured open sessions", "Mentorship for all skill levels"],
+    closingLine: "An open track with closed-door mentorship — learn from the best while you ride your best.",
   },
 ];
 
