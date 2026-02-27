@@ -40,7 +40,7 @@ const programs = [
   {
     title: "Open Track",
     subtitle: "Bring your own bike",
-    description: "Open track sessions for experienced riders. Bring your own motorcycle and enjoy unstructured track time with safety marshals.",
+    description: "On these open track days, our esteemed national champions are right there with you — on track and off. Get tips, ask questions, and receive guidance from the best. Whether you're a beginner or an advanced rider, this is open track with champion-level support at every turn.",
     price: "₹5,000",
     originalPrice: "₹7,000",
     duration: "1 Day",
