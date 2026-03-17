@@ -203,12 +203,6 @@ const Navbar = () => {
           >
             Upcoming Events
           </Link>
-          <Link 
-            to="/login"
-            className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-          >
-            Login
-          </Link>
           {user ? (
             <div className="flex items-center gap-2">
               <Link
@@ -229,7 +223,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/login"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/10 text-white font-heading font-semibold text-sm uppercase tracking-wide hover:border-electric-cyan hover:text-electric-cyan transition-colors"
+              className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
             >
               <User className="w-4 h-4" />
               Login
