@@ -203,12 +203,12 @@ const Navbar = () => {
           >
             Upcoming Events
           </Link>
-          <button 
-            onClick={() => setBookingOpen(true)}
+          <Link 
+            to="/login"
             className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
           >
-            Book Now
-          </button>
+            Login
+          </Link>
           {user ? (
             <div className="flex items-center gap-2">
               <Link
