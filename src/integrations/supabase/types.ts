@@ -1,0 +1,415 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.4"
+  }
+  public: {
+    Tables: {
+      emergency_contacts: {
+        Row: {
+          created_at: string | null
+          full_name: string
+          id: string
+          phone: string
+          registration_id: string
+          relationship: string
+        }
+        Insert: {
+          created_at?: string | null
+          full_name: string
+          id?: string
+          phone: string
+          registration_id: string
+          relationship: string
+        }
+        Update: {
+          created_at?: string | null
+          full_name?: string
+          id?: string
+          phone?: string
+          registration_id?: string
+          relationship?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "emergency_contacts_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          end_date: string
+          id: string
+          is_active: boolean | null
+          location: string
+          poster_url: string | null
+          start_date: string
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          end_date: string
+          id?: string
+          is_active?: boolean | null
+          location: string
+          poster_url?: string | null
+          start_date: string
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          end_date?: string
+          id?: string
+          is_active?: boolean | null
+          location?: string
+          poster_url?: string | null
+          start_date?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      motorbikes: {
+        Row: {
+          brand: string
+          created_at: string | null
+          id: string
+          is_default: boolean | null
+          model: string
+          registration_id: string
+        }
+        Insert: {
+          brand: string
+          created_at?: string | null
+          id?: string
+          is_default?: boolean | null
+          model: string
+          registration_id: string
+        }
+        Update: {
+          brand?: string
+          created_at?: string | null
+          id?: string
+          is_default?: boolean | null
+          model?: string
+          registration_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "motorbikes_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      registrations: {
+        Row: {
+          approval_status: string | null
+          basic_support: boolean | null
+          blood_group: string
+          city: string
+          created_at: string | null
+          data_analysis: boolean | null
+          dedicated_pits: boolean | null
+          dob: string
+          email: string
+          event_id: string
+          food_preference: string
+          fuel_supply: boolean | null
+          full_leather_suit: boolean | null
+          full_name: string
+          gloves: boolean | null
+          gp_group: string | null
+          helmet: boolean | null
+          id: string
+          motorcycle_support: boolean | null
+          motorcycle_transport: boolean | null
+          one_to_one_training: boolean | null
+          payment_date: string | null
+          payment_id: string | null
+          payment_status: string | null
+          phone: string
+          pincode: string
+          racing_boots: boolean | null
+          razorpay_order_id: string | null
+          safety_gears: boolean | null
+          session_type: string
+          suspension_setup: boolean | null
+          total_price: number
+          training_level: string | null
+          tshirt_size: string
+          user_id: string
+          video_photography: boolean | null
+        }
+        Insert: {
+          approval_status?: string | null
+          basic_support?: boolean | null
+          blood_group: string
+          city: string
+          created_at?: string | null
+          data_analysis?: boolean | null
+          dedicated_pits?: boolean | null
+          dob: string
+          email: string
+          event_id: string
+          food_preference: string
+          fuel_supply?: boolean | null
+          full_leather_suit?: boolean | null
+          full_name: string
+          gloves?: boolean | null
+          gp_group?: string | null
+          helmet?: boolean | null
+          id?: string
+          motorcycle_support?: boolean | null
+          motorcycle_transport?: boolean | null
+          one_to_one_training?: boolean | null
+          payment_date?: string | null
+          payment_id?: string | null
+          payment_status?: string | null
+          phone: string
+          pincode: string
+          racing_boots?: boolean | null
+          razorpay_order_id?: string | null
+          safety_gears?: boolean | null
+          session_type: string
+          suspension_setup?: boolean | null
+          total_price?: number
+          training_level?: string | null
+          tshirt_size: string
+          user_id: string
+          video_photography?: boolean | null
+        }
+        Update: {
+          approval_status?: string | null
+          basic_support?: boolean | null
+          blood_group?: string
+          city?: string
+          created_at?: string | null
+          data_analysis?: boolean | null
+          dedicated_pits?: boolean | null
+          dob?: string
+          email?: string
+          event_id?: string
+          food_preference?: string
+          fuel_supply?: boolean | null
+          full_leather_suit?: boolean | null
+          full_name?: string
+          gloves?: boolean | null
+          gp_group?: string | null
+          helmet?: boolean | null
+          id?: string
+          motorcycle_support?: boolean | null
+          motorcycle_transport?: boolean | null
+          one_to_one_training?: boolean | null
+          payment_date?: string | null
+          payment_id?: string | null
+          payment_status?: string | null
+          phone?: string
+          pincode?: string
+          racing_boots?: boolean | null
+          razorpay_order_id?: string | null
+          safety_gears?: boolean | null
+          session_type?: string
+          suspension_setup?: boolean | null
+          total_price?: number
+          training_level?: string | null
+          tshirt_size?: string
+          user_id?: string
+          video_photography?: boolean | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registrations_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      [_ in never]: never
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const
