@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, User, LogOut } from "lucide-react";
 import logo from "@/assets/logo-mrr.png";
 import BookingFormModal from "@/components/BookingFormModal";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface NavSubItem {
   label: string;
@@ -83,6 +84,7 @@ const Navbar = () => {
   const [bookingOpen, setBookingOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const { user, signOut } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -207,6 +209,32 @@ const Navbar = () => {
           >
             Book Now
           </button>
+          {user ? (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/dashboard"
+                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-electric-cyan hover:text-electric-cyan transition-colors"
+                title="Dashboard"
+              >
+                <User className="w-4 h-4" />
+              </Link>
+              <button
+                onClick={() => signOut()}
+                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-red-500 hover:text-red-500 transition-colors"
+                title="Logout"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/10 text-white font-heading font-semibold text-sm uppercase tracking-wide hover:border-electric-cyan hover:text-electric-cyan transition-colors"
+            >
+              <User className="w-4 h-4" />
+              Login
+            </Link>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -281,6 +309,31 @@ const Navbar = () => {
             </div>
 
             <div className="pt-6 border-t border-white/[0.08] space-y-4">
+              {user ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    My Dashboard
+                  </Link>
+                  <button
+                    onClick={() => { signOut(); setIsOpen(false); }}
+                    className="block w-full text-center text-red-400 font-heading font-semibold uppercase py-3 rounded-xl border border-red-400/20"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Login / Sign Up
+                </Link>
+              )}
               <Link
                 to="/contact"
                 className="block w-full text-center bg-racing-gold text-racing-black font-heading font-bold uppercase py-4 rounded-xl"
