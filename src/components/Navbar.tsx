@@ -310,6 +310,31 @@ const Navbar = () => {
             </div>
 
             <div className="pt-6 border-t border-white/[0.08] space-y-4">
+              {user ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    My Dashboard
+                  </Link>
+                  <button
+                    onClick={() => { signOut(); setIsOpen(false); }}
+                    className="block w-full text-center text-red-400 font-heading font-semibold uppercase py-3 rounded-xl border border-red-400/20"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Login / Sign Up
+                </Link>
+              )}
               <Link
                 to="/contact"
                 className="block w-full text-center bg-racing-gold text-racing-black font-heading font-bold uppercase py-4 rounded-xl"
