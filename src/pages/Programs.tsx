@@ -58,6 +58,7 @@ const programs = [
   },
   {
     id: "one-on-one",
+    detailRoute: "/courses/one-on-one-coaching",
     title: "One-on-One — Personalized Sessions at Technical Circuits",
     subtitle: "Intensive Personalized Training",
     description: "This is where your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days at technical circuits. We ride closely with you, delivering constant feedback, video reviews, and real-time adjustments. Rigorous technical drills build strong muscle memory — accelerating your progression toward expert-level riding. Whether your goal is better road riding or competitive racing, we offer continuous training packages built around your ambitions.",
@@ -76,6 +77,7 @@ const programs = [
   },
   {
     id: "private-track",
+    detailRoute: "/courses/corporate-training",
     title: "Private Track Days — Mad Rabbit Style",
     subtitle: "Your Track Day, Made Effortless",
     description: "This is your track day, made effortless. We host and execute your entire private track experience from start to finish — Mad Rabbit style. Just arrive and ride. We handle everything: hospitality, track setup, safety, consistency, and satisfaction. You focus entirely on your ride. We focus on the rest. Fun, seamless, and elevated — this is what a private track day should feel like.",
@@ -94,6 +96,7 @@ const programs = [
   },
   {
     id: "superbike",
+    detailRoute: "/courses/superbike-school",
     title: "Superbike School — Built for High-Performance Riders",
     subtitle: "High-Performance Machine Training",
     description: "Our superbike program is built exclusively for high-performance machine riders. We dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds. Every drill is tailored to the precision and control these machines demand. Specialized body positioning, throttle finesse, braking precision, and line selection — all aligned to the raw power of a superbike. This is where speed becomes elite control.",
@@ -112,6 +115,7 @@ const programs = [
   },
   {
     id: "open-track-mentorship",
+    detailRoute: "/courses/open-track-days",
     title: "Open Track Day Mentorship — Learn from Champions",
     subtitle: "Champion-Level Support on Track",
     description: "On these open track days, our national champions are right there with you — on track and off. They provide tips, answer questions, and offer guidance tailored to wherever you are in your riding journey. Whether you're a beginner looking for key insights or an advanced rider aiming to fine-tune specific skills, this is your chance to learn directly from the best in Indian motorsport. Open track, champion-level support at every turn.",

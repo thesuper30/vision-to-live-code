@@ -35,11 +35,11 @@ const navItems: NavItem[] = [
     subItems: [
       { label: "Level 1 & 2 Foundation", href: "/courses/street-riding-foundation", description: "Beginner to Intermediate" },
       { label: "Level 3 & 4 Advanced", href: "/track-riding-training", description: "Competitive Racing" },
-      { label: "Superbike School", href: "/programs#superbike", description: "Premium Track Experience" },
-      { label: "One-on-One Coaching", href: "/programs#one-on-one", description: "Personalized Training" },
+      { label: "Superbike School", href: "/courses/superbike-school", description: "Premium Track Experience" },
+      { label: "One-on-One Coaching", href: "/courses/one-on-one-coaching", description: "Personalized Training" },
       { label: "---", href: "" },
-      { label: "Corporate Training", href: "/programs#corporate", description: "Team Building Programs" },
-      { label: "Open Track Days", href: "/programs#track-days", description: "Bring Your Own Bike" },
+      { label: "Corporate Training", href: "/courses/corporate-training", description: "Team Building Programs" },
+      { label: "Open Track Days", href: "/courses/open-track-days", description: "Bring Your Own Bike" },
       { label: "---", href: "" },
       { label: "View All Programs", href: "/programs", description: "Compare all options" },
     ],
@@ -203,12 +203,12 @@ const Navbar = () => {
           >
             Upcoming Events
           </Link>
-          <button 
-            onClick={() => setBookingOpen(true)}
+          <Link 
+            to="/login"
             className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
           >
-            Book Now
-          </button>
+            Login
+          </Link>
           {user ? (
             <div className="flex items-center gap-2">
               <Link
