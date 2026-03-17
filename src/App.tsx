@@ -64,6 +64,10 @@ const App = () => (
             <Route path="/partnership" element={<Partnership />} />
             <Route path="/courses/street-riding-foundation" element={<StreetRidingFoundation />} />
             <Route path="/track-riding-training" element={<TrackRidingTraining />} />
+            <Route path="/courses/superbike-school" element={<SuperbikeSchool />} />
+            <Route path="/courses/one-on-one-coaching" element={<OneOnOneCoaching />} />
+            <Route path="/courses/corporate-training" element={<CorporateTraining />} />
+            <Route path="/courses/open-track-days" element={<OpenTrackDays />} />
             {/* Auth Routes */}
             <Route path="/login" element={<Login />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
