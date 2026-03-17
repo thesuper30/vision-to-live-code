@@ -210,6 +210,32 @@ const Navbar = () => {
           >
             Book Now
           </button>
+          {user ? (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/dashboard"
+                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-electric-cyan hover:text-electric-cyan transition-colors"
+                title="Dashboard"
+              >
+                <User className="w-4 h-4" />
+              </Link>
+              <button
+                onClick={() => signOut()}
+                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-red-500 hover:text-red-500 transition-colors"
+                title="Logout"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/10 text-white font-heading font-semibold text-sm uppercase tracking-wide hover:border-electric-cyan hover:text-electric-cyan transition-colors"
+            >
+              <User className="w-4 h-4" />
+              Login
+            </Link>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
