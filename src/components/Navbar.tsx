@@ -203,32 +203,13 @@ const Navbar = () => {
           >
             Upcoming Events
           </Link>
-          {user ? (
-            <div className="flex items-center gap-2">
-              <Link
-                to="/dashboard"
-                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-electric-cyan hover:text-electric-cyan transition-colors"
-                title="Dashboard"
-              >
-                <User className="w-4 h-4" />
-              </Link>
-              <button
-                onClick={() => signOut()}
-                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-red-500 hover:text-red-500 transition-colors"
-                title="Logout"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/login"
-              className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-            >
-              <User className="w-4 h-4" />
-              Login
-            </Link>
-          )}
+          <Link
+            to="/login"
+            className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
+          >
+            <User className="w-4 h-4" />
+            Login
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
