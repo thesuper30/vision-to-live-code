@@ -186,7 +186,7 @@ export type Database = {
           total_price: number
           training_level: string | null
           tshirt_size: string
-          user_id: string
+          user_id: string | null
           video_photography: boolean | null
         }
         Insert: {
@@ -224,7 +224,7 @@ export type Database = {
           total_price?: number
           training_level?: string | null
           tshirt_size: string
-          user_id: string
+          user_id?: string | null
           video_photography?: boolean | null
         }
         Update: {
@@ -262,7 +262,7 @@ export type Database = {
           total_price?: number
           training_level?: string | null
           tshirt_size?: string
-          user_id?: string
+          user_id?: string | null
           video_photography?: boolean | null
         }
         Relationships: [

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/contexts/AuthContext";
+
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,25 +9,23 @@ import Footer from "@/components/Footer";
 const PaymentPage = () => {
   const [searchParams] = useSearchParams();
   const regId = searchParams.get("reg");
-  const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [registration, setRegistration] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!regId || !user) return;
+    if (!regId) return;
     supabase
       .from("registrations")
       .select("*, events(*)")
       .eq("id", regId)
-      .eq("user_id", user.id)
       .single()
       .then(({ data }) => {
         setRegistration(data);
         setLoading(false);
       });
-  }, [regId, user]);
+  }, [regId]);
 
   const handlePayment = () => {
     // Razorpay integration placeholder — will be activated when keys are added

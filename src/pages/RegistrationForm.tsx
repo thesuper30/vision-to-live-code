@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/contexts/AuthContext";
+
 import { useToast } from "@/hooks/use-toast";
 import { Plus, X, User, Phone, Bike } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -23,7 +23,7 @@ interface Motorbike {
 
 const RegistrationForm = () => {
   const { eventId } = useParams<{ eventId: string }>();
-  const { user } = useAuth();
+  
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -47,15 +47,6 @@ const RegistrationForm = () => {
   const [showBikeModal, setShowBikeModal] = useState(false);
   const [bikeForm, setBikeForm] = useState<Motorbike>({ brand: "", model: "" });
 
-  useEffect(() => {
-    if (user) {
-      setForm((f) => ({
-        ...f,
-        full_name: user.user_metadata?.full_name || "",
-        email: user.email || "",
-      }));
-    }
-  }, [user]);
 
   // Auto-fill city from pincode
   useEffect(() => {
@@ -93,14 +84,13 @@ const RegistrationForm = () => {
   };
 
   const handleProceed = async () => {
-    if (!validate() || !user || !eventId) return;
+    if (!validate() || !eventId) return;
     setLoading(true);
 
     // Insert registration with placeholder values for wizard fields
     const { data, error } = await supabase
       .from("registrations")
       .insert({
-        user_id: user.id,
         event_id: eventId,
         full_name: form.full_name,
         email: form.email,
