@@ -1,0 +1,1 @@
+ALTER TABLE public.events ADD COLUMN price integer DEFAULT 0;

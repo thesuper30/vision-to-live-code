@@ -58,6 +58,7 @@ export type Database = {
           is_active: boolean | null
           location: string
           poster_url: string | null
+          price: number | null
           start_date: string
           title: string
         }
@@ -69,6 +70,7 @@ export type Database = {
           is_active?: boolean | null
           location: string
           poster_url?: string | null
+          price?: number | null
           start_date: string
           title: string
         }
@@ -80,6 +82,7 @@ export type Database = {
           is_active?: boolean | null
           location?: string
           poster_url?: string | null
+          price?: number | null
           start_date?: string
           title?: string
         }
