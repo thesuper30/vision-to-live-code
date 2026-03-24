@@ -95,7 +95,7 @@ const UpcomingSessionSection = () => {
             </div>
 
             <Link
-              to="/contact"
+              to="/book-session"
               className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base sm:text-lg uppercase tracking-wide px-6 sm:px-10 py-4 sm:py-5 rounded-xl hover:bg-racing-gold/90 transition-colors w-full sm:w-auto justify-center"
             >
               Reserve Your Spot Now
