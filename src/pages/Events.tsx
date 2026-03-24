@@ -130,7 +130,22 @@ const EventCard = ({ event }: { event: DBEvent }) => {
 
 const Events = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date(2026, 1));
+  const [dbEvents, setDbEvents] = useState<DBEvent[]>([]);
+  const [loadingEvents, setLoadingEvents] = useState(true);
   const { hash } = useLocation();
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      const { data } = await supabase
+        .from("events")
+        .select("*")
+        .eq("is_active", true)
+        .order("start_date", { ascending: true });
+      setDbEvents((data as any as DBEvent[]) || []);
+      setLoadingEvents(false);
+    };
+    fetchEvents();
+  }, []);
 
   useEffect(() => {
     if (hash) {
@@ -158,7 +173,7 @@ const Events = () => {
 
   const getEventsForDay = (day: number) => {
     const dateStr = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    return allEvents.filter((e) => e.date === dateStr || e.endDate === dateStr);
+    return dbEvents.filter((e) => e.start_date === dateStr || e.end_date === dateStr);
   };
 
   return (
