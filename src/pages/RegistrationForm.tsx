@@ -90,11 +90,11 @@ const RegistrationForm = () => {
     // Fetch event price
     const { data: eventData } = await supabase
       .from("events")
-      .select("price")
+      .select("price, early_bird_price")
       .eq("id", eventId)
       .single();
 
-    const eventPrice = (eventData as any)?.price || 0;
+    const eventPrice = (eventData as any)?.early_bird_price || (eventData as any)?.price || 0;
 
     // Insert registration with event price
     const { data, error } = await supabase
