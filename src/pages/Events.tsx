@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, CalendarPlus, Check, ArrowRight } from "lucide-react";
@@ -12,93 +13,20 @@ import eventImg9 from "@/assets/events/event-9.jpg";
 import eventImg10 from "@/assets/events/event-10.jpg";
 import eventImg11 from "@/assets/events/event-11.jpg";
 
-type Event = {
+type DBEvent = {
   id: string;
   title: string;
-  program: string;
-  date: string;
-  endDate?: string;
+  description: string | null;
   location: string;
-  spotsLeft: number;
-  totalSpots: number;
-  price: string;
-  earlyBird?: string;
+  start_date: string;
+  end_date: string;
+  poster_url: string | null;
+  price: number;
+  early_bird_price: number | null;
+  program: string;
+  spots_left: number;
+  total_spots: number;
 };
-
-const level1Events: Event[] = [
-  {
-    id: "1",
-    title: "Level 1 & 2 Foundation Track School",
-    program: "Level 1 & 2",
-    date: "2026-02-24",
-    endDate: "2026-02-25",
-    location: "Bengaluru Track",
-    spotsLeft: 4,
-    totalSpots: 12,
-    price: "₹12,000",
-    earlyBird: "₹9,999",
-  },
-];
-
-const level2Events: Event[] = [
-  {
-    id: "2",
-    title: "Level 1 & 2 Foundation Track School",
-    program: "Level 1 & 2",
-    date: "2026-03-08",
-    endDate: "2026-03-09",
-    location: "Kari Motor Speedway",
-    spotsLeft: 6,
-    totalSpots: 10,
-    price: "₹14,000",
-    earlyBird: "₹11,999",
-  },
-];
-
-const level3Events: Event[] = [
-  {
-    id: "6",
-    title: "Level 3 & 4 Advanced Track School",
-    program: "Level 3 & 4",
-    date: "2026-03-28",
-    endDate: "2026-03-29",
-    location: "Bengaluru Track",
-    spotsLeft: 5,
-    totalSpots: 8,
-    price: "₹18,000",
-    earlyBird: "₹14,999",
-  },
-];
-
-const superbikeEvents: Event[] = [
-  {
-    id: "3",
-    title: "Superbike School Premium",
-    program: "Superbike",
-    date: "2026-03-15",
-    endDate: "2026-03-16",
-    location: "BIC, Greater Noida",
-    spotsLeft: 3,
-    totalSpots: 8,
-    price: "₹44,999",
-  },
-];
-
-const oneOnOneEvents: Event[] = [
-  {
-    id: "4",
-    title: "One-on-One Personal Coaching",
-    program: "1-on-1",
-    date: "2026-03-22",
-    location: "MMRT, Chennai",
-    spotsLeft: 2,
-    totalSpots: 4,
-    price: "₹25,000",
-    earlyBird: "₹19,999",
-  },
-];
-
-const allEvents = [...level1Events, ...level2Events, ...level3Events, ...superbikeEvents, ...oneOnOneEvents];
 
 const pastEvents = [
   { title: "Level 1 & 2 Foundation", date: "Jan 20-21, 2026", location: "Bengaluru", students: 12 },
