@@ -80,48 +80,53 @@ const getProgramRoute = (program: string) => {
   }
 };
 
-const EventCard = ({ event }: { event: Event }) => (
-  <div className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10">
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div className="flex-1">
-        <div className="flex items-center gap-2 mb-3">
-          <span className={`px-3 py-1 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase shadow-sm`}>
-            {event.program}
-          </span>
-          {event.spotsLeft <= 5 && (
-            <span className="px-3 py-1 rounded-full bg-error/10 text-error font-heading text-xs uppercase">
-              {event.spotsLeft} spots left!
-            </span>
-          )}
-        </div>
-        <h4 className="font-heading font-bold text-xl text-racing-black mb-3">{event.title}</h4>
-        <div className="flex flex-wrap gap-4 text-sm text-medium-gray">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-electric-cyan" />
-            <span className="font-body">{formatDateRange(event.date, event.endDate)}</span>
+const EventCard = ({ event }: { event: DBEvent }) => {
+  const displayPrice = event.early_bird_price || event.price;
+  return (
+    <div className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex-1">
+          <div className="flex items-center gap-2 mb-3">
+            {event.program && (
+              <span className={`px-3 py-1 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase shadow-sm`}>
+                {event.program}
+              </span>
+            )}
+            {event.spots_left <= 5 && (
+              <span className="px-3 py-1 rounded-full bg-error/10 text-error font-heading text-xs uppercase">
+                {event.spots_left} spots left!
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-electric-cyan" />
-            <span className="font-body">{event.location}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Users className="w-4 h-4 text-electric-cyan" />
-            <span className="font-body">{event.spotsLeft}/{event.totalSpots} available</span>
+          <h4 className="font-heading font-bold text-xl text-racing-black mb-3">{event.title}</h4>
+          <div className="flex flex-wrap gap-4 text-sm text-medium-gray">
+            <div className="flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-electric-cyan" />
+              <span className="font-body">{formatDateRange(event.start_date, event.end_date)}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-electric-cyan" />
+              <span className="font-body">{event.location}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-electric-cyan" />
+              <span className="font-body">{event.spots_left}/{event.total_spots} available</span>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex flex-col items-end gap-3">
-        <div className="text-right">
-          {event.earlyBird && (
-            <span className="font-body text-sm text-medium-gray line-through block">{event.price}</span>
-          )}
-          <span className="font-stat text-2xl text-gradient-gold">{event.earlyBird || event.price}</span>
+        <div className="flex flex-col items-end gap-3">
+          <div className="text-right">
+            {event.early_bird_price && (
+              <span className="font-body text-sm text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>
+            )}
+            <span className="font-stat text-2xl text-gradient-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
+          </div>
+          <Link to={`/book-session/${event.id}`} className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
         </div>
-        <Link to="/book-session" className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Events = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date(2026, 1));
