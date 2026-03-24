@@ -53,38 +53,50 @@ export type Database = {
         Row: {
           created_at: string | null
           description: string | null
+          early_bird_price: number | null
           end_date: string
           id: string
           is_active: boolean | null
           location: string
           poster_url: string | null
           price: number | null
+          program: string | null
+          spots_left: number | null
           start_date: string
           title: string
+          total_spots: number | null
         }
         Insert: {
           created_at?: string | null
           description?: string | null
+          early_bird_price?: number | null
           end_date: string
           id?: string
           is_active?: boolean | null
           location: string
           poster_url?: string | null
           price?: number | null
+          program?: string | null
+          spots_left?: number | null
           start_date: string
           title: string
+          total_spots?: number | null
         }
         Update: {
           created_at?: string | null
           description?: string | null
+          early_bird_price?: number | null
           end_date?: string
           id?: string
           is_active?: boolean | null
           location?: string
           poster_url?: string | null
           price?: number | null
+          program?: string | null
+          spots_left?: number | null
           start_date?: string
           title?: string
+          total_spots?: number | null
         }
         Relationships: []
       }

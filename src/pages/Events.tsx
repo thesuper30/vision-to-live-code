@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, CalendarPlus, Check, ArrowRight } from "lucide-react";
@@ -12,93 +13,20 @@ import eventImg9 from "@/assets/events/event-9.jpg";
 import eventImg10 from "@/assets/events/event-10.jpg";
 import eventImg11 from "@/assets/events/event-11.jpg";
 
-type Event = {
+type DBEvent = {
   id: string;
   title: string;
-  program: string;
-  date: string;
-  endDate?: string;
+  description: string | null;
   location: string;
-  spotsLeft: number;
-  totalSpots: number;
-  price: string;
-  earlyBird?: string;
+  start_date: string;
+  end_date: string;
+  poster_url: string | null;
+  price: number;
+  early_bird_price: number | null;
+  program: string;
+  spots_left: number;
+  total_spots: number;
 };
-
-const level1Events: Event[] = [
-  {
-    id: "1",
-    title: "Level 1 & 2 Foundation Track School",
-    program: "Level 1 & 2",
-    date: "2026-02-24",
-    endDate: "2026-02-25",
-    location: "Bengaluru Track",
-    spotsLeft: 4,
-    totalSpots: 12,
-    price: "₹12,000",
-    earlyBird: "₹9,999",
-  },
-];
-
-const level2Events: Event[] = [
-  {
-    id: "2",
-    title: "Level 1 & 2 Foundation Track School",
-    program: "Level 1 & 2",
-    date: "2026-03-08",
-    endDate: "2026-03-09",
-    location: "Kari Motor Speedway",
-    spotsLeft: 6,
-    totalSpots: 10,
-    price: "₹14,000",
-    earlyBird: "₹11,999",
-  },
-];
-
-const level3Events: Event[] = [
-  {
-    id: "6",
-    title: "Level 3 & 4 Advanced Track School",
-    program: "Level 3 & 4",
-    date: "2026-03-28",
-    endDate: "2026-03-29",
-    location: "Bengaluru Track",
-    spotsLeft: 5,
-    totalSpots: 8,
-    price: "₹18,000",
-    earlyBird: "₹14,999",
-  },
-];
-
-const superbikeEvents: Event[] = [
-  {
-    id: "3",
-    title: "Superbike School Premium",
-    program: "Superbike",
-    date: "2026-03-15",
-    endDate: "2026-03-16",
-    location: "BIC, Greater Noida",
-    spotsLeft: 3,
-    totalSpots: 8,
-    price: "₹44,999",
-  },
-];
-
-const oneOnOneEvents: Event[] = [
-  {
-    id: "4",
-    title: "One-on-One Personal Coaching",
-    program: "1-on-1",
-    date: "2026-03-22",
-    location: "MMRT, Chennai",
-    spotsLeft: 2,
-    totalSpots: 4,
-    price: "₹25,000",
-    earlyBird: "₹19,999",
-  },
-];
-
-const allEvents = [...level1Events, ...level2Events, ...level3Events, ...superbikeEvents, ...oneOnOneEvents];
 
 const pastEvents = [
   { title: "Level 1 & 2 Foundation", date: "Jan 20-21, 2026", location: "Bengaluru", students: 12 },
@@ -152,52 +80,72 @@ const getProgramRoute = (program: string) => {
   }
 };
 
-const EventCard = ({ event }: { event: Event }) => (
-  <div className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10">
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div className="flex-1">
-        <div className="flex items-center gap-2 mb-3">
-          <span className={`px-3 py-1 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase shadow-sm`}>
-            {event.program}
-          </span>
-          {event.spotsLeft <= 5 && (
-            <span className="px-3 py-1 rounded-full bg-error/10 text-error font-heading text-xs uppercase">
-              {event.spotsLeft} spots left!
-            </span>
-          )}
-        </div>
-        <h4 className="font-heading font-bold text-xl text-racing-black mb-3">{event.title}</h4>
-        <div className="flex flex-wrap gap-4 text-sm text-medium-gray">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-electric-cyan" />
-            <span className="font-body">{formatDateRange(event.date, event.endDate)}</span>
+const EventCard = ({ event }: { event: DBEvent }) => {
+  const displayPrice = event.early_bird_price || event.price;
+  return (
+    <div className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex-1">
+          <div className="flex items-center gap-2 mb-3">
+            {event.program && (
+              <span className={`px-3 py-1 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase shadow-sm`}>
+                {event.program}
+              </span>
+            )}
+            {event.spots_left <= 5 && (
+              <span className="px-3 py-1 rounded-full bg-error/10 text-error font-heading text-xs uppercase">
+                {event.spots_left} spots left!
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-electric-cyan" />
-            <span className="font-body">{event.location}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Users className="w-4 h-4 text-electric-cyan" />
-            <span className="font-body">{event.spotsLeft}/{event.totalSpots} available</span>
+          <h4 className="font-heading font-bold text-xl text-racing-black mb-3">{event.title}</h4>
+          <div className="flex flex-wrap gap-4 text-sm text-medium-gray">
+            <div className="flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-electric-cyan" />
+              <span className="font-body">{formatDateRange(event.start_date, event.end_date)}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-electric-cyan" />
+              <span className="font-body">{event.location}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-electric-cyan" />
+              <span className="font-body">{event.spots_left}/{event.total_spots} available</span>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="flex flex-col items-end gap-3">
-        <div className="text-right">
-          {event.earlyBird && (
-            <span className="font-body text-sm text-medium-gray line-through block">{event.price}</span>
-          )}
-          <span className="font-stat text-2xl text-gradient-gold">{event.earlyBird || event.price}</span>
+        <div className="flex flex-col items-end gap-3">
+          <div className="text-right">
+            {event.early_bird_price && (
+              <span className="font-body text-sm text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>
+            )}
+            <span className="font-stat text-2xl text-gradient-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
+          </div>
+          <Link to={`/book-session/${event.id}`} className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
         </div>
-        <Link to="/book-session" className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const Events = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date(2026, 1));
+  const [dbEvents, setDbEvents] = useState<DBEvent[]>([]);
+  const [loadingEvents, setLoadingEvents] = useState(true);
   const { hash } = useLocation();
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      const { data } = await supabase
+        .from("events")
+        .select("*")
+        .eq("is_active", true)
+        .order("start_date", { ascending: true });
+      setDbEvents((data as any as DBEvent[]) || []);
+      setLoadingEvents(false);
+    };
+    fetchEvents();
+  }, []);
 
   useEffect(() => {
     if (hash) {
@@ -225,7 +173,7 @@ const Events = () => {
 
   const getEventsForDay = (day: number) => {
     const dateStr = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    return allEvents.filter((e) => e.date === dateStr || e.endDate === dateStr);
+    return dbEvents.filter((e) => e.start_date === dateStr || e.end_date === dateStr);
   };
 
   return (
@@ -318,11 +266,19 @@ const Events = () => {
         {/* All Events */}
         <section id="upcoming" className="py-16 bg-white">
           <div className="racing-container">
-            <div className="space-y-6">
-              {allEvents.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
+            {loadingEvents ? (
+              <div className="flex justify-center py-12">
+                <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" />
+              </div>
+            ) : dbEvents.length === 0 ? (
+              <p className="text-center text-medium-gray py-12">No upcoming events at the moment.</p>
+            ) : (
+              <div className="space-y-6">
+                {dbEvents.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
