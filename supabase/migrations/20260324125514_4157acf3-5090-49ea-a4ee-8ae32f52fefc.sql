@@ -1,0 +1,1 @@
+UPDATE public.events SET price = 12000 WHERE id = 'cf444225-775d-4d59-a36e-3e70d4317180';
