@@ -87,7 +87,16 @@ const RegistrationForm = () => {
     if (!validate() || !eventId) return;
     setLoading(true);
 
-    // Insert registration with placeholder values for wizard fields
+    // Fetch event price
+    const { data: eventData } = await supabase
+      .from("events")
+      .select("price")
+      .eq("id", eventId)
+      .single();
+
+    const eventPrice = (eventData as any)?.price || 0;
+
+    // Insert registration with event price
     const { data, error } = await supabase
       .from("registrations")
       .insert({
@@ -99,10 +108,10 @@ const RegistrationForm = () => {
         city: form.city,
         dob: form.dob,
         blood_group: form.blood_group,
-        session_type: "pending",
-        food_preference: "pending",
-        tshirt_size: "pending",
-        total_price: 0,
+        session_type: "event",
+        food_preference: "none",
+        tshirt_size: "none",
+        total_price: eventPrice,
       })
       .select("id")
       .single();
@@ -128,7 +137,8 @@ const RegistrationForm = () => {
     }
 
     setLoading(false);
-    navigate(`/book-session/${eventId}/customize?reg=${regId}`);
+    // Skip gear wizard, go directly to payment
+    navigate(`/book-session/${eventId}/payment?reg=${regId}`);
   };
 
   const addEmergencyContact = () => {

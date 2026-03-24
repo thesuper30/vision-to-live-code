@@ -83,7 +83,7 @@ const BookSession = () => {
                         {event.description}
                       </p>
                     )}
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                       <div className="flex items-center gap-1.5">
                         <CalendarDays className="w-4 h-4 text-electric-cyan" />
                         <span>
@@ -104,6 +104,11 @@ const BookSession = () => {
                         <span>{event.location}</span>
                       </div>
                     </div>
+                    {(event as any).price > 0 && (
+                      <div className="font-stat text-xl text-racing-gold">
+                        ₹{(event as any).price.toLocaleString("en-IN")}
+                      </div>
+                    )}
                   </div>
                 </button>
               ))}
