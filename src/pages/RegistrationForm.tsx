@@ -23,9 +23,14 @@ interface Motorbike {
 
 const RegistrationForm = () => {
   const { eventId } = useParams<{ eventId: string }>();
-  
+  const topRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    topRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+    window.scrollTo(0, 0);
+  }, []);
 
   const [form, setForm] = useState({
     full_name: "",
