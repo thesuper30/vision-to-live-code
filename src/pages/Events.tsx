@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { Calendar, MapPin, Users, Check, ArrowRight } from "lucide-react";
 
 // Gallery images
+import eventsBannerImg from "@/assets/track-hero.jpg";
 import eventImg1 from "@/assets/events/event-1.jpg";
 import eventImg6 from "@/assets/events/event-6.jpg";
 import eventImg7 from "@/assets/events/event-7.jpg";
