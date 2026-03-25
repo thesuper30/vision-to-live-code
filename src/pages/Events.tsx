@@ -308,22 +308,28 @@ const Events = () => {
         <section id="past" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
-              
               <h2 className="text-white">
                 PAST <span className="text-racing-gold">EVENTS</span>
               </h2>
             </div>
-            <div className="flex flex-wrap gap-3 justify-center">
-              {pastEvents.map((event, index) => (
-                <div key={index} className="inline-flex items-center gap-3 bg-dark-gray rounded-full px-5 py-3 border border-steel-gray/10">
-                  <span className="font-heading font-bold text-sm text-white">{event.title}</span>
-                  <span className="w-px h-4 bg-steel-gray/30" />
-                  <span className="flex items-center gap-1.5 text-xs text-steel-gray">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {event.date}
-                  </span>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              {/* Left — Event list */}
+              <div className="space-y-3">
+                {pastEvents.map((event, index) => (
+                  <div key={index} className="flex items-center gap-4 bg-light-gray rounded-xl px-5 py-4 border border-white/[0.06] hover:border-racing-gold/20 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-racing-gold/10 flex items-center justify-center flex-shrink-0">
+                      <Calendar className="w-4 h-4 text-racing-gold" />
+                    </div>
+                    <div>
+                      <span className="font-heading font-bold text-sm text-white block">{event.title}</span>
+                      <span className="text-xs text-steel-gray">{event.date}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Right — Image carousel */}
+              <PastEventsCarousel />
             </div>
           </div>
         </section>
