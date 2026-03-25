@@ -197,12 +197,6 @@ const Navbar = () => {
           >
             <Phone className="w-4 h-4" />
           </a>
-          <Link 
-            to="/events#upcoming" 
-            className="bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-          >
-            Upcoming Events
-          </Link>
           <Link
             to="/login"
             className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
