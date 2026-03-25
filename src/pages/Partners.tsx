@@ -205,15 +205,7 @@ const Partners = () => {
 
         {/* Gallery */}
         <div id="partner-gallery">
-          <section className="py-16 md:py-24 bg-racing-black">
-            <div className="racing-container">
-              <div className="text-center mb-12">
-                <p className="text-pre-heading mb-4">Photos & Videos</p>
-                <h2 className="text-white mb-4">From the Track — <span className="text-gradient-gold">Our Partnership Moments</span></h2>
-              </div>
-              <ProgramGalleryPreview images={galleryPreviewImages} />
-            </div>
-          </section>
+          <ProgramGalleryPreview images={galleryPreviewImages} />
         </div>
 
         {/* Blogs */}
