@@ -31,10 +31,10 @@ const programs = [
     duration: "2 Days",
     batchSize: "6-8",
     image: programLevel3,
-    badge: "ADVANCED",
+    badge: "ADVANCED\nlevel 3 & 4",
     badgeColor: "bg-racing-gold text-racing-black",
     detailRoute: "/track-riding-training",
-    requiresLevel: "Requires Level 3 & 4",
+    requiresLevel: "Requires Level 1 & 2",
     includes: ["Bike included", "Data logging", "License guidance"],
   },
   {
