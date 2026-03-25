@@ -12,7 +12,6 @@ import pirelliLogo from "@/assets/logos/pirelli.png";
 import alpinestarsLogo from "@/assets/logos/alpinestars.jpg";
 
 const motorsportLogos = [
-  { name: "FMSCI", type: "Federation of Motor Sports Clubs of India", logo: null },
   { name: "TVS Racing", type: "Official Partner", logo: tvsRacingLogo },
   { name: "MRF Tyres", type: "Tyre Partner", logo: mrfTyresLogo },
   { name: "Motul", type: "Lubricant Partner", logo: motulLogo },

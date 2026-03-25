@@ -2,7 +2,7 @@ import { ArrowRight, Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const benefits = [
-  "FMSCI certified training",
+  "Certified professional training",
   "National champion coaches",
   "Bike and gear included",
   "Money-back guarantee",

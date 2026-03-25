@@ -24,7 +24,7 @@ const UpcomingSessionSection = () => {
   const includes = [
     "Bike rental included",
     "Full safety gear",
-    "FMSCI certificate",
+    "Completion certificate",
     "Lunch & refreshments",
     "Video of your rides",
     "Post-training support",

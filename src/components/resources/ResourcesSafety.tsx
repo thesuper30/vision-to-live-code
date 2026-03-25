@@ -196,7 +196,7 @@ const ResourcesSafety = () => {
         {/* CTA */}
         <div className="text-center mt-12">
           <p className="text-steel-gray mb-4">Ready to ride safely?</p>
-          <Link to="/programs" className="btn-primary text-sm">Book FMSCI-Certified Training</Link>
+          <Link to="/programs" className="btn-primary text-sm">Book Certified Training</Link>
         </div>
       </div>
     </section>

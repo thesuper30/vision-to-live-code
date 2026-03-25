@@ -44,7 +44,7 @@ const FounderSection = () => {
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
-                  Abhishek Vasudev's motorsport journey began on the streets of India, evolving from weekend rides into a relentless pursuit of speed and mastery on the racetrack. After earning multiple championship titles and an FMSCI racing license, he founded Mad Rabbit Racing to bridge the gap between street riding and professional racing.
+                  Abhishek Vasudev's motorsport journey began on the streets of India, evolving from weekend rides into a relentless pursuit of speed and mastery on the racetrack. After earning multiple championship titles and a professional racing license, he founded Mad Rabbit Racing to bridge the gap between street riding and professional racing.
                 </p>
                 <p>
                   Built on the belief that every passionate rider deserves world-class training, the academy delivers structured, safe, and transformative track experiences on India's premier circuits.

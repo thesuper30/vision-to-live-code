@@ -49,7 +49,7 @@ const coaches = [
 const milestones = [
   { year: "2014", title: "Foundation", description: "Mad Rabbit Racing established with a vision to transform Indian motorsport" },
   { year: "2016", title: "First 1000 Students", description: "Reached milestone of training 1000+ riders across India" },
-  { year: "2018", title: "FMSCI Accreditation", description: "Became officially recognized by Federation of Motor Sports Clubs of India" },
+  { year: "2018", title: "Official Accreditation", description: "Became officially recognized as a certified professional racing academy in India" },
   { year: "2020", title: "Multi-Track Expansion", description: "Expanded operations to MMRT, Kari Motor Speedway, and BIC" },
   { year: "2022", title: "50th National Champion", description: "Celebrated 50 students who became national champions" },
   { year: "2024", title: "7000+ Alumni", description: "Growing community of over 7000 trained riders nationwide" },
@@ -119,7 +119,7 @@ const PartnerCarouselSection = () => {
               BECOME OUR <span className="text-racing-gold">PARTNERS</span>
             </h2>
             <p className="font-body text-medium-gray leading-relaxed mb-4">
-              Partner with Mad Rabbit Racing and gain brand visibility at India's top racing events. Reach a passionate community of 7,000+ motorsport enthusiasts through on-ground activations, digital exposure, and association with an FMSCI-certified academy.
+              Partner with Mad Rabbit Racing and gain brand visibility at India's top racing events. Reach a passionate community of 7,000+ motorsport enthusiasts through on-ground activations, digital exposure, and association with a certified racing academy.
             </p>
             <p className="font-body text-medium-gray leading-relaxed mb-8">
               Whether you're a gear brand, tyre company, technology provider, or media house — there's a partnership opportunity tailored for you.
@@ -202,7 +202,7 @@ const About = () => {
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                   <p>
-                    Mad Rabbit Racing was born to bridge the gap between street riding and professional racing. Founded by Abhishek Vasudev — a multiple-time national champion — the academy provides structured, FMSCI-certified training on India's finest circuits.
+                    Mad Rabbit Racing was born to bridge the gap between street riding and professional racing. Founded by Abhishek Vasudev — a multiple-time national champion — the academy provides structured, certified professional training on India's finest circuits.
                   </p>
                   <p>
                     Our name embodies agility, quick reflexes, and the fearless pursuit of the perfect racing line — qualities we instill in every rider who trains with us.
@@ -278,7 +278,7 @@ const About = () => {
                 <div className="p-8">
                   <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">MISSION</span></h3>
                   <p className="font-body text-medium-gray leading-relaxed text-lg">
-                    To make professional motorsport training accessible to every passionate rider in India. Through FMSCI-certified programs, world-class safety standards, and championship-proven coaching, we turn raw talent into podium-ready racers.
+                    To make professional motorsport training accessible to every passionate rider in India. Through certified programs, world-class safety standards, and championship-proven coaching, we turn raw talent into podium-ready racers.
                   </p>
                 </div>
               </div>
@@ -380,7 +380,7 @@ const About = () => {
                   {[
                     { icon: Stethoscope, label: "On-track Ambulance" },
                     { icon: Shield, label: "Professional Marshals" },
-                    { icon: Award, label: "FMSCI Certified" },
+                    { icon: Award, label: "Professionally Certified" },
                   ].map((item) => (
                     <div key={item.label} className="flex items-center gap-2">
                       <item.icon className="w-5 h-5 text-racing-gold" />

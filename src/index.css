@@ -615,3 +615,17 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(42 98% 55%);
 }
+
+/* Partner logo marquee animation */
+@keyframes marquee-partner {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-partner {
+  animation: marquee-partner 35s linear infinite;
+}

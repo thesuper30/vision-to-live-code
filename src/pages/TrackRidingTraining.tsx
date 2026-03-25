@@ -4,7 +4,8 @@ import { ArrowLeft, Settings, Target, Gauge, Eye, Shield, Flag, Users, Timer, Co
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
-import PageFAQSection from "@/components/PageFAQSection";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramSubNav from "@/components/ProgramSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -29,7 +30,7 @@ const modules = [
   { icon: Eye, title: "UNDERSTANDING YOUR TIRES", description: "Analyzing tire wear patterns and understanding the limits of tire life, helping riders identify when to adjust their riding style or replace tires for optimum safety and performance." },
   { icon: Flag, title: "FLAGS & VISUAL COMMUNICATION", description: "Learning the meanings of various race flags and how they're used for communication during track sessions." },
   { icon: Timer, title: "RACE START PROCEDURE", description: "Covering the standard procedures for starting a race, including grid positions, signaling, and timing." },
-  { icon: Shield, title: "RACE OFFICIALS & ROLES", description: "An introduction to the roles of race officials, including marshals, race directors, and technical inspectors, to understand the organizational structure and ensure a safe racing environment." },
+  { icon: Shield, title: "RACE OFFICIALS & ROLES", description: "An introduction to the roles of race officials, including marshals, race directors, and technical inspectors, to ensure a safe racing environment." },
 ];
 
 const programHighlights = [
@@ -49,12 +50,32 @@ const galleryPreviewImages = [
   { src: courseGallery6, caption: "Race start procedure" },
 ];
 
-const faqs = [
-  { question: "What is covered in Level 3 & 4?", answer: "Level 3 & 4 covers advanced body positioning, trail braking mastery, multiple line options for different corners, racecraft fundamentals, and video analysis for rapid improvement." },
-  { question: "How is this program different from Level 1 & 2?", answer: "While Level 1 & 2 focuses on fundamentals, Level 3 & 4 is personalized to each rider's style and background. It introduces advanced techniques like trail braking, varied racing lines, and racecraft." },
-  { question: "Is video analysis included?", answer: "Yes! Our coaches follow and record your rides on track, then break down exactly what you're doing in detailed video review sessions for rapid improvement." },
-  { question: "Can I join Level 3 & 4 directly without completing Level 1 & 2?", answer: "Level 3 & 4 requires completion of Level 1 & 2 as a prerequisite. This ensures all riders have the foundational skills needed for advanced training." },
-  { question: "How many riders are in each batch?", answer: "Level 3 & 4 batches are limited to 6-8 riders to ensure personalized attention and coaching for each participant." },
+const faqData = [
+  {
+    title: "Eligibility",
+    icon: "🎯",
+    items: [
+      { question: "Can I join Level 3 & 4 without completing Level 1 & 2?", answer: "Level 3 & 4 requires completion of Level 1 & 2 as a prerequisite. This ensures all riders have the foundational skills needed for advanced training." },
+      { question: "What skill level is expected?", answer: "Riders should have completed Level 1 & 2 and be comfortable with basic body positioning, braking, and cornering on a track. We assess each rider's readiness before enrollment." },
+    ],
+  },
+  {
+    title: "The Program",
+    icon: "📋",
+    items: [
+      { question: "What advanced techniques are covered?", answer: "Level 3 & 4 covers advanced body positioning, trail braking mastery, multiple line options for different corners, racecraft fundamentals, and video analysis for rapid improvement." },
+      { question: "Is video analysis included?", answer: "Yes! Our coaches follow and record your rides on track, then break down exactly what you're doing in detailed video review sessions for rapid improvement." },
+      { question: "How is it personalized to each rider?", answer: "We personalize this stage for every rider, knowing you come from different schools, backgrounds, and experiences. We step into your riding shoes to guide you toward becoming the best track rider you can be." },
+    ],
+  },
+  {
+    title: "Logistics",
+    icon: "📍",
+    items: [
+      { question: "How many days does the program run?", answer: "Level 3 & 4 is a 2-day intensive program. Each day runs from approximately 8 AM to 5 PM with multiple on-track sessions." },
+      { question: "What circuits are used?", answer: "We conduct Level 3 & 4 training at multiple circuits including MMRT Chennai, Kari Motor Speedway, and other premier racing circuits across India." },
+    ],
+  },
 ];
 
 const TrackRidingTraining = () => {
@@ -76,7 +97,6 @@ const TrackRidingTraining = () => {
           defaultProgram="Level 3 & 4 — Advanced Riding"
         />
 
-        {/* Program Highlights */}
         <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -94,7 +114,6 @@ const TrackRidingTraining = () => {
 
         <VideoTestimonialsSection />
 
-        {/* Skills Grid */}
         <section className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="text-center mb-14">
             <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-3">What You Will Learn</h2>
@@ -113,22 +132,24 @@ const TrackRidingTraining = () => {
           </div>
         </section>
 
-        {/* Closing Statement */}
         <section className="py-12 bg-card border-t border-border">
           <div className="racing-container max-w-3xl mx-auto text-center">
             <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
-              "No matter where you start, we help you master the next level of your riding. We meet you where you are, and we guide you to where you want to be — riding with confidence and precision, your way."
+              "No matter where you start, we help you master the next level of your riding."
             </p>
           </div>
         </section>
 
         <ProgramStudentGallery images={galleryImages} />
-        <ProgramGalleryPreview images={galleryPreviewImages} />
-        <ProgramBlogPreview />
-        <ResourcesTestimonials />
-        <ResourcesSafety />
 
-        <PageFAQSection faqs={faqs} title="Level 3 & 4 — Advanced Riding Techniques" />
+        <ProgramSubNav />
+
+        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles"><ProgramBlogPreview /></div>
+        <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="safety"><ResourcesSafety /></div>
+
+        <ProgramFAQSection faqData={faqData} programName="Level 3 & 4 — Advanced Riding Techniques" />
 
         <div className="text-center py-12">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
