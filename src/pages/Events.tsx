@@ -13,6 +13,15 @@ import eventImg9 from "@/assets/events/event-9.jpg";
 import eventImg10 from "@/assets/events/event-10.jpg";
 import eventImg11 from "@/assets/events/event-11.jpg";
 
+// Preview images for event cards
+import eventPreview1 from "@/assets/events/event-preview-1.jpg";
+import eventPreview2 from "@/assets/events/event-preview-2.jpg";
+import eventPreview3 from "@/assets/events/event-preview-3.jpg";
+import eventPreview4 from "@/assets/events/event-preview-4.jpg";
+import eventPreview5 from "@/assets/events/event-preview-5.jpg";
+
+const eventPreviewImages = [eventPreview1, eventPreview2, eventPreview3, eventPreview4, eventPreview5];
+
 type DBEvent = {
   id: string;
   title: string;
@@ -72,9 +81,10 @@ const getProgramBadgeColor = (program: string) => {
   }
 };
 
-const EventCard = ({ event }: { event: DBEvent }) => {
+const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => {
   const displayPrice = event.early_bird_price || event.price;
   const hasLowSpots = event.spots_left <= 5;
+  const fallbackImage = eventPreviewImages[index % eventPreviewImages.length];
 
   return (
     <div className="group bg-light-gray rounded-xl overflow-hidden border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative">
@@ -82,13 +92,12 @@ const EventCard = ({ event }: { event: DBEvent }) => {
         {event.program || "EVENT"}
       </div>
       <div className="relative h-48 overflow-hidden bg-racing-black">
-        {event.poster_url ? (
-          <img src={event.poster_url} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-racing-black to-dark-gray flex items-center justify-center">
-            <Calendar className="w-12 h-12 text-racing-gold/30" />
-          </div>
-        )}
+        <img
+          src={event.poster_url || fallbackImage}
+          alt={event.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
           {hasLowSpots && (
@@ -211,8 +220,8 @@ const Events = () => {
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-                {dbEvents.map((event) => (
-                  <EventCard key={event.id} event={event} />
+                {dbEvents.map((event, index) => (
+                  <EventCard key={event.id} event={event} index={index} />
                 ))}
               </div>
             )}
