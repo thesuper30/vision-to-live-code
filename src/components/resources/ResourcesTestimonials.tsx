@@ -16,7 +16,7 @@ const filterOptions = [
 
 const testimonials = [
   {
-    quote: "I was nervous about my first track day but the Mad Rabbit coaches made me feel completely comfortable. Within two days I understood body positioning, proper braking, and racing lines. The FMSCI-certified training gave me confidence to push my limits safely. Best decision I made for my riding journey!",
+    quote: "I was nervous about my first track day but the Mad Rabbit coaches made me feel completely comfortable. Within two days I understood body positioning, proper braking, and racing lines. The certified training gave me confidence to push my limits safely. Best decision I made for my riding journey!",
     name: "Arjun Mehta",
     location: "Bangalore",
     program: "Level 1 & 2 Foundation",

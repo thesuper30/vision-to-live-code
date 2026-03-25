@@ -110,7 +110,7 @@ const ResourcesGallery = () => {
             Track Racing <span className="text-gradient-gold">Gallery</span>
           </h2>
           <p className="font-body text-steel-gray max-w-2xl mx-auto">
-            From intense track sessions to podium celebrations — witness the transformation of riders at India's premier FMSCI-certified racing school
+            From intense track sessions to podium celebrations — witness the transformation of riders at India's premier certified racing school
           </p>
         </div>
 
