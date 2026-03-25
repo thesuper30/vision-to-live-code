@@ -40,6 +40,8 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 import BookingHistory from "./pages/BookingHistory";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+import FloatingCTA from "./components/FloatingCTA";
+import FloatingPopup from "./components/FloatingPopup";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +52,8 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <FloatingCTA />
+          <FloatingPopup />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
