@@ -1,15 +1,22 @@
 import { useState, useEffect } from "react";
-import { Camera, BookOpen, MessageSquare, Shield, HelpCircle } from "lucide-react";
+import { Film, BookOpen, Camera, MessageSquare, Shield, HelpCircle, GraduationCap, Lightbulb } from "lucide-react";
 
-const sections = [
+interface ProgramSubNavProps {
+  sections?: { id: string; label: string; icon: React.ComponentType<any> }[];
+}
+
+const defaultSections = [
+  { id: "video-testimonials", label: "Video Testimonials", icon: Film },
+  { id: "what-youll-learn", label: "What You'll Learn", icon: Lightbulb },
   { id: "track-gallery", label: "Track Gallery", icon: Camera },
   { id: "blogs-articles", label: "Blogs & Articles", icon: BookOpen },
   { id: "success-stories", label: "Success Stories", icon: MessageSquare },
+  { id: "student-achievements", label: "Student Achievements", icon: GraduationCap },
   { id: "safety", label: "Safety", icon: Shield },
   { id: "faqs", label: "FAQs", icon: HelpCircle },
 ];
 
-const ProgramSubNav = () => {
+const ProgramSubNav = ({ sections = defaultSections }: ProgramSubNavProps) => {
   const [active, setActive] = useState(sections[0].id);
 
   useEffect(() => {
@@ -24,7 +31,7 @@ const ProgramSubNav = () => {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [sections]);
 
   return (
     <div className="sticky top-[72px] z-40 bg-dark-gray/95 backdrop-blur-md border-b border-white/[0.08]">
