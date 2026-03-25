@@ -17,7 +17,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "Do I need racing experience to join Mad Rabbit Racing?",
-        answer: "No racing experience is required! Our Level 1 & 2 Foundation program is specifically designed for complete beginners with just basic street riding experience. Our FMSCI-certified coaches will guide you through every step. All you need is a valid motorcycle license and one year of street riding experience.",
+        answer: "No racing experience is required! Our Level 1 & 2 Foundation program is specifically designed for complete beginners with just basic street riding experience. Our certified coaches will guide you through every step. All you need is a valid motorcycle license and one year of street riding experience.",
       },
       {
         question: "How do I choose the right program for my skill level?",
@@ -43,7 +43,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "What's included in the program pricing?",
-        answer: "All programs include track bike rental, complete safety gear (helmet, racing suit, gloves, boots), expert FMSCI-certified coaching, full track access, lunch and refreshments, and your FMSCI certificate upon completion. Some advanced programs also include video analysis.",
+        answer: "All programs include track bike rental, complete safety gear (helmet, racing suit, gloves, boots), expert certified coaching, full track access, lunch and refreshments, and your certificate upon completion. Some advanced programs also include video analysis.",
       },
       {
         question: "Do you offer group discounts or corporate packages?",
@@ -65,7 +65,7 @@ const faqData: FAQCategory[] = [
     items: [
       {
         question: "What safety measures are in place during training?",
-        answer: "Every session has professional marshals, medical crew and ambulance on standby, strict safety briefings, FMSCI-certified coaches supervising, properly maintained track bikes, skill-based grouping, comprehensive insurance, and immediate incident response protocols.",
+        answer: "Every session has professional marshals, medical crew and ambulance on standby, strict safety briefings, certified coaches supervising, properly maintained track bikes, skill-based grouping, comprehensive insurance, and immediate incident response protocols.",
       },
       {
         question: "What happens if I crash or have an accident?",
@@ -91,7 +91,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "What will I learn in Level 1 & 2 Foundation?",
-        answer: "Level 1 & 2 Foundation covers proper body positioning, braking techniques, cornering and racing lines, track safety protocols, bike control at speed, mental preparation, trail braking, and race craft introduction. You'll receive FMSCI Level 1 & 2 certification upon completion.",
+        answer: "Level 1 & 2 Foundation covers proper body positioning, braking techniques, cornering and racing lines, track safety protocols, bike control at speed, mental preparation, trail braking, and race craft introduction. You'll receive Level 1 & 2 certification upon completion.",
       },
       {
         question: "Do I need to complete levels in sequence?",

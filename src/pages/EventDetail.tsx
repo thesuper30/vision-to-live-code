@@ -34,7 +34,7 @@ const eventsData: Record<string, EventData> = {
     earlyBird: "₹9,999",
     time: "8:00 AM - 5:00 PM",
     description: "Master essential track basics through to advanced fundamentals. This 2-day program covers body positioning, braking techniques, racing lines, and race craft introduction. Perfect for beginners and intermediate riders.",
-    includes: ["Bike rental included", "Full safety gear", "FMSCI Level 1 & 2 certificate", "Lunch & refreshments", "Video of your rides", "Post-training support"],
+    includes: ["Bike rental included", "Full safety gear", "Level 1 & 2 certificate", "Lunch & refreshments", "Video of your rides", "Post-training support"],
   },
   "2": {
     id: "2",
@@ -49,7 +49,7 @@ const eventsData: Record<string, EventData> = {
     earlyBird: "₹11,999",
     time: "8:00 AM - 5:00 PM",
     description: "Master essential track basics at the iconic Kari Motor Speedway. This 2-day program covers body positioning, braking techniques, racing lines, and race craft introduction.",
-    includes: ["Bike rental included", "Full safety gear", "FMSCI Level 1 & 2 certificate", "Lunch & refreshments", "Video analysis session", "Post-training support"],
+    includes: ["Bike rental included", "Full safety gear", "Level 1 & 2 certificate", "Lunch & refreshments", "Video analysis session", "Post-training support"],
   },
   "3": {
     id: "3",
@@ -92,7 +92,7 @@ const eventsData: Record<string, EventData> = {
     earlyBird: "₹14,999",
     time: "8:00 AM - 5:00 PM",
     description: "Advanced race craft, overtaking strategies, race starts, and championship-level techniques. For riders who have completed Level 1 & 2 and want to compete at a national level.",
-    includes: ["Race-spec bike provided", "Professional data analysis", "FMSCI Level 3 & 4 certification", "Race simulation sessions", "Advanced telemetry", "Competition strategy coaching"],
+    includes: ["Race-spec bike provided", "Professional data analysis", "Level 3 & 4 certification", "Race simulation sessions", "Advanced telemetry", "Competition strategy coaching"],
   },
 };
 
