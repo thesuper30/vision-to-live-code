@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -23,9 +23,14 @@ interface Motorbike {
 
 const RegistrationForm = () => {
   const { eventId } = useParams<{ eventId: string }>();
-  
+  const topRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    topRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
+    window.scrollTo(0, 0);
+  }, []);
 
   const [form, setForm] = useState({
     full_name: "",
@@ -164,7 +169,7 @@ const RegistrationForm = () => {
   const inputClass = "w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-racing-gold/50";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div ref={topRef} className="min-h-screen bg-background">
       <Navbar />
       <main className="py-24 px-4">
         <div className="max-w-2xl mx-auto">
