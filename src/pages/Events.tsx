@@ -313,24 +313,15 @@ const Events = () => {
                 PAST <span className="text-racing-gold">EVENTS</span>
               </h2>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="flex flex-wrap gap-3 justify-center">
               {pastEvents.map((event, index) => (
-                <div key={index} className="bg-dark-gray rounded-2xl p-6 shadow-sm border border-steel-gray/10">
-                  <h4 className="font-heading font-bold text-lg text-white mb-3">{event.title}</h4>
-                  <div className="space-y-2 text-sm text-steel-gray">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4" />
-                      <span className="font-body">{event.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4" />
-                      <span className="font-body">{event.location}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4" />
-                      <span className="font-body">{event.students} students</span>
-                    </div>
-                  </div>
+                <div key={index} className="inline-flex items-center gap-3 bg-dark-gray rounded-full px-5 py-3 border border-steel-gray/10">
+                  <span className="font-heading font-bold text-sm text-white">{event.title}</span>
+                  <span className="w-px h-4 bg-steel-gray/30" />
+                  <span className="flex items-center gap-1.5 text-xs text-steel-gray">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {event.date}
+                  </span>
                 </div>
               ))}
             </div>
