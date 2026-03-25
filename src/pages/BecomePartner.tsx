@@ -139,12 +139,12 @@ const BecomePartner = () => {
                     {partnerLogos.slice(0, 9).map((logo) => (
                       <div
                         key={logo.name}
-                        className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 flex items-center justify-center h-20"
+                        className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 flex items-center justify-center h-24"
                       >
                         <img
                           src={logo.logo}
                           alt={logo.name}
-                          className="h-10 w-auto max-w-[100px] object-contain"
+                          className="h-14 w-auto max-w-[130px] object-contain"
                         />
                       </div>
                     ))}
