@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Calendar, MapPin, Clock, Users, ChevronLeft, ChevronRight, CalendarPlus, Check, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, Users, Check, ArrowRight } from "lucide-react";
 
 // Gallery images
 import eventImg1 from "@/assets/events/event-1.jpg";
