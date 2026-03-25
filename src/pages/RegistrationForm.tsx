@@ -169,7 +169,7 @@ const RegistrationForm = () => {
   const inputClass = "w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-racing-gold/50";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div ref={topRef} className="min-h-screen bg-background">
       <Navbar />
       <main className="py-24 px-4">
         <div className="max-w-2xl mx-auto">
