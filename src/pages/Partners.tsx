@@ -1,12 +1,18 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
+import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
+import PartnerSubNav from "@/components/PartnerSubNav";
 import { Link } from "react-router-dom";
 import { ArrowRight, Bike, Users, Megaphone, Shirt, Flag, Camera, Briefcase, Quote } from "lucide-react";
 import trackHero from "@/assets/track-mmrt.jpg";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
+import courseGallery4 from "@/assets/course-gallery-4.jpg";
+import courseGallery5 from "@/assets/course-gallery-5.jpg";
+import courseGallery6 from "@/assets/course-gallery-6.jpg";
 
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
 import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
@@ -52,6 +58,15 @@ const partnerTestimonials = [
 ];
 
 const actionImages = [courseGallery1, courseGallery2, courseGallery3];
+
+const galleryPreviewImages = [
+  { src: courseGallery1, caption: "Partner branding at track events" },
+  { src: courseGallery2, caption: "Sponsored rider gear showcase" },
+  { src: courseGallery3, caption: "Co-branded paddock setup" },
+  { src: courseGallery4, caption: "Partnership activation day" },
+  { src: courseGallery5, caption: "Sponsor banners on track" },
+  { src: courseGallery6, caption: "Partner meet and greet" },
+];
 
 const partnerFAQs = [
   {
@@ -120,7 +135,7 @@ const Partners = () => {
           </div>
         </section>
 
-        {/* Section A — Why Our Partners Choose Us */}
+        {/* Why Our Partners Choose Us */}
         <section className="py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-14">
@@ -141,7 +156,7 @@ const Partners = () => {
           </div>
         </section>
 
-        {/* Section B — Partnership in Action */}
+        {/* Partnership in Action */}
         <section className="py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
           <div className="absolute inset-0 opacity-10">
             <img src={trackHero} alt="" className="w-full h-full object-cover" />
@@ -165,7 +180,7 @@ const Partners = () => {
           </div>
         </section>
 
-        {/* Section C — Partnership Categories */}
+        {/* Partnership Categories */}
         <section className="py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-14">
@@ -186,32 +201,54 @@ const Partners = () => {
           </div>
         </section>
 
-        {/* Section D — Partner Testimonials */}
-        <section className="py-16 lg:py-24 bg-dark-gray">
-          <div className="racing-container">
-            <div className="text-center mb-14">
-              <p className="text-pre-heading mb-3">TESTIMONIALS</p>
-              <h2 className="text-white">What Our Partners <span className="text-racing-gold">Say</span></h2>
+        <PartnerSubNav />
+
+        {/* Gallery */}
+        <div id="partner-gallery">
+          <section className="py-16 md:py-24 bg-racing-black">
+            <div className="racing-container">
+              <div className="text-center mb-12">
+                <p className="text-pre-heading mb-4">Photos & Videos</p>
+                <h2 className="text-white mb-4">From the Track — <span className="text-gradient-gold">Our Partnership Moments</span></h2>
+              </div>
+              <ProgramGalleryPreview images={galleryPreviewImages} />
             </div>
-            <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {partnerTestimonials.map((t) => (
-                <div key={t.name} className="bg-light-gray rounded-xl p-6 border border-white/[0.08]">
-                  <Quote className="w-8 h-8 text-racing-gold/20 mb-3" />
-                  <p className="font-body text-steel-gray text-sm leading-relaxed mb-6">"{t.quote}"</p>
-                  <div>
-                    <h4 className="font-heading font-semibold text-white text-sm">{t.name}</h4>
-                    <p className="text-xs text-racing-gold">{t.role}</p>
+          </section>
+        </div>
+
+        {/* Blogs */}
+        <div id="partner-blogs"><ProgramBlogPreview /></div>
+
+        {/* Testimonials */}
+        <div id="partner-testimonials">
+          <section className="py-16 lg:py-24 bg-dark-gray">
+            <div className="racing-container">
+              <div className="text-center mb-14">
+                <p className="text-pre-heading mb-3">TESTIMONIALS</p>
+                <h2 className="text-white">What Our Partners <span className="text-racing-gold">Say</span></h2>
+              </div>
+              <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                {partnerTestimonials.map((t) => (
+                  <div key={t.name} className="bg-light-gray rounded-xl p-6 border border-white/[0.08]">
+                    <Quote className="w-8 h-8 text-racing-gold/20 mb-3" />
+                    <p className="font-body text-steel-gray text-sm leading-relaxed mb-6">"{t.quote}"</p>
+                    <div>
+                      <h4 className="font-heading font-semibold text-white text-sm">{t.name}</h4>
+                      <p className="text-xs text-racing-gold">{t.role}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         {/* FAQs */}
-        <ProgramFAQSection faqData={partnerFAQs} programName="partnerships" />
+        <div id="partner-faqs">
+          <ProgramFAQSection faqData={partnerFAQs} programName="partnerships" />
+        </div>
 
-        {/* Section E — Bottom CTA Banner */}
+        {/* Bottom CTA Banner */}
         <section className="py-16 bg-racing-black">
           <div className="racing-container text-center">
             <h2 className="text-white mb-4">Ready to Ride <span className="text-racing-gold">With Us?</span></h2>
@@ -219,7 +256,7 @@ const Partners = () => {
               Join our growing partner network and put your brand at the heart of Indian motorsport.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="#partnership-basics" className="inline-flex items-center justify-center gap-2 font-heading font-bold text-sm uppercase px-8 py-4 rounded-xl border-2 border-racing-gold text-racing-gold hover:bg-racing-gold/10 transition-colors">
+              <a href="#partner-faqs" className="inline-flex items-center justify-center gap-2 font-heading font-bold text-sm uppercase px-8 py-4 rounded-xl border-2 border-racing-gold text-racing-gold hover:bg-racing-gold/10 transition-colors">
                 View Partner Benefits
               </a>
               <Link to="/become-a-partner" className="btn-primary">

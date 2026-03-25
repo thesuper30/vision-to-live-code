@@ -1,7 +1,11 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowRight, Eye, Users, Globe, Award } from "lucide-react";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
+import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
+import PartnerSubNav from "@/components/PartnerSubNav";
+import { ArrowRight, Eye, Users, Globe, Award, Quote } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
@@ -14,6 +18,12 @@ import raceDynamicsLogo from "@/assets/logos/race-dynamics.png";
 import kariSpeedwayLogo from "@/assets/logos/kari-speedway.png";
 import pirelliLogo from "@/assets/logos/pirelli.png";
 import alpinestarsLogo from "@/assets/logos/alpinestars.jpg";
+import courseGallery1 from "@/assets/course-gallery-1.jpg";
+import courseGallery2 from "@/assets/course-gallery-2.jpg";
+import courseGallery3 from "@/assets/course-gallery-3.jpg";
+import courseGallery4 from "@/assets/course-gallery-4.jpg";
+import courseGallery5 from "@/assets/course-gallery-5.jpg";
+import courseGallery6 from "@/assets/course-gallery-6.jpg";
 
 const partnerLogos = [
   { name: "TVS Racing", logo: tvsRacingLogo },
@@ -41,6 +51,48 @@ const benefits = [
   { icon: Users, title: "Access to Racing Community", description: "Connect with 7,000+ passionate motorsport enthusiasts and growing community." },
   { icon: Globe, title: "Co-branded Events", description: "Joint events, activations, and branded track experiences with national reach." },
   { icon: Award, title: "National Reach", description: "Presence across multiple circuits and events throughout India." },
+];
+
+const galleryPreviewImages = [
+  { src: courseGallery1, caption: "Partnership activation event" },
+  { src: courseGallery2, caption: "Co-branded track session" },
+  { src: courseGallery3, caption: "Partner gear on riders" },
+  { src: courseGallery4, caption: "Sponsored paddock area" },
+  { src: courseGallery5, caption: "Brand visibility at events" },
+  { src: courseGallery6, caption: "Partnership celebration" },
+];
+
+const partnerTestimonials = [
+  { quote: "Partnering with Mad Rabbit Racing gave us direct access to a highly engaged motorsport community. The brand visibility at track events has been exceptional.", name: "Racing Gear Co.", role: "Gear Partner" },
+  { quote: "Our association with Mad Rabbit has strengthened our positioning in the Indian motorsport market. The team is professional and the riders are passionate — a perfect fit.", name: "Circuit India", role: "Track Partner" },
+  { quote: "The co-branded events we've run with Mad Rabbit have delivered outstanding ROI. Their community engagement is unmatched.", name: "SpeedTech Helmets", role: "Technology Partner" },
+];
+
+const partnerFAQs = [
+  {
+    title: "Partnership Basics",
+    icon: "🤝",
+    items: [
+      { question: "What types of partnerships does Mad Rabbit Racing offer?", answer: "We offer Brand Sponsorship, Track Partnership, Equipment & Gear Partnership, Media Partnership, and Corporate Sponsorship opportunities. Each is tailored to maximize mutual value." },
+      { question: "Who can become a partner?", answer: "Any brand, organization, or individual aligned with motorsport, rider safety, performance, or lifestyle can explore partnership with us." },
+    ],
+  },
+  {
+    title: "Benefits",
+    icon: "🏆",
+    items: [
+      { question: "What visibility will my brand get?", answer: "Partners receive logo placement at all events, digital presence across our social channels, website branding, on-site banners, branded gear on riders, and co-branded content across campaigns." },
+      { question: "Are there event-specific partnership opportunities?", answer: "Yes! We offer event-specific sponsorships for individual track days, championship rounds, and special events." },
+    ],
+  },
+  {
+    title: "Getting Started",
+    icon: "🚀",
+    items: [
+      { question: "How do I apply to become a partner?", answer: "Simply fill out the partnership enquiry form on this page. Our partnerships team will review your application and get back to you within 48 hours." },
+      { question: "How long does the partnership approval process take?", answer: "Typically 1-2 weeks from initial enquiry to partnership confirmation." },
+    ],
+  },
 ];
 
 const BecomePartner = () => {
@@ -78,27 +130,24 @@ const BecomePartner = () => {
                   Join India's most trusted motorcycle racing academy as a partner. Whether you're a brand, track, or organization, let's build something great together.
                 </p>
 
-                {/* Logo Marquee Strip */}
+                {/* Static 3x3 Logo Grid */}
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-medium-gray font-medium mb-4">
-                    Trusted by leading brands
+                  <p className="text-xs uppercase tracking-widest text-medium-gray font-medium mb-4 text-center">
+                    10+ Leading Brands Trust Us
                   </p>
-                  <div className="relative overflow-hidden rounded-xl bg-[hsl(0,0%,96%)] py-4">
-                    {/* Fade masks */}
-                    <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[hsl(0,0%,96%)] to-transparent z-10" />
-                    <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[hsl(0,0%,96%)] to-transparent z-10" />
-                    
-                    <div className="flex gap-8 animate-marquee-partner hover:[animation-play-state:paused]">
-                      {[...partnerLogos, ...partnerLogos].map((logo, index) => (
-                        <div key={`logo-${index}`} className="flex-shrink-0 flex items-center justify-center px-4">
-                          <img
-                            src={logo.logo}
-                            alt={logo.name}
-                            className="h-10 w-auto max-w-[100px] object-contain"
-                          />
-                        </div>
-                      ))}
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {partnerLogos.slice(0, 9).map((logo) => (
+                      <div
+                        key={logo.name}
+                        className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 flex items-center justify-center h-20"
+                      >
+                        <img
+                          src={logo.logo}
+                          alt={logo.name}
+                          className="h-10 w-auto max-w-[100px] object-contain"
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -151,6 +200,53 @@ const BecomePartner = () => {
             </div>
           </div>
         </section>
+
+        <PartnerSubNav />
+
+        {/* Gallery */}
+        <div id="partner-gallery">
+          <section className="py-16 md:py-24 bg-racing-black">
+            <div className="racing-container">
+              <div className="text-center mb-12">
+                <p className="text-pre-heading mb-4">Photos & Videos</p>
+                <h2 className="text-white mb-4">What Partnership <span className="text-gradient-gold">Looks Like</span></h2>
+              </div>
+              <ProgramGalleryPreview images={galleryPreviewImages} />
+            </div>
+          </section>
+        </div>
+
+        {/* Blogs */}
+        <div id="partner-blogs"><ProgramBlogPreview /></div>
+
+        {/* Testimonials */}
+        <div id="partner-testimonials">
+          <section className="py-16 lg:py-24 bg-dark-gray">
+            <div className="racing-container">
+              <div className="text-center mb-14">
+                <p className="text-pre-heading mb-3">TESTIMONIALS</p>
+                <h2 className="text-white">What Our Partners <span className="text-racing-gold">Say</span></h2>
+              </div>
+              <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                {partnerTestimonials.map((t) => (
+                  <div key={t.name} className="bg-light-gray rounded-xl p-6 border border-white/[0.08]">
+                    <Quote className="w-8 h-8 text-racing-gold/20 mb-3" />
+                    <p className="font-body text-steel-gray text-sm leading-relaxed mb-6">"{t.quote}"</p>
+                    <div>
+                      <h4 className="font-heading font-semibold text-white text-sm">{t.name}</h4>
+                      <p className="text-xs text-racing-gold">{t.role}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* FAQs */}
+        <div id="partner-faqs">
+          <ProgramFAQSection faqData={partnerFAQs} programName="partnerships" />
+        </div>
       </main>
       <Footer />
     </div>
