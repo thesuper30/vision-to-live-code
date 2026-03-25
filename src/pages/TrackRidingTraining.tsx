@@ -112,9 +112,11 @@ const TrackRidingTraining = () => {
           </div>
         </section>
 
-        <VideoTestimonialsSection />
+        <ProgramSubNav />
 
-        <section className="max-w-[1200px] mx-auto px-6 py-20">
+        <div id="video-testimonials"><VideoTestimonialsSection /></div>
+
+        <section id="what-youll-learn" className="max-w-[1200px] mx-auto px-6 py-20 scroll-mt-24">
           <div className="text-center mb-14">
             <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-3">What You Will Learn</h2>
             <p className="text-muted-foreground text-sm max-w-md mx-auto">9 modules covering advanced track riding and racing techniques</p>
@@ -140,13 +142,10 @@ const TrackRidingTraining = () => {
           </div>
         </section>
 
-        <ProgramStudentGallery images={galleryImages} />
-
-        <ProgramSubNav />
-
         <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
         <div id="blogs-articles"><ProgramBlogPreview /></div>
         <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="student-achievements"><ProgramStudentGallery images={galleryImages} /></div>
         <div id="safety"><ResourcesSafety /></div>
 
         <ProgramFAQSection faqData={faqData} programName="Level 3 & 4 — Advanced Riding Techniques" />

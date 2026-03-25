@@ -104,9 +104,11 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        <VideoTestimonialsSection />
+        <ProgramSubNav />
 
-        <section className="section-light">
+        <div id="video-testimonials"><VideoTestimonialsSection /></div>
+
+        <section id="what-youll-learn" className="section-light scroll-mt-24">
           <div className="racing-container">
             <div className="text-center mb-12">
               <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">What We Cover</h2>
@@ -134,13 +136,10 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        <ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} />
-
-        <ProgramSubNav />
-
         <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
         <div id="blogs-articles"><ProgramBlogPreview /></div>
         <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="student-achievements"><ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} /></div>
         <div id="safety"><ResourcesSafety /></div>
 
         <ProgramFAQSection faqData={faqData} programName="Superbike School" />
