@@ -81,9 +81,10 @@ const getProgramBadgeColor = (program: string) => {
   }
 };
 
-const EventCard = ({ event }: { event: DBEvent }) => {
+const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => {
   const displayPrice = event.early_bird_price || event.price;
   const hasLowSpots = event.spots_left <= 5;
+  const fallbackImage = eventPreviewImages[index % eventPreviewImages.length];
 
   return (
     <div className="group bg-light-gray rounded-xl overflow-hidden border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative">
@@ -91,13 +92,12 @@ const EventCard = ({ event }: { event: DBEvent }) => {
         {event.program || "EVENT"}
       </div>
       <div className="relative h-48 overflow-hidden bg-racing-black">
-        {event.poster_url ? (
-          <img src={event.poster_url} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-racing-black to-dark-gray flex items-center justify-center">
-            <Calendar className="w-12 h-12 text-racing-gold/30" />
-          </div>
-        )}
+        <img
+          src={event.poster_url || fallbackImage}
+          alt={event.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
           {hasLowSpots && (
