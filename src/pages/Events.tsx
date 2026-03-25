@@ -23,6 +23,46 @@ import eventPreview5 from "@/assets/events/event-preview-5.jpg";
 
 const eventPreviewImages = [eventPreview1, eventPreview2, eventPreview3, eventPreview4, eventPreview5];
 
+const carouselImages = [eventImg1, eventImg6, eventImg7, eventImg9, eventImg10, eventImg11];
+
+const PastEventsCarousel = () => {
+  const [current, setCurrent] = useState(0);
+  const total = carouselImages.length;
+
+  const next = useCallback(() => setCurrent((p) => (p + 1) % total), [total]);
+  const prev = useCallback(() => setCurrent((p) => (p - 1 + total) % total), [total]);
+
+  useEffect(() => {
+    const timer = setInterval(next, 4000);
+    return () => clearInterval(timer);
+  }, [next]);
+
+  return (
+    <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
+      {carouselImages.map((img, i) => (
+        <img
+          key={i}
+          src={img}
+          alt={`Past event ${i + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-racing-black/40 to-transparent" />
+      <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-racing-black/50 flex items-center justify-center hover:bg-racing-black/80 transition-colors">
+        <ChevronLeft className="w-4 h-4 text-white" />
+      </button>
+      <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-racing-black/50 flex items-center justify-center hover:bg-racing-black/80 transition-colors">
+        <ChevronRight className="w-4 h-4 text-white" />
+      </button>
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+        {carouselImages.map((_, i) => (
+          <button key={i} onClick={() => setCurrent(i)} className={`w-2 h-2 rounded-full transition-all ${i === current ? "bg-racing-gold w-5" : "bg-white/40"}`} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
 type DBEvent = {
   id: string;
   title: string;
