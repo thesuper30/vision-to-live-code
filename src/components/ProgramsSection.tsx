@@ -18,7 +18,7 @@ const programs = [
     image: programLevel1,
     popular: true,
     detailRoute: "/courses/street-riding-foundation",
-    badge: "FOUNDATION",
+    badge: "FOUNDATION\nlevel 1 & 2",
     badgeColor: "bg-racing-gold text-racing-black",
     includes: ["Bike included", "Safety gear", "Level 1 & 2 cert"],
   },
@@ -86,7 +86,7 @@ const ProgramsSection = () => {
                 </div>
               )}
               {/* Badge */}
-              <div className={`${program.badgeColor} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide`}>
+              <div className={`${program.badgeColor} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide whitespace-pre-line`}>
                 {program.badge}
               </div>
               
