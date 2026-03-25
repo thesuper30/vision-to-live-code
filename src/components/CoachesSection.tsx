@@ -13,10 +13,10 @@ const trainers = [
     specialty: "Track Racing Specialist",
     image: coach1,
     experience: "15+ years",
-    credentials: ["3x National Champion", "47 Podium Finishes", "FMSCI Licensed Pro"],
+    credentials: ["3x National Champion", "47 Podium Finishes", "Licensed Professional Racer"],
     studentsCount: "2,500+",
     quote: "Racing is not just speed — it's reading the track, feeling the machine, and executing with precision.",
-    certifications: ["FMSCI Level A", "Advanced Race Instructor"],
+    certifications: ["Level A Certified", "Advanced Race Instructor"],
   },
   {
     name: "Priya Menon",
