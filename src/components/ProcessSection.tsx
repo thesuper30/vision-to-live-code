@@ -53,13 +53,6 @@ const ProcessSection = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              {/* Connector arrow */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-8 right-0 translate-x-[calc(100%-1rem)] w-[calc(100%-2rem)] flex items-center">
-                  <div className="w-full h-px bg-racing-gold/30" />
-                  <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-racing-gold/50 absolute right-0" />
-                </div>
-              )}
               
               <div className="text-center">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xl mb-6">

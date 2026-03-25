@@ -29,6 +29,9 @@ import BookSession from "./pages/BookSession";
 import RegistrationForm from "./pages/RegistrationForm";
 import GearWizard from "./pages/GearWizard";
 import SuperbikeSchool from "./pages/SuperbikeSchool";
+import Partners from "./pages/Partners";
+import BecomePartner from "./pages/BecomePartner";
+import SuccessStories from "./pages/SuccessStories";
 import OneOnOneCoaching from "./pages/OneOnOneCoaching";
 import CorporateTraining from "./pages/CorporateTraining";
 import OpenTrackDays from "./pages/OpenTrackDays";
@@ -62,6 +65,9 @@ const App = () => (
             <Route path="/safety" element={<Safety />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/partnership" element={<Partnership />} />
+            <Route path="/partners" element={<Partners />} />
+            <Route path="/become-a-partner" element={<BecomePartner />} />
+            <Route path="/success-stories" element={<SuccessStories />} />
             <Route path="/courses/street-riding-foundation" element={<StreetRidingFoundation />} />
             <Route path="/track-riding-training" element={<TrackRidingTraining />} />
             <Route path="/courses/superbike-school" element={<SuperbikeSchool />} />

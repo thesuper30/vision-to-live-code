@@ -26,7 +26,7 @@ const navItems: NavItem[] = [
       { label: "Mission & Vision", href: "/about#mission", description: "What drives us" },
       { label: "Meet Our Coaches", href: "/about#coaches", description: "Learn from champions" },
       { label: "Our Track Record", href: "/about#achievements", description: "Achievements unlocked" },
-      { label: "Partnership", href: "/partnership", description: "Partner with us" },
+      { label: "Success Stories", href: "/success-stories", description: "Real rider results" },
     ],
   },
   {
@@ -71,6 +71,14 @@ const navItems: NavItem[] = [
       { label: "Upcoming Sessions", href: "/events#upcoming", description: "Book your spot" },
       { label: "Past Events", href: "/events#past", description: "Event history" },
       { label: "Event Calendar", href: "/events#calendar", description: "Full schedule" },
+    ],
+  },
+  {
+    label: "Partners",
+    href: "/partners",
+    subItems: [
+      { label: "Partners", href: "/partners", description: "Our brand partners" },
+      { label: "Become Our Partner", href: "/become-a-partner", description: "Partner with us" },
     ],
   },
   { label: "Contact", href: "/contact" },

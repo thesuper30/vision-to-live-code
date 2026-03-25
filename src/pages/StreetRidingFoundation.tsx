@@ -5,6 +5,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
 import PageFAQSection from "@/components/PageFAQSection";
+import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
+import ProgramStudentGallery from "@/components/ProgramStudentGallery";
+import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
+import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
+import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
+import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
@@ -33,6 +39,15 @@ const programHighlights = [
 ];
 
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
+
+const galleryPreviewImages = [
+  { src: courseGallery1, caption: "Foundation training session" },
+  { src: courseGallery2, caption: "On-track coaching" },
+  { src: courseGallery3, caption: "Body positioning drill" },
+  { src: courseGallery4, caption: "Braking technique practice" },
+  { src: courseGallery5, caption: "Cornering fundamentals" },
+  { src: courseGallery6, caption: "Track walk briefing" },
+];
 
 const faqs = [
   { question: "Who is Level 1 & 2 designed for?", answer: "Level 1 & 2 is designed for complete beginners with basic street riding experience, as well as returning riders who want to reset and refine their fundamentals. No prior track experience is needed." },
@@ -73,6 +88,8 @@ const StreetRidingFoundation = () => {
           </div>
         </section>
 
+        <VideoTestimonialsSection />
+
         {/* Curriculum */}
         <section className="py-16 bg-background">
           <div className="max-w-[1200px] mx-auto px-6">
@@ -103,22 +120,11 @@ const StreetRidingFoundation = () => {
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className="py-16 bg-background">
-          <div className="max-w-[1200px] mx-auto px-6">
-            <div className="text-center mb-8">
-              <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-2">On The Track</h2>
-              <p className="text-muted-foreground text-sm italic">Real riders. Real training. Real results.</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {galleryImages.map((img, i) => (
-                <div key={i} className="aspect-[4/3] rounded-lg overflow-hidden border border-border hover:border-racing-gold/60 hover:scale-[1.02] transition-all duration-200">
-                  <img src={img} alt={`Training photo ${i + 1}`} className="w-full h-full object-cover" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProgramStudentGallery images={galleryImages} />
+        <ProgramGalleryPreview images={galleryPreviewImages} />
+        <ProgramBlogPreview />
+        <ResourcesTestimonials />
+        <ResourcesSafety />
 
         <PageFAQSection faqs={faqs} title="Level 1 & 2 — Riding Foundations" />
 

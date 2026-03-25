@@ -5,7 +5,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
 import PageFAQSection from "@/components/PageFAQSection";
+import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
+import ProgramStudentGallery from "@/components/ProgramStudentGallery";
+import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
+import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
+import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
+import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import trackHero from "@/assets/track-hero.jpg";
+import courseGallery1 from "@/assets/course-gallery-1.jpg";
+import courseGallery2 from "@/assets/course-gallery-2.jpg";
+import courseGallery3 from "@/assets/course-gallery-3.jpg";
+import courseGallery4 from "@/assets/course-gallery-4.jpg";
+import courseGallery5 from "@/assets/course-gallery-5.jpg";
+import courseGallery6 from "@/assets/course-gallery-6.jpg";
 import { useEffect } from "react";
 
 const modules = [
@@ -25,6 +37,16 @@ const programHighlights = [
   { icon: Eye, label: "Video analysis sessions" },
   { icon: Gauge, label: "Trail braking & racecraft" },
   { icon: Users, label: "For riders who completed Level 1 & 2" },
+];
+
+const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
+const galleryPreviewImages = [
+  { src: courseGallery1, caption: "Advanced cornering drill" },
+  { src: courseGallery2, caption: "Trail braking practice" },
+  { src: courseGallery3, caption: "Video analysis session" },
+  { src: courseGallery4, caption: "Racecraft training" },
+  { src: courseGallery5, caption: "On-track coaching" },
+  { src: courseGallery6, caption: "Race start procedure" },
 ];
 
 const faqs = [
@@ -70,6 +92,8 @@ const TrackRidingTraining = () => {
           </div>
         </section>
 
+        <VideoTestimonialsSection />
+
         {/* Skills Grid */}
         <section className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="text-center mb-14">
@@ -97,6 +121,12 @@ const TrackRidingTraining = () => {
             </p>
           </div>
         </section>
+
+        <ProgramStudentGallery images={galleryImages} />
+        <ProgramGalleryPreview images={galleryPreviewImages} />
+        <ProgramBlogPreview />
+        <ResourcesTestimonials />
+        <ResourcesSafety />
 
         <PageFAQSection faqs={faqs} title="Level 3 & 4 — Advanced Riding Techniques" />
 
