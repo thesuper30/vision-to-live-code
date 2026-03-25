@@ -59,7 +59,7 @@ const PaymentPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-28 pb-24 px-4">
+      <main className="pt-36 pb-24 px-4">
         <div className="max-w-lg mx-auto">
           <div className="text-center mb-8">
             <h1 className="font-heading font-bold text-3xl text-foreground mb-3">
