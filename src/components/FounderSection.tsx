@@ -3,7 +3,7 @@ import founderImage from "@/assets/founder.jpg";
 
 const achievements = [
   { icon: Award, label: "Multiple National Championship titles" },
-  { icon: Flag, label: "FMSCI Licensed Professional Racer" },
+  { icon: Flag, label: "Certified Professional Racer" },
   { icon: Users, label: "Trained 7,000+ riders across India" },
   { icon: Star, label: "50+ National Champions produced" },
 ];
