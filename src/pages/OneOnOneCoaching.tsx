@@ -5,6 +5,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
 import PageFAQSection from "@/components/PageFAQSection";
+import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
+import ProgramStudentGallery from "@/components/ProgramStudentGallery";
+import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
+import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
+import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
+import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
@@ -30,6 +36,14 @@ const programHighlights = [
 ];
 
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
+const galleryPreviewImages = [
+  { src: courseGallery1, caption: "Personal coaching session" },
+  { src: courseGallery2, caption: "Shadow laps with coach" },
+  { src: courseGallery3, caption: "Video debrief session" },
+  { src: courseGallery4, caption: "Customized drill work" },
+  { src: courseGallery5, caption: "On-track feedback" },
+  { src: courseGallery6, caption: "Improvement plan review" },
+];
 
 const faqs = [
   { question: "What makes One-on-One coaching different?", answer: "One-on-One coaching provides a dedicated personal coach who rides with you, offering constant real-time feedback, video analysis, and a customized training plan built entirely around your goals and riding style." },
@@ -71,6 +85,8 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
+        <VideoTestimonialsSection />
+
         {/* Curriculum */}
         <section className="section-light">
           <div className="racing-container">
@@ -101,21 +117,11 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className="py-16 bg-background">
-          <div className="racing-container">
-            <div className="text-center mb-8">
-              <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-2">Training in Action</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-w-[1200px] mx-auto">
-              {galleryImages.map((img, i) => (
-                <div key={i} className="aspect-[4/3] rounded-lg overflow-hidden border border-border hover:border-racing-gold/60 hover:scale-[1.02] transition-all duration-200">
-                  <img src={img} alt={`Coaching session ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProgramStudentGallery title="One-on-One Coaching Graduates" images={galleryImages} />
+        <ProgramGalleryPreview images={galleryPreviewImages} />
+        <ProgramBlogPreview />
+        <ResourcesTestimonials />
+        <ResourcesSafety />
 
         <PageFAQSection faqs={faqs} title="One-on-One Coaching" />
 

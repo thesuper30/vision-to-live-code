@@ -5,6 +5,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
 import PageFAQSection from "@/components/PageFAQSection";
+import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
+import ProgramStudentGallery from "@/components/ProgramStudentGallery";
+import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
+import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
+import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
+import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
@@ -30,6 +36,14 @@ const programHighlights = [
 ];
 
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
+const galleryPreviewImages = [
+  { src: courseGallery1, caption: "Superbike cornering at speed" },
+  { src: courseGallery2, caption: "High-performance braking drill" },
+  { src: courseGallery3, caption: "Body positioning for superbikes" },
+  { src: courseGallery4, caption: "Lean angle management" },
+  { src: courseGallery5, caption: "Throttle control exercise" },
+  { src: courseGallery6, caption: "Track session debrief" },
+];
 
 const faqs = [
   { question: "What qualifies as a superbike for this program?", answer: "Any motorcycle 600cc and above qualifies for our Superbike School. This includes sport bikes, super sport bikes, and high-performance naked bikes." },
@@ -70,6 +84,8 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
+        <VideoTestimonialsSection />
+
         {/* Curriculum */}
         <section className="section-light">
           <div className="racing-container">
@@ -100,21 +116,11 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className="py-16 bg-background">
-          <div className="racing-container">
-            <div className="text-center mb-8">
-              <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-2">On The Track</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-w-[1200px] mx-auto">
-              {galleryImages.map((img, i) => (
-                <div key={i} className="aspect-[4/3] rounded-lg overflow-hidden border border-border hover:border-racing-gold/60 hover:scale-[1.02] transition-all duration-200">
-                  <img src={img} alt={`Superbike training ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} />
+        <ProgramGalleryPreview images={galleryPreviewImages} />
+        <ProgramBlogPreview />
+        <ResourcesTestimonials />
+        <ResourcesSafety />
 
         <PageFAQSection faqs={faqs} title="Superbike School" />
 
