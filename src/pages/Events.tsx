@@ -139,7 +139,6 @@ const EventCard = ({ event }: { event: DBEvent }) => {
 };
 
 const Events = () => {
-  const [currentMonth, setCurrentMonth] = useState(new Date(2026, 1));
   const [dbEvents, setDbEvents] = useState<DBEvent[]>([]);
   const [loadingEvents, setLoadingEvents] = useState(true);
   const { hash } = useLocation();
@@ -167,24 +166,6 @@ const Events = () => {
       window.scrollTo(0, 0);
     }
   }, [hash]);
-
-  const nextMonth = () => setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1));
-  const prevMonth = () => setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1));
-
-  const getDaysInMonth = (date: Date) => {
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    return { firstDay, daysInMonth };
-  };
-
-  const { firstDay, daysInMonth } = getDaysInMonth(currentMonth);
-
-  const getEventsForDay = (day: number) => {
-    const dateStr = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    return dbEvents.filter((e) => e.start_date === dateStr || e.end_date === dateStr);
-  };
 
   return (
     <div className="min-h-screen bg-background">
