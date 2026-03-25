@@ -4,7 +4,8 @@ import { ArrowLeft, Clock, Users, Shield, Zap, Target, Trophy, Wrench, Eye, Chec
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
-import PageFAQSection from "@/components/PageFAQSection";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramSubNav from "@/components/ProgramSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -54,12 +55,32 @@ const galleryPreviewImages = [
   { src: courseGallery6, caption: "Community riding event" },
 ];
 
-const faqs = [
-  { question: "What are Open Track Days?", answer: "Open Track Days are relaxed, open-format track sessions where you bring your own bike and ride alongside our national champion mentors. They provide real-time tips, answer questions, and offer guidance throughout the day." },
-  { question: "Will national champions be present on track?", answer: "Yes! Our national champion coaches are on track with you — riding alongside, observing, and providing personalized tips and guidance throughout the entire session." },
-  { question: "What skill level is needed to join Open Track Days?", answer: "Open Track Days welcome all skill levels. Sessions are split by experience — Novice, Intermediate, and Advanced — so every rider gets an appropriate and safe experience." },
-  { question: "What is included in the Open Track Day experience?", answer: "The experience includes full-day track access, champion mentorship on and off track, safety briefings and bike inspections, paddock space, and medical support. Optional coaching add-ons are also available." },
-  { question: "How do I register for an Open Track Day?", answer: "You can enquire through the form on this page or visit our Events page to see upcoming Open Track Day dates and register directly." },
+const faqData = [
+  {
+    title: "The Experience",
+    icon: "🏁",
+    items: [
+      { question: "What are Open Track Days?", answer: "Open Track Days are relaxed, open-format track sessions where you bring your own bike and ride alongside our national champion mentors. They provide real-time tips, answer questions, and offer guidance throughout the day." },
+      { question: "Will national champions be present on track?", answer: "Yes! Our national champion coaches are on track with you — riding alongside, observing, and providing personalized tips and guidance throughout the entire session." },
+      { question: "What skill level is needed?", answer: "Open Track Days welcome all skill levels. Sessions are split by experience — Novice, Intermediate, and Advanced — so every rider gets an appropriate and safe experience." },
+    ],
+  },
+  {
+    title: "What's Included",
+    icon: "📦",
+    items: [
+      { question: "What is included in the Open Track Day experience?", answer: "The experience includes full-day track access, champion mentorship on and off track, safety briefings and bike inspections, paddock space, and medical support. Optional coaching add-ons are also available." },
+      { question: "Is coaching available during Open Track Days?", answer: "Yes! While general mentorship is included, you can also opt for dedicated 1:1 coaching add-on sessions for more focused improvement." },
+    ],
+  },
+  {
+    title: "Registration",
+    icon: "📝",
+    items: [
+      { question: "How do I register?", answer: "You can enquire through the form on this page or visit our Events page to see upcoming Open Track Day dates and register directly." },
+      { question: "What bike and gear do I need?", answer: "You must bring your own bike in good mechanical condition. Full safety gear is mandatory: full-face helmet, riding suit/jacket with back protector, gloves, and boots. All bikes undergo a safety inspection before riding." },
+    ],
+  },
 ];
 
 const OpenTrackDays = () => {
@@ -71,13 +92,12 @@ const OpenTrackDays = () => {
           badge="OPEN"
           headline="An Open Track. Champion-Level Support at Every Turn."
           subtext="Our national champions are on track with you — accessible, guiding, and ready to share their expertise."
-          intro="On these open track days, our esteemed national champions are at your service. They'll be right there with you — accessible on track and off — providing tips, answering questions, and offering guidance. Whether you're a beginner looking for key insights or an advanced rider aiming to fine-tune, this is your chance to learn from the best."
+          intro="On these open track days, our esteemed national champions are at your service. They'll be right there with you — accessible on track and off — providing tips, answering questions, and offering guidance."
           highlights={["National champion coaches present on and off track", "Tips and guidance tailored to your riding level", "Open format — suitable for beginners and advanced riders", "Real-time feedback from elite-level riders", "A high-energy track environment with expert support"]}
           backgroundImage={programLevel1}
           defaultProgram="Open Track Days"
         />
 
-        {/* Program Highlights */}
         <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -95,7 +115,6 @@ const OpenTrackDays = () => {
 
         <VideoTestimonialsSection />
 
-        {/* What to Expect */}
         <section className="section-light">
           <div className="racing-container">
             <div className="text-center mb-12">
@@ -139,7 +158,6 @@ const OpenTrackDays = () => {
           </div>
         </section>
 
-        {/* Closing Statement */}
         <section className="py-12 bg-card border-t border-border">
           <div className="racing-container max-w-3xl mx-auto text-center">
             <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
@@ -149,12 +167,15 @@ const OpenTrackDays = () => {
         </section>
 
         <ProgramStudentGallery title="Open Track Day Riders" images={galleryImages} />
-        <ProgramGalleryPreview images={galleryPreviewImages} />
-        <ProgramBlogPreview />
-        <ResourcesTestimonials />
-        <ResourcesSafety />
 
-        <PageFAQSection faqs={faqs} title="Open Track Days" />
+        <ProgramSubNav />
+
+        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles"><ProgramBlogPreview /></div>
+        <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="safety"><ResourcesSafety /></div>
+
+        <ProgramFAQSection faqData={faqData} programName="Open Track Days" />
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">

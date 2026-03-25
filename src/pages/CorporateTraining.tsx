@@ -4,7 +4,8 @@ import { ArrowLeft, Clock, Users, Settings, Shield, Trophy, Zap, Target, Utensil
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
-import PageFAQSection from "@/components/PageFAQSection";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramSubNav from "@/components/ProgramSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -45,12 +46,31 @@ const galleryPreviewImages = [
   { src: courseGallery6, caption: "Awards ceremony" },
 ];
 
-const faqs = [
-  { question: "What is the Corporate Training program?", answer: "Corporate Training is a fully managed private track day experience. We handle everything from track booking and setup to hospitality and coaching — your team just arrives and rides." },
-  { question: "How many participants can join a corporate session?", answer: "We accommodate groups from 10 to 50+ participants. Sessions are scalable and fully customizable to match your team size and objectives." },
-  { question: "Can the session be customized for our team?", answer: "Absolutely! Every detail is customizable — from the format and duration to hospitality, branding, team challenges, and awards ceremonies." },
-  { question: "What safety measures are in place?", answer: "We provide comprehensive safety briefings, professional track marshals, on-site medical support, gear inspections, and experienced coaches supervising all sessions." },
-  { question: "How do we get a quote for a corporate event?", answer: "Fill out the enquiry form on this page or contact us directly. We'll discuss your requirements, team size, and preferred dates to create a customized package and quote." },
+const faqData = [
+  {
+    title: "About the Program",
+    icon: "🏢",
+    items: [
+      { question: "What is the Corporate Training program?", answer: "Corporate Training is a fully managed private track day experience. We handle everything from track booking and setup to hospitality and coaching — your team just arrives and rides." },
+      { question: "How many participants can join?", answer: "We accommodate groups from 10 to 50+ participants. Sessions are scalable and fully customizable to match your team size and objectives." },
+    ],
+  },
+  {
+    title: "Customization",
+    icon: "⚙️",
+    items: [
+      { question: "Can the session be tailored for our team?", answer: "Absolutely! Every detail is customizable — from the format and duration to hospitality, branding, team challenges, and awards ceremonies." },
+      { question: "What safety measures are in place?", answer: "We provide comprehensive safety briefings, professional track marshals, on-site medical support, gear inspections, and experienced coaches supervising all sessions." },
+    ],
+  },
+  {
+    title: "Pricing & Booking",
+    icon: "💰",
+    items: [
+      { question: "How do we get a quote?", answer: "Fill out the enquiry form on this page or contact us directly. We'll discuss your requirements, team size, and preferred dates to create a customized package and quote." },
+      { question: "How far in advance should we book?", answer: "We recommend booking at least 4-6 weeks in advance to ensure track availability and adequate preparation time for your event." },
+    ],
+  },
 ];
 
 const CorporateTraining = () => {
@@ -62,13 +82,12 @@ const CorporateTraining = () => {
           badge="PRIVATE"
           headline="Your Private Track Day. Effortless. Elevated."
           subtext="We host and execute your entire private track experience. Just arrive and ride — we handle everything."
-          intro="This is your track day, made effortless. We host and execute your entire private track experience — MadRabbit style. Just arrive and ride; we handle everything. From hospitality to track setup, we ensure ultimate fun, consistency, safety, and satisfaction."
+          intro="This is your track day, made effortless. We host and execute your entire private track experience — MadRabbit style. Just arrive and ride; we handle everything."
           highlights={["Full track booking and setup", "Hospitality and on-site support", "Safety briefings and equipment checks", "Coaching staff on-site throughout", "Customizable for teams of any size"]}
           backgroundImage={programSuperbike}
           defaultProgram="Corporate Training"
         />
 
-        {/* Program Highlights */}
         <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -86,7 +105,6 @@ const CorporateTraining = () => {
 
         <VideoTestimonialsSection />
 
-        {/* Highlights Grid */}
         <section className="section-dark">
           <div className="racing-container">
             <div className="text-center mb-12">
@@ -106,7 +124,6 @@ const CorporateTraining = () => {
           </div>
         </section>
 
-        {/* Closing Statement */}
         <section className="py-12 bg-card border-t border-border">
           <div className="racing-container max-w-3xl mx-auto text-center">
             <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
@@ -116,12 +133,15 @@ const CorporateTraining = () => {
         </section>
 
         <ProgramStudentGallery title="Corporate Training Events" images={galleryImages} />
-        <ProgramGalleryPreview images={galleryPreviewImages} />
-        <ProgramBlogPreview />
-        <ResourcesTestimonials />
-        <ResourcesSafety />
 
-        <PageFAQSection faqs={faqs} title="Corporate Training" />
+        <ProgramSubNav />
+
+        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles"><ProgramBlogPreview /></div>
+        <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="safety"><ResourcesSafety /></div>
+
+        <ProgramFAQSection faqData={faqData} programName="Corporate Training" />
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">

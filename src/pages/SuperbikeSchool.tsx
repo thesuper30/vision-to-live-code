@@ -4,7 +4,8 @@ import { ArrowLeft, Gauge, Target, Shield, Zap, Eye, Settings, Users } from "luc
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
-import PageFAQSection from "@/components/PageFAQSection";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramSubNav from "@/components/ProgramSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -45,12 +46,32 @@ const galleryPreviewImages = [
   { src: courseGallery6, caption: "Track session debrief" },
 ];
 
-const faqs = [
-  { question: "What qualifies as a superbike for this program?", answer: "Any motorcycle 600cc and above qualifies for our Superbike School. This includes sport bikes, super sport bikes, and high-performance naked bikes." },
-  { question: "Is this program for racing or road riding improvement?", answer: "Superbike School is designed for both. Whether you ride on the street or aspire to race, the skills taught — throttle control, braking precision, body positioning — translate directly to safer and faster riding in any environment." },
-  { question: "What advanced techniques are covered?", answer: "We cover precision throttle control at high RPM, advanced braking stability at speed, high-speed line selection, superbike-specific body positioning, and managing stability at extreme lean angles." },
-  { question: "What is the batch size for Superbike School?", answer: "Batches are limited to 4-6 riders to ensure each participant receives focused, personalized coaching throughout the program." },
-  { question: "Do I need Level 1–4 certification before joining?", answer: "While prior track experience is recommended, Level 1-4 certification is not mandatory. However, riders should be comfortable handling high-performance machines. We assess each rider's skill level before the program begins." },
+const faqData = [
+  {
+    title: "Eligibility",
+    icon: "🎯",
+    items: [
+      { question: "What qualifies as a superbike for this program?", answer: "Any motorcycle 600cc and above qualifies for our Superbike School. This includes sport bikes, super sport bikes, and high-performance naked bikes." },
+      { question: "Do I need Level 1–4 before joining Superbike School?", answer: "While prior track experience is recommended, Level 1-4 certification is not mandatory. However, riders should be comfortable handling high-performance machines. We assess each rider's skill level before the program begins." },
+    ],
+  },
+  {
+    title: "The Program",
+    icon: "📋",
+    items: [
+      { question: "What advanced techniques are covered?", answer: "We cover precision throttle control at high RPM, advanced braking stability at speed, high-speed line selection, superbike-specific body positioning, and managing stability at extreme lean angles." },
+      { question: "What is the batch size?", answer: "Batches are limited to 4-6 riders to ensure each participant receives focused, personalized coaching throughout the program." },
+      { question: "Is this for racing or road riding improvement?", answer: "Superbike School is designed for both. Whether you ride on the street or aspire to race, the skills taught translate directly to safer and faster riding in any environment." },
+    ],
+  },
+  {
+    title: "Logistics",
+    icon: "📍",
+    items: [
+      { question: "Where are sessions held?", answer: "Sessions are held at premier racing circuits across India, including MMRT Chennai and Kari Motor Speedway. Contact us for specific session locations and dates." },
+      { question: "What gear is required?", answer: "Full safety gear is mandatory — full-face helmet, full racing suit, gloves, and boots. We can provide gear if needed as part of the program package." },
+    ],
+  },
 ];
 
 const SuperbikeSchool = () => {
@@ -62,13 +83,12 @@ const SuperbikeSchool = () => {
           badge="PREMIUM"
           headline="Raw Speed Meets Elite Control."
           subtext="Built exclusively for high-performance machine riders. Where power becomes precision."
-          intro="Our Superbike School program is built exclusively for high-performance machine riders. Here, we dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds. We tailor every drill to the precision and control these machines require."
+          intro="Our Superbike School program is built exclusively for high-performance machine riders. Here, we dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds."
           highlights={["Precision throttle control at high RPM", "Advanced braking stability at speed", "High-speed line selection and corner exits", "Body positioning for superbike aerodynamics", "Managing bike stability at extreme lean angles"]}
           backgroundImage={programSuperbike}
           defaultProgram="Superbike School"
         />
 
-        {/* Program Highlights */}
         <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -86,7 +106,6 @@ const SuperbikeSchool = () => {
 
         <VideoTestimonialsSection />
 
-        {/* Curriculum */}
         <section className="section-light">
           <div className="racing-container">
             <div className="text-center mb-12">
@@ -107,7 +126,6 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        {/* Closing Statement */}
         <section className="py-12 bg-card border-t border-border">
           <div className="racing-container max-w-3xl mx-auto text-center">
             <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
@@ -117,12 +135,15 @@ const SuperbikeSchool = () => {
         </section>
 
         <ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} />
-        <ProgramGalleryPreview images={galleryPreviewImages} />
-        <ProgramBlogPreview />
-        <ResourcesTestimonials />
-        <ResourcesSafety />
 
-        <PageFAQSection faqs={faqs} title="Superbike School" />
+        <ProgramSubNav />
+
+        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles"><ProgramBlogPreview /></div>
+        <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="safety"><ResourcesSafety /></div>
+
+        <ProgramFAQSection faqData={faqData} programName="Superbike School" />
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">

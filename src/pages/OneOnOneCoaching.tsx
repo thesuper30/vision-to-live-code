@@ -4,7 +4,8 @@ import { ArrowLeft, Target, Eye, Settings, Zap, Shield, Gauge, Users } from "luc
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
-import PageFAQSection from "@/components/PageFAQSection";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramSubNav from "@/components/ProgramSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -45,12 +46,32 @@ const galleryPreviewImages = [
   { src: courseGallery6, caption: "Improvement plan review" },
 ];
 
-const faqs = [
-  { question: "What makes One-on-One coaching different?", answer: "One-on-One coaching provides a dedicated personal coach who rides with you, offering constant real-time feedback, video analysis, and a customized training plan built entirely around your goals and riding style." },
-  { question: "How many days does a one-on-one session run?", answer: "Sessions typically run for 2-3 days of intensive training. We also offer half-day starter sessions and ongoing monthly training packages for continuous improvement." },
-  { question: "Will I get video analysis in this program?", answer: "Yes! Video analysis is a core part of One-on-One coaching. Your coach records your rides and reviews them with you after each session, pinpointing exactly what to improve." },
-  { question: "Can I choose which circuit to train at?", answer: "Yes, we offer One-on-One coaching at multiple technical circuits. Contact us to discuss your preferred location and we'll arrange accordingly." },
-  { question: "How do I book a One-on-One session?", answer: "You can enquire through our lead form on this page or contact us directly. We'll discuss your goals, schedule, and preferred circuit to create the perfect training plan." },
+const faqData = [
+  {
+    title: "About the Program",
+    icon: "🏍️",
+    items: [
+      { question: "What makes One-on-One coaching different from group programs?", answer: "One-on-One coaching provides a dedicated personal coach who rides with you, offering constant real-time feedback, video analysis, and a customized training plan built entirely around your goals and riding style." },
+      { question: "How many days does a session run?", answer: "Sessions typically run for 2-3 days of intensive training. We also offer half-day starter sessions and ongoing monthly training packages for continuous improvement." },
+    ],
+  },
+  {
+    title: "What's Included",
+    icon: "📦",
+    items: [
+      { question: "Is video analysis part of the package?", answer: "Yes! Video analysis is a core part of One-on-One coaching. Your coach records your rides and reviews them with you after each session, pinpointing exactly what to improve." },
+      { question: "How many coaches will I have?", answer: "You'll have a dedicated lead coach, with additional support coaches available for multi-perspective feedback during your sessions." },
+      { question: "Can I choose the circuit?", answer: "Yes, we offer One-on-One coaching at multiple technical circuits. Contact us to discuss your preferred location and we'll arrange accordingly." },
+    ],
+  },
+  {
+    title: "Booking",
+    icon: "📝",
+    items: [
+      { question: "How do I book a One-on-One session?", answer: "You can enquire through our lead form on this page or contact us directly. We'll discuss your goals, schedule, and preferred circuit to create the perfect training plan." },
+      { question: "Are continuous training packages available?", answer: "Yes! We offer monthly and quarterly training packages for riders who want ongoing coaching and continuous improvement tracking." },
+    ],
+  },
 ];
 
 const OneOnOneCoaching = () => {
@@ -63,13 +84,12 @@ const OneOnOneCoaching = () => {
           badgeColor="bg-electric-cyan text-racing-black"
           headline="Your Learning Curve Takes Off Here."
           subtext="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
-          intro="Here, your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days. At technical circuits, we ride closely with you, offering constant feedback. Through rigorous technical drills, we help you develop strong muscle memory for the right techniques."
+          intro="Here, your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days. At technical circuits, we ride closely with you, offering constant feedback."
           highlights={["Constant real-time coaching feedback on track", "Video reviews and analysis sessions", "Rigorous technical drills for muscle memory", "Real-time adjustments and rapid improvement", "Packages for continuous training available"]}
           backgroundImage={programPersonal}
           defaultProgram="One-on-One Coaching"
         />
 
-        {/* Program Highlights */}
         <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -87,7 +107,6 @@ const OneOnOneCoaching = () => {
 
         <VideoTestimonialsSection />
 
-        {/* Curriculum */}
         <section className="section-light">
           <div className="racing-container">
             <div className="text-center mb-12">
@@ -108,22 +127,24 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        {/* Closing Statement */}
         <section className="py-12 bg-card border-t border-border">
           <div className="racing-container max-w-3xl mx-auto text-center">
             <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
-              "Whether you aim to be a better road rider or pursue racing, we offer packages for continuous training — pushing you to achieve your goals with speed and precision."
+              "Whether you aim to be a better road rider or pursue racing, we offer packages for continuous training."
             </p>
           </div>
         </section>
 
         <ProgramStudentGallery title="One-on-One Coaching Graduates" images={galleryImages} />
-        <ProgramGalleryPreview images={galleryPreviewImages} />
-        <ProgramBlogPreview />
-        <ResourcesTestimonials />
-        <ResourcesSafety />
 
-        <PageFAQSection faqs={faqs} title="One-on-One Coaching" />
+        <ProgramSubNav />
+
+        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles"><ProgramBlogPreview /></div>
+        <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="safety"><ResourcesSafety /></div>
+
+        <ProgramFAQSection faqData={faqData} programName="One-on-One Coaching" />
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">

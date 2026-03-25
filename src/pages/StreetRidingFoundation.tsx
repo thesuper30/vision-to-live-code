@@ -4,7 +4,8 @@ import { ArrowLeft, Check, Clock, Users, Settings, Bike, Gauge, Target, Eye, Cor
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
-import PageFAQSection from "@/components/PageFAQSection";
+import ProgramFAQSection from "@/components/ProgramFAQSection";
+import ProgramSubNav from "@/components/ProgramSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -39,7 +40,6 @@ const programHighlights = [
 ];
 
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
-
 const galleryPreviewImages = [
   { src: courseGallery1, caption: "Foundation training session" },
   { src: courseGallery2, caption: "On-track coaching" },
@@ -49,12 +49,34 @@ const galleryPreviewImages = [
   { src: courseGallery6, caption: "Track walk briefing" },
 ];
 
-const faqs = [
-  { question: "Who is Level 1 & 2 designed for?", answer: "Level 1 & 2 is designed for complete beginners with basic street riding experience, as well as returning riders who want to reset and refine their fundamentals. No prior track experience is needed." },
-  { question: "What skills will I learn in Level 1 & 2?", answer: "You'll learn basic body positioning, racing lines & cornering arcs, vision and target focus, counter steering mechanics, and throttle and brake control fundamentals." },
-  { question: "Do I need prior track experience?", answer: "No prior track experience is required. This program is specifically designed to introduce riders to the track environment safely and progressively." },
-  { question: "What motorcycle do I need?", answer: "You don't need your own motorcycle. We provide track-ready bikes as part of the program. Just bring yourself and your enthusiasm!" },
-  { question: "How long is the Level 1 & 2 program?", answer: "The complete Level 1 & 2 program runs over 4 days — 2 days for Level 1 and 2 days for Level 2. Each day runs from approximately 8 AM to 5 PM." },
+const faqData = [
+  {
+    title: "Getting Started",
+    icon: "🏁",
+    items: [
+      { question: "Who is Level 1 & 2 designed for?", answer: "Level 1 & 2 is designed for complete beginners with basic street riding experience, as well as returning riders who want to reset and refine their fundamentals. No prior track experience is needed." },
+      { question: "Do I need prior track experience to join?", answer: "No prior track experience is required. This program is specifically designed to introduce riders to the track environment safely and progressively." },
+      { question: "What motorcycle do I need?", answer: "You don't need your own motorcycle. We provide track-ready bikes as part of the program. Just bring yourself and your enthusiasm!" },
+    ],
+  },
+  {
+    title: "The Program",
+    icon: "📋",
+    items: [
+      { question: "What skills will I learn in Level 1 & 2?", answer: "You'll learn basic body positioning, racing lines & cornering arcs, vision and target focus, counter steering mechanics, and throttle and brake control fundamentals." },
+      { question: "How long is the program?", answer: "The complete Level 1 & 2 program runs over 4 days — 2 days for Level 1 and 2 days for Level 2. Each day runs from approximately 8 AM to 5 PM." },
+      { question: "How many riders are in each batch?", answer: "Batches are limited to 8-10 riders to ensure each participant receives personalized attention and coaching throughout the program." },
+    ],
+  },
+  {
+    title: "Enrollment",
+    icon: "📝",
+    items: [
+      { question: "How do I enroll?", answer: "You can enroll directly through our website by selecting Level 1 & 2 Foundation and choosing an available date. Complete the registration form, make payment, and you'll receive confirmation via email." },
+      { question: "What is the fee structure?", answer: "Level 1 starts at ₹12,000 and Level 2 at ₹14,000. The fee includes track bike rental, complete safety gear, expert coaching, full track access, lunch, and your certificate." },
+      { question: "Can I get a refund if I cancel?", answer: "Cancellations 15+ days before: full refund minus processing fees. 7-14 days: 50% refund. Within 7 days: non-refundable. Free rescheduling if done 7+ days in advance." },
+    ],
+  },
 ];
 
 const StreetRidingFoundation = () => {
@@ -121,12 +143,15 @@ const StreetRidingFoundation = () => {
         </section>
 
         <ProgramStudentGallery images={galleryImages} />
-        <ProgramGalleryPreview images={galleryPreviewImages} />
-        <ProgramBlogPreview />
-        <ResourcesTestimonials />
-        <ResourcesSafety />
 
-        <PageFAQSection faqs={faqs} title="Level 1 & 2 — Riding Foundations" />
+        <ProgramSubNav />
+
+        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles"><ProgramBlogPreview /></div>
+        <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="safety"><ResourcesSafety /></div>
+
+        <ProgramFAQSection faqData={faqData} programName="Level 1 & 2 — Riding Foundations" />
 
         <div className="text-center py-12">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
