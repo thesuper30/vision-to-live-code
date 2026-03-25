@@ -11,7 +11,7 @@ const PaymentSuccess = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="py-24 px-4">
+      <main className="pt-36 pb-24 px-4">
         <div className="max-w-lg mx-auto text-center">
           <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6 animate-[scale-in_0.5s_ease-out]">
             <Check className="w-10 h-10 text-green-500" />
