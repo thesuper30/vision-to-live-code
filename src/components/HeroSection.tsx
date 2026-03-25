@@ -124,7 +124,7 @@ const HeroSection = () => {
   const podiumCount = useCounter(94, 2200, statsInView);
 
   const benefits = [
-    "FMSCI Certified Training",
+    "Certified Professional Training",
     "National Champion Coaches",
     "2,500+ Riders Trained",
   ];

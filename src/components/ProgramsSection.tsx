@@ -20,7 +20,7 @@ const programs = [
     detailRoute: "/courses/street-riding-foundation",
     badge: "FOUNDATION",
     badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Bike included", "Safety gear", "FMSCI Level 1 & 2 cert"],
+    includes: ["Bike included", "Safety gear", "Level 1 & 2 cert"],
   },
   {
     title: "Level 3 & 4 Advanced",
@@ -59,7 +59,7 @@ const ProgramsSection = () => {
         {/* Section Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
-            FMSCI Certified Training
+            Professional Training
           </p>
           <h2 className="text-white mb-4">
             Professional Motorcycle <span className="text-racing-gold">Racing Programs</span>
@@ -149,7 +149,7 @@ const ProgramsSection = () => {
                       to={program.detailRoute || "/events#upcoming"}
                       className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                     >
-                      Book
+                      View Details
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
