@@ -13,6 +13,15 @@ import eventImg9 from "@/assets/events/event-9.jpg";
 import eventImg10 from "@/assets/events/event-10.jpg";
 import eventImg11 from "@/assets/events/event-11.jpg";
 
+// Preview images for event cards
+import eventPreview1 from "@/assets/events/event-preview-1.jpg";
+import eventPreview2 from "@/assets/events/event-preview-2.jpg";
+import eventPreview3 from "@/assets/events/event-preview-3.jpg";
+import eventPreview4 from "@/assets/events/event-preview-4.jpg";
+import eventPreview5 from "@/assets/events/event-preview-5.jpg";
+
+const eventPreviewImages = [eventPreview1, eventPreview2, eventPreview3, eventPreview4, eventPreview5];
+
 type DBEvent = {
   id: string;
   title: string;
