@@ -61,22 +61,14 @@ const formatDateRange = (start: string, end?: string) => {
   return startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
 };
 
-const getProgramColor = (program: string) => {
+const getProgramBadgeColor = (program: string) => {
   switch (program) {
-    case "Level 1 & 2": return "bg-electric-cyan text-racing-black";
+    case "Level 1 & 2": return "bg-racing-gold text-racing-black";
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
-    case "1-on-1": return "bg-green-500 text-white";
+    case "1-on-1": return "bg-electric-cyan text-racing-black";
     case "Premium": return "bg-purple-500 text-white";
-    default: return "bg-dark-gray text-white";
-  }
-};
-
-const getProgramRoute = (program: string) => {
-  switch (program) {
-    case "Level 1 & 2": return "/courses/street-riding-foundation";
-    case "Level 3 & 4": return "/track-riding-training";
-    default: return "/contact";
+    default: return "bg-racing-gold text-racing-black";
   }
 };
 
