@@ -220,8 +220,8 @@ const Events = () => {
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-                {dbEvents.map((event) => (
-                  <EventCard key={event.id} event={event} />
+                {dbEvents.map((event, index) => (
+                  <EventCard key={event.id} event={event} index={index} />
                 ))}
               </div>
             )}
