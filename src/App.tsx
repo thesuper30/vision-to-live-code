@@ -79,7 +79,7 @@ const App = () => (
             <Route path="/book-session/:eventId/customize" element={<GearWizard />} />
             <Route path="/book-session/:eventId/payment" element={<PaymentPage />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
-            <Route path="/booking-history" element={<ProtectedRoute><BookingHistory /></ProtectedRoute>} />
+            <Route path="/booking-history" element={<BookingHistory />} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

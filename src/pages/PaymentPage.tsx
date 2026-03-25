@@ -28,7 +28,12 @@ const PaymentPage = () => {
   }, [regId]);
 
   const handlePayment = () => {
-    // Razorpay integration placeholder — will be activated when keys are added
+    // Save guest credentials for booking lookup
+    if (registration) {
+      localStorage.setItem("guest_email", registration.email);
+      localStorage.setItem("guest_phone", registration.phone);
+    }
+
     toast({
       title: "Payment Integration",
       description: "Razorpay payment gateway will be activated once API keys are configured. Your registration has been saved.",
