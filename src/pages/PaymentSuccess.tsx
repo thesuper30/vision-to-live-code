@@ -29,12 +29,6 @@ const PaymentSuccess = () => {
           )}
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
-              onClick={() => navigate("/")}
-              className="bg-racing-gold text-racing-black font-heading font-bold uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
-            >
-              Let's Go!
-            </button>
-            <button
               onClick={() => navigate("/booking-history")}
               className="bg-card border border-border text-foreground font-heading font-semibold uppercase px-6 py-3 rounded-xl hover:border-racing-gold/30 transition-colors"
             >
