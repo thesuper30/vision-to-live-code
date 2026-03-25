@@ -140,7 +140,7 @@ const comparisonData = [
   { feature: "Duration", foundation: "4 Days (2+2)", advanced: "2 Days", superbike: "1 Day", oneOnOne: "Flexible" },
   { feature: "Batch Size", foundation: "8-10", advanced: "6-8", superbike: "4-6", oneOnOne: "1" },
   { feature: "Bike Included", foundation: true, advanced: true, superbike: false, oneOnOne: "Optional" },
-  { feature: "FMSCI Certificate", foundation: true, advanced: true, superbike: true, oneOnOne: false },
+  { feature: "Certificate", foundation: true, advanced: true, superbike: true, oneOnOne: false },
   { feature: "Video Analysis", foundation: "Level 2", advanced: "Advanced", superbike: "Full Session", oneOnOne: "Comprehensive" },
   { feature: "Data Logging", foundation: false, advanced: true, superbike: "Telemetry", oneOnOne: true },
   { feature: "Best For", foundation: "First Track Day", advanced: "Pro Racing", superbike: "SBK Owners", oneOnOne: "Personal Goals" },
