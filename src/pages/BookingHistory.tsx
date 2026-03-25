@@ -12,6 +12,9 @@ const statusColors: Record<string, string> = {
 };
 
 const BookingHistory = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const { user } = useAuth();
   const [registrations, setRegistrations] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
