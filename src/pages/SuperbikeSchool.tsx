@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Clock, Users, Check, Trophy, Gauge, Target, Shield, Zap, Eye, Settings } from "lucide-react";
+import { ArrowLeft, Gauge, Target, Shield, Zap, Eye, Settings, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProgramHero from "@/components/ProgramHero";
+import PageFAQSection from "@/components/PageFAQSection";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
@@ -20,46 +22,21 @@ const curriculum = [
   { icon: Settings, title: "POWER-TO-WEIGHT DYNAMICS", description: "Understanding how superbike power-to-weight ratios affect acceleration, braking, and cornering." },
 ];
 
+const programHighlights = [
+  { icon: Zap, label: "Superbike-specific drills" },
+  { icon: Gauge, label: "Extreme speed control techniques" },
+  { icon: Target, label: "Expert-level coaching" },
+  { icon: Users, label: "Limited batch sizes for focused training" },
+];
+
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
 
-const stats = [
-  { icon: Clock, value: "1-3 Days", label: "DURATION" },
-  { icon: Users, value: "4-6 Riders", label: "BATCH SIZE" },
-  { icon: Shield, value: "BYO Superbike", label: "EQUIPMENT" },
-  { icon: Trophy, value: "FMSCI Certified", label: "CERTIFICATION" },
-];
-
-const packages = [
-  {
-    name: "Essential",
-    price: "₹15,000",
-    duration: "1-Day Program",
-    features: ["Track sessions + classroom theory", "Safety briefing & gear check", "On-track coaching", "Certificate of completion"],
-    recommended: false,
-  },
-  {
-    name: "Pro",
-    price: "₹28,000",
-    duration: "2-Day Program",
-    features: ["Everything in Essential", "Video analysis & review", "Instructor ride-along feedback", "Detailed performance report"],
-    recommended: true,
-  },
-  {
-    name: "Elite",
-    price: "₹42,000",
-    duration: "3-Day Program",
-    features: ["Everything in Pro", "Full telemetry data analysis", "Personal coaching sessions", "Written improvement plan", "Priority future booking"],
-    recommended: false,
-  },
-];
-
-const features = [
-  { icon: Target, label: "On-track coaching" },
-  { icon: Eye, label: "Video review & debrief" },
-  { icon: Gauge, label: "Telemetry data analysis" },
-  { icon: Zap, label: "Specialized superbike drills" },
-  { icon: Users, label: "Small batch — limited entries" },
-  { icon: Shield, label: "Safety briefing & gear check" },
+const faqs = [
+  { question: "What qualifies as a superbike for this program?", answer: "Any motorcycle 600cc and above qualifies for our Superbike School. This includes sport bikes, super sport bikes, and high-performance naked bikes." },
+  { question: "Is this program for racing or road riding improvement?", answer: "Superbike School is designed for both. Whether you ride on the street or aspire to race, the skills taught — throttle control, braking precision, body positioning — translate directly to safer and faster riding in any environment." },
+  { question: "What advanced techniques are covered?", answer: "We cover precision throttle control at high RPM, advanced braking stability at speed, high-speed line selection, superbike-specific body positioning, and managing stability at extreme lean angles." },
+  { question: "What is the batch size for Superbike School?", answer: "Batches are limited to 4-6 riders to ensure each participant receives focused, personalized coaching throughout the program." },
+  { question: "Do I need Level 1–4 certification before joining?", answer: "While prior track experience is recommended, Level 1-4 certification is not mandatory. However, riders should be comfortable handling high-performance machines. We assess each rider's skill level before the program begins." },
 ];
 
 const SuperbikeSchool = () => {
@@ -67,52 +44,29 @@ const SuperbikeSchool = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        {/* Hero */}
-        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <img src={programSuperbike} alt="Superbike School" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-racing-black/70 via-racing-black/50 to-racing-black/90" />
-          </div>
-          <div className="racing-container relative z-10 text-center py-32">
-            <div className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase tracking-widest px-5 py-1.5 rounded-full mb-6">
-              PREMIUM
-            </div>
-            <h1 className="text-foreground font-heading font-bold uppercase tracking-tight mb-4">
-              Superbike <span className="text-racing-gold">School</span>
-            </h1>
-            <p className="text-foreground/80 text-xl max-w-2xl mx-auto">
-              Where raw speed meets elite control.
-            </p>
-          </div>
-        </section>
+        <ProgramHero
+          badge="PREMIUM"
+          headline="Raw Speed Meets Elite Control."
+          subtext="Built exclusively for high-performance machine riders. Where power becomes precision."
+          intro="Our Superbike School program is built exclusively for high-performance machine riders. Here, we dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds. We tailor every drill to the precision and control these machines require."
+          highlights={["Precision throttle control at high RPM", "Advanced braking stability at speed", "High-speed line selection and corner exits", "Body positioning for superbike aerodynamics", "Managing bike stability at extreme lean angles"]}
+          backgroundImage={programSuperbike}
+          defaultProgram="Superbike School"
+        />
 
-        {/* Stats */}
-        <section className="py-8 bg-card">
+        {/* Program Highlights */}
+        <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-border">
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col items-center text-center px-4">
-                  <stat.icon className="w-5 h-5 text-racing-gold mb-2" />
-                  <span className="text-foreground font-bold text-lg">{stat.value}</span>
-                  <span className="text-muted-foreground text-[11px] uppercase tracking-widest mt-1">{stat.label}</span>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+              {programHighlights.map((h) => (
+                <div key={h.label} className="flex flex-col items-center text-center p-4">
+                  <div className="w-12 h-12 rounded-full bg-racing-gold flex items-center justify-center mb-3">
+                    <h.icon className="w-5 h-5 text-foreground" />
+                  </div>
+                  <span className="text-foreground font-heading font-semibold text-xs uppercase">{h.label}</span>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Overview */}
-        <section className="section-dark">
-          <div className="racing-container max-w-3xl mx-auto text-center">
-            <h2 className="text-racing-gold font-heading font-bold uppercase mb-6">
-              Program Overview
-            </h2>
-            <p className="text-muted-foreground text-base leading-relaxed mb-4">
-              Our superbike training program is built exclusively for high-performance machine riders. We dive deep into the unique demands of superbike handling — from harnessing immense power to mastering stability at extreme speeds. Every drill is tailored to the precision and control these machines require. This is where superbike riders transform raw speed into elite control.
-            </p>
-            <p className="text-electric-cyan text-sm font-medium italic">
-              For intermediate to advanced riders on 600cc–1000cc superbikes with prior track experience.
-            </p>
           </div>
         </section>
 
@@ -125,14 +79,7 @@ const SuperbikeSchool = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5 max-w-[1200px] mx-auto">
               {curriculum.map((mod, i) => (
-                <motion.div
-                  key={mod.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05, duration: 0.4 }}
-                  className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200"
-                >
+                <motion.div key={mod.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.4 }} className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200">
                   <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center bg-racing-gold">
                     <mod.icon className="w-6 h-6 text-foreground" />
                   </div>
@@ -144,62 +91,12 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        {/* Pricing */}
-        <section className="section-dark">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">Pricing & Packages</h2>
-              <p className="text-muted-foreground text-sm">Choose the intensity that matches your ambition</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              {packages.map((pkg) => (
-                <div
-                  key={pkg.name}
-                  className={`bg-card rounded-2xl p-8 border transition-all hover:-translate-y-1 relative ${
-                    pkg.recommended
-                      ? "border-racing-gold/30 ring-1 ring-racing-gold/20"
-                      : "border-border hover:border-racing-gold/30"
-                  }`}
-                >
-                  {pkg.recommended && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">
-                      Recommended
-                    </span>
-                  )}
-                  <h4 className="font-heading font-bold text-foreground text-xl mb-1">{pkg.name}</h4>
-                  <div className="font-stat text-3xl text-racing-gold mb-1">{pkg.price}</div>
-                  <p className="text-muted-foreground text-xs mb-6">{pkg.duration}</p>
-                  <ul className="space-y-2.5 mb-8">
-                    {pkg.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Check className="w-4 h-4 text-racing-gold flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to="/login" className="btn-primary text-sm w-full">
-                    Book Now <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Features Grid */}
-        <section className="section-light">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">Program Features</h2>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-              {features.map((f) => (
-                <div key={f.label} className="flex flex-col items-center text-center p-6 bg-card rounded-xl border border-border hover:border-racing-gold/30 transition-colors">
-                  <f.icon className="w-8 h-8 text-racing-gold mb-3" />
-                  <span className="text-foreground font-heading font-semibold text-sm">{f.label}</span>
-                </div>
-              ))}
-            </div>
+        {/* Closing Statement */}
+        <section className="py-12 bg-card border-t border-border">
+          <div className="racing-container max-w-3xl mx-auto text-center">
+            <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
+              "This is where superbike riders refine their edge — power and precision in perfect harmony."
+            </p>
           </div>
         </section>
 
@@ -219,20 +116,7 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="section-accent">
-          <div className="racing-container text-center">
-            <h2 className="text-foreground mb-4">
-              Ready to Master Your <span className="text-racing-gold">Superbike?</span>
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              Transform raw speed into elite control with India's premier superbike training program.
-            </p>
-            <Link to="/login" className="btn-primary">
-              Book Now <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </section>
+        <PageFAQSection faqs={faqs} title="Superbike School" />
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">

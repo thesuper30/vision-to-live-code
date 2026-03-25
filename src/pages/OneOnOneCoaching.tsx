@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Clock, Users, Check, Trophy, Target, Eye, Settings, Zap, Shield, Gauge } from "lucide-react";
+import { ArrowLeft, Target, Eye, Settings, Zap, Shield, Gauge, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProgramHero from "@/components/ProgramHero";
+import PageFAQSection from "@/components/PageFAQSection";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
@@ -20,46 +22,21 @@ const curriculum = [
   { icon: Shield, title: "WRITTEN IMPROVEMENT PLAN", description: "Take home a detailed post-day plan outlining your progress and next steps." },
 ];
 
+const programHighlights = [
+  { icon: Users, label: "2–3 day intensive sessions" },
+  { icon: Target, label: "Multiple coaches per rider" },
+  { icon: Eye, label: "Video analysis included" },
+  { icon: Gauge, label: "For racing or expert road riding" },
+];
+
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
 
-const stats = [
-  { icon: Clock, value: "Half to Multi-Day", label: "DURATION" },
-  { icon: Users, value: "1:1 Ratio", label: "COACH-TO-RIDER" },
-  { icon: Shield, value: "All Levels", label: "SKILL LEVEL" },
-  { icon: Trophy, value: "Custom Plan", label: "OUTCOME" },
-];
-
-const packages = [
-  {
-    name: "Starter",
-    price: "₹12,000",
-    duration: "Half-Day",
-    features: ["1 coach : 1 rider", "Goal setting session", "2 track sessions", "Post-session debrief"],
-    recommended: false,
-  },
-  {
-    name: "Advanced",
-    price: "₹22,000",
-    duration: "Full Day",
-    features: ["1 coach : 1 rider", "4 track sessions", "Video analysis", "Written improvement plan", "Data logging review"],
-    recommended: true,
-  },
-  {
-    name: "Continuous Training",
-    price: "₹55,000",
-    duration: "Multi-Day / Monthly",
-    features: ["Ongoing personal coaching", "Circuit progression tracking", "Race preparation", "Priority scheduling", "Monthly performance reports"],
-    recommended: false,
-  },
-];
-
-const features = [
-  { icon: Users, label: "Dedicated personal coach" },
-  { icon: Target, label: "1:1 rider-to-coach ratio" },
-  { icon: Zap, label: "Real-time track feedback" },
-  { icon: Eye, label: "Video analysis" },
-  { icon: Settings, label: "Customised training plan" },
-  { icon: Gauge, label: "Circuit-specific coaching" },
+const faqs = [
+  { question: "What makes One-on-One coaching different?", answer: "One-on-One coaching provides a dedicated personal coach who rides with you, offering constant real-time feedback, video analysis, and a customized training plan built entirely around your goals and riding style." },
+  { question: "How many days does a one-on-one session run?", answer: "Sessions typically run for 2-3 days of intensive training. We also offer half-day starter sessions and ongoing monthly training packages for continuous improvement." },
+  { question: "Will I get video analysis in this program?", answer: "Yes! Video analysis is a core part of One-on-One coaching. Your coach records your rides and reviews them with you after each session, pinpointing exactly what to improve." },
+  { question: "Can I choose which circuit to train at?", answer: "Yes, we offer One-on-One coaching at multiple technical circuits. Contact us to discuss your preferred location and we'll arrange accordingly." },
+  { question: "How do I book a One-on-One session?", answer: "You can enquire through our lead form on this page or contact us directly. We'll discuss your goals, schedule, and preferred circuit to create the perfect training plan." },
 ];
 
 const OneOnOneCoaching = () => {
@@ -67,50 +44,30 @@ const OneOnOneCoaching = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        {/* Hero */}
-        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <img src={programPersonal} alt="One on One Coaching" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-racing-black/70 via-racing-black/50 to-racing-black/90" />
-          </div>
-          <div className="racing-container relative z-10 text-center py-32">
-            <div className="inline-block bg-electric-cyan text-racing-black font-heading font-bold text-xs uppercase tracking-widest px-5 py-1.5 rounded-full mb-6">
-              EXCLUSIVE
-            </div>
-            <h1 className="text-foreground font-heading font-bold uppercase tracking-tight mb-4">
-              One on One <span className="text-racing-gold">Coaching</span>
-            </h1>
-            <p className="text-foreground/80 text-xl max-w-2xl mx-auto">
-              Your learning curve, accelerated.
-            </p>
-          </div>
-        </section>
+        <ProgramHero
+          badge="EXCLUSIVE"
+          badgeColor="bg-electric-cyan text-racing-black"
+          headline="Your Learning Curve Takes Off Here."
+          subtext="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
+          intro="Here, your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days. At technical circuits, we ride closely with you, offering constant feedback. Through rigorous technical drills, we help you develop strong muscle memory for the right techniques."
+          highlights={["Constant real-time coaching feedback on track", "Video reviews and analysis sessions", "Rigorous technical drills for muscle memory", "Real-time adjustments and rapid improvement", "Packages for continuous training available"]}
+          backgroundImage={programPersonal}
+          defaultProgram="One-on-One Coaching"
+        />
 
-        {/* Stats */}
-        <section className="py-8 bg-card">
+        {/* Program Highlights */}
+        <section className="py-12 bg-card border-b border-border">
           <div className="racing-container">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-border">
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col items-center text-center px-4">
-                  <stat.icon className="w-5 h-5 text-racing-gold mb-2" />
-                  <span className="text-foreground font-bold text-lg">{stat.value}</span>
-                  <span className="text-muted-foreground text-[11px] uppercase tracking-widest mt-1">{stat.label}</span>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+              {programHighlights.map((h) => (
+                <div key={h.label} className="flex flex-col items-center text-center p-4">
+                  <div className="w-12 h-12 rounded-full bg-racing-gold flex items-center justify-center mb-3">
+                    <h.icon className="w-5 h-5 text-foreground" />
+                  </div>
+                  <span className="text-foreground font-heading font-semibold text-xs uppercase">{h.label}</span>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Overview */}
-        <section className="section-dark">
-          <div className="racing-container max-w-3xl mx-auto text-center">
-            <h2 className="text-racing-gold font-heading font-bold uppercase mb-6">Program Overview</h2>
-            <p className="text-muted-foreground text-base leading-relaxed mb-4">
-              Your learning curve takes off here. With limited entries and multiple coaches, we work intensively over two to three days at technical circuits — riding closely with you, offering constant feedback. Through rigorous technical drills, we help you develop strong muscle memory for the right techniques, accelerating your progression toward expert-level riding. Expect video reviews, real-time adjustments, and rapid improvement. Whether you aim to be a better road rider or pursue racing, we offer packages for continuous training, pushing you to achieve your goals with speed and precision.
-            </p>
-            <p className="text-electric-cyan text-sm font-medium italic">
-              For any skill level — from beginners seeking a safe, structured start to experienced racers chasing faster lap times.
-            </p>
           </div>
         </section>
 
@@ -123,14 +80,7 @@ const OneOnOneCoaching = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5 max-w-[1200px] mx-auto">
               {curriculum.map((mod, i) => (
-                <motion.div
-                  key={mod.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05, duration: 0.4 }}
-                  className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200"
-                >
+                <motion.div key={mod.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.4 }} className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200">
                   <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center bg-racing-gold">
                     <mod.icon className="w-6 h-6 text-foreground" />
                   </div>
@@ -142,60 +92,12 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        {/* Pricing */}
-        <section className="section-dark">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">Pricing & Packages</h2>
-              <p className="text-muted-foreground text-sm">Flexible options for every commitment level</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              {packages.map((pkg) => (
-                <div
-                  key={pkg.name}
-                  className={`bg-card rounded-2xl p-8 border transition-all hover:-translate-y-1 relative ${
-                    pkg.recommended ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-border hover:border-racing-gold/30"
-                  }`}
-                >
-                  {pkg.recommended && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">
-                      Recommended
-                    </span>
-                  )}
-                  <h4 className="font-heading font-bold text-foreground text-xl mb-1">{pkg.name}</h4>
-                  <div className="font-stat text-3xl text-racing-gold mb-1">{pkg.price}</div>
-                  <p className="text-muted-foreground text-xs mb-6">{pkg.duration}</p>
-                  <ul className="space-y-2.5 mb-8">
-                    {pkg.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Check className="w-4 h-4 text-racing-gold flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to="/login" className="btn-primary text-sm w-full">
-                    Book Now <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Features */}
-        <section className="section-light">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">Program Features</h2>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-              {features.map((f) => (
-                <div key={f.label} className="flex flex-col items-center text-center p-6 bg-card rounded-xl border border-border hover:border-racing-gold/30 transition-colors">
-                  <f.icon className="w-8 h-8 text-racing-gold mb-3" />
-                  <span className="text-foreground font-heading font-semibold text-sm">{f.label}</span>
-                </div>
-              ))}
-            </div>
+        {/* Closing Statement */}
+        <section className="py-12 bg-card border-t border-border">
+          <div className="racing-container max-w-3xl mx-auto text-center">
+            <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
+              "Whether you aim to be a better road rider or pursue racing, we offer packages for continuous training — pushing you to achieve your goals with speed and precision."
+            </p>
           </div>
         </section>
 
@@ -215,20 +117,7 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="section-accent">
-          <div className="racing-container text-center">
-            <h2 className="text-foreground mb-4">
-              Ready to <span className="text-racing-gold">Accelerate</span> Your Riding?
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              Get personalized coaching from India's finest instructors — built entirely around your goals.
-            </p>
-            <Link to="/login" className="btn-primary">
-              Book Now <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </section>
+        <PageFAQSection faqs={faqs} title="One-on-One Coaching" />
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
