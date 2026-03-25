@@ -209,16 +209,27 @@ const Events = () => {
 
 
         {/* All Events */}
-        <section id="upcoming" className="py-16 bg-white">
+        <section id="upcoming" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
+            <div className="text-center mb-14">
+              <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
+                Upcoming Sessions
+              </p>
+              <h2 className="text-white mb-4">
+                Book Your <span className="text-racing-gold">Track Day</span>
+              </h2>
+              <p className="font-body text-steel-gray max-w-xl mx-auto">
+                Limited seats available for each batch – secure your spot now
+              </p>
+            </div>
             {loadingEvents ? (
               <div className="flex justify-center py-12">
                 <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" />
               </div>
             ) : dbEvents.length === 0 ? (
-              <p className="text-center text-medium-gray py-12">No upcoming events at the moment.</p>
+              <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
-              <div className="space-y-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
                 {dbEvents.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
