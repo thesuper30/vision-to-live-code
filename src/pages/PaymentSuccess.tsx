@@ -59,7 +59,7 @@ const PaymentSuccess = () => {
               }}
             >
               <p className="text-[#0B0E16] text-sm font-medium mb-1">
-                🎯 Your booking details, timing, and updates are ready.
+                Your booking details, timing, and updates are ready.
               </p>
               <p className="text-[#5a5e6b] text-xs">
                 Don't miss important race info — check your booking now.
