@@ -74,46 +74,64 @@ const getProgramBadgeColor = (program: string) => {
 
 const EventCard = ({ event }: { event: DBEvent }) => {
   const displayPrice = event.early_bird_price || event.price;
+  const hasLowSpots = event.spots_left <= 5;
+
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:-translate-y-1 border border-steel-gray/10">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-3">
-            {event.program && (
-              <span className={`px-3 py-1 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase shadow-sm`}>
-                {event.program}
-              </span>
-            )}
-            {event.spots_left <= 5 && (
-              <span className="px-3 py-1 rounded-full bg-error/10 text-error font-heading text-xs uppercase">
-                {event.spots_left} spots left!
-              </span>
-            )}
+    <div className="group bg-light-gray rounded-xl overflow-hidden border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative">
+      <div className={`${getProgramBadgeColor(event.program)} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide`}>
+        {event.program || "EVENT"}
+      </div>
+      <div className="relative h-48 overflow-hidden bg-racing-black">
+        {event.poster_url ? (
+          <img src={event.poster_url} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-racing-black to-dark-gray flex items-center justify-center">
+            <Calendar className="w-12 h-12 text-racing-gold/30" />
           </div>
-          <h4 className="font-heading font-bold text-xl text-racing-black mb-3">{event.title}</h4>
-          <div className="flex flex-wrap gap-4 text-sm text-medium-gray">
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-electric-cyan" />
-              <span className="font-body">{formatDateRange(event.start_date, event.end_date)}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-electric-cyan" />
-              <span className="font-body">{event.location}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-electric-cyan" />
-              <span className="font-body">{event.spots_left}/{event.total_spots} available</span>
-            </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 to-transparent" />
+        <div className="absolute bottom-3 left-3 right-3">
+          {hasLowSpots && (
+            <span className="inline-block px-2 py-0.5 rounded-full bg-red-500/90 text-white font-heading font-bold text-[10px] uppercase mb-1.5">
+              {event.spots_left} spots left!
+            </span>
+          )}
+          <h3 className="font-heading font-bold text-lg text-white leading-tight">{event.title}</h3>
+        </div>
+      </div>
+      <div className="p-4">
+        <div className="space-y-2 mb-4">
+          <div className="flex items-center gap-2 text-xs text-steel-gray">
+            <Calendar className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
+            <span>{formatDateRange(event.start_date, event.end_date)}</span>
+          </div>
+          <div className="flex items-center gap-2 text-xs text-steel-gray">
+            <MapPin className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
+            <span>{event.location}</span>
+          </div>
+          <div className="flex items-center gap-2 text-xs text-steel-gray">
+            <Users className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
+            <span>{event.spots_left}/{event.total_spots} available</span>
           </div>
         </div>
-        <div className="flex flex-col items-end gap-3">
-          <div className="text-right">
-            {event.early_bird_price && (
-              <span className="font-body text-sm text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>
-            )}
-            <span className="font-stat text-2xl text-gradient-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
+        <div className="pt-4 border-t border-white/[0.08]">
+          <div className="flex items-center justify-between">
+            <div>
+              {event.early_bird_price && (
+                <span className="text-xs text-medium-gray line-through block">
+                  ₹{event.price.toLocaleString("en-IN")}
+                </span>
+              )}
+              <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
+            </div>
+            <Link
+              to={`/book-session/${event.id}`}
+              className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
+            >
+              Book Now
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-          <Link to={`/book-session/${event.id}`} className="btn-primary text-sm px-5 py-2.5">Book Now</Link>
         </div>
       </div>
     </div>
