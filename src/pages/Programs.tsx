@@ -190,13 +190,13 @@ const Programs = () => {
           
           <div className="racing-container relative z-10 text-center py-32">
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              FMSCI Certified Training
+              Professional Training
             </p>
             <h1 className="text-white mb-6">
               Professional Motorcycle <span className="text-racing-gold">Track Training</span> Programs
             </h1>
             <p className="font-body text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              FMSCI-certified courses designed for every skill level – from your first track day to championship podiums.
+              Courses designed for every skill level – from your first track day to championship podiums.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
               <a href="#programs" className="btn-primary">
@@ -369,7 +369,7 @@ const Programs = () => {
                           to={program.detailRoute || "/contact"}
                           className="btn-primary text-xs px-5 py-3"
                         >
-                          Book Now
+                          View Details
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
@@ -390,7 +390,7 @@ const Programs = () => {
                 Compare Track Training Programs: <span className="text-racing-gold">Choose Wisely</span>
               </h2>
               <p className="font-body text-steel-gray max-w-2xl mx-auto mt-4">
-                Side-by-side comparison of all our FMSCI-certified training programs.
+                Side-by-side comparison of all our training programs.
               </p>
             </div>
 
@@ -550,7 +550,7 @@ const Programs = () => {
               Ready to Begin Your <span className="text-racing-gold">Racing Journey?</span>
             </h2>
             <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto mb-6 leading-relaxed">
-              Join 2,500+ riders who've transformed their skills at India's premier FMSCI-certified track school.
+              Join 2,500+ riders who've transformed their skills at India's premier track school.
             </p>
 
             <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto mb-10">

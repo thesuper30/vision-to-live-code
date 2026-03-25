@@ -138,7 +138,7 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
               to={`/book-session/${event.id}`}
               className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
             >
-              Book Now
+              View Details
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
