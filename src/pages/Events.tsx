@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Calendar, MapPin, Users, Check, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, Users, Check, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Gallery images
 import eventsBannerImg from "@/assets/track-hero.jpg";
@@ -22,6 +22,46 @@ import eventPreview4 from "@/assets/events/event-preview-4.jpg";
 import eventPreview5 from "@/assets/events/event-preview-5.jpg";
 
 const eventPreviewImages = [eventPreview1, eventPreview2, eventPreview3, eventPreview4, eventPreview5];
+
+const carouselImages = [eventImg1, eventImg6, eventImg7, eventImg9, eventImg10, eventImg11];
+
+const PastEventsCarousel = () => {
+  const [current, setCurrent] = useState(0);
+  const total = carouselImages.length;
+
+  const next = useCallback(() => setCurrent((p) => (p + 1) % total), [total]);
+  const prev = useCallback(() => setCurrent((p) => (p - 1 + total) % total), [total]);
+
+  useEffect(() => {
+    const timer = setInterval(next, 4000);
+    return () => clearInterval(timer);
+  }, [next]);
+
+  return (
+    <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
+      {carouselImages.map((img, i) => (
+        <img
+          key={i}
+          src={img}
+          alt={`Past event ${i + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-racing-black/40 to-transparent" />
+      <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-racing-black/50 flex items-center justify-center hover:bg-racing-black/80 transition-colors">
+        <ChevronLeft className="w-4 h-4 text-white" />
+      </button>
+      <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-racing-black/50 flex items-center justify-center hover:bg-racing-black/80 transition-colors">
+        <ChevronRight className="w-4 h-4 text-white" />
+      </button>
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+        {carouselImages.map((_, i) => (
+          <button key={i} onClick={() => setCurrent(i)} className={`w-2 h-2 rounded-full transition-all ${i === current ? "bg-racing-gold w-5" : "bg-white/40"}`} />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 type DBEvent = {
   id: string;
@@ -308,22 +348,28 @@ const Events = () => {
         <section id="past" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
-              
               <h2 className="text-white">
                 PAST <span className="text-racing-gold">EVENTS</span>
               </h2>
             </div>
-            <div className="flex flex-wrap gap-3 justify-center">
-              {pastEvents.map((event, index) => (
-                <div key={index} className="inline-flex items-center gap-3 bg-dark-gray rounded-full px-5 py-3 border border-steel-gray/10">
-                  <span className="font-heading font-bold text-sm text-white">{event.title}</span>
-                  <span className="w-px h-4 bg-steel-gray/30" />
-                  <span className="flex items-center gap-1.5 text-xs text-steel-gray">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {event.date}
-                  </span>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              {/* Left — Event list */}
+              <div className="space-y-3">
+                {pastEvents.map((event, index) => (
+                  <div key={index} className="flex items-center gap-4 bg-light-gray rounded-xl px-5 py-4 border border-white/[0.06] hover:border-racing-gold/20 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-racing-gold/10 flex items-center justify-center flex-shrink-0">
+                      <Calendar className="w-4 h-4 text-racing-gold" />
+                    </div>
+                    <div>
+                      <span className="font-heading font-bold text-sm text-white block">{event.title}</span>
+                      <span className="text-xs text-steel-gray">{event.date}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Right — Image carousel */}
+              <PastEventsCarousel />
             </div>
           </div>
         </section>
