@@ -26,7 +26,7 @@ import courseGallery5 from "@/assets/course-gallery-5.jpg";
 import courseGallery6 from "@/assets/course-gallery-6.jpg";
 
 const partnerLogos = [
-  { name: "TVS Racing", logo: tvsRacingLogo },
+  { name: "TVS Racing", logo: tvsRacingLogo, className: "h-20 max-w-[160px]" },
   { name: "MRF Tyres", logo: mrfTyresLogo },
   { name: "Motul", logo: motulLogo },
   { name: "Alpinestars", logo: alpinestarsLogo },
@@ -144,7 +144,7 @@ const BecomePartner = () => {
                         <img
                           src={logo.logo}
                           alt={logo.name}
-                          className="h-14 w-auto max-w-[130px] object-contain"
+                          className={logo.className || "h-14 w-auto max-w-[130px] object-contain"}
                         />
                       </div>
                     ))}
