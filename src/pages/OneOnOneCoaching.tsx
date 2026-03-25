@@ -105,9 +105,11 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        <VideoTestimonialsSection />
+        <ProgramSubNav />
 
-        <section className="section-light">
+        <div id="video-testimonials"><VideoTestimonialsSection /></div>
+
+        <section id="what-youll-learn" className="section-light scroll-mt-24">
           <div className="racing-container">
             <div className="text-center mb-12">
               <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">What's Included</h2>
@@ -135,13 +137,10 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        <ProgramStudentGallery title="One-on-One Coaching Graduates" images={galleryImages} />
-
-        <ProgramSubNav />
-
         <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
         <div id="blogs-articles"><ProgramBlogPreview /></div>
         <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="student-achievements"><ProgramStudentGallery title="One-on-One Coaching Graduates" images={galleryImages} /></div>
         <div id="safety"><ResourcesSafety /></div>
 
         <ProgramFAQSection faqData={faqData} programName="One-on-One Coaching" />

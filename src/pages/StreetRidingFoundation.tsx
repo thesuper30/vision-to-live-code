@@ -110,10 +110,12 @@ const StreetRidingFoundation = () => {
           </div>
         </section>
 
-        <VideoTestimonialsSection />
+        <ProgramSubNav />
+
+        <div id="video-testimonials"><VideoTestimonialsSection /></div>
 
         {/* Curriculum */}
-        <section className="py-16 bg-background">
+        <section id="what-youll-learn" className="py-16 bg-background scroll-mt-24">
           <div className="max-w-[1200px] mx-auto px-6">
             <div className="text-center mb-12">
               <h2 className="text-racing-gold font-heading font-bold text-2xl md:text-3xl uppercase mb-3">What You Will Learn</h2>
@@ -142,13 +144,10 @@ const StreetRidingFoundation = () => {
           </div>
         </section>
 
-        <ProgramStudentGallery images={galleryImages} />
-
-        <ProgramSubNav />
-
         <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
         <div id="blogs-articles"><ProgramBlogPreview /></div>
         <div id="success-stories"><ResourcesTestimonials /></div>
+        <div id="student-achievements"><ProgramStudentGallery images={galleryImages} /></div>
         <div id="safety"><ResourcesSafety /></div>
 
         <ProgramFAQSection faqData={faqData} programName="Level 1 & 2 — Riding Foundations" />

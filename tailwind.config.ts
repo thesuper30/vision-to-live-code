@@ -36,6 +36,7 @@ export default {
         "light-gray": "hsl(var(--light-gray))",
         "medium-gray": "hsl(var(--medium-gray))",
         "dark-gray": "hsl(var(--dark-gray))",
+        "racing-red": "hsl(var(--racing-red))",
         
         // Functional Colors
         success: "hsl(var(--success))",
