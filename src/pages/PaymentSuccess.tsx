@@ -32,7 +32,7 @@ const PaymentSuccess = () => {
               onClick={() => navigate("/dashboard")}
               className="bg-racing-gold text-racing-black font-heading font-bold uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
             >
-              Return to Dashboard
+              Let's Go!
             </button>
             <button
               onClick={() => navigate("/booking-history")}
