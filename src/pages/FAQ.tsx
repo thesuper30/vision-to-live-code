@@ -60,8 +60,8 @@ const faqData: FAQCategory[] = [
         answer: "Yes, with conditions. Cancellations 14+ days before: Full refund minus processing fee. 7-14 days: 50% refund or full credit for future session. Less than 7 days: Credit for future session only. Medical emergencies are handled case-by-case.",
       },
       {
-        question: "Is the FMSCI certificate recognized?",
-        answer: "Yes! Our certification is officially recognized by the Federation of Motor Sports Clubs of India (FMSCI). This certificate is accepted for racing license applications and proves you've completed accredited track training.",
+        question: "Is the racing certificate recognized?",
+        answer: "Yes! Our certification is officially recognized and accepted for racing license applications. It proves you've completed accredited track training.",
       },
     ],
   },

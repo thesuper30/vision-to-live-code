@@ -25,7 +25,7 @@ const programs = [
     featured: true,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan",
-    includes: ["Professional coaching", "Bike rental", "FMSCI Level 1 & 2 certificate", "Safety gear provided", "Meals included"],
+    includes: ["Professional coaching", "Bike rental", "Level 1 & 2 certificate", "Safety gear provided", "Meals included"],
     excludes: ["Accommodation", "Transport"],
     learns: ["Basic body position", "Racing lines & cornering arcs", "Vision and target focus", "Counter steering mechanics", "Throttle and brake control fundamentals"],
     closingLine: "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your Mad Rabbit journey begins.",
@@ -45,7 +45,7 @@ const programs = [
     image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold",
-    includes: ["Advanced coaching", "Bike rental", "FMSCI certificate", "Data telemetry", "1-on-1 review"],
+    includes: ["Advanced coaching", "Bike rental", "Certificate", "Data telemetry", "1-on-1 review"],
     excludes: ["Riding gear (rental available)", "Accommodation", "Transport"],
     learns: ["Personalized advanced body positioning", "Trail braking mastery", "Multiple line options for different corners", "Racecraft fundamentals adapted to your style", "Consistency and precision under all conditions"],
     closingLine: "No matter where you start, we guide you to master the next level of your riding.",
@@ -108,7 +108,7 @@ const programs = [
     image: programSuperbike,
     badge: "PREMIUM",
     badgeColor: "bg-racing-gold",
-    includes: ["Premium coaching", "Suspension workshop", "FMSCI certificate", "Pro video package", "VIP treatment"],
+    includes: ["Premium coaching", "Suspension workshop", "Certificate", "Pro video package", "VIP treatment"],
     excludes: ["Bring your own superbike", "Riding gear", "Accommodation"],
     learns: ["Precision throttle control at high RPM", "Advanced braking stability at speed", "High-speed line selection and corner exits", "Body positioning for superbike aerodynamics", "Managing bike stability at extreme lean angles"],
     closingLine: "Power and precision in perfect harmony — this is where superbike riders sharpen their edge.",
@@ -140,7 +140,7 @@ const comparisonData = [
   { feature: "Duration", foundation: "4 Days (2+2)", advanced: "2 Days", superbike: "1 Day", oneOnOne: "Flexible" },
   { feature: "Batch Size", foundation: "8-10", advanced: "6-8", superbike: "4-6", oneOnOne: "1" },
   { feature: "Bike Included", foundation: true, advanced: true, superbike: false, oneOnOne: "Optional" },
-  { feature: "FMSCI Certificate", foundation: true, advanced: true, superbike: true, oneOnOne: false },
+  { feature: "Certificate", foundation: true, advanced: true, superbike: true, oneOnOne: false },
   { feature: "Video Analysis", foundation: "Level 2", advanced: "Advanced", superbike: "Full Session", oneOnOne: "Comprehensive" },
   { feature: "Data Logging", foundation: false, advanced: true, superbike: "Telemetry", oneOnOne: true },
   { feature: "Best For", foundation: "First Track Day", advanced: "Pro Racing", superbike: "SBK Owners", oneOnOne: "Personal Goals" },
@@ -190,13 +190,13 @@ const Programs = () => {
           
           <div className="racing-container relative z-10 text-center py-32">
             <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              FMSCI Certified Training
+              Professional Training
             </p>
             <h1 className="text-white mb-6">
               Professional Motorcycle <span className="text-racing-gold">Track Training</span> Programs
             </h1>
             <p className="font-body text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              FMSCI-certified courses designed for every skill level – from your first track day to championship podiums.
+              Courses designed for every skill level – from your first track day to championship podiums.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
               <a href="#programs" className="btn-primary">
@@ -369,7 +369,7 @@ const Programs = () => {
                           to={program.detailRoute || "/contact"}
                           className="btn-primary text-xs px-5 py-3"
                         >
-                          Book Now
+                          View Details
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
@@ -390,7 +390,7 @@ const Programs = () => {
                 Compare Track Training Programs: <span className="text-racing-gold">Choose Wisely</span>
               </h2>
               <p className="font-body text-steel-gray max-w-2xl mx-auto mt-4">
-                Side-by-side comparison of all our FMSCI-certified training programs.
+                Side-by-side comparison of all our training programs.
               </p>
             </div>
 
@@ -550,7 +550,7 @@ const Programs = () => {
               Ready to Begin Your <span className="text-racing-gold">Racing Journey?</span>
             </h2>
             <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto mb-6 leading-relaxed">
-              Join 2,500+ riders who've transformed their skills at India's premier FMSCI-certified track school.
+              Join 2,500+ riders who've transformed their skills at India's premier track school.
             </p>
 
             <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto mb-10">

@@ -1,14 +1,17 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Clock, Users, Check, Trophy, Settings, Eye, Target, Gauge, Bike, Shield, CornerDownRight, ArrowRight } from "lucide-react";
+import { ArrowLeft, Check, Clock, Users, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield, Zap } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProgramHero from "@/components/ProgramHero";
+import PageFAQSection from "@/components/PageFAQSection";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
 import courseGallery3 from "@/assets/course-gallery-3.jpg";
 import courseGallery4 from "@/assets/course-gallery-4.jpg";
 import courseGallery5 from "@/assets/course-gallery-5.jpg";
 import courseGallery6 from "@/assets/course-gallery-6.jpg";
+import programLevel1 from "@/assets/program-level1-new.jpg";
 
 const modules = [
   { icon: Settings, title: "TRACK WALK", description: "A guided walk to help riders familiarize themselves with key sections of the track and understand basic track components." },
@@ -22,156 +25,104 @@ const modules = [
   { icon: Settings, title: "COUNTERSTEERING", description: "Practicing countersteering to initiate turns with precision, especially at higher speeds." },
 ];
 
+const programHighlights = [
+  { icon: Zap, label: "Real-time coaching feedback" },
+  { icon: Target, label: "Practical on-track drills" },
+  { icon: Gauge, label: "Structured skill progression" },
+  { icon: Users, label: "Suitable for beginners and returning riders" },
+];
+
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
 
-const stats = [
-  { icon: Clock, value: "4 Days", label: "DURATION" },
-  { icon: Users, value: "8-10 Riders", label: "GROUP SIZE" },
-  { icon: Check, value: "Bike Included", label: "EQUIPMENT" },
-  { icon: Trophy, value: "FMSCI Certified", label: "CERTIFICATION" },
+const faqs = [
+  { question: "Who is Level 1 & 2 designed for?", answer: "Level 1 & 2 is designed for complete beginners with basic street riding experience, as well as returning riders who want to reset and refine their fundamentals. No prior track experience is needed." },
+  { question: "What skills will I learn in Level 1 & 2?", answer: "You'll learn basic body positioning, racing lines & cornering arcs, vision and target focus, counter steering mechanics, and throttle and brake control fundamentals." },
+  { question: "Do I need prior track experience?", answer: "No prior track experience is required. This program is specifically designed to introduce riders to the track environment safely and progressively." },
+  { question: "What motorcycle do I need?", answer: "You don't need your own motorcycle. We provide track-ready bikes as part of the program. Just bring yourself and your enthusiasm!" },
+  { question: "How long is the Level 1 & 2 program?", answer: "The complete Level 1 & 2 program runs over 4 days — 2 days for Level 1 and 2 days for Level 2. Each day runs from approximately 8 AM to 5 PM." },
 ];
 
 const StreetRidingFoundation = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="max-w-[1200px] mx-auto">
-        {/* SECTION 1 — HEADER */}
-        <section className="pt-28 pb-16 px-6 text-center">
+      <main>
+        <ProgramHero
+          badge="FOUNDATION"
+          headline="Reset Your Fundamentals. Ride with Clarity."
+          subtext="This is where serious improvement begins. 4 Days · All Skill Levels · Track-Based Learning"
+          intro="This is where we reset your riding fundamentals. We drill into core skills — body position, racing lines, vision, counter steering, throttle and brake control to ensure you learn (or relearn) them correctly. Each skill is broken down into practical drills and real-time coaching."
+          highlights={["Basic body position", "Racing lines & cornering arcs", "Vision and target focus", "Counter steering mechanics", "Throttle and brake control fundamentals"]}
+          backgroundImage={programLevel1}
+          defaultProgram="Level 1 & 2 — Riding Foundations"
+        />
 
-          <div className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase tracking-widest px-5 py-1.5 rounded-full mb-6">
-            FOUNDATION
-          </div>
-
-          <h1 className="text-racing-gold font-heading font-bold text-4xl md:text-5xl uppercase tracking-tight mb-2">
-            Street Riding Training
-          </h1>
-          <p className="text-foreground text-lg uppercase tracking-wide mb-6">(Level 1 & Level 2)</p>
-
-          {/* Red divider */}
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <div className="w-10 h-1 rounded-full" style={{ backgroundColor: "#8B0000" }} />
-            <div className="w-10 h-1 rounded-full" style={{ backgroundColor: "#8B0000" }} />
-          </div>
-
-          <p className="text-muted-foreground text-base max-w-xl mx-auto leading-relaxed">
-            The two-day Street Riding Training session will cover fundamental skills focused on building confidence and safety for road riding
-          </p>
-        </section>
-
-        {/* SECTION 2 — STATS BAR */}
-        <section className="mx-6 mb-16">
-          <div className="bg-card rounded-2xl border border-border p-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-border">
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col items-center text-center px-4">
-                  <stat.icon className="w-5 h-5 text-racing-gold mb-2" />
-                  <span className="text-foreground font-bold text-lg">{stat.value}</span>
-                  <span className="text-muted-foreground text-[11px] uppercase tracking-widest mt-1">{stat.label}</span>
+        {/* Program Highlights */}
+        <section className="py-12 bg-card border-b border-border">
+          <div className="racing-container">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+              {programHighlights.map((h) => (
+                <div key={h.label} className="flex flex-col items-center text-center p-4">
+                  <div className="w-12 h-12 rounded-full bg-racing-gold flex items-center justify-center mb-3">
+                    <h.icon className="w-5 h-5 text-foreground" />
+                  </div>
+                  <span className="text-foreground font-heading font-semibold text-xs uppercase">{h.label}</span>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* SECTION 3 — CURRICULUM HEADING */}
-        <section className="text-center mb-10 px-6">
-          <h2 className="text-racing-gold font-heading font-bold text-2xl md:text-3xl uppercase mb-3">
-            What You Will Learn
-          </h2>
-          <p className="text-muted-foreground text-sm max-w-md mx-auto">
-            9 modules covering everything from basics to advanced riding techniques
-          </p>
-        </section>
-
-        {/* SECTION 4 — 9 MODULE GRID */}
-        <section className="mx-6 mb-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5">
-            {modules.map((mod, i) => (
-              <motion.div
-                key={mod.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200"
-              >
-                <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center bg-racing-gold">
-                  <mod.icon className="w-6 h-6 text-white" />
-                </div>
-                <h4 className="text-foreground font-heading font-bold text-sm uppercase tracking-wider mb-3">
-                  {mod.title}
-                </h4>
-                <p className="text-muted-foreground text-[13px] leading-relaxed">
-                  {mod.description}
-                </p>
-              </motion.div>
-            ))}
+        {/* Curriculum */}
+        <section className="py-16 bg-background">
+          <div className="max-w-[1200px] mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-racing-gold font-heading font-bold text-2xl md:text-3xl uppercase mb-3">What You Will Learn</h2>
+              <p className="text-muted-foreground text-sm max-w-md mx-auto">9 modules covering everything from basics to advanced riding techniques</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5">
+              {modules.map((mod, i) => (
+                <motion.div key={mod.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.4 }} className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200">
+                  <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center bg-racing-gold">
+                    <mod.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h4 className="text-foreground font-heading font-bold text-sm uppercase tracking-wider mb-3">{mod.title}</h4>
+                  <p className="text-muted-foreground text-[13px] leading-relaxed">{mod.description}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* SECTION 5 — IMAGE GALLERY */}
-        <section className="px-6 mb-20">
-          <div className="text-center mb-8">
-            <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-2">
-              On The Track
-            </h2>
-            <p className="text-muted-foreground text-sm italic">
-              Real riders. Real training. Real results.
+        {/* Closing Statement */}
+        <section className="py-12 bg-card border-t border-border">
+          <div className="racing-container max-w-3xl mx-auto text-center">
+            <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
+              "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your MadRabbit journey begins."
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {galleryImages.map((img, i) => (
-              <div
-                key={i}
-                className="aspect-[4/3] rounded-lg overflow-hidden border border-border hover:border-racing-gold/60 hover:scale-[1.02] transition-all duration-200"
-              >
-                <img src={img} alt={`Training photo ${i + 1}`} className="w-full h-full object-cover" />
-              </div>
-            ))}
-          </div>
         </section>
 
-        {/* SECTION 6 — PRICING & CTA */}
-        <section className="px-6 mb-16">
-          <div className="max-w-md mx-auto bg-card border border-racing-gold/30 rounded-xl p-10 text-center">
-            <span className="text-racing-gold text-[11px] uppercase font-bold tracking-widest">Investment</span>
-
-            <div className="mt-3 mb-1">
-              <span className="text-muted-foreground text-lg line-through">₹15,000</span>
+        {/* Gallery */}
+        <section className="py-16 bg-background">
+          <div className="max-w-[1200px] mx-auto px-6">
+            <div className="text-center mb-8">
+              <h2 className="text-foreground font-heading font-bold text-2xl md:text-3xl uppercase mb-2">On The Track</h2>
+              <p className="text-muted-foreground text-sm italic">Real riders. Real training. Real results.</p>
             </div>
-            <div className="text-racing-gold font-stat text-5xl font-bold mb-3">₹12,000</div>
-
-            <span className="inline-block bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1 rounded-full mb-6">
-              You save ₹3,000
-            </span>
-
-            <div className="h-px bg-racing-gold/30 mb-6" />
-
-            <div className="text-left space-y-2.5 mb-8">
-              {["Bike included", "Safety gear provided", "FMSCI Level 1 & 2 certification", "Expert coaching", "Track access all 4 days"].map((item) => (
-                <div key={item} className="flex items-center gap-2.5 text-foreground text-sm">
-                  <Check className="w-4 h-4 text-racing-gold flex-shrink-0" />
-                  <span>{item}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              {galleryImages.map((img, i) => (
+                <div key={i} className="aspect-[4/3] rounded-lg overflow-hidden border border-border hover:border-racing-gold/60 hover:scale-[1.02] transition-all duration-200">
+                  <img src={img} alt={`Training photo ${i + 1}`} className="w-full h-full object-cover" />
                 </div>
               ))}
             </div>
-
-            <Link
-              to="/events#upcoming"
-              className="block w-full bg-racing-gold text-racing-black font-heading font-bold text-base uppercase py-4 rounded-lg hover:brightness-110 transition-all"
-            >
-              Book Now <ArrowRight className="inline w-4 h-4 ml-1" />
-            </Link>
-
-            <p className="text-muted-foreground text-xs italic mt-4">Limited to 8-10 riders per batch</p>
           </div>
         </section>
 
-        {/* SECTION 7 — BOTTOM BACK LINK */}
-        <div className="text-center pb-20">
+        <PageFAQSection faqs={faqs} title="Level 1 & 2 — Riding Foundations" />
+
+        <div className="text-center py-12">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
             <ArrowLeft className="w-4 h-4" /> View All Courses
           </Link>

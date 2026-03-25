@@ -4,8 +4,8 @@ import { Award, Shield, Flag, Trophy, Star, Target } from "lucide-react";
 const badges = [
   {
     icon: Shield,
-    title: "FMSCI Certified",
-    description: "Official Federation of Motor Sports Clubs of India certification",
+    title: "Certified Training",
+    description: "Official professional racing certification and training",
     color: "text-electric-cyan",
     bgColor: "bg-electric-cyan/10",
     borderColor: "border-electric-cyan/20",

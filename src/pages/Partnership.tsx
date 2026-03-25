@@ -21,7 +21,7 @@ const benefits = [
   { icon: Users, title: "Engaged Audience", description: "Access to 7,000+ passionate motorsport enthusiasts and growing community." },
   { icon: Globe, title: "Online Exposure", description: "Featured on website, social media mentions, and email campaigns." },
   { icon: Megaphone, title: "Event Presence", description: "Booth space, product showcases, and brand activations at racing events." },
-  { icon: Award, title: "FMSCI Credibility", description: "Association with India's premier FMSCI-certified racing academy." },
+  { icon: Award, title: "Racing Credibility", description: "Association with India's premier racing academy." },
   { icon: Handshake, title: "Networking", description: "Connect with industry leaders, riders, and motorsport professionals." },
 ];
 
@@ -76,7 +76,7 @@ const Partnership = () => {
               Partner <span className="text-racing-gold">With Us</span>
             </h1>
             <p className="font-body text-xl text-steel-gray max-w-3xl mx-auto leading-relaxed">
-              Join forces with India's premier FMSCI-certified racing academy. Reach a passionate motorsport community of 7,000+ riders through events, training programs, and digital platforms.
+              Join forces with India's premier racing academy. Reach a passionate motorsport community of 7,000+ riders through events, training programs, and digital platforms.
             </p>
           </div>
         </section>

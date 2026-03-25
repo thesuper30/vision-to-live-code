@@ -3,7 +3,7 @@ import { Shield, Users, Trophy, Video, Clock, Award } from "lucide-react";
 const features = [
   {
     icon: Award,
-    title: "FMSCI Certified",
+    title: "Certified Training",
     description: "Official certification for racing license applications",
   },
   {

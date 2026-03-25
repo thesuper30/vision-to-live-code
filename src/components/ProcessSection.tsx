@@ -22,7 +22,7 @@ const ProcessSection = () => {
     {
       number: "04",
       title: "Get Certified",
-      description: "Complete the program, receive your FMSCI certificate, and join our alumni network for ongoing support and discounts.",
+      description: "Complete the program, receive your certificate, and join our alumni network for ongoing support and discounts.",
     },
   ];
 
@@ -53,9 +53,12 @@ const ProcessSection = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              {/* Connector line */}
+              {/* Connector arrow */}
               {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-8 left-full w-full h-px bg-white/[0.08] -translate-x-4" />
+                <div className="hidden lg:block absolute top-8 right-0 translate-x-[calc(100%-1rem)] w-[calc(100%-2rem)] flex items-center">
+                  <div className="w-full h-px bg-racing-gold/30" />
+                  <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-racing-gold/50 absolute right-0" />
+                </div>
               )}
               
               <div className="text-center">

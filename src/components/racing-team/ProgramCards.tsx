@@ -22,7 +22,7 @@ const programs = [
     includes: [
       "Bike included",
       "Safety gear provided",
-      "FMSCI Level 1 & 2 certification",
+      "Level 1 & 2 certification",
       "Video analysis session",
       "Data logging review",
       "Track lunch & refreshments",
@@ -45,7 +45,7 @@ const programs = [
     includes: [
       "Race-spec bike provided",
       "Professional data analysis",
-      "FMSCI Level 3 & 4 certification",
+      "Level 3 & 4 certification",
       "Race simulation sessions",
       "Advanced telemetry",
       "Competition strategy coaching",
