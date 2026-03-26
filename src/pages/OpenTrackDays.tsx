@@ -168,13 +168,15 @@ const OpenTrackDays = () => {
           </div>
         </section>
 
-        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="blogs-articles"><ProgramBlogPreview /></div>
-        <div id="success-stories"><ResourcesTestimonials /></div>
-        <div id="student-achievements"><ProgramStudentGallery title="Open Track Day Riders" images={galleryImages} /></div>
-        <div id="safety"><ResourcesSafety /></div>
+        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
+        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
+        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Open Track Day Riders" images={galleryImages} /></div>
+        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
-        <ProgramFAQSection faqData={faqData} programName="Open Track Days" />
+        <div id="faqs" data-submenu-label="FAQs">
+          <ProgramFAQSection faqData={faqData} programName="Open Track Days" />
+        </div>
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
