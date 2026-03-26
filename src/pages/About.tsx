@@ -124,7 +124,7 @@ const PartnerCarouselSection = () => {
             <p className="font-body text-medium-gray leading-relaxed mb-8">
               Whether you're a gear brand, tyre company, technology provider, or media house — there's a partnership opportunity tailored for you.
             </p>
-            <Link to="/partnership" className="btn-primary">
+            <Link to="/become-a-partner" className="btn-primary">
               Become a Partner
               <ArrowRight className="w-5 h-5" />
             </Link>
