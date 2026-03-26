@@ -6,7 +6,7 @@ const Footer = () => {
   const quickLinks = [
     { label: "All Programs", href: "/programs" },
     { label: "Track Days", href: "/events" },
-    { label: "Track Your Booking", href: "/booking-history", isNew: true },
+    { label: "Track Your Booking", href: "/booking-history", tag: "New" },
     { label: "Our Coaches", href: "/about" },
     { label: "About Us", href: "/about" },
     { label: "Resources", href: "/resources" },
@@ -68,9 +68,12 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className="text-steel-gray hover:text-electric-cyan transition-colors text-sm"
+                    className="text-steel-gray hover:text-electric-cyan transition-colors text-sm inline-flex items-center gap-2"
                   >
                     {link.label}
+                    {link.tag && (
+                      <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none">{link.tag}</span>
+                    )}
                   </Link>
                 </li>
               ))}
