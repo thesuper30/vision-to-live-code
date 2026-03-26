@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
-import ProgramSubNav from "@/components/ProgramSubNav";
+import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";

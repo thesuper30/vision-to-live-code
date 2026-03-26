@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHero from "@/components/ProgramHero";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
-import ProgramSubNav from "@/components/ProgramSubNav";
+import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -106,9 +106,9 @@ const SuperbikeSchool = () => {
 
         <ProgramSubNav />
 
-        <div id="video-testimonials"><VideoTestimonialsSection /></div>
+        <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
-        <section id="what-youll-learn" className="section-light scroll-mt-24">
+        <section id="what-youll-learn" data-submenu-label="What You'll Learn" className="section-light scroll-mt-24">
           <div className="racing-container">
             <div className="text-center mb-12">
               <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">What We Cover</h2>
@@ -136,13 +136,15 @@ const SuperbikeSchool = () => {
           </div>
         </section>
 
-        <div id="track-gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="blogs-articles"><ProgramBlogPreview /></div>
-        <div id="success-stories"><ResourcesTestimonials /></div>
-        <div id="student-achievements"><ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} /></div>
-        <div id="safety"><ResourcesSafety /></div>
+        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
+        <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
+        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
+        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} /></div>
+        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
-        <ProgramFAQSection faqData={faqData} programName="Superbike School" />
+        <div id="faqs" data-submenu-label="FAQs">
+          <ProgramFAQSection faqData={faqData} programName="Superbike School" />
+        </div>
 
         <div className="text-center py-10">
           <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
