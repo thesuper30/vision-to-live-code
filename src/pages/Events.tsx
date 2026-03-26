@@ -111,6 +111,18 @@ const formatDateRange = (start: string, end?: string) => {
   return startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
 };
 
+const getProgramRoute = (program: string) => {
+  switch (program) {
+    case "Level 1 & 2": return "/courses/street-riding-foundation";
+    case "Level 3 & 4": return "/track-riding-training";
+    case "Superbike": return "/courses/superbike-school";
+    case "1-on-1": return "/courses/one-on-one-coaching";
+    case "Corporate": return "/courses/corporate-training";
+    case "Open Track": return "/courses/open-track-days";
+    default: return "/programs";
+  }
+};
+
 const getProgramBadgeColor = (program: string) => {
   switch (program) {
     case "Level 1 & 2": return "bg-racing-gold text-racing-black";
@@ -175,7 +187,7 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
               <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
             </div>
             <Link
-              to={`/book-session/${event.id}`}
+              to={getProgramRoute(event.program)}
               className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
             >
               View Details
