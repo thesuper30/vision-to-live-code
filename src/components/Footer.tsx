@@ -6,7 +6,7 @@ const Footer = () => {
   const quickLinks = [
     { label: "All Programs", href: "/programs" },
     { label: "Track Days", href: "/events" },
-    { label: "Track Your Booking", href: "/booking-history" },
+    { label: "Track Your Booking", href: "/booking-history", isNew: true },
     { label: "Our Coaches", href: "/about" },
     { label: "About Us", href: "/about" },
     { label: "Resources", href: "/resources" },
