@@ -113,7 +113,7 @@ const OpenTrackDays = () => {
           </div>
         </section>
 
-        <ProgramSubNav />
+        <DynamicSubNav />
 
         <div id="video-testimonials"><VideoTestimonialsSection /></div>
 

@@ -103,7 +103,7 @@ const CorporateTraining = () => {
           </div>
         </section>
 
-        <ProgramSubNav />
+        <DynamicSubNav />
 
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
