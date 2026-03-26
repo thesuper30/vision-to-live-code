@@ -146,13 +146,13 @@ const Navbar = () => {
           {navItems.map((item) => (
             <div
               key={item.label}
-              className="relative"
+              className="relative flex items-center"
               onMouseEnter={() => item.subItems && setActiveDropdown(item.label)}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <Link
                 to={item.href}
-                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg ${
+                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg leading-none ${
                   isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
                 }`}
               >
