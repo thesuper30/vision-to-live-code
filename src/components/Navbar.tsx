@@ -152,12 +152,6 @@ const Navbar = () => {
             >
               <Link
                 to={item.href}
-                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg leading-none ${
-                  isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
-                }`}
-              >
-              <Link
-                to={item.href}
                 className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg leading-none whitespace-nowrap flex-shrink-0 ${
                   isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
                 }`}
