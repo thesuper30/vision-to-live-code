@@ -30,7 +30,7 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Instagram, href: "https://www.instagram.com/mad_rabbit_racing/", label: "Instagram" },
+    { icon: Instagram, href: "https://www.instagram.com/mad_rabbit_racing?igsh=MWZrc2U1bXRvNmd3ag==", label: "Instagram" },
     { icon: Facebook, href: "#", label: "Facebook" },
     { icon: Youtube, href: "#", label: "YouTube" },
     { icon: Twitter, href: "#", label: "Twitter" },
