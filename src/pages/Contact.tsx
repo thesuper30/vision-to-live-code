@@ -22,7 +22,7 @@ const venues = [
   {
     name: "Madras Motor Race Track (MMRT)",
     address: "Irungattukottai, Sriperumbudur Taluk, Chennai - 602117",
-    contact: "+91 98765 43210",
+    contact: "+91 91486 42590",
     mapUrl: "https://maps.google.com/?q=MMRT+Chennai",
   },
   {
@@ -210,7 +210,7 @@ const Contact = () => {
                   </h3>
                   <div className="space-y-4">
                     <a
-                      href="tel:+919876543210"
+                      href="tel:+919148642590"
                       className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
                     >
                       <div className="w-12 h-12 rounded-xl bg-electric-cyan/10 flex items-center justify-center">
@@ -218,7 +218,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="font-heading font-bold text-racing-black">Call Us</div>
-                        <div className="font-body text-medium-gray">+91 98765 43210</div>
+                        <div className="font-body text-medium-gray">+91 91486 42590</div>
                       </div>
                     </a>
 
@@ -236,7 +236,7 @@ const Contact = () => {
                     </a>
 
                     <a
-                      href="https://wa.me/919876543210"
+                      href="https://wa.me/919148642590"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"

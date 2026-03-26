@@ -188,8 +188,8 @@ const ResourcesSafety = () => {
           <Heart className="w-10 h-10 text-error mx-auto mb-3" />
           <h3 className="font-heading font-semibold text-xl text-white mb-2">Emergency Contact</h3>
           <p className="text-steel-gray text-sm mb-4">In case of emergency during your session, contact our safety team immediately</p>
-          <a href="tel:+919876543210" className="font-stat text-2xl text-electric-cyan hover:text-white transition-colors">
-            +91 98765 43210
+          <a href="tel:+919148642590" className="font-stat text-2xl text-electric-cyan hover:text-white transition-colors">
+            +91 91486 42590
           </a>
         </div>
 

@@ -127,10 +127,10 @@ const Safety = () => {
                 In case of emergency during your session, contact our safety team immediately
               </p>
               <a 
-                href="tel:+919876543210" 
+                href="tel:+919148642590" 
                 className="inline-block font-stat text-3xl text-electric-cyan hover:text-white transition-colors"
               >
-                +91 98765 43210
+                +91 91486 42590
               </a>
             </div>
           </div>

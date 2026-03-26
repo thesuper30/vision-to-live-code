@@ -71,7 +71,7 @@ const LocationSection = () => {
                 <Navigation className="w-4 h-4" />
                 Get Directions
               </a>
-              <a href="tel:+919876543210" className="btn-secondary text-sm py-3 px-6">
+              <a href="tel:+919148642590" className="btn-secondary text-sm py-3 px-6">
                 <Phone className="w-4 h-4" />
                 Call Us
               </a>
