@@ -180,6 +180,8 @@ const BecomePartner = () => {
           </div>
         </section>
 
+        <DynamicSubNav />
+
         {/* Why Partner With Us */}
         <section id="key-benefits" data-submenu-label="Key Benefits" className="py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
@@ -200,8 +202,6 @@ const BecomePartner = () => {
             </div>
           </div>
         </section>
-
-        <DynamicSubNav />
 
         {/* Gallery */}
         <div id="partner-gallery" data-submenu-label="Gallery">
