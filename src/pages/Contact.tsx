@@ -28,13 +28,13 @@ const venues = [
   {
     name: "Kari Motor Speedway",
     address: "Chettipalayam, Coimbatore, Tamil Nadu - 641201",
-    contact: "+91 98765 43211",
+    contact: "+91 91486 42590",
     mapUrl: "https://maps.google.com/?q=Kari+Motor+Speedway",
   },
   {
     name: "Buddh International Circuit",
     address: "Sector 25A, Yamuna Expressway, Greater Noida - 201306",
-    contact: "+91 98765 43212",
+    contact: "+91 91486 42590",
     mapUrl: "https://maps.google.com/?q=Buddh+International+Circuit",
   },
 ];
@@ -152,7 +152,7 @@ const Contact = () => {
                         <input
                           {...register("phone")}
                           type="tel"
-                          placeholder="+91 98765 43210"
+                          placeholder="+91 91486 42590"
                           className={`premium-input ${errors.phone ? "border-error bg-error/5" : ""}`}
                         />
                         {errors.phone && (
