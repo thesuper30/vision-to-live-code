@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ResourcesHero from "@/components/resources/ResourcesHero";
-import ResourcesNav from "@/components/resources/ResourcesNav";
+import DynamicSubNav from "@/components/DynamicSubNav";
 import ResourcesGallery from "@/components/resources/ResourcesGallery";
 import ResourcesBlog from "@/components/resources/ResourcesBlog";
 import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
@@ -31,12 +31,12 @@ const Resources = () => {
       <Navbar />
       <main className="pt-20">
         <ResourcesHero />
-        <ResourcesNav />
-        <ResourcesGallery />
-        <ResourcesBlog />
-        <ResourcesTestimonials />
-        <ResourcesFAQ />
-        <ResourcesSafety />
+        <DynamicSubNav />
+        <div id="gallery" data-submenu-label="Gallery"><ResourcesGallery /></div>
+        <div id="blog" data-submenu-label="Blog"><ResourcesBlog /></div>
+        <div id="testimonials" data-submenu-label="Testimonials"><ResourcesTestimonials /></div>
+        <div id="faq" data-submenu-label="FAQ"><ResourcesFAQ /></div>
+        <div id="safety-guidelines" data-submenu-label="Safety"><ResourcesSafety /></div>
 
         {/* Newsletter Section */}
         <section className="py-16 md:py-24 bg-gradient-to-br from-dark-gray via-light-gray to-dark-gray relative overflow-hidden">

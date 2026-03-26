@@ -157,6 +157,9 @@ const Navbar = () => {
                 }`}
               >
                 {item.label}
+                {item.label === "Events" && (
+                  <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none">Upcoming</span>
+                )}
                 {item.subItems && (
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -200,7 +203,7 @@ const Navbar = () => {
         {/* Desktop CTA */}
         <div className="hidden xl:flex items-center gap-3">
           <a 
-            href="tel:+919876543210" 
+            href="tel:+919148642590" 
             className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-racing-gold hover:text-racing-gold transition-colors"
           >
             <Phone className="w-4 h-4" />
@@ -242,6 +245,9 @@ const Navbar = () => {
                         }`}
                       >
                         {item.label}
+                        {item.label === "Events" && (
+                          <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none ml-1">Upcoming</span>
+                        )}
                         <ChevronDown
                           className={`w-5 h-5 transition-transform ${
                             mobileExpanded === item.label ? "rotate-180" : ""
@@ -319,11 +325,11 @@ const Navbar = () => {
                 Book Your Session
               </Link>
               <a
-                href="tel:+919876543210"
+              href="tel:+919148642590"
                 className="flex items-center justify-center gap-2 text-steel-gray"
               >
                 <Phone className="w-5 h-5" />
-                +91 98765 43210
+                +91 91486 42590
               </a>
             </div>
           </div>

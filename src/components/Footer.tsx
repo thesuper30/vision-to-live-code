@@ -6,7 +6,7 @@ const Footer = () => {
   const quickLinks = [
     { label: "All Programs", href: "/programs" },
     { label: "Track Days", href: "/events" },
-    { label: "Track Your Booking", href: "/booking-history" },
+    { label: "Track Your Booking", href: "/booking-history", tag: "New" },
     { label: "Our Coaches", href: "/about" },
     { label: "About Us", href: "/about" },
     { label: "Resources", href: "/resources" },
@@ -68,9 +68,12 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className="text-steel-gray hover:text-electric-cyan transition-colors text-sm"
+                    className="text-steel-gray hover:text-electric-cyan transition-colors text-sm inline-flex items-center gap-2"
                   >
                     {link.label}
+                    {link.tag && (
+                      <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none">{link.tag}</span>
+                    )}
                   </Link>
                 </li>
               ))}
@@ -117,8 +120,8 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
-                <a href="tel:+919876543210" className="text-steel-gray hover:text-electric-cyan transition-colors text-sm">
-                  +91 98765 43210
+                <a href="tel:+919148642590" className="text-steel-gray hover:text-electric-cyan transition-colors text-sm">
+                  +91 91486 42590
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -140,13 +143,6 @@ const Footer = () => {
                 </span>
               </li>
             </ul>
-            <a
-              href="https://wa.me/919876543210"
-              className="mt-6 inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold uppercase text-sm px-5 py-3 rounded-lg hover:bg-racing-gold/90 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              WhatsApp Us
-            </a>
           </div>
         </div>
       </div>
@@ -155,7 +151,7 @@ const Footer = () => {
       <div className="border-t border-white/[0.08]">
         <div className="racing-container py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-medium-gray">
-            © 2025 Mad Rabbit Racing Academy. All rights reserved.
+            © {new Date().getFullYear()} Mad Rabbit Racing Academy. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">

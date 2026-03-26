@@ -4,7 +4,7 @@ const FloatingCTA = () => {
   return (
     <div className="fixed right-5 bottom-8 z-50 flex flex-col gap-3">
       <a
-        href="https://wa.me/919876543210"
+        href="https://wa.me/919148642590"
         target="_blank"
         rel="noopener noreferrer"
         title="Chat on WhatsApp"
@@ -16,7 +16,7 @@ const FloatingCTA = () => {
         </span>
       </a>
       <a
-        href="tel:+919876543210"
+        href="tel:+919148642590"
         title="Call Us"
         className="group relative w-14 h-14 rounded-full bg-racing-red text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform animate-pulse-subtle"
       >

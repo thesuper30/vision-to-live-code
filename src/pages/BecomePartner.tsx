@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
 import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
-import PartnerSubNav from "@/components/PartnerSubNav";
+import DynamicSubNav from "@/components/DynamicSubNav";
 import { ArrowRight, Eye, Users, Globe, Award, Quote } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -181,7 +181,7 @@ const BecomePartner = () => {
         </section>
 
         {/* Why Partner With Us */}
-        <section className="py-16 lg:py-24 bg-dark-gray">
+        <section id="key-benefits" data-submenu-label="Key Benefits" className="py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-14">
               <p className="text-pre-heading mb-3">WHY PARTNER WITH US</p>
@@ -201,18 +201,18 @@ const BecomePartner = () => {
           </div>
         </section>
 
-        <PartnerSubNav />
+        <DynamicSubNav />
 
         {/* Gallery */}
-        <div id="partner-gallery">
+        <div id="partner-gallery" data-submenu-label="Gallery">
           <ProgramGalleryPreview images={galleryPreviewImages} />
         </div>
 
         {/* Blogs */}
-        <div id="partner-blogs"><ProgramBlogPreview /></div>
+        <div id="partner-blogs" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
 
         {/* Testimonials */}
-        <div id="partner-testimonials">
+        <div id="partner-testimonials" data-submenu-label="Testimonials">
           <section className="py-16 lg:py-24 bg-dark-gray">
             <div className="racing-container">
               <div className="text-center mb-14">
@@ -236,7 +236,7 @@ const BecomePartner = () => {
         </div>
 
         {/* FAQs */}
-        <div id="partner-faqs">
+        <div id="partner-faqs" data-submenu-label="FAQs">
           <ProgramFAQSection faqData={partnerFAQs} programName="partnerships" />
         </div>
       </main>

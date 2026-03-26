@@ -47,7 +47,7 @@ const CTASection = () => {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
-                href="tel:+919876543210"
+                href="tel:+919148642590"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl border border-electric-cyan/30 hover:bg-electric-cyan/20 transition-colors"
               >
                 <Phone className="w-5 h-5" />
@@ -64,7 +64,7 @@ const CTASection = () => {
 
             <div className="space-y-6">
               <a 
-                href="tel:+919876543210" 
+                href="tel:+919148642590" 
                 className="flex items-center gap-4 text-white hover:text-racing-gold transition-colors group"
               >
                 <div className="w-12 h-12 bg-dark-gray rounded-xl flex items-center justify-center group-hover:bg-racing-gold/20 transition-colors border border-white/[0.08]">
@@ -72,7 +72,7 @@ const CTASection = () => {
                 </div>
                 <div>
                   <div className="text-sm text-steel-gray">Call us</div>
-                  <div className="font-heading font-bold text-lg">+91 98765 43210</div>
+                  <div className="font-heading font-bold text-lg">+91 91486 42590</div>
                 </div>
               </a>
 
