@@ -115,9 +115,9 @@ const OpenTrackDays = () => {
 
         <DynamicSubNav />
 
-        <div id="video-testimonials"><VideoTestimonialsSection /></div>
+        <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
-        <section id="what-youll-learn" className="section-light scroll-mt-24">
+        <section id="what-youll-learn" data-submenu-label="What You'll Learn" className="section-light scroll-mt-24">
           <div className="racing-container">
             <div className="text-center mb-12">
               <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">What to Expect</h2>
