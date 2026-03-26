@@ -47,7 +47,7 @@ const CTASection = () => {
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
-                href="tel:+919876543210"
+                href="tel:+919148642590"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 text-white font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl border border-electric-cyan/30 hover:bg-electric-cyan/20 transition-colors"
               >
                 <Phone className="w-5 h-5" />
