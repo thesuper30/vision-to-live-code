@@ -154,15 +154,15 @@ const Footer = () => {
             © {new Date().getFullYear()} Mad Rabbit Racing Academy. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
+            <Link to="/privacy-policy" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
               Privacy Policy
-            </a>
-            <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
+            </Link>
+            <Link to="/terms-and-conditions" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
               Terms & Conditions
-            </a>
-            <a href="#" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
+            </Link>
+            <Link to="/refund-policy" className="text-sm text-medium-gray hover:text-electric-cyan transition-colors">
               Refund Policy
-            </a>
+            </Link>
           </div>
         </div>
       </div>
