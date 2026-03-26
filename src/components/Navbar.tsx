@@ -156,6 +156,12 @@ const Navbar = () => {
                   isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
                 }`}
               >
+              <Link
+                to={item.href}
+                className={`flex items-center gap-1 px-4 py-2 font-heading font-semibold text-base uppercase tracking-wide transition-colors rounded-lg leading-none whitespace-nowrap flex-shrink-0 ${
+                  isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
+                }`}
+              >
                 {item.label}
                 {item.label === "Events" && (
                   <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none">Upcoming</span>
