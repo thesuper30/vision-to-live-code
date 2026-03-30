@@ -2,6 +2,10 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotoGPHero from "@/components/MotoGPHero";
+import ExpertTrainers from "@/components/ExpertTrainers";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
 import { Clock, Users, Check, X, ArrowRight, ChevronRight, Shield, Calendar, Zap } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
@@ -176,56 +180,22 @@ const Programs = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <img
-              src={programsHero}
-              alt="Professional motorcycle track training"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-racing-black/70 via-racing-black/60 to-racing-black/90" />
-          </div>
-          
-          <div className="racing-container relative z-10 text-center py-32">
-            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              Professional Training
-            </p>
-            <h1 className="text-white mb-6">
-              Professional Motorcycle <span className="text-racing-gold">Track Training</span> Programs
-            </h1>
-            <p className="font-body text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              Courses designed for every skill level – from your first track day to championship podiums.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-              <a href="#programs" className="btn-primary">
-                Explore Programs
-                <ArrowRight className="w-5 h-5" />
-              </a>
-              <Link to="/contact" className="btn-secondary">
-                Contact Us
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Section Heading */}
-        <section className="py-6 bg-dark-gray">
-          <div className="racing-container text-center">
-            <h2 className="text-white mb-2">
-              Find Your Perfect <span className="text-racing-gold">Motorcycle Racing Path</span>
-            </h2>
-            <p className="font-body text-steel-gray max-w-2xl mx-auto">
-              Whether you're taking your first lap or chasing championships, we have the right program for your goals.
-            </p>
-          </div>
-        </section>
+      <main>
+        <MotoGPHero
+          backgroundImage={programsHero}
+          headline="Professional Motorcycle Track Training Programs"
+          subtitle="Courses designed for every skill level – from your first track day to championship podiums."
+          badge="PROGRAMS"
+          ctaButtons={[
+            { label: "Explore Programs", to: "#programs", primary: true },
+            { label: "Contact Us", to: "/contact" },
+          ]}
+        />
 
         {/* Programs Grid */}
         <section id="programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
-            <div className="grid md:grid-cols-2 gap-6 lg:gap-10">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {programs.map((program) => (
                 <div
                   key={program.id}
@@ -537,6 +507,10 @@ const Programs = () => {
             </div>
           </div>
         </section>
+
+        <ExpertTrainers />
+        <WhatToWatch />
+        <Documentaries />
 
         {/* Final CTA */}
         <section className="py-12 sm:py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
