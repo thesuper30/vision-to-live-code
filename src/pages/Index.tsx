@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-
+import MotoGPHero from "@/components/MotoGPHero";
 import ProgramsSection from "@/components/ProgramsSection";
 import FounderSection from "@/components/FounderSection";
 import ProcessSection from "@/components/ProcessSection";
@@ -16,6 +15,10 @@ import LogoMarquee from "@/components/LogoMarquee";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import PageFAQSection from "@/components/PageFAQSection";
+import HallOfFame from "@/components/HallOfFame";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
+import heroImage from "@/assets/hero-new.jpg";
 
 const homeFaqs = [
   { question: "What is Mad Rabbit Racing?", answer: "Mad Rabbit Racing is India's premier motorcycle track racing academy. We offer professional training programs from beginner to advanced levels, helping riders develop their skills in a safe, controlled environment on professional racing circuits." },
@@ -30,8 +33,18 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <HeroSection />
-        
+        <MotoGPHero
+          backgroundImage={heroImage}
+          backgroundVideo="/videos/hero-video.mp4"
+          headline="Premier Motorcycle Racing Academy & Training in India"
+          subtitle="Certified professional training from your first lap to championship podiums. 2,500+ riders trained by national champion coaches."
+          ctaButtons={[
+            { label: "Book Your Session", to: "/contact", primary: true },
+            { label: "Upcoming Events", to: "/events" },
+          ]}
+          showTabs
+          showEnrollingBadge
+        />
         <ProgramsSection />
         <FounderSection />
         <ProcessSection />
@@ -41,6 +54,9 @@ const Index = () => {
         <VideoTestimonialsSection />
         <MagneticGallery />
         <TestimonialsSection />
+        <HallOfFame />
+        <WhatToWatch />
+        <Documentaries />
         <LogoMarquee />
         <PageFAQSection faqs={homeFaqs} title="Common questions about Mad Rabbit Racing" />
         <CTASection />
