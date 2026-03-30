@@ -3,9 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotoGPHero from "@/components/MotoGPHero";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
 import { Calendar, MapPin, Users, Check, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-// Gallery images
 import eventsBannerImg from "@/assets/track-hero.jpg";
 import eventImg1 from "@/assets/events/event-1.jpg";
 import eventImg6 from "@/assets/events/event-6.jpg";
@@ -14,7 +16,6 @@ import eventImg9 from "@/assets/events/event-9.jpg";
 import eventImg10 from "@/assets/events/event-10.jpg";
 import eventImg11 from "@/assets/events/event-11.jpg";
 
-// Preview images for event cards
 import eventPreview1 from "@/assets/events/event-preview-1.jpg";
 import eventPreview2 from "@/assets/events/event-preview-2.jpg";
 import eventPreview3 from "@/assets/events/event-preview-3.jpg";
@@ -22,13 +23,11 @@ import eventPreview4 from "@/assets/events/event-preview-4.jpg";
 import eventPreview5 from "@/assets/events/event-preview-5.jpg";
 
 const eventPreviewImages = [eventPreview1, eventPreview2, eventPreview3, eventPreview4, eventPreview5];
-
 const carouselImages = [eventImg1, eventImg6, eventImg7, eventImg9, eventImg10, eventImg11];
 
 const PastEventsCarousel = () => {
   const [current, setCurrent] = useState(0);
   const total = carouselImages.length;
-
   const next = useCallback(() => setCurrent((p) => (p + 1) % total), [total]);
   const prev = useCallback(() => setCurrent((p) => (p - 1 + total) % total), [total]);
 
@@ -40,12 +39,7 @@ const PastEventsCarousel = () => {
   return (
     <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
       {carouselImages.map((img, i) => (
-        <img
-          key={i}
-          src={img}
-          alt={`Past event ${i + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`}
-        />
+        <img key={i} src={img} alt={`Past event ${i + 1}`} className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === current ? "opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-0 bg-gradient-to-t from-racing-black/40 to-transparent" />
       <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-racing-black/50 flex items-center justify-center hover:bg-racing-black/80 transition-colors">
@@ -64,18 +58,10 @@ const PastEventsCarousel = () => {
 };
 
 type DBEvent = {
-  id: string;
-  title: string;
-  description: string | null;
-  location: string;
-  start_date: string;
-  end_date: string;
-  poster_url: string | null;
-  price: number;
-  early_bird_price: number | null;
-  program: string;
-  spots_left: number;
-  total_spots: number;
+  id: string; title: string; description: string | null; location: string;
+  start_date: string; end_date: string; poster_url: string | null;
+  price: number; early_bird_price: number | null; program: string;
+  spots_left: number; total_spots: number;
 };
 
 const pastEvents = [
@@ -129,7 +115,6 @@ const getProgramBadgeColor = (program: string) => {
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
     case "1-on-1": return "bg-electric-cyan text-racing-black";
-    case "Premium": return "bg-purple-500 text-white";
     default: return "bg-racing-gold text-racing-black";
   }
 };
@@ -145,12 +130,7 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
         {event.program || "EVENT"}
       </div>
       <div className="relative h-48 overflow-hidden bg-racing-black">
-        <img
-          src={event.poster_url || fallbackImage}
-          alt={event.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
+        <img src={event.poster_url || fallbackImage} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
           {hasLowSpots && (
@@ -163,35 +143,18 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
       </div>
       <div className="p-4">
         <div className="space-y-2 mb-4">
-          <div className="flex items-center gap-2 text-xs text-steel-gray">
-            <Calendar className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
-            <span>{formatDateRange(event.start_date, event.end_date)}</span>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-steel-gray">
-            <MapPin className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
-            <span>{event.location}</span>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-steel-gray">
-            <Users className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
-            <span>{event.spots_left}/{event.total_spots} available</span>
-          </div>
+          <div className="flex items-center gap-2 text-xs text-steel-gray"><Calendar className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{formatDateRange(event.start_date, event.end_date)}</span></div>
+          <div className="flex items-center gap-2 text-xs text-steel-gray"><MapPin className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{event.location}</span></div>
+          <div className="flex items-center gap-2 text-xs text-steel-gray"><Users className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{event.spots_left}/{event.total_spots} available</span></div>
         </div>
         <div className="pt-4 border-t border-white/[0.08]">
           <div className="flex items-center justify-between">
             <div>
-              {event.early_bird_price && (
-                <span className="text-xs text-medium-gray line-through block">
-                  ₹{event.price.toLocaleString("en-IN")}
-                </span>
-              )}
+              {event.early_bird_price && <span className="text-xs text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>}
               <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
             </div>
-            <Link
-              to={getProgramRoute(event.program)}
-              className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-            >
-              View Details
-              <ArrowRight className="w-3.5 h-3.5" />
+            <Link to={getProgramRoute(event.program)} className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
+              View Details <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -207,11 +170,7 @@ const Events = () => {
 
   useEffect(() => {
     const fetchEvents = async () => {
-      const { data } = await supabase
-        .from("events")
-        .select("*")
-        .eq("is_active", true)
-        .order("start_date", { ascending: true });
+      const { data } = await supabase.from("events").select("*").eq("is_active", true).order("start_date", { ascending: true });
       setDbEvents((data as any as DBEvent[]) || []);
       setLoadingEvents(false);
     };
@@ -221,9 +180,7 @@ const Events = () => {
   useEffect(() => {
     if (hash) {
       const el = document.querySelector(hash);
-      if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-      }
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
     } else {
       window.scrollTo(0, 0);
     }
@@ -232,79 +189,43 @@ const Events = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="relative h-[50vh] min-h-[360px] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0">
-            <img
-              src={eventsBannerImg}
-              alt="Racing events banner"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-racing-black/70" />
-          </div>
-          <div className="racing-container relative z-10 text-center">
-            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              Events & Schedule
-            </p>
-            <h1 className="text-foreground mb-6">
-              RACING <span className="text-electric-cyan">EVENTS</span>
-            </h1>
-            <p className="font-body text-xl text-steel-gray max-w-2xl mx-auto leading-relaxed">
-              Book your spot in our upcoming training sessions. Limited seats available for each batch.
-            </p>
-          </div>
-        </section>
+      <main>
+        <MotoGPHero
+          backgroundImage={eventsBannerImg}
+          headline="Racing Events & Schedule"
+          subtitle="Book your spot in our upcoming training sessions. Limited seats available for each batch."
+          badge="EVENTS"
+        />
 
-
-        {/* All Events */}
         <section id="upcoming" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-14">
-              <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
-                Upcoming Sessions
-              </p>
-              <h2 className="text-white mb-4">
-                Book Your <span className="text-racing-gold">Track Day</span>
-              </h2>
-              <p className="font-body text-steel-gray max-w-xl mx-auto">
-                Limited seats available for each batch – secure your spot now
-              </p>
+              <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">Upcoming Sessions</p>
+              <h2 className="text-white mb-4">Book Your <span className="text-racing-gold">Track Day</span></h2>
+              <p className="font-body text-steel-gray max-w-xl mx-auto">Limited seats available for each batch – secure your spot now</p>
             </div>
             {loadingEvents ? (
-              <div className="flex justify-center py-12">
-                <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" />
-              </div>
+              <div className="flex justify-center py-12"><div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" /></div>
             ) : dbEvents.length === 0 ? (
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-                {dbEvents.map((event, index) => (
-                  <EventCard key={event.id} event={event} index={index} />
-                ))}
+                {dbEvents.map((event, index) => <EventCard key={event.id} event={event} index={index} />)}
               </div>
             )}
           </div>
         </section>
 
-        {/* Events Gallery */}
         <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block text-electric-cyan">Gallery</span>
-              <h2 className="text-white">
-                FROM THE <span className="text-racing-gold">TRACK</span>
-              </h2>
+              <h2 className="text-white">FROM THE <span className="text-racing-gold">TRACK</span></h2>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {galleryImages.map((img, index) => (
                 <div key={index} className="relative group rounded-xl overflow-hidden aspect-[3/4]">
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    loading="lazy"
-                  />
+                  <img src={img.src} alt={img.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
                   <div className="absolute inset-0 bg-gradient-to-t from-racing-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
               ))}
@@ -312,66 +233,37 @@ const Events = () => {
           </div>
         </section>
 
-        {/* Corporate Events */}
         <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
-              <span className="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 font-heading font-bold text-xs uppercase tracking-wide mb-4">
-                Corporate Programs
-              </span>
-              <h2 className="text-white mb-4">
-                Corporate Team Building: <span className="text-racing-gold">Accelerate Team Performance</span>
-              </h2>
+              <span className="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 font-heading font-bold text-xs uppercase tracking-wide mb-4">Corporate Programs</span>
+              <h2 className="text-white mb-4">Corporate Team Building: <span className="text-racing-gold">Accelerate Team Performance</span></h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {corporatePackages.map((pkg) => (
-                <div
-                  key={pkg.name}
-                  className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${
-                    pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"
-                  }`}
-                >
-                  {pkg.popular && (
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">
-                      Most Popular
-                    </span>
-                  )}
+                <div key={pkg.name} className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"}`}>
+                  {pkg.popular && <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">Most Popular</span>}
                   <h4 className="font-heading font-bold text-white text-xl mb-1">{pkg.name}</h4>
                   <div className="font-stat text-2xl text-racing-gold mb-1">{pkg.price}</div>
                   <p className="text-steel-gray text-xs mb-1">{pkg.pax} • {pkg.duration}</p>
                   <ul className="space-y-2 mt-4 mb-6">
-                    {pkg.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-xs text-steel-gray">
-                        <Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
+                    {pkg.features.map((f) => <li key={f} className="flex items-center gap-2 text-xs text-steel-gray"><Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />{f}</li>)}
                   </ul>
-                  <Link to="/contact" className="btn-secondary text-xs w-full py-2.5">
-                    {pkg.price === "Custom" ? "Request Quote" : "Contact Us"}
-                  </Link>
+                  <Link to="/contact" className="btn-secondary text-xs w-full py-2.5">{pkg.price === "Custom" ? "Request Quote" : "Contact Us"}</Link>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Past Events */}
         <section id="past" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-white">
-                PAST <span className="text-racing-gold">EVENTS</span>
-              </h2>
-            </div>
+            <div className="text-center mb-12"><h2 className="text-white">PAST <span className="text-racing-gold">EVENTS</span></h2></div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              {/* Left — Event list */}
               <div className="space-y-3">
                 {pastEvents.map((event, index) => (
                   <div key={index} className="flex items-center gap-4 bg-light-gray rounded-xl px-5 py-4 border border-white/[0.06] hover:border-racing-gold/20 transition-all">
-                    <div className="w-10 h-10 rounded-full bg-racing-gold/10 flex items-center justify-center flex-shrink-0">
-                      <Calendar className="w-4 h-4 text-racing-gold" />
-                    </div>
+                    <div className="w-10 h-10 rounded-full bg-racing-gold/10 flex items-center justify-center flex-shrink-0"><Calendar className="w-4 h-4 text-racing-gold" /></div>
                     <div>
                       <span className="font-heading font-bold text-sm text-white block">{event.title}</span>
                       <span className="text-xs text-steel-gray">{event.date}</span>
@@ -379,12 +271,13 @@ const Events = () => {
                   </div>
                 ))}
               </div>
-
-              {/* Right — Image carousel */}
               <PastEventsCarousel />
             </div>
           </div>
         </section>
+
+        <WhatToWatch />
+        <Documentaries />
       </main>
       <Footer />
     </div>

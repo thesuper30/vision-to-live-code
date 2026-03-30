@@ -2,15 +2,17 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ResourcesHero from "@/components/resources/ResourcesHero";
+import MotoGPHero from "@/components/MotoGPHero";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import ResourcesGallery from "@/components/resources/ResourcesGallery";
 import ResourcesBlog from "@/components/resources/ResourcesBlog";
 import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
 import ResourcesFAQ from "@/components/resources/ResourcesFAQ";
 import ResourcesSafety from "@/components/resources/ResourcesSafety";
-import { Link } from "react-router-dom";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
 import { Mail } from "lucide-react";
+import trackHero from "@/assets/track-hero.jpg";
 
 const Resources = () => {
   const { hash } = useLocation();
@@ -29,14 +31,21 @@ const Resources = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
-        <ResourcesHero />
+      <main>
+        <MotoGPHero
+          backgroundImage={trackHero}
+          headline="Resources & Media"
+          subtitle="Gallery, blogs, success stories, FAQs, and safety guidelines — everything you need to know about Mad Rabbit Racing."
+          badge="RESOURCES"
+        />
         <DynamicSubNav />
         <div id="gallery" data-submenu-label="Gallery"><ResourcesGallery /></div>
         <div id="blog" data-submenu-label="Blog"><ResourcesBlog /></div>
         <div id="testimonials" data-submenu-label="Testimonials"><ResourcesTestimonials /></div>
         <div id="faq" data-submenu-label="FAQ"><ResourcesFAQ /></div>
         <div id="safety-guidelines" data-submenu-label="Safety"><ResourcesSafety /></div>
+        <WhatToWatch />
+        <Documentaries />
 
         {/* Newsletter Section */}
         <section className="py-16 md:py-24 bg-gradient-to-br from-dark-gray via-light-gray to-dark-gray relative overflow-hidden">
@@ -49,11 +58,7 @@ const Resources = () => {
               Get expert racing tips, upcoming batch announcements, and exclusive offers delivered to your inbox
             </p>
             <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="premium-input flex-1"
-              />
+              <input type="email" placeholder="Enter your email" className="premium-input flex-1" />
               <button className="btn-primary whitespace-nowrap">Subscribe</button>
             </div>
           </div>

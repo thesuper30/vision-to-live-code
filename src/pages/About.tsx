@@ -2,7 +2,11 @@ import { useEffect, useState, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotoGPHero from "@/components/MotoGPHero";
 import FounderSection from "@/components/FounderSection";
+import HallOfFame from "@/components/HallOfFame";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
 import { Trophy, MapPin, Stethoscope, Shield, Award, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import galleryImage from "@/assets/gallery-1.jpg";
@@ -152,44 +156,13 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
-        {/* Hero / Our Story Section */}
-        <section id="story" className="py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
-          
-          <div className="racing-container relative z-10 text-center">
-            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              About Us
-            </p>
-            <h1 className="text-racing-black mb-6">
-              ABOUT <span className="text-racing-gold">MAD RABBIT RACING</span>
-            </h1>
-            <p className="font-body text-xl text-medium-gray max-w-3xl mx-auto leading-relaxed">
-              Learn about Mad Rabbit Racing's journey in transforming motorcycle enthusiasts into professional racers. Discover our mission to nurture racing talent in India with experienced instructors and championship-winning training programs.
-            </p>
-          </div>
-
-          {/* Sub-navigation for About sections */}
-          <div className="racing-container mt-12">
-            <div className="flex flex-wrap justify-center gap-3">
-              {aboutNavItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="px-4 py-2 rounded-full text-sm font-medium font-body border border-steel-gray/20 text-medium-gray hover:text-electric-cyan hover:border-electric-cyan/40 transition-all duration-300"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Full-width Story Image */}
-        <section className="w-full">
-          <img src={ourStoryImage} alt="Racing riders on track" className="w-full h-64 md:h-80 object-cover" />
-        </section>
+      <main>
+        <MotoGPHero
+          backgroundImage={ourStoryImage}
+          headline="About Mad Rabbit Racing"
+          subtitle="Learn about our journey in transforming motorcycle enthusiasts into professional racers. Discover our mission to nurture racing talent in India."
+          badge="ABOUT US"
+        />
 
         {/* Our Passion Section */}
         <section id="passion" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-background to-light-gray/30">
@@ -344,6 +317,10 @@ const About = () => {
 
         {/* Become Our Partners */}
         <PartnerCarouselSection />
+
+        <HallOfFame />
+        <WhatToWatch />
+        <Documentaries />
 
 
         {/* Facilities & Tracks */}

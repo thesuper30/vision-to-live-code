@@ -3,7 +3,11 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Target, Eye, Settings, Zap, Shield, Gauge, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ProgramHero from "@/components/ProgramHero";
+import MotoGPHero from "@/components/MotoGPHero";
+import ProgramLeadForm from "@/components/ProgramLeadForm";
+import MadRabbitRiders from "@/components/MadRabbitRiders";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
@@ -21,19 +25,12 @@ import courseGallery6 from "@/assets/course-gallery-6.jpg";
 import programPersonal from "@/assets/program-personal-new.jpg";
 
 const curriculum = [
-  { icon: Target, title: "PRE-SESSION GOAL SETTING", description: "Define clear objectives before hitting the track — tailored entirely to your current level and ambitions." },
-  { icon: Eye, title: "SHADOW LAPS BY COACH", description: "Your coach rides with you, observing your technique up close on every lap for real-time assessment." },
-  { icon: Gauge, title: "VIDEO DEBRIEF", description: "After every session, review your rides with your coach — pinpointing exactly what to improve." },
-  { icon: Settings, title: "CUSTOMIZED DRILLS", description: "Drills designed specifically to target your weak points and accelerate improvement." },
-  { icon: Zap, title: "REAL-TIME ADJUSTMENTS", description: "Mid-session corrections and coaching to immediately refine your technique on track." },
-  { icon: Shield, title: "WRITTEN IMPROVEMENT PLAN", description: "Take home a detailed post-day plan outlining your progress and next steps." },
-];
-
-const programHighlights = [
-  { icon: Users, label: "2–3 day intensive sessions" },
-  { icon: Target, label: "Multiple coaches per rider" },
-  { icon: Eye, label: "Video analysis included" },
-  { icon: Gauge, label: "For racing or expert road riding" },
+  { icon: Target, title: "PRE-SESSION GOAL SETTING", description: "Define clear objectives tailored to your current level." },
+  { icon: Eye, title: "SHADOW LAPS BY COACH", description: "Your coach rides with you, observing every lap for real-time assessment." },
+  { icon: Gauge, title: "VIDEO DEBRIEF", description: "Review your rides with your coach after every session." },
+  { icon: Settings, title: "CUSTOMIZED DRILLS", description: "Drills designed to target your weak points." },
+  { icon: Zap, title: "REAL-TIME ADJUSTMENTS", description: "Mid-session corrections to refine your technique." },
+  { icon: Shield, title: "WRITTEN IMPROVEMENT PLAN", description: "Take home a detailed post-day plan." },
 ];
 
 const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
@@ -47,31 +44,18 @@ const galleryPreviewImages = [
 ];
 
 const faqData = [
-  {
-    title: "About the Program",
-    icon: "🏍️",
-    items: [
-      { question: "What makes One-on-One coaching different from group programs?", answer: "One-on-One coaching provides a dedicated personal coach who rides with you, offering constant real-time feedback, video analysis, and a customized training plan built entirely around your goals and riding style." },
-      { question: "How many days does a session run?", answer: "Sessions typically run for 2-3 days of intensive training. We also offer half-day starter sessions and ongoing monthly training packages for continuous improvement." },
-    ],
-  },
-  {
-    title: "What's Included",
-    icon: "📦",
-    items: [
-      { question: "Is video analysis part of the package?", answer: "Yes! Video analysis is a core part of One-on-One coaching. Your coach records your rides and reviews them with you after each session, pinpointing exactly what to improve." },
-      { question: "How many coaches will I have?", answer: "You'll have a dedicated lead coach, with additional support coaches available for multi-perspective feedback during your sessions." },
-      { question: "Can I choose the circuit?", answer: "Yes, we offer One-on-One coaching at multiple technical circuits. Contact us to discuss your preferred location and we'll arrange accordingly." },
-    ],
-  },
-  {
-    title: "Booking",
-    icon: "📝",
-    items: [
-      { question: "How do I book a One-on-One session?", answer: "You can enquire through our lead form on this page or contact us directly. We'll discuss your goals, schedule, and preferred circuit to create the perfect training plan." },
-      { question: "Are continuous training packages available?", answer: "Yes! We offer monthly and quarterly training packages for riders who want ongoing coaching and continuous improvement tracking." },
-    ],
-  },
+  { title: "About the Program", icon: "🏍️", items: [
+    { question: "What makes One-on-One different?", answer: "Dedicated personal coach who rides with you, offering constant real-time feedback." },
+    { question: "How many days does a session run?", answer: "Sessions typically run for 2-3 days of intensive training." },
+  ]},
+  { title: "What's Included", icon: "📦", items: [
+    { question: "Is video analysis included?", answer: "Yes! Video analysis is a core part of the coaching." },
+    { question: "Can I choose the circuit?", answer: "Yes, we offer coaching at multiple technical circuits." },
+  ]},
+  { title: "Booking", icon: "📝", items: [
+    { question: "How do I book?", answer: "Enquire through the form on this page or contact us directly." },
+    { question: "Are continuous packages available?", answer: "Yes! We offer monthly and quarterly training packages." },
+  ]},
 ];
 
 const OneOnOneCoaching = () => {
@@ -79,41 +63,39 @@ const OneOnOneCoaching = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <ProgramHero
-          badge="EXCLUSIVE"
-          badgeColor="bg-electric-cyan text-racing-black"
-          headline="Your Learning Curve Takes Off Here."
-          subtext="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
-          intro="Here, your learning curve takes off. With limited entries and multiple coaches, we work intensively over two to three days. At technical circuits, we ride closely with you, offering constant feedback."
-          highlights={["Constant real-time coaching feedback on track", "Video reviews and analysis sessions", "Rigorous technical drills for muscle memory", "Real-time adjustments and rapid improvement", "Packages for continuous training available"]}
+        <MotoGPHero
           backgroundImage={programPersonal}
-          defaultProgram="One-on-One Coaching"
+          badge="EXCLUSIVE"
+          headline="Your Learning Curve Takes Off Here."
+          subtitle="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
         />
 
-        <section className="py-12 bg-card border-b border-border">
+        <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              {programHighlights.map((h) => (
-                <div key={h.label} className="flex flex-col items-center text-center p-4">
-                  <div className="w-12 h-12 rounded-full bg-racing-gold flex items-center justify-center mb-3">
-                    <h.icon className="w-5 h-5 text-foreground" />
-                  </div>
-                  <span className="text-foreground font-heading font-semibold text-xs uppercase">{h.label}</span>
+            <div className="grid lg:grid-cols-2 gap-8 items-start">
+              <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
+                <img src={programPersonal} alt="One-on-One Coaching" className="w-full h-56 object-cover" />
+                <div className="p-6">
+                  <span className="inline-block bg-electric-cyan text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Exclusive</span>
+                  <h3 className="font-heading font-bold text-xl text-white mb-3">One-on-One — Personalized Sessions</h3>
+                  <p className="text-steel-gray text-sm leading-relaxed">
+                    With limited entries and multiple coaches, we work intensively over two to three days, delivering constant feedback and video reviews.
+                  </p>
                 </div>
-              ))}
+              </div>
+              <ProgramLeadForm defaultProgram="One-on-One Coaching" />
             </div>
           </div>
         </section>
 
+        <MadRabbitRiders />
         <DynamicSubNav />
-
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
         <section id="what-youll-learn" data-submenu-label="What You'll Learn" className="section-light scroll-mt-24">
           <div className="racing-container">
             <div className="text-center mb-12">
               <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">What's Included</h2>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto">Every session is built around your goals</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5 max-w-[1200px] mx-auto">
               {curriculum.map((mod, i) => (
@@ -129,28 +111,19 @@ const OneOnOneCoaching = () => {
           </div>
         </section>
 
-        <section className="py-12 bg-card border-t border-border">
-          <div className="racing-container max-w-3xl mx-auto text-center">
-            <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
-              "Whether you aim to be a better road rider or pursue racing, we offer packages for continuous training."
-            </p>
-          </div>
-        </section>
-
         <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
         <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
         <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="One-on-One Coaching Graduates" images={galleryImages} /></div>
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
-        <div id="faqs" data-submenu-label="FAQs">
-          <ProgramFAQSection faqData={faqData} programName="One-on-One Coaching" />
-        </div>
+        <WhatToWatch />
+        <Documentaries />
+
+        <div id="faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={faqData} programName="One-on-One Coaching" /></div>
 
         <div className="text-center py-10">
-          <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline">
-            <ArrowLeft className="w-4 h-4" /> View All Programs
-          </Link>
+          <Link to="/programs" className="inline-flex items-center gap-1.5 text-racing-gold text-sm hover:underline"><ArrowLeft className="w-4 h-4" /> View All Programs</Link>
         </div>
       </main>
       <Footer />

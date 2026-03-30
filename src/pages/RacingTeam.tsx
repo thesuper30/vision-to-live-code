@@ -2,12 +2,15 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import RacingTeamHero from "@/components/racing-team/RacingTeamHero";
+import MotoGPHero from "@/components/MotoGPHero";
 import CoachesSection from "@/components/CoachesSection";
 import ProgramCards from "@/components/racing-team/ProgramCards";
 import ChampionshipsTable from "@/components/racing-team/ChampionshipsTable";
 import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCategories";
 import RacingTeamCTA from "@/components/racing-team/RacingTeamCTA";
+import WhatToWatch from "@/components/WhatToWatch";
+import Documentaries from "@/components/Documentaries";
+import trackHero from "@/assets/track-hero.jpg";
 
 const RacingTeam = () => {
   const { hash } = useLocation();
@@ -26,12 +29,19 @@ const RacingTeam = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
-        <RacingTeamHero />
+      <main>
+        <MotoGPHero
+          backgroundImage={trackHero}
+          headline="Mad Rabbit Racing Team"
+          subtitle="India's premier racing team — developing champions and pushing the limits of motorsport excellence."
+          badge="RACING TEAM"
+        />
         <CoachesSection />
         <ProgramCards />
         <ChampionshipsTable />
         <RacingGalleryCategories />
+        <WhatToWatch />
+        <Documentaries />
         <RacingTeamCTA />
       </main>
       <Footer />
