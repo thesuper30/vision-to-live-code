@@ -54,7 +54,7 @@ const FloatingPopup = () => {
           {/* Event Info */}
           <div className="p-4">
             <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase bg-racing-gold/10 text-racing-gold px-2.5 py-1 rounded-full mb-3">
-              <Flag className="w-3 h-3" /> Next Event
+              <Flag className="w-3 h-3" /> Tickets Now Available
             </span>
             <h4 className="font-heading font-bold text-racing-black text-sm mb-1">
               Open Track Day — MadRabbit Racing
