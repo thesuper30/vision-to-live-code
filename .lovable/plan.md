@@ -1,160 +1,124 @@
 
 
-# Mad Rabbit Racing Website — Part 2 Updates
+# Mad Rabbit Racing — MotoGP-Inspired Redesign Plan
 
-This is a large set of changes spanning new pages, navigation updates, section redesigns, and content additions across all program pages. Here's the implementation plan broken into clear steps.
-
----
-
-## 1. Create Two New Partner Pages + Header Dropdown
-
-**New files:**
-- `src/pages/Partners.tsx` — Hero with dark-overlay track background image, partner logos grid (reuse logos from existing `Partnership.tsx`), and CTA linking to `/become-a-partner`
-- `src/pages/BecomePartner.tsx` — Two-column hero (left: headline + description, right: white inquiry form card with Full Name, Company, Email, Phone (+91), Partnership Type dropdown, Message textarea, "Submit Partnership Enquiry" button). Below: "Why Partner With Us?" benefit cards (reuse existing `benefits` array from Partnership.tsx)
-
-**Route registration in `App.tsx`:**
-- `/partners` → `Partners`
-- `/become-a-partner` → `BecomePartner`
-
-**Navbar update (`Navbar.tsx`):**
-- Add a new "Partners" nav item with dropdown containing:
-  - "Partners" → `/partners`
-  - "Become Our Partner" → `/become-a-partner`
+This is a large-scale update touching nearly every page. The work is organized into reusable shared components and page-level integrations.
 
 ---
 
-## 2. Remove Arrows from "How We Work" Section
+## New Shared Components to Create
 
-**File:** `src/components/ProcessSection.tsx`
+### A. `MotoGPHero` — Reusable full-bleed hero (Changes #1, #8, #9)
+- Full-width, 100vh, sharp background image (no blur/overlay except a bottom-heavy dark gradient for text readability)
+- All text content (badge, heading, subtitle, CTA) positioned bottom-left
+- Optional quick-access pill tabs below headline (Home page only: "Programs", "Events", "Riders", "Watch")
+- Optional animated "NOW ENROLLING" badge in top-right corner (Home page only)
+- Props: `backgroundImage`, `badge?`, `headline`, `subtitle`, `ctaButtons?`, `showTabs?`, `showEnrollingBadge?`
+- Used on: Home, Racing Team, Programs, Resources, Partners, Events, and all individual program pages
 
-Remove the connector arrow block (lines 57–61) — the `{index < steps.length - 1 && ...}` div with the gold line and triangle border. Steps remain intact with their number circles, titles, and descriptions.
+### B. `MadRabbitRiders` — Riders & Trainers tabbed section (Change #3)
+- Two tabs: "RIDERS" and "TRAINERS" with animated underline on active tab
+- 3-col desktop / 2-col tablet / 1-col mobile card grid
+- Cards: placeholder image + name + brief info
+- Used on: All 6 individual program pages, placed right after hero
 
----
+### C. `WhatToWatch` — Horizontal scrollable video cards (Change #4)
+- Heading: "WHAT TO WATCH" with brand accent underline
+- Horizontally scrollable row of thumbnail cards (image, title, description, duration badge)
+- First card: "Mad Rabbit Expert Trainer Diaries"
+- Remaining: placeholder content ("Race Day Breakdown", "Cornering Masterclass", etc.)
+- Used on: ALL pages
 
-## 3. Align Header — Logo Left, Nav Right
+### D. `HallOfFame` — Cinematic rider cards (Change #5)
+- Heading: "HALL OF FAME" with subtitle "Our Best Riders"
+- Full background image per card, rider name overlaid in bold white, achievement below
+- Dark, dramatic, premium styling
+- Used on: Home and About pages only
 
-**File:** `src/components/Navbar.tsx`
+### E. `Documentaries` — Wide cinematic cards (Change #6)
+- Heading: "DOCUMENTARIES" in bold uppercase
+- Large wide cards with cinematic still, title overlay, play button icon
+- First card: "Mad Rabbit Expert Trainer Diaries"
+- Remaining: "Trainer Story: Road to Excellence", "Behind the Helmet", etc.
+- Used on: ALL pages
 
-The header already uses `flex items-center justify-between` (line 126). This is already correct — logo is left, nav + CTA are right. No changes needed here; the layout already matches the requirement.
-
----
-
-## 4. Split "Success Stories" into Two Tabs on Home Page
-
-**File:** `src/components/TestimonialsSection.tsx`
-
-- Add a tabbed interface with "Trainee Testimonials" and "Trainer Testimonials" tabs
-- Tab 1 (default active): Current testimonials data (trainee stories)
-- Tab 2: New trainer testimonials data (quotes from coaches about their experience training riders)
-- Active tab styled with Racing Gold underline/highlight
-- Both tabs use the existing infinite-scroll marquee card layout
-
----
-
-## 5. Create Dedicated "Success Stories" Page
-
-**New file:** `src/pages/SuccessStories.tsx`
-
-- Route: `/success-stories`
-- Hero section with headline "Success Stories" and subtext
-- Same two-tab layout as home page (Trainee | Trainer tabs)
-- Below tabs: `VideoTestimonialsSection` component (reused from home page)
-- Show all testimonials in scrollable grid (not limited to 3 cards)
-
-**Navbar update:** Add "Success Stories" as a dropdown item under "About Us" section
-
-**Route in `App.tsx`:** `/success-stories` → `SuccessStories`
-
----
-
-## 6. Add "Course Completion / Student Gallery" Section to All Program Pages
-
-**New shared component:** `src/components/ProgramStudentGallery.tsx`
-
-- Props: `title`, `subtitle`, `images` (array of image sources)
-- Responsive grid: 3 cols desktop, 2 tablet, 1 mobile
-- Uses placeholder course gallery images
-- CTA at bottom: "Ready to be in this photo?" with "Enroll Now" button linking to `/programs`
-- Placed after "What You Will Learn" and before FAQs on all 6 program pages
+### F. `FooterPartnerMarquee` — Infinite logo carousel for footer (Change #7)
+- Infinite auto-scrolling horizontal strip of 10 partner logos (duplicated for seamless loop)
+- Grayscale by default, full color on hover
+- Placed inside Footer, above the copyright bar
+- Reuses logo imports from `LogoMarquee.tsx`
 
 ---
 
-## 7. Add Video Testimonial Section to All Program Pages
+## Page-Level Changes
 
-**Change:** Import and add `VideoTestimonialsSection` component to all 6 program pages:
-- `StreetRidingFoundation.tsx`
-- `TrackRidingTraining.tsx`
-- `SuperbikeSchool.tsx`
-- `OneOnOneCoaching.tsx`
-- `CorporateTraining.tsx`
-- `OpenTrackDays.tsx`
+### Home Page (`Index.tsx`)
+- Replace `HeroSection` with `MotoGPHero` (full-bleed, bottom-left text, pill tabs, enrolling badge)
+- Add `HallOfFame` section (after testimonials or before CTA)
+- Add `WhatToWatch` section
+- Add `Documentaries` section
 
-Place it **before** the "What You Will Learn" / curriculum section on each page.
+### About Page (`About.tsx`)
+- Replace current hero with `MotoGPHero`
+- Add `HallOfFame` section
+- Add `WhatToWatch` and `Documentaries` sections
 
----
+### Racing Team (`RacingTeam.tsx`)
+- Replace `RacingTeamHero` with `MotoGPHero` (already bottom-left, just ensure no blur, 100vh)
+- Add `WhatToWatch` and `Documentaries` sections
 
-## 8. Add Resources Sections to All Program Pages
+### Programs Main Page (`Programs.tsx`) — Changes #11, #12
+- Replace hero with `MotoGPHero`
+- Change program card grid to 3 columns × 2 rows on desktop
+- Trim card content: start from "We Cover..." list + closing line only; remove extra metadata/CTAs
+- Add new `ExpertTrainers` section using existing coach data from `CoachesSection`
+- Add `WhatToWatch` and `Documentaries` sections
 
-Add the following sections (in order) to each of the 6 program pages, reusing existing resource components:
+### Individual Program Pages (6 pages) — Changes #9, #10, #3
+- Replace `ProgramHero` with `MotoGPHero` (full-bleed, bottom-left text, no checkmark bullets)
+- After hero: new section with program card (left) + lead form (right), side-by-side on desktop
+- Add `MadRabbitRiders` section below that
+- Add `WhatToWatch` and `Documentaries` sections
 
-1. **Video Testimonials** (already covered in step 7)
-2. **What You Will Learn** (already exists — keep in place)
-3. **Student Gallery** (step 6 above)
-4. **Gallery Section** — Reuse `ResourcesGallery` component (or a simplified version showing ~6-8 images)
-5. **Blog Section** — Reuse `ResourcesBlog` component (limited to 3 cards per page)
-6. **Rider Testimonials** — Reuse `ResourcesTestimonials` component
-7. **Safety Section** — Reuse `ResourcesSafety` component (includes Track Safety Guidelines + Emergency Contact)
+### Resources, Partners, Events Pages
+- Replace respective hero sections with `MotoGPHero`
+- Add `WhatToWatch` and `Documentaries` sections
 
-To keep these manageable and avoid bloating each page, create wrapper components that accept props to limit content:
-- `src/components/program/ProgramBlogPreview.tsx` — Shows 3 blog cards
-- `src/components/program/ProgramGalleryPreview.tsx` — Shows ~6 gallery images
-- Or alternatively, pass `limit` props to existing resource components
+### Footer (`Footer.tsx`)
+- Add `FooterPartnerMarquee` above the copyright/bottom bar
 
----
-
-## 9. Safety Guidelines + Emergency Contact on All Program Pages
-
-This is covered by step 8 above — the `ResourcesSafety` component already includes both "Track Safety Guidelines" (accordion sections) and the "Emergency Contact" card. It will be added to all 6 program pages as the last section before FAQs.
-
----
-
-## Final Section Order on Each Program Page
-
-```text
-1. Hero (two-column: content + lead form)
-2. Program Highlights (icon row)
-3. Video Testimonials Section
-4. What You Will Learn (curriculum grid)
-5. Closing Statement
-6. Student Gallery — "Our Riders. Their Achievement."
-7. Gallery Section (Resources style)
-8. Blog Section (3 cards)
-9. Rider Testimonials (Resources style)
-10. Safety Section (Track Safety + Emergency Contact)
-11. FAQs (accordion)
-12. Back to Programs link
-13. Footer
-```
+### Popup (`FloatingPopup.tsx`) — Change #2
+- Change badge text from "Next Event" to "TICKETS NOW AVAILABLE"
 
 ---
 
-## Files to Create (6)
-- `src/pages/Partners.tsx`
-- `src/pages/BecomePartner.tsx`
-- `src/pages/SuccessStories.tsx`
-- `src/components/ProgramStudentGallery.tsx`
-- `src/components/program/ProgramBlogPreview.tsx`
-- `src/components/program/ProgramGalleryPreview.tsx`
+## Technical Details
 
-## Files to Edit (11)
-- `src/App.tsx` — Add 3 new routes
-- `src/components/Navbar.tsx` — Add Partners dropdown + Success Stories under About
-- `src/components/ProcessSection.tsx` — Remove connector arrows
-- `src/components/TestimonialsSection.tsx` — Add tabs (Trainee/Trainer)
-- `src/pages/StreetRidingFoundation.tsx` — Add new sections
-- `src/pages/TrackRidingTraining.tsx` — Add new sections
-- `src/pages/SuperbikeSchool.tsx` — Add new sections
-- `src/pages/OneOnOneCoaching.tsx` — Add new sections
-- `src/pages/CorporateTraining.tsx` — Add new sections
-- `src/pages/OpenTrackDays.tsx` — Add new sections
+**Files to create (7):**
+- `src/components/MotoGPHero.tsx`
+- `src/components/MadRabbitRiders.tsx`
+- `src/components/WhatToWatch.tsx`
+- `src/components/HallOfFame.tsx`
+- `src/components/Documentaries.tsx`
+- `src/components/FooterPartnerMarquee.tsx`
+- `src/components/ExpertTrainers.tsx`
+
+**Files to modify (~15):**
+- `src/pages/Index.tsx` — swap hero, add new sections
+- `src/pages/About.tsx` — swap hero, add HallOfFame + new sections
+- `src/pages/Programs.tsx` — swap hero, 3-col grid, trim cards, add ExpertTrainers + new sections
+- `src/pages/RacingTeam.tsx` — swap hero, add new sections
+- `src/pages/Resources.tsx` — swap hero, add new sections
+- `src/pages/Partners.tsx` — swap hero, add new sections
+- `src/pages/Events.tsx` — swap hero, add new sections
+- `src/pages/StreetRidingFoundation.tsx` — swap hero, add card+form section, MadRabbitRiders
+- `src/pages/TrackRidingTraining.tsx` — same as above
+- `src/pages/SuperbikeSchool.tsx` — same
+- `src/pages/OneOnOneCoaching.tsx` — same
+- `src/pages/CorporateTraining.tsx` — same
+- `src/pages/OpenTrackDays.tsx` — same
+- `src/components/Footer.tsx` — add FooterPartnerMarquee
+- `src/components/FloatingPopup.tsx` — update badge text
+
+**Styling approach:** All new components use existing Tailwind classes, brand colors (racing-black, racing-gold, electric-cyan, steel-gray), and framer-motion for animations. Placeholder images use gray backgrounds with centered label text.
 
