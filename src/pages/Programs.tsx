@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
-import ProgramHeroBanner from "@/components/ProgramHeroBanner";
+
 import LearningPath from "@/components/LearningPath";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
