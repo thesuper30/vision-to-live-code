@@ -15,10 +15,8 @@ import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
-import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
 import ResourcesSafety from "@/components/resources/ResourcesSafety";
-import trackHero from "@/assets/track-hero.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
@@ -78,46 +76,43 @@ const TrackRidingTraining = () => {
           nextBatchDate="Next batch: April 25"
         />
 
-        <section className="py-12 sm:py-16 bg-dark-gray">
-          <div className="racing-container">
-            <div className="grid lg:grid-cols-2 gap-8 items-start">
-              <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
-                <img src={programLevel3} alt="Level 3 & 4 Advanced" className="w-full h-56 object-cover" />
-                <div className="p-6">
-                  <span className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Advanced</span>
-                  <h3 className="font-heading font-bold text-xl text-white mb-3">Level 3 — Advanced Riding Techniques</h3>
-                  <p className="text-steel-gray text-sm leading-relaxed">
-                    Level 3 is all about refining your control — personalized for every rider. We sharpen advanced body position, teach trail braking, explore varied lines, and introduce racecraft.
-                  </p>
+        <div id="enquiry" data-submenu-label="Enquiry">
+          <section className="py-12 sm:py-16 bg-dark-gray">
+            <div className="racing-container">
+              <div className="grid lg:grid-cols-2 gap-8 items-start">
+                <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
+                  <img src={programLevel3} alt="Level 3 & 4 Advanced" width={600} height={224} loading="eager" className="w-full h-56 object-cover object-center" />
+                  <div className="p-6">
+                    <span className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Advanced</span>
+                    <h3 className="font-heading font-bold text-xl text-white mb-3">Level 3 — Advanced Riding Techniques</h3>
+                    <p className="text-steel-gray text-sm leading-relaxed">
+                      Level 3 is all about refining your control — personalized for every rider. We sharpen advanced body position, teach trail braking, explore varied lines, and introduce racecraft.
+                    </p>
+                  </div>
                 </div>
+                <ProgramLeadForm defaultProgram="Level 3 & 4 — Advanced Riding" />
               </div>
-              <ProgramLeadForm defaultProgram="Level 3 & 4 — Advanced Riding" />
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <MadRabbitRiders />
         <DynamicSubNav />
+
+        <div id="what-youll-learn" data-submenu-label="What You'll Learn">
+          <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering advanced track riding and racing techniques" />
+        </div>
+
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
-
-        <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering advanced track riding and racing techniques" />
-
-        <section className="py-12 bg-card border-t border-border">
-          <div className="racing-container max-w-3xl mx-auto text-center">
-            <p className="text-electric-cyan text-base md:text-lg font-medium italic">"No matter where you start, we help you master the next level of your riding."</p>
-          </div>
-        </section>
-
-        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
-        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
-        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
         <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
-        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
+        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
+        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors"><Documentaries /></div>
+        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
+        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 
         <WhatToWatch />
-        <Documentaries />
 
+        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
         <div id="faqs" data-submenu-label="FAQs">
           <ProgramFAQSection faqData={faqData} programName="Level 3 & 4 — Advanced Riding Techniques" />
         </div>

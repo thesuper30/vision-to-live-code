@@ -15,7 +15,6 @@ import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
-import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
 import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
@@ -79,29 +78,40 @@ const OpenTrackDays = () => {
           ctaPrice="₹8,000"
           nextBatchDate="Next batch: April 15"
         />
-        <section className="py-12 sm:py-16 bg-dark-gray">
-          <div className="racing-container">
-            <div className="grid lg:grid-cols-2 gap-8 items-start">
-              <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
-                <img src={programLevel1} alt="Open Track Days" className="w-full h-56 object-cover" />
-                <div className="p-6">
-                  <span className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Open</span>
-                  <h3 className="font-heading font-bold text-xl text-white mb-3">Open Track Day Mentorship — Learn from Champions</h3>
-                  <p className="text-steel-gray text-sm leading-relaxed">
-                    On these open track days, our national champions are right there with you — providing tips, answering questions, and offering guidance.
-                  </p>
+
+        <div id="enquiry" data-submenu-label="Enquiry">
+          <section className="py-12 sm:py-16 bg-dark-gray">
+            <div className="racing-container">
+              <div className="grid lg:grid-cols-2 gap-8 items-start">
+                <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
+                  <img src={programLevel1} alt="Open Track Days" width={600} height={224} loading="eager" className="w-full h-56 object-cover object-center" />
+                  <div className="p-6">
+                    <span className="inline-block bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Open</span>
+                    <h3 className="font-heading font-bold text-xl text-white mb-3">Open Track Day Mentorship — Learn from Champions</h3>
+                    <p className="text-steel-gray text-sm leading-relaxed">
+                      On these open track days, our national champions are right there with you — providing tips, answering questions, and offering guidance.
+                    </p>
+                  </div>
                 </div>
+                <ProgramLeadForm defaultProgram="Open Track Days" />
               </div>
-              <ProgramLeadForm defaultProgram="Open Track Days" />
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <MadRabbitRiders />
         <DynamicSubNav />
-        <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
-        <StackingModules modules={expectations} heading="What to Expect" />
+        <div id="what-youll-learn" data-submenu-label="What You'll Learn">
+          <StackingModules modules={expectations} heading="What to Expect" />
+        </div>
+
+        <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
+        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
+        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
+        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors"><Documentaries /></div>
+        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Open Track Day Riders" images={galleryImages} /></div>
+        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 
         {/* Champion Mentors */}
         <section className="section-dark">
@@ -114,7 +124,7 @@ const OpenTrackDays = () => {
               {mentors.map((mentor) => (
                 <div key={mentor.name} className="bg-card rounded-2xl overflow-hidden border border-border hover:border-racing-gold/30 transition-colors">
                   <div className="aspect-[4/5] overflow-hidden">
-                    <img src={mentor.image} alt={mentor.name} className="w-full h-full object-cover" />
+                    <img src={mentor.image} alt={mentor.name} width={400} height={500} loading="lazy" className="w-full h-full object-cover object-center" />
                   </div>
                   <div className="p-6">
                     <h4 className="font-heading font-bold text-foreground text-lg">{mentor.name}</h4>
@@ -127,16 +137,9 @@ const OpenTrackDays = () => {
           </div>
         </section>
 
-        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
-        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
-        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Open Track Day Riders" images={galleryImages} /></div>
-        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
-        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
-
         <WhatToWatch />
-        <Documentaries />
 
+        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
         <div id="faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={faqData} programName="Open Track Days" /></div>
 
         <div className="text-center py-10">
