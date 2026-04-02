@@ -304,7 +304,7 @@ const Programs = () => {
 
                     <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
                       <div>
-                        <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">Includes:</h5>
+                        <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">INCLUDES:</h5>
                         <ul className="space-y-1">
                           {program.includes.slice(0, 4).map((item) => (
                             <li key={item} className="flex items-center gap-2 text-steel-gray">
@@ -315,7 +315,7 @@ const Programs = () => {
                         </ul>
                       </div>
                       <div>
-                        <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">Not Included:</h5>
+                        <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">NOT INCLUDED:</h5>
                         <ul className="space-y-1">
                           {program.excludes.slice(0, 3).map((item) => (
                             <li key={item} className="flex items-center gap-2 text-steel-gray">
@@ -343,7 +343,7 @@ const Programs = () => {
                           to={program.detailRoute || "/contact"}
                           className="btn-primary text-xs px-5 py-3"
                         >
-                          View Details
+                          VIEW DETAILS
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
