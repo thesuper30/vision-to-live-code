@@ -190,8 +190,8 @@ const About = () => {
           </div>
         </section>
 
-        {/* Founder Section */}
-        <FounderSection />
+        {/* Founder Section - Editorial */}
+        <FounderEditorial />
 
         {/* Timeline Section */}
         <section id="milestones" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
