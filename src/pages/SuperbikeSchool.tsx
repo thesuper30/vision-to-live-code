@@ -65,16 +65,11 @@ const SuperbikeSchool = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <MotoGPHero
-          backgroundImage={programSuperbike}
-          badge="PREMIUM"
-          headline="Raw Speed Meets Elite Control."
-          subtitle="Built exclusively for high-performance machine riders. Where power becomes precision."
+        <ProgramHeroBanner
+          headline="Premier Superbike School & High-Performance Training in India"
+          ctaPrice="₹22,000"
+          nextBatchDate="Next batch: May 5"
         />
-
-
-
-
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-8 items-start">
