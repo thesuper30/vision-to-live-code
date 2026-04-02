@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield } from "lucide-react";
 import ExpertTrainers from "@/components/ExpertTrainers";
+import StackingModules from "@/components/StackingModules";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
