@@ -92,6 +92,9 @@ const RegistrationForm = () => {
     if (!validate() || !eventId) return;
     setLoading(true);
 
+    // Get current user (may be null for guest checkout)
+    const { data: { user } } = await supabase.auth.getUser();
+
     // Fetch event price
     const { data: eventData } = await supabase
       .from("events")
@@ -117,6 +120,7 @@ const RegistrationForm = () => {
         food_preference: "none",
         tshirt_size: "none",
         total_price: eventPrice,
+        user_id: user?.id || null,
       })
       .select("id")
       .single();
