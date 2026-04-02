@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
-import FounderSection from "@/components/FounderSection";
+import FounderEditorial from "@/components/FounderEditorial";
 import HallOfFame from "@/components/HallOfFame";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
@@ -190,8 +190,8 @@ const About = () => {
           </div>
         </section>
 
-        {/* Founder Section */}
-        <FounderSection />
+        {/* Founder Section - Editorial */}
+        <FounderEditorial />
 
         {/* Timeline Section */}
         <section id="milestones" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">

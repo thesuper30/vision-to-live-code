@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Settings, Target, Gauge, Eye, Shield, Flag, Users, Timer, CornerDownRight } from "lucide-react";
+import ExpertTrainers from "@/components/ExpertTrainers";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
@@ -76,6 +78,9 @@ const TrackRidingTraining = () => {
           headline="Master the Next Level of Your Riding."
           subtitle="Personalized coaching. Advanced technique. Total control. For riders ready to push further."
         />
+
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Advanced Riding Techniques Program" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, Clock, Users, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield, Zap } from "lucide-react";
+import ExpertTrainers from "@/components/ExpertTrainers";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
@@ -75,6 +77,9 @@ const StreetRidingFoundation = () => {
           headline="Reset Your Fundamentals. Ride with Clarity."
           subtitle="This is where serious improvement begins. 4 Days · All Skill Levels · Track-Based Learning"
         />
+
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Motorcycle Riding Foundations Program" />
 
         {/* Program Card + Lead Form */}
         <section className="py-12 sm:py-16 bg-dark-gray">

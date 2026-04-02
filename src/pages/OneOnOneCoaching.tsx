@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Target, Eye, Settings, Zap, Shield, Gauge, Users } from "lucide-react";
+import ExpertTrainers from "@/components/ExpertTrainers";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
@@ -69,6 +71,9 @@ const OneOnOneCoaching = () => {
           headline="Your Learning Curve Takes Off Here."
           subtitle="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
         />
+
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier One-on-One Coaching Program" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

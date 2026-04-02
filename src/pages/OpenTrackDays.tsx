@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, Users, Shield, Zap, Target, Trophy, Wrench, Eye } from "lucide-react";
+import ExpertTrainers from "@/components/ExpertTrainers";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
@@ -78,6 +80,9 @@ const OpenTrackDays = () => {
           headline="An Open Track. Champion-Level Support at Every Turn."
           subtitle="Our national champions are on track with you — accessible, guiding, and ready to share their expertise."
         />
+
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Open Track Day Experience" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

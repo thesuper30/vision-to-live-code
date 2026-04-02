@@ -92,7 +92,7 @@ const MagneticCard = ({
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >
-      <div className="relative w-full h-full min-h-[200px] md:min-h-[250px] bg-dark-gray">
+      <div className="relative w-full h-full min-h-[200px] md:min-h-[250px] bg-dark-gray overflow-hidden">
         <motion.img
           src={item.src}
           alt={item.caption}
@@ -127,17 +127,17 @@ const MagneticCard = ({
         </motion.div>
 
         <motion.div
-          className="absolute bottom-0 left-0 right-0 p-5"
+          className="absolute bottom-0 left-0 right-0 p-4 overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 20 }}
           transition={{ duration: 0.4, delay: 0.05 }}
         >
-          <p className="font-heading font-bold text-white text-lg leading-tight mb-2">
+          <p className="font-heading font-bold text-white text-base leading-tight mb-1 truncate">
             {item.caption}
           </p>
           <div className="flex items-center gap-2 text-racing-gold text-sm font-medium">
-            <ZoomIn className="w-4 h-4" />
-            <span>View full image</span>
+            <ZoomIn className="w-4 h-4 flex-shrink-0" />
+            <span className="truncate">View full image</span>
           </div>
         </motion.div>
 
@@ -214,7 +214,7 @@ const Lightbox = ({
           <span className="inline-block px-3 py-1 rounded-full bg-electric-cyan text-racing-black text-xs font-heading font-semibold uppercase mb-2">
             {item.category}
           </span>
-          <p className="font-heading font-bold text-white text-xl">
+          <p className="font-heading font-bold text-white text-xl truncate">
             {item.caption}
           </p>
         </div>
@@ -223,33 +223,6 @@ const Lightbox = ({
   );
 };
 
-const FloatingParticles = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    {[...Array(15)].map((_, i) => (
-      <motion.div
-        key={i}
-        className="absolute w-1.5 h-1.5 rounded-full bg-racing-gold/20"
-        style={{
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-        }}
-        animate={{
-          y: [0, -60, 0],
-          x: [0, Math.random() * 30 - 15, 0],
-          opacity: [0, 0.5, 0],
-          scale: [0, 1, 0],
-        }}
-        transition={{
-          duration: 5 + Math.random() * 3,
-          repeat: Infinity,
-          delay: Math.random() * 4,
-          ease: "easeInOut",
-        }}
-      />
-    ))}
-  </div>
-);
-
 const MagneticGallery = () => {
   const [selectedItem, setSelectedItem] = useState<typeof galleryItems[0] | null>(null);
 
@@ -257,7 +230,6 @@ const MagneticGallery = () => {
     <section className="py-12 sm:py-16 lg:py-24 bg-racing-black relative overflow-hidden">
       <div className="absolute -top-40 -right-40 w-80 h-80 border border-racing-gold/10 rounded-full" />
       <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
-      <FloatingParticles />
 
       <div className="racing-container relative z-10">
         <motion.div

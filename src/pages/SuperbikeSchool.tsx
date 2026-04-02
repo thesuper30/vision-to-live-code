@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Gauge, Target, Shield, Zap, Eye, Settings, Users } from "lucide-react";
+import ExpertTrainers from "@/components/ExpertTrainers";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
@@ -69,6 +71,9 @@ const SuperbikeSchool = () => {
           headline="Raw Speed Meets Elite Control."
           subtitle="Built exclusively for high-performance machine riders. Where power becomes precision."
         />
+
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Superbike Training Program" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

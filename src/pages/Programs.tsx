@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
+import LearningPath from "@/components/LearningPath";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import { Clock, Users, Check, X, ArrowRight, ChevronRight, Shield, Calendar, Zap } from "lucide-react";
@@ -13,128 +15,76 @@ import programSuperbike from "@/assets/program-superbike-new.jpg";
 import programPersonal from "@/assets/program-personal-new.jpg";
 import programsHero from "@/assets/programs-hero.jpg";
 
-const programs = [
+const corePrograms = [
   {
     id: "level-1-2",
     detailRoute: "/courses/street-riding-foundation",
-    title: "Level 1 & Level 2 — Riding Foundations",
-    subtitle: "Reset Your Riding Fundamentals",
-    description: "\n",
-    price: "₹24,000",
-    earlyBird: "Level 1: ₹12,000 | Level 2: ₹14,000",
-    duration: "4 Days (2 per level)",
-    batchSize: "8-10",
-    level: "Beginner → Intermediate",
+    title: "Level 1 & 2 — Riding Foundations",
+    tagline: "Master essential track basics — from body position to race lines",
     image: programLevel1,
-    featured: true,
     badge: "FOUNDATION",
     badgeColor: "bg-electric-cyan",
-    includes: ["Professional coaching", "Bike rental", "Level 1 & 2 certificate", "Safety gear provided", "Meals included"],
-    excludes: ["Accommodation", "Transport"],
-    learns: [],
-    closingLine: "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your Mad Rabbit journey begins.",
-    prerequisites: ["Valid driving license", "1+ year street experience", "Age 18+", "Medically fit"],
+    duration: "4 Days",
+    level: "Beginner → Intermediate",
+    featured: true,
   },
   {
     id: "level-3-4",
     detailRoute: "/track-riding-training",
-    title: "Level 3 — Advanced Riding Techniques",
-    subtitle: "Personalized Advanced Training",
-    description: "\n",
-    price: "₹34,999",
-    earlyBird: "₹19,500",
-    duration: "2 Days",
-    batchSize: "6-8",
-    level: "Advanced",
+    title: "Level 3 & 4 — Advanced Techniques",
+    tagline: "Advanced body position, trail braking, racecraft & video analysis",
     image: programLevel3,
     badge: "ADVANCED",
     badgeColor: "bg-racing-gold",
-    includes: ["Advanced coaching", "Bike rental", "Certificate", "Data telemetry", "1-on-1 review"],
-    excludes: ["Riding gear (rental available)", "Accommodation", "Transport"],
-    learns: [],
-    closingLine: "No matter where you start, we guide you to master the next level of your riding.",
-    requiresLevel: "Requires Level 1 & 2 Foundation",
-    videoAnalysis: {
-      subHeading: "",
-      description: "\n",
-      covers: ["\n"],
-    },
-  },
-  {
-    id: "one-on-one",
-    detailRoute: "/courses/one-on-one-coaching",
-    title: "One-on-One — Personalized Sessions at Technical Circuits",
-    subtitle: "Intensive Personalized Training",
-    description: "\n",
-    price: "₹45,000",
-    earlyBird: null,
-    duration: "2-3 Days",
-    batchSize: "1",
-    level: "All Levels",
-    image: programPersonal,
-    badge: "EXCLUSIVE",
-    badgeColor: "bg-electric-cyan",
-    includes: ["Dedicated instructor", "Custom curriculum", "Flexible scheduling", "Video analysis", "Progress tracking"],
-    excludes: ["Bike rental (optional)", "Riding gear", "Track fees (varies)"],
-    learns: [],
-    closingLine: "Speed, precision, and rapid improvement — this is one-on-one, Mad Rabbit style.",
-  },
-  {
-    id: "private-track",
-    detailRoute: "/courses/corporate-training",
-    title: "Private Track Days — Mad Rabbit Style",
-    subtitle: "Your Track Day, Made Effortless",
-    description: "\n",
-    price: "Custom",
-    earlyBird: null,
-    duration: "Full Day",
-    batchSize: "Custom",
-    level: "All Levels",
-    image: programSuperbike,
-    badge: "PRIVATE",
-    badgeColor: "bg-racing-gold",
-    includes: ["Full track setup", "Hospitality", "Safety marshals", "Medical standby", "Custom experience"],
-    excludes: ["Bring your own bike", "Riding gear"],
-    learns: [],
-    closingLine: "Your track day, your way. We take care of everything else.",
+    duration: "2 Days",
+    level: "Advanced",
   },
   {
     id: "superbike",
     detailRoute: "/courses/superbike-school",
-    title: "Superbike School — Built for High-Performance Riders",
-    subtitle: "High-Performance Machine Training",
-    description: "\n",
-    price: "₹35,000",
-    earlyBird: "₹32,000",
-    duration: "1 Day",
-    batchSize: "4-6",
-    level: "Premium",
+    title: "Superbike School",
+    tagline: "High-performance machine mastery — where power meets precision",
     image: programSuperbike,
     badge: "PREMIUM",
     badgeColor: "bg-racing-gold",
-    includes: ["Premium coaching", "Suspension workshop", "Certificate", "Pro video package", "VIP treatment"],
-    excludes: ["Bring your own superbike", "Riding gear", "Accommodation"],
-    learns: [],
-    closingLine: "Power and precision in perfect harmony — this is where superbike riders sharpen their edge.",
+    duration: "1 Day",
+    level: "Premium",
   },
+];
+
+const trackPrograms = [
   {
     id: "open-track-mentorship",
     detailRoute: "/courses/open-track-days",
-    title: "Open Track Day Mentorship — Learn from Champions",
-    subtitle: "Champion-Level Support on Track",
-    description: "\n",
-    price: "₹8,000",
-    earlyBird: null,
-    duration: "1 Day",
-    batchSize: "15-20",
-    level: "All Levels",
+    title: "Open Track Days",
+    tagline: "Ride with national champions — champion mentorship at every turn",
     image: programLevel1,
     badge: "OPEN",
     badgeColor: "bg-racing-gold",
-    includes: ["Safety marshals", "Medical standby", "Track briefing", "Champion mentorship"],
-    excludes: ["Bring your own bike", "Riding gear"],
-    learns: [],
-    closingLine: "An open track day — with champion-level support at every corner.",
+    duration: "1 Day",
+    level: "All Levels",
+  },
+  {
+    id: "private-track",
+    detailRoute: "/courses/corporate-training",
+    title: "Private Track Days (Corporate)",
+    tagline: "Your track day, made effortless — we handle everything",
+    image: programSuperbike,
+    badge: "PRIVATE",
+    badgeColor: "bg-racing-gold",
+    duration: "Full Day",
+    level: "All Levels",
+  },
+  {
+    id: "one-on-one",
+    detailRoute: "/courses/one-on-one-coaching",
+    title: "One-on-One Coaching",
+    tagline: "Intensive personalized sessions at technical circuits",
+    image: programPersonal,
+    badge: "EXCLUSIVE",
+    badgeColor: "bg-electric-cyan",
+    duration: "2-3 Days",
+    level: "All Levels",
   },
 ];
 
@@ -162,6 +112,55 @@ const corporatePackages = [
   { name: "Gold", price: "₹75,000", pax: "40 Pax", duration: "Full-day Premium", features: ["Photo/Video package", "Merchandise", "Awards ceremony"] },
   { name: "Platinum", price: "Custom", pax: "40+ Pax", duration: "Multi-day", features: ["Exclusive booking", "Awards Gala", "Full customization"] },
 ];
+
+const ProgramCard = ({ program }: { program: typeof corePrograms[0] }) => (
+  <Link
+    to={program.detailRoute}
+    className="group relative rounded-2xl overflow-hidden border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+  >
+    <div className="relative h-[420px] overflow-hidden">
+      <img
+        src={program.image}
+        alt={program.title}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-racing-black via-racing-black/40 to-transparent" />
+
+      {/* Badge */}
+      <div className="absolute top-4 left-4 flex gap-2">
+        <span className={`px-3 py-1.5 rounded-full ${program.badgeColor} text-racing-black font-heading font-semibold text-xs uppercase tracking-wide`}>
+          {program.badge}
+        </span>
+        {program.featured && (
+          <span className="px-3 py-1.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase tracking-wide">
+            ⭐ Popular
+          </span>
+        )}
+      </div>
+
+      {/* Bottom content */}
+      <div className="absolute bottom-0 left-0 right-0 p-6">
+        <h3 className="font-heading font-bold text-xl text-white mb-2 group-hover:text-racing-gold transition-colors">
+          {program.title}
+        </h3>
+        <p className="text-steel-gray text-sm mb-4 line-clamp-2">{program.tagline}</p>
+
+        <div className="flex items-center gap-4 mb-4">
+          <span className="inline-flex items-center gap-1 text-xs text-electric-cyan bg-electric-cyan/10 px-2.5 py-1 rounded-full">
+            <Clock className="w-3 h-3" /> {program.duration}
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs text-racing-gold bg-racing-gold/10 px-2.5 py-1 rounded-full">
+            {program.level}
+          </span>
+        </div>
+
+        <div className="inline-flex items-center gap-2 text-racing-gold font-heading font-semibold text-sm uppercase group-hover:gap-3 transition-all">
+          View Details <ArrowRight className="w-4 h-4" />
+        </div>
+      </div>
+    </div>
+  </Link>
+);
 
 const Programs = () => {
   const { hash } = useLocation();
@@ -192,180 +191,48 @@ const Programs = () => {
           ]}
         />
 
-        {/* Programs Grid */}
+        <ExpertTrainers />
+        <ProgramHeroBanner />
+        <LearningPath />
+
+        {/* Core Training Programs */}
         <section id="programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {programs.map((program) => (
-                <div
-                  key={program.id}
-                  id={program.id}
-                  className={`group bg-light-gray rounded-2xl overflow-hidden transition-all duration-400 hover:-translate-y-2 shadow-lg hover:shadow-xl border flex flex-col ${
-                    program.featured ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"
-                  }`}
-                >
-                  {program.requiresLevel && (
-                    <div className="bg-racing-gold/20 text-racing-gold text-xs font-heading font-bold text-center py-1.5 uppercase tracking-wide">
-                      ⚡ {program.requiresLevel}
-                    </div>
-                  )}
+            <div className="mb-10">
+              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Row 1</p>
+              <h3 className="font-heading font-bold text-2xl text-white uppercase">
+                Core Training <span className="text-racing-gold">Programs</span>
+              </h3>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {corePrograms.map((p) => <ProgramCard key={p.id} program={p} />)}
+            </div>
+          </div>
+        </section>
 
-                  <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={program.image}
-                      alt={program.title}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-racing-black/60 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4 flex gap-2">
-                      <span className={`px-3 py-1.5 rounded-full ${program.badgeColor} text-racing-black font-heading font-semibold text-xs uppercase tracking-wide`}>
-                        {program.badge}
-                      </span>
-                      {program.featured && (
-                        <span className="px-3 py-1.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase tracking-wide shadow-lg">
-                          ⭐ Most Popular
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="p-5 sm:p-8 flex flex-col flex-1">
-                    <h3 className="font-heading font-bold text-2xl text-white mb-1 group-hover:text-electric-cyan transition-colors">
-                      {program.title}
-                    </h3>
-                    <p className="font-body text-electric-cyan font-medium mb-4">{program.subtitle}</p>
-                    <p className="font-body text-steel-gray text-sm leading-relaxed mb-6">
-                      {program.description}
-                    </p>
-
-                    {program.learns && program.learns.length > 0 && (
-                      <div className="mb-6">
-                        <h5 className="font-heading font-bold text-white text-sm mb-3 uppercase tracking-wide">{"\n"}</h5>
-                        <div className="grid grid-cols-2 gap-2">
-                          {program.learns.map((item) => (
-                            <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
-                              <Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {program.closingLine && (
-                      <p className="font-body text-electric-cyan text-sm italic mb-6">
-                        {program.closingLine}
-                      </p>
-                    )}
-
-                    {program.videoAnalysis && (program.videoAnalysis.description !== "​" || program.videoAnalysis.covers.length > 0) && (
-                      <div className="mb-6 p-4 rounded-xl bg-dark-gray border border-racing-gold/20">
-                        <h5 className="font-heading font-bold text-racing-gold text-sm mb-3">{program.videoAnalysis.subHeading}</h5>
-                        {program.videoAnalysis.description !== "​" && (
-                          <p className="font-body text-steel-gray text-sm leading-relaxed mb-4">
-                            {program.videoAnalysis.description}
-                          </p>
-                        )}
-                        {program.videoAnalysis.covers.length > 0 && (
-                          <div className="grid grid-cols-2 gap-2">
-                            {program.videoAnalysis.covers.map((item) => (
-                              <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
-                                <Check className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
-                                <span>{item}</span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {program.prerequisites && (
-                      <div className="mb-6 p-3 rounded-lg bg-dark-gray border border-white/[0.08]">
-                        <h5 className="font-heading font-bold text-white text-xs mb-2 uppercase tracking-wide">Prerequisites</h5>
-                        <div className="flex flex-wrap gap-2">
-                          {program.prerequisites.map((item) => (
-                            <span key={item} className="text-xs text-steel-gray bg-light-gray px-2 py-1 rounded-md">{item}</span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="flex items-center gap-6 mb-6 text-steel-gray">
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-electric-cyan" />
-                        <span className="font-body text-sm">{program.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Users className="w-4 h-4 text-electric-cyan" />
-                        <span className="font-body text-sm">{program.batchSize} riders</span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
-                      <div>
-                        <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">INCLUDES:</h5>
-                        <ul className="space-y-1">
-                          {program.includes.slice(0, 4).map((item) => (
-                            <li key={item} className="flex items-center gap-2 text-steel-gray">
-                              <Check className="w-4 h-4 text-racing-gold flex-shrink-0" />
-                              <span className="font-body text-xs">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h5 className="font-heading font-bold text-white mb-2 text-xs uppercase">NOT INCLUDED:</h5>
-                        <ul className="space-y-1">
-                          {program.excludes.slice(0, 3).map((item) => (
-                            <li key={item} className="flex items-center gap-2 text-steel-gray">
-                              <X className="w-4 h-4 text-error flex-shrink-0" />
-                              <span className="font-body text-xs">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-6 border-t border-white/[0.08] mt-auto">
-                      <div>
-                        {program.earlyBird && (
-                          <span className="font-body text-sm text-medium-gray block">
-                            {program.earlyBird}
-                          </span>
-                        )}
-                        <div className="font-stat text-3xl text-racing-gold">
-                          {program.earlyBird ? program.price : program.price}
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <Link
-                          to={program.detailRoute || "/contact"}
-                          className="btn-primary text-xs px-5 py-3"
-                        >
-                          VIEW DETAILS
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+        {/* Track Experience Programs */}
+        <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+          <div className="racing-container">
+            <div className="mb-10">
+              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Row 2</p>
+              <h3 className="font-heading font-bold text-2xl text-white uppercase">
+                Track Experience <span className="text-racing-gold">Programs</span>
+              </h3>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {trackPrograms.map((p) => <ProgramCard key={p.id} program={p} />)}
             </div>
           </div>
         </section>
 
         {/* Comparison Table */}
-        <section id="compare" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+        <section id="compare" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">COMPARE PROGRAMS</span>
               <h2 className="text-white">
                 Compare Track Training Programs: <span className="text-racing-gold">Choose Wisely</span>
               </h2>
-              <p className="font-body text-steel-gray max-w-2xl mx-auto mt-4">
-                Side-by-side comparison of all our training programs.
-              </p>
             </div>
 
             <div className="overflow-x-auto">
@@ -375,18 +242,13 @@ const Programs = () => {
                     <th className="p-5 text-left font-heading font-bold uppercase text-sm">Feature</th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 1 & 2</th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 3 & 4</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">
-                      Superbike
-                    </th>
+                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Superbike</th>
                     <th className="p-5 text-center font-heading font-bold uppercase text-sm">One-on-One</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonData.map((row, index) => (
-                    <tr
-                      key={row.feature}
-                      className={`border-t border-white/[0.05] ${index % 2 === 0 ? "bg-light-gray" : "bg-dark-gray/50"}`}
-                    >
+                    <tr key={row.feature} className={`border-t border-white/[0.05] ${index % 2 === 0 ? "bg-light-gray" : "bg-dark-gray/50"}`}>
                       <td className="p-5 font-body font-semibold text-white">{row.feature}</td>
                       {["foundation", "advanced", "superbike", "oneOnOne"].map((key) => {
                         const val = row[key as keyof typeof row];
@@ -409,7 +271,7 @@ const Programs = () => {
         </section>
 
         {/* Open Track Days */}
-        <section id="track-days" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
+        <section id="track-days" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="inline-block px-3 py-1 rounded-full bg-error/20 text-error font-heading font-bold text-xs uppercase tracking-wide mb-4">
@@ -418,9 +280,6 @@ const Programs = () => {
               <h2 className="text-white mb-4">
                 Open Track Days: Unleash Your <span className="text-racing-gold">Machine's Potential</span>
               </h2>
-              <p className="font-body text-steel-gray max-w-2xl mx-auto">
-                Bring your own bike for unrestricted track time with professional marshal and medical support.
-              </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -431,9 +290,7 @@ const Programs = () => {
                 <Link to="/contact" className="btn-primary text-sm w-full">Book Track Day</Link>
               </div>
               <div className="bg-light-gray rounded-2xl p-8 border border-racing-gold/30 ring-1 ring-racing-gold/20 text-center relative">
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">
-                  Best Value
-                </span>
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">Best Value</span>
                 <h4 className="font-heading font-bold text-white text-xl mb-2">3-Day Bundle</h4>
                 <div className="font-stat text-4xl text-racing-gold mb-2">₹21,000</div>
                 <p className="text-steel-gray text-sm mb-6">Valid 6 months</p>
@@ -468,12 +325,9 @@ const Programs = () => {
         </section>
 
         {/* Corporate Training */}
-        <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+        <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
-              <span className="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 font-heading font-bold text-xs uppercase tracking-wide mb-4">
-                Corporate Programs
-              </span>
               <h2 className="text-white mb-4">
                 Corporate Team Building: <span className="text-racing-gold">Accelerate Team Performance</span>
               </h2>
@@ -481,16 +335,9 @@ const Programs = () => {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {corporatePackages.map((pkg) => (
-                <div
-                  key={pkg.name}
-                  className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${
-                    pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"
-                  }`}
-                >
+                <div key={pkg.name} className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"}`}>
                   {pkg.popular && (
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">
-                      Most Popular
-                    </span>
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">Most Popular</span>
                   )}
                   <h4 className="font-heading font-bold text-white text-xl mb-1">{pkg.name}</h4>
                   <div className="font-stat text-2xl text-racing-gold mb-1">{pkg.price}</div>
@@ -512,25 +359,16 @@ const Programs = () => {
           </div>
         </section>
 
-        <ExpertTrainers />
         <WhatToWatch />
         <Documentaries />
 
         {/* Final CTA */}
         <section className="py-12 sm:py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-racing-gold to-transparent" />
-          
           <div className="racing-container relative z-10 text-center">
-            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              Start Your Journey
-            </p>
             <h2 className="text-white mb-6">
               Ready to Begin Your <span className="text-racing-gold">Racing Journey?</span>
             </h2>
-            <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto mb-6 leading-relaxed">
-              Join 2,500+ riders who've transformed their skills at India's premier track school.
-            </p>
-
             <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto mb-10">
               <div className="text-center">
                 <div className="font-stat text-3xl text-racing-gold">47</div>
@@ -545,15 +383,12 @@ const Programs = () => {
                 <p className="text-xs text-steel-gray uppercase">Riders Transformed</p>
               </div>
             </div>
-
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact" className="btn-primary">
                 Book Your First Track Day
                 <ChevronRight className="w-5 h-5" />
               </Link>
-              <Link to="/contact" className="btn-secondary">
-                Contact Our Team
-              </Link>
+              <Link to="/contact" className="btn-secondary">Contact Our Team</Link>
             </div>
           </div>
         </section>
