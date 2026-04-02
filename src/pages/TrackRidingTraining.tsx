@@ -132,6 +132,7 @@ const TrackRidingTraining = () => {
         <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
         <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
+        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
         <WhatToWatch />

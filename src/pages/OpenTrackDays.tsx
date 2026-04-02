@@ -81,8 +81,8 @@ const OpenTrackDays = () => {
           subtitle="Our national champions are on track with you — accessible, guiding, and ready to share their expertise."
         />
 
-        <ExpertTrainers />
-        
+
+
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
