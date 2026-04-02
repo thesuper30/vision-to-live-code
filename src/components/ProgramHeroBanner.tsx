@@ -8,6 +8,7 @@ interface ProgramHeroBannerProps {
   highlightWords?: { text: string; color: "gold" | "cyan" }[];
   nextBatchDate?: string;
   ctaPrice?: string;
+  heroVideo?: string;
 }
 
 const ProgramHeroBanner = ({
