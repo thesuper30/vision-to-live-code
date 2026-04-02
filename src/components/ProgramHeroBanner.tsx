@@ -95,7 +95,7 @@ const ProgramHeroBanner = ({
               {nextBatchDate}
             </div>
 
-            <div className="rounded-2xl overflow-hidden">
+            <div className="rounded-2xl overflow-hidden aspect-video">
               <video
                 autoPlay
                 loop
@@ -103,7 +103,7 @@ const ProgramHeroBanner = ({
                 playsInline
                 preload="auto"
                 poster={heroImage}
-                className="w-full h-auto object-cover rounded-2xl"
+                className="w-full h-full object-cover rounded-2xl"
               >
                 <source src={heroVideo} type="video/mp4" />
               </video>
