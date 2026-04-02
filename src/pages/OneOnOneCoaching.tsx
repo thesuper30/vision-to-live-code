@@ -72,8 +72,8 @@ const OneOnOneCoaching = () => {
           subtitle="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
         />
 
-        <ExpertTrainers />
-        
+
+
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
