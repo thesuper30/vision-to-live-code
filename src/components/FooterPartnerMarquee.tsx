@@ -28,20 +28,38 @@ const FooterPartnerMarquee = () => {
 
   return (
     <div className="py-6 border-t border-white/[0.08] overflow-hidden">
-      <motion.div
-        className="flex gap-12 items-center"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-      >
-        {allLogos.map((logo, i) => (
-          <img
-            key={`${logo.name}-${i}`}
-            src={logo.src}
-            alt={logo.name}
-            className="h-8 w-auto max-w-[100px] object-contain flex-shrink-0 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-          />
-        ))}
-      </motion.div>
+      <div className="racing-container">
+        <div className="flex items-center gap-6">
+          {/* Our Partners label + divider */}
+          <div className="flex items-center gap-4 flex-shrink-0">
+            <span className="font-heading font-bold text-xs uppercase tracking-widest text-steel-gray whitespace-nowrap [writing-mode:vertical-lr] rotate-180">
+              Our Partners
+            </span>
+            <div className="w-px h-12 bg-white/20" />
+          </div>
+
+          {/* Scrolling carousel */}
+          <div className="overflow-hidden flex-1">
+            <motion.div
+              className="flex gap-12 items-center"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+            >
+              {allLogos.map((logo, i) => (
+                <img
+                  key={`${logo.name}-${i}`}
+                  src={logo.src}
+                  alt={logo.name}
+                  width={100}
+                  height={32}
+                  loading="lazy"
+                  className="h-8 w-auto max-w-[100px] object-contain flex-shrink-0 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                />
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

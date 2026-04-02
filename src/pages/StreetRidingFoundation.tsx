@@ -15,7 +15,6 @@ import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
-import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
 import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
@@ -71,55 +70,68 @@ const StreetRidingFoundation = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
+        {/* 1. Hero */}
         <ProgramHeroBanner
           headline="Premier Riding Foundations & Track-Based Training in India"
           ctaPrice="₹12,000"
           nextBatchDate="Next batch: April 20"
         />
 
-        {/* Program Card + Lead Form */}
-        <section className="py-12 sm:py-16 bg-dark-gray">
-          <div className="racing-container">
-            <div className="grid lg:grid-cols-2 gap-8 items-start">
-              <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
-                <img src={programLevel1} alt="Level 1 & 2 Foundation" className="w-full h-56 object-cover" />
-                <div className="p-6">
-                  <span className="inline-block bg-electric-cyan text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Foundation</span>
-                  <h3 className="font-heading font-bold text-xl text-white mb-3">Level 1 & Level 2 — Riding Foundations</h3>
-                  <p className="text-steel-gray text-sm leading-relaxed">
-                    This is where we reset your riding fundamentals. We drill into core skills — body position, racing lines, vision, counter steering, throttle and brake control — so you learn them right the first time.
-                  </p>
+        {/* 2. Lead Form / Enquiry */}
+        <div id="enquiry" data-submenu-label="Enquiry">
+          <section className="py-12 sm:py-16 bg-dark-gray">
+            <div className="racing-container">
+              <div className="grid lg:grid-cols-2 gap-8 items-start">
+                <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
+                  <img src={programLevel1} alt="Level 1 & 2 Foundation" width={600} height={224} loading="eager" className="w-full h-56 object-cover object-center" />
+                  <div className="p-6">
+                    <span className="inline-block bg-electric-cyan text-racing-black font-heading font-bold text-xs uppercase px-3 py-1 rounded-full mb-3">Foundation</span>
+                    <h3 className="font-heading font-bold text-xl text-white mb-3">Level 1 & Level 2 — Riding Foundations</h3>
+                    <p className="text-steel-gray text-sm leading-relaxed">
+                      This is where we reset your riding fundamentals. We drill into core skills — body position, racing lines, vision, counter steering, throttle and brake control — so you learn them right the first time.
+                    </p>
+                  </div>
                 </div>
+                <ProgramLeadForm defaultProgram="Level 1 & 2 — Riding Foundations" />
               </div>
-              <ProgramLeadForm defaultProgram="Level 1 & 2 — Riding Foundations" />
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
+        {/* 3. Mad Rabbit Riders & Trainers */}
         <MadRabbitRiders />
+
         <DynamicSubNav />
+
+        {/* 4. What You'll Learn */}
+        <div id="what-youll-learn" data-submenu-label="What You'll Learn">
+          <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering everything from basics to advanced riding techniques" />
+        </div>
+
+        {/* 5. Video Testimonials */}
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
-        <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering everything from basics to advanced riding techniques" />
-
-        <section className="py-12 bg-card border-t border-border">
-          <div className="racing-container max-w-3xl mx-auto text-center">
-            <p className="text-electric-cyan text-base md:text-lg font-medium italic leading-relaxed">
-              "Learn right. Unlearn wrong. Ride with clarity and confidence. This is where your MadRabbit journey begins."
-            </p>
-          </div>
-        </section>
-
-        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
-        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
-        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
+        {/* 6. Expert Trainers */}
         <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
-        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
+
+        {/* 7. Success Stories */}
+        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
+
+        {/* 8. Hear Your Mentors */}
+        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors"><Documentaries /></div>
+
+        {/* 9. Student Achievements */}
+        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
+
+        {/* 10. Track Gallery */}
+        <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 
         <WhatToWatch />
-        <Documentaries />
 
+        {/* 11. Safety */}
+        <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
+
+        {/* 12. FAQs */}
         <div id="faqs" data-submenu-label="FAQs">
           <ProgramFAQSection faqData={faqData} programName="Level 1 & 2 — Riding Foundations" />
         </div>

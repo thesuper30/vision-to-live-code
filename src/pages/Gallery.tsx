@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Navbar from "@/components/Navbar";
 import MotoGPHero from "@/components/MotoGPHero";
 import Footer from "@/components/Footer";
@@ -50,10 +50,10 @@ const Gallery = () => {
     document.body.style.overflow = "hidden";
   };
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setLightboxOpen(false);
     document.body.style.overflow = "auto";
-  };
+  }, []);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % filteredPhotos.length);
@@ -63,10 +63,19 @@ const Gallery = () => {
     setCurrentImageIndex((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length);
   };
 
+  // Escape key closes lightbox
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && lightboxOpen) closeLightbox();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxOpen, closeLightbox]);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
+      <main>
         <MotoGPHero
           backgroundImage={heroImage}
           badge="Photos & Videos"
@@ -96,7 +105,7 @@ const Gallery = () => {
           </div>
         </section>
 
-        {/* Photo Grid */}
+        {/* Photo Grid - with home page hover effects */}
         <section className="py-16 bg-gradient-to-b from-light-gray/30 to-background">
           <div className="racing-container">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -104,15 +113,21 @@ const Gallery = () => {
                 <div
                   key={photo.id}
                   onClick={() => openLightbox(index)}
-                  className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer shadow-premium hover:shadow-premium-lg transition-all duration-300"
+                  className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer shadow-premium hover:shadow-premium-lg transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1"
                 >
                   <img
                     src={photo.src}
                     alt={photo.caption}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    width={400}
+                    height={400}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                    <span className="font-body text-sm text-white">{photo.caption}</span>
+                  {/* Gold border on hover */}
+                  <div className="absolute inset-0 border-2 border-racing-gold rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-start justify-end p-4">
+                    <span className="inline-block px-2 py-0.5 text-xs font-semibold bg-electric-cyan text-racing-black rounded mb-1">{photo.category}</span>
+                    <span className="font-heading font-bold text-sm text-white">{photo.caption}</span>
                   </div>
                 </div>
               ))}
@@ -170,13 +185,16 @@ const Gallery = () => {
 
         {/* Lightbox */}
         {lightboxOpen && (
-          <div className="fixed inset-0 bg-racing-black/95 backdrop-blur-sm z-50 flex items-center justify-center">
+          <div
+            className="fixed inset-0 bg-racing-black/95 backdrop-blur-sm z-50 flex items-center justify-center"
+            onClick={closeLightbox}
+          >
             {/* Close Button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-error hover:text-white transition-all z-10"
+              className="fixed top-5 right-6 w-12 h-12 bg-black/50 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-black/70 transition-all z-[60] cursor-pointer"
             >
-              <X className="w-6 h-6 text-white" />
+              <X className="w-7 h-7 text-white" />
             </button>
 
             {/* Counter */}
@@ -186,21 +204,21 @@ const Gallery = () => {
 
             {/* Navigation */}
             <button
-              onClick={prevImage}
+              onClick={(e) => { e.stopPropagation(); prevImage(); }}
               className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-electric-cyan transition-all"
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
 
             <button
-              onClick={nextImage}
+              onClick={(e) => { e.stopPropagation(); nextImage(); }}
               className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-electric-cyan transition-all"
             >
               <ChevronRight className="w-6 h-6 text-white" />
             </button>
 
             {/* Image */}
-            <div className="max-w-[90vw] max-h-[80vh]">
+            <div className="max-w-[90vw] max-h-[80vh]" onClick={(e) => e.stopPropagation()}>
               <img
                 src={filteredPhotos[currentImageIndex].src}
                 alt={filteredPhotos[currentImageIndex].caption}

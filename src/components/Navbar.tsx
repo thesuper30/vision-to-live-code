@@ -125,10 +125,10 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-150 ${
+      className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
         scrolled
           ? "bg-dark-gray shadow-lg py-3"
-          : "bg-dark-gray py-4"
+          : "bg-white/[0.08] backdrop-blur-xl border-b border-white/[0.12] py-4"
       }`}
     >
       <div className="racing-container flex items-center justify-between">
