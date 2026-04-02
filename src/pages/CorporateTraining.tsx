@@ -65,15 +65,9 @@ const CorporateTraining = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <MotoGPHero
-          backgroundImage={programSuperbike}
-          badge="PRIVATE"
-          headline="Your Private Track Day. Effortless. Elevated."
-          subtitle="We host and execute your entire private track experience. Just arrive and ride — we handle everything."
-        />
+        <ProgramHeroBanner headline="India's Premier Corporate Track Day Experience" />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Corporate Track Day Experience" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

@@ -74,15 +74,9 @@ const OpenTrackDays = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <MotoGPHero
-          backgroundImage={programLevel1}
-          badge="OPEN"
-          headline="An Open Track. Champion-Level Support at Every Turn."
-          subtitle="Our national champions are on track with you — accessible, guiding, and ready to share their expertise."
-        />
+        <ProgramHeroBanner headline="India's Premier Open Track Day Experience" />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Open Track Day Experience" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
