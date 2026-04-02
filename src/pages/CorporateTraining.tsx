@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, Users, Settings, Shield, Trophy, Zap, Target, Utensils, Camera } from "lucide-react";
 import ExpertTrainers from "@/components/ExpertTrainers";
-import ProgramHeroBanner from "@/components/ProgramHeroBanner";
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
@@ -73,7 +73,7 @@ const CorporateTraining = () => {
         />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Corporate Track Day Experience" />
+        
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
