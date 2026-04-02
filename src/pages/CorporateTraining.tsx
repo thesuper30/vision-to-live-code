@@ -72,8 +72,8 @@ const CorporateTraining = () => {
           subtitle="We host and execute your entire private track experience. Just arrive and ride — we handle everything."
         />
 
-        <ExpertTrainers />
-        
+
+
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
@@ -120,6 +120,7 @@ const CorporateTraining = () => {
         <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
         <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Corporate Training Events" images={galleryImages} /></div>
+        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
         <WhatToWatch />

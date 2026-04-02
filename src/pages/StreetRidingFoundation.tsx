@@ -78,8 +78,8 @@ const StreetRidingFoundation = () => {
           subtitle="This is where serious improvement begins. 4 Days · All Skill Levels · Track-Based Learning"
         />
 
-        <ExpertTrainers />
-        
+
+
 
         {/* Program Card + Lead Form */}
         <section className="py-12 sm:py-16 bg-dark-gray">
@@ -136,6 +136,7 @@ const StreetRidingFoundation = () => {
         <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
         <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
+        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
         <WhatToWatch />

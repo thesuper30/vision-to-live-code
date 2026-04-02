@@ -81,8 +81,8 @@ const OpenTrackDays = () => {
           subtitle="Our national champions are on track with you — accessible, guiding, and ready to share their expertise."
         />
 
-        <ExpertTrainers />
-        
+
+
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
@@ -153,6 +153,7 @@ const OpenTrackDays = () => {
         <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
         <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Open Track Day Riders" images={galleryImages} /></div>
+        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
         <WhatToWatch />
