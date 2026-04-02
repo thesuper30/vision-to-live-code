@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
+import MotoGPHero from "@/components/MotoGPHero";
 import Footer from "@/components/Footer";
-import { X, ChevronLeft, ChevronRight, Image, Film, Filter, Sparkles } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Image, Film, Filter } from "lucide-react";
 import heroImage from "@/assets/hero-racing.jpg";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -66,23 +67,12 @@ const Gallery = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-20">
-        {/* Hero Section */}
-        <section className="py-24 bg-white relative overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 border border-electric-cyan/10 rounded-full" />
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 border border-electric-cyan/10 rounded-full" />
-          
-          <div className="racing-container relative z-10 text-center">
-            <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
-              Photos & Videos
-            </p>
-            <h1 className="text-racing-black mb-6">
-              OUR <span className="text-electric-cyan">GALLERY</span>
-            </h1>
-            <p className="font-body text-xl text-medium-gray max-w-2xl mx-auto leading-relaxed">
-              Witness the speed, passion, and precision of Mad Rabbit Racing through our collection of track action and training moments.
-            </p>
-          </div>
-        </section>
+        <MotoGPHero
+          backgroundImage={heroImage}
+          badge="Photos & Videos"
+          headline="Our Gallery"
+          subtitle="Witness the speed, passion, and precision of Mad Rabbit Racing through our collection of track action and training moments."
+        />
 
         {/* Filter Buttons */}
         <section className="py-8 bg-light-gray/30">
