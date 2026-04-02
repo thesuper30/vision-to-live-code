@@ -22,7 +22,7 @@ const HallOfFame = () => {
           <p className="text-steel-gray text-sm uppercase tracking-widest">Our Best Riders</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4">
           {hallOfFameRiders.map((rider, i) => (
             <motion.div
               key={rider.name}
@@ -30,9 +30,8 @@ const HallOfFame = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="relative aspect-[3/4] rounded-xl overflow-hidden group cursor-pointer"
+              className="relative flex-shrink-0 w-48 sm:w-56 md:w-64 aspect-[9/16] rounded-xl overflow-hidden group cursor-pointer snap-start hover:scale-[1.03] transition-transform duration-300"
             >
-              {/* Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-dark-gray to-racing-black">
                 {rider.image ? (
                   <img src={rider.image} alt={rider.name} className="w-full h-full object-cover" />
@@ -42,16 +41,12 @@ const HallOfFame = () => {
                   </div>
                 )}
               </div>
-
-              {/* Dark overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-racing-black via-racing-black/40 to-transparent" />
-
-              {/* Text */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-heading font-bold text-xl md:text-2xl text-white uppercase group-hover:text-racing-gold transition-colors">
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <h3 className="font-heading font-bold text-lg md:text-xl text-white uppercase group-hover:text-racing-gold transition-colors">
                   {rider.name}
                 </h3>
-                <p className="text-racing-gold text-sm font-heading font-semibold uppercase tracking-wide mt-1">
+                <p className="text-racing-gold text-xs font-heading font-semibold uppercase tracking-wide mt-1">
                   {rider.achievement}
                 </p>
               </div>
