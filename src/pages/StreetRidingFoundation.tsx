@@ -5,7 +5,7 @@ import StackingModules from "@/components/StackingModules";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MotoGPHero from "@/components/MotoGPHero";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
 import MadRabbitRiders from "@/components/MadRabbitRiders";
 import WhatToWatch from "@/components/WhatToWatch";
@@ -71,15 +71,11 @@ const StreetRidingFoundation = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <MotoGPHero
-          backgroundImage={programLevel1}
-          badge="FOUNDATION"
-          headline="Reset Your Fundamentals. Ride with Clarity."
-          subtitle="This is where serious improvement begins. 4 Days · All Skill Levels · Track-Based Learning"
+        <ProgramHeroBanner
+          headline="Premier Riding Foundations & Track-Based Training in India"
+          ctaPrice="₹12,000"
+          nextBatchDate="Next batch: April 20"
         />
-
-
-
 
         {/* Program Card + Lead Form */}
         <section className="py-12 sm:py-16 bg-dark-gray">
