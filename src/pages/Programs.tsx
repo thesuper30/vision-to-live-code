@@ -241,7 +241,7 @@ const Programs = () => {
 
                     {program.learns && program.learns.length > 0 && (
                       <div className="mb-6">
-                        <h5 className="font-heading font-bold text-white text-sm mb-3 uppercase tracking-wide">We Cover</h5>
+                        <h5 className="font-heading font-bold text-white text-sm mb-3 uppercase tracking-wide">{"\n"}</h5>
                         <div className="grid grid-cols-2 gap-2">
                           {program.learns.map((item) => (
                             <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
