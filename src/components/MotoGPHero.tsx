@@ -110,26 +110,6 @@ const MotoGPHero = ({
               </div>
             )}
           </motion.div>
-
-          {/* Quick-access tabs */}
-          {showTabs && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="flex flex-wrap gap-2 mt-2"
-            >
-              {quickTabs.map((tab) => (
-                <Link
-                  key={tab.label}
-                  to={tab.to}
-                  className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-sm text-white text-sm font-heading font-semibold uppercase tracking-wide border border-white/20 hover:bg-racing-gold hover:text-racing-black hover:border-racing-gold transition-all duration-300"
-                >
-                  {tab.label}
-                </Link>
-              ))}
-            </motion.div>
-          )}
         </div>
       </div>
     </section>
