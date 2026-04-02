@@ -18,7 +18,7 @@ const ProgramHeroBanner = ({
   heroVideo = "/videos/hero-video.mp4",
 }: ProgramHeroBannerProps) => {
   return (
-    <section className="relative bg-racing-black overflow-hidden pt-20 md:pt-24">
+    <section className="relative bg-racing-black pt-20 md:pt-24 min-h-[500px]">
       <div className="racing-container py-12 md:py-16 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Content */}
