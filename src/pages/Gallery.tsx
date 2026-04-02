@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
+import MotoGPHero from "@/components/MotoGPHero";
 import Footer from "@/components/Footer";
-import { X, ChevronLeft, ChevronRight, Image, Film, Filter, Sparkles } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Image, Film, Filter } from "lucide-react";
 import heroImage from "@/assets/hero-racing.jpg";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
