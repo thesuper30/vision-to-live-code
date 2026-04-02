@@ -96,24 +96,7 @@ const SuperbikeSchool = () => {
         <DynamicSubNav />
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
-        <section id="what-youll-learn" data-submenu-label="What You'll Learn" className="section-light scroll-mt-24">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-racing-gold font-heading font-bold uppercase mb-3">What We Cover</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5 max-w-[1200px] mx-auto">
-              {curriculum.map((mod, i) => (
-                <motion.div key={mod.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.4 }} className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200">
-                  <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center bg-racing-gold">
-                    <mod.icon className="w-6 h-6 text-foreground" />
-                  </div>
-                  <h4 className="text-foreground font-heading font-bold text-sm uppercase tracking-wider mb-3">{mod.title}</h4>
-                  <p className="text-muted-foreground text-[13px] leading-relaxed">{mod.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <StackingModules modules={curriculum} heading="What We Cover" />
 
         <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
         <div id="blogs-articles" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
