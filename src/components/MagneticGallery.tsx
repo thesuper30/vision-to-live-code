@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
-import { X, ZoomIn, ArrowRight } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import action1 from "@/assets/gallery/action-1.jpg";
@@ -135,10 +135,6 @@ const MagneticCard = ({
           <p className="font-heading font-bold text-white text-base leading-tight mb-1 truncate">
             {item.caption}
           </p>
-          <div className="flex items-center gap-2 text-racing-gold text-sm font-medium">
-            <ZoomIn className="w-4 h-4 flex-shrink-0" />
-            <span className="truncate">View full image</span>
-          </div>
         </motion.div>
 
         <AnimatePresence>
