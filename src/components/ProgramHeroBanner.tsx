@@ -15,6 +15,7 @@ const ProgramHeroBanner = ({
   headline = "Premier Motorcycle Racing Academy & Training in India",
   nextBatchDate = "Next batch: March 15",
   ctaPrice = "₹16,000",
+  heroVideo = "/videos/hero-video.mp4",
 }: ProgramHeroBannerProps) => {
   return (
     <section className="relative bg-racing-black overflow-hidden">
