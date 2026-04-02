@@ -192,7 +192,7 @@ const Programs = () => {
         />
 
         <ExpertTrainers />
-        <ProgramHeroBanner />
+        
         <LearningPath />
 
         {/* Core Training Programs */}

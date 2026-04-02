@@ -82,7 +82,7 @@ const OpenTrackDays = () => {
         />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Open Track Day Experience" />
+        
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

@@ -79,7 +79,7 @@ const StreetRidingFoundation = () => {
         />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Motorcycle Riding Foundations Program" />
+        
 
         {/* Program Card + Lead Form */}
         <section className="py-12 sm:py-16 bg-dark-gray">

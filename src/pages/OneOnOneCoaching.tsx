@@ -73,7 +73,7 @@ const OneOnOneCoaching = () => {
         />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier One-on-One Coaching Program" />
+        
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

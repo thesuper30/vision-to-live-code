@@ -80,7 +80,7 @@ const TrackRidingTraining = () => {
         />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Advanced Riding Techniques Program" />
+        
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
