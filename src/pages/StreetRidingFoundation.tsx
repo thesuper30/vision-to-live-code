@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Check, Clock, Users, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield, Zap } from "lucide-react";
+import { ArrowLeft, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield } from "lucide-react";
 import ExpertTrainers from "@/components/ExpertTrainers";
 
 import Navbar from "@/components/Navbar";
