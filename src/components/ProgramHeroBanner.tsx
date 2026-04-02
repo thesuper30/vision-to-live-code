@@ -96,11 +96,17 @@ const ProgramHeroBanner = ({
             </div>
 
             <div className="rounded-2xl overflow-hidden">
-              <img
-                src={heroImage}
-                alt="Mad Rabbit Racing"
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                poster={heroImage}
                 className="w-full h-auto object-cover rounded-2xl"
-              />
+              >
+                <source src={heroVideo} type="video/mp4" />
+              </video>
             </div>
 
             {/* Stats Bar */}
