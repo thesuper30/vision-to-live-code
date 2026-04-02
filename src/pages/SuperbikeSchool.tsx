@@ -5,7 +5,7 @@ import StackingModules from "@/components/StackingModules";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MotoGPHero from "@/components/MotoGPHero";
+import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
 import MadRabbitRiders from "@/components/MadRabbitRiders";
 import WhatToWatch from "@/components/WhatToWatch";
