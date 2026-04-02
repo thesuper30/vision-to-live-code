@@ -72,6 +72,9 @@ const SuperbikeSchool = () => {
           subtitle="Built exclusively for high-performance machine riders. Where power becomes precision."
         />
 
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Superbike Training Program" />
+
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-8 items-start">

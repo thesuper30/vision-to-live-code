@@ -79,6 +79,9 @@ const TrackRidingTraining = () => {
           subtitle="Personalized coaching. Advanced technique. Total control. For riders ready to push further."
         />
 
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Advanced Riding Techniques Program" />
+
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-8 items-start">
