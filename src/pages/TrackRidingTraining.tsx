@@ -72,9 +72,15 @@ const TrackRidingTraining = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <ProgramHeroBanner headline="India's Premier Advanced Riding Techniques Program" />
+        <MotoGPHero
+          backgroundImage={trackHero}
+          badge="ADVANCED"
+          headline="Master the Next Level of Your Riding."
+          subtitle="Personalized coaching. Advanced technique. Total control. For riders ready to push further."
+        />
 
         <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Advanced Riding Techniques Program" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">

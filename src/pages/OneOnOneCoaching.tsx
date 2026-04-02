@@ -65,9 +65,15 @@ const OneOnOneCoaching = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <ProgramHeroBanner headline="India's Premier One-on-One Coaching Program" />
+        <MotoGPHero
+          backgroundImage={programPersonal}
+          badge="EXCLUSIVE"
+          headline="Your Learning Curve Takes Off Here."
+          subtitle="Intensive. Personalized. Transformational. Train one-on-one with our expert coaches at technical circuits."
+        />
 
         <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier One-on-One Coaching Program" />
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
