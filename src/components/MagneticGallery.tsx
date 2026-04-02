@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
-import { X, ZoomIn, ArrowRight } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import action1 from "@/assets/gallery/action-1.jpg";
