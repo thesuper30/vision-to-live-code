@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Check, Clock, Users, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield, Zap } from "lucide-react";
+import { ArrowLeft, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield } from "lucide-react";
 import ExpertTrainers from "@/components/ExpertTrainers";
+import StackingModules from "@/components/StackingModules";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -104,25 +104,7 @@ const StreetRidingFoundation = () => {
         <DynamicSubNav />
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
 
-        <section id="what-youll-learn" data-submenu-label="What You'll Learn" className="py-16 bg-background scroll-mt-24">
-          <div className="max-w-[1200px] mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-racing-gold font-heading font-bold text-2xl md:text-3xl uppercase mb-3">What You Will Learn</h2>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto">9 modules covering everything from basics to advanced riding techniques</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5">
-              {modules.map((mod, i) => (
-                <motion.div key={mod.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.4 }} className="bg-card border border-border p-10 text-center hover:border-racing-gold/60 transition-colors duration-200">
-                  <div className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center bg-racing-gold">
-                    <mod.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h4 className="text-foreground font-heading font-bold text-sm uppercase tracking-wider mb-3">{mod.title}</h4>
-                  <p className="text-muted-foreground text-[13px] leading-relaxed">{mod.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering everything from basics to advanced riding techniques" />
 
         <section className="py-12 bg-card border-t border-border">
           <div className="racing-container max-w-3xl mx-auto text-center">
