@@ -79,8 +79,8 @@ const TrackRidingTraining = () => {
           subtitle="Personalized coaching. Advanced technique. Total control. For riders ready to push further."
         />
 
-        <ExpertTrainers />
-        
+
+
 
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
