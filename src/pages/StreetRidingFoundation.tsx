@@ -71,15 +71,9 @@ const StreetRidingFoundation = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <MotoGPHero
-          backgroundImage={programLevel1}
-          badge="FOUNDATION"
-          headline="Reset Your Fundamentals. Ride with Clarity."
-          subtitle="This is where serious improvement begins. 4 Days · All Skill Levels · Track-Based Learning"
-        />
+        <ProgramHeroBanner headline="India's Premier Motorcycle Riding Foundations Program" />
 
         <ExpertTrainers />
-        <ProgramHeroBanner headline="India's Premier Motorcycle Riding Foundations Program" />
 
         {/* Program Card + Lead Form */}
         <section className="py-12 sm:py-16 bg-dark-gray">
