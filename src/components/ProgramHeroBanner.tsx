@@ -24,8 +24,7 @@ const ProgramHeroBanner = ({
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
             <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-[1.1] mb-6">
