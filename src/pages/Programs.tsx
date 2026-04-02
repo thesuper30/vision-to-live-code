@@ -239,7 +239,7 @@ const Programs = () => {
                       {program.description}
                     </p>
 
-                    {program.learns && (
+                    {program.learns && program.learns.length > 0 && (
                       <div className="mb-6">
                         <h5 className="font-heading font-bold text-white text-sm mb-3 uppercase tracking-wide">We Cover</h5>
                         <div className="grid grid-cols-2 gap-2">
@@ -259,20 +259,24 @@ const Programs = () => {
                       </p>
                     )}
 
-                    {program.videoAnalysis && (
+                    {program.videoAnalysis && (program.videoAnalysis.description !== "​" || program.videoAnalysis.covers.length > 0) && (
                       <div className="mb-6 p-4 rounded-xl bg-dark-gray border border-racing-gold/20">
                         <h5 className="font-heading font-bold text-racing-gold text-sm mb-3">{program.videoAnalysis.subHeading}</h5>
-                        <p className="font-body text-steel-gray text-sm leading-relaxed mb-4">
-                          {program.videoAnalysis.description}
-                        </p>
-                        <div className="grid grid-cols-2 gap-2">
-                          {program.videoAnalysis.covers.map((item) => (
-                            <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
-                              <Check className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
+                        {program.videoAnalysis.description !== "​" && (
+                          <p className="font-body text-steel-gray text-sm leading-relaxed mb-4">
+                            {program.videoAnalysis.description}
+                          </p>
+                        )}
+                        {program.videoAnalysis.covers.length > 0 && (
+                          <div className="grid grid-cols-2 gap-2">
+                            {program.videoAnalysis.covers.map((item) => (
+                              <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
+                                <Check className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" />
+                                <span>{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
 
