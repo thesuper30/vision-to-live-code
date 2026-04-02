@@ -51,7 +51,7 @@ const programs = [
     badgeColor: "bg-racing-gold",
     includes: ["Advanced coaching", "Bike rental", "Certificate", "Data telemetry", "1-on-1 review"],
     excludes: ["Riding gear (rental available)", "Accommodation", "Transport"],
-    learns: ["Personalized advanced body positioning", "Trail braking mastery", "Multiple line options for different corners", "\n", "Consistency and precision under all conditions"],
+    learns: [],
     closingLine: "No matter where you start, we guide you to master the next level of your riding.",
     requiresLevel: "Requires Level 1 & 2 Foundation",
     videoAnalysis: {
