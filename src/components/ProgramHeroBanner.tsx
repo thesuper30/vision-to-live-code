@@ -8,12 +8,14 @@ interface ProgramHeroBannerProps {
   highlightWords?: { text: string; color: "gold" | "cyan" }[];
   nextBatchDate?: string;
   ctaPrice?: string;
+  heroVideo?: string;
 }
 
 const ProgramHeroBanner = ({
   headline = "Premier Motorcycle Racing Academy & Training in India",
   nextBatchDate = "Next batch: March 15",
   ctaPrice = "₹16,000",
+  heroVideo = "/videos/hero-video.mp4",
 }: ProgramHeroBannerProps) => {
   return (
     <section className="relative bg-racing-black overflow-hidden">
@@ -94,11 +96,17 @@ const ProgramHeroBanner = ({
             </div>
 
             <div className="rounded-2xl overflow-hidden">
-              <img
-                src={heroImage}
-                alt="Mad Rabbit Racing"
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                poster={heroImage}
                 className="w-full h-auto object-cover rounded-2xl"
-              />
+              >
+                <source src={heroVideo} type="video/mp4" />
+              </video>
             </div>
 
             {/* Stats Bar */}
