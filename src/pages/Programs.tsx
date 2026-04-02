@@ -4,10 +4,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
-
 import LearningPath from "@/components/LearningPath";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
+import DynamicSubNav from "@/components/DynamicSubNav";
 import { Clock, Users, Check, X, ArrowRight, ChevronRight, Shield, Calendar, Zap } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
@@ -180,23 +180,27 @@ const Programs = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
+        {/* 1. Hero Section */}
         <MotoGPHero
           backgroundImage={programsHero}
           headline="Professional Motorcycle Track Training Programs"
           subtitle="Courses designed for every skill level – from your first track day to championship podiums."
           badge="PROGRAMS"
           ctaButtons={[
-            { label: "Explore Programs", to: "#programs", primary: true },
+            { label: "Explore Programs", to: "#core-programs", primary: true },
             { label: "Contact Us", to: "/contact" },
           ]}
         />
 
-        <ExpertTrainers />
-        
-        <LearningPath />
+        <DynamicSubNav />
 
-        {/* Core Training Programs */}
-        <section id="programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
+        {/* 2. Your Learning Path */}
+        <div id="learning-path" data-submenu-label="Learning Path">
+          <LearningPath />
+        </div>
+
+        {/* 3. Core Training Programs */}
+        <section id="core-programs" data-submenu-label="Core Programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="mb-10">
               <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Row 1</p>
@@ -210,8 +214,8 @@ const Programs = () => {
           </div>
         </section>
 
-        {/* Track Experience Programs */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+        {/* 4. Track Experience Programs */}
+        <section id="track-experience" data-submenu-label="Track Experience" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="mb-10">
               <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Row 2</p>
@@ -225,8 +229,8 @@ const Programs = () => {
           </div>
         </section>
 
-        {/* Comparison Table */}
-        <section id="compare" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
+        {/* 5. Compare Programs */}
+        <section id="compare-programs" data-submenu-label="Compare Programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="text-pre-heading mb-4 block">COMPARE PROGRAMS</span>
@@ -270,8 +274,8 @@ const Programs = () => {
           </div>
         </section>
 
-        {/* Open Track Days */}
-        <section id="track-days" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+        {/* 6. Open Track Days */}
+        <section id="open-track-days" data-submenu-label="Open Track Days" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-12">
               <span className="inline-block px-3 py-1 rounded-full bg-error/20 text-error font-heading font-bold text-xs uppercase tracking-wide mb-4">
@@ -324,8 +328,8 @@ const Programs = () => {
           </div>
         </section>
 
-        {/* Corporate Training */}
-        <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
+        {/* 7. Corporate Team Building */}
+        <section id="corporate-training" data-submenu-label="Corporate Training" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
               <h2 className="text-white mb-4">
@@ -359,36 +363,39 @@ const Programs = () => {
           </div>
         </section>
 
-        <WhatToWatch />
-        <Documentaries />
+        {/* 8. Expert Trainers */}
+        <div id="expert-trainers" data-submenu-label="Expert Trainers">
+          <ExpertTrainers />
+        </div>
 
-        {/* Final CTA */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
+        {/* 9. What to Watch */}
+        <div id="what-to-watch" data-submenu-label="What to Watch">
+          <WhatToWatch />
+        </div>
+
+        {/* 10. Hear Your Mentors */}
+        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors">
+          <Documentaries />
+        </div>
+
+        {/* 11. Ready to Begin */}
+        <section id="get-started" data-submenu-label="Get Started" className="py-12 sm:py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-racing-gold to-transparent" />
           <div className="racing-container relative z-10 text-center">
-            <h2 className="text-white mb-6">
-              Ready to Begin Your <span className="text-racing-gold">Racing Journey?</span>
+            <h2 className="text-white mb-4">
+              Ready to Take the <span className="text-racing-gold">Track?</span>
             </h2>
-            <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto mb-10">
-              <div className="text-center">
-                <div className="font-stat text-3xl text-racing-gold">47</div>
-                <p className="text-xs text-steel-gray uppercase">Champions Trained</p>
-              </div>
-              <div className="text-center">
-                <div className="font-stat text-3xl text-racing-gold">94%</div>
-                <p className="text-xs text-steel-gray uppercase">Podium Rate</p>
-              </div>
-              <div className="text-center">
-                <div className="font-stat text-3xl text-racing-gold">2,500+</div>
-                <p className="text-xs text-steel-gray uppercase">Riders Transformed</p>
-              </div>
-            </div>
+            <p className="text-steel-gray max-w-xl mx-auto mb-10 font-body">
+              Whether you're a beginner stepping onto the track for the first time or a seasoned rider chasing podium finishes — your journey starts here.
+            </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact" className="btn-primary">
-                Book Your First Track Day
+              <Link to="#core-programs" className="btn-secondary inline-flex items-center gap-2">
+                View Programs
+              </Link>
+              <Link to="/book-session" className="btn-primary inline-flex items-center gap-2">
+                Book Your Session
                 <ChevronRight className="w-5 h-5" />
               </Link>
-              <Link to="/contact" className="btn-secondary">Contact Our Team</Link>
             </div>
           </div>
         </section>
