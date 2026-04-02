@@ -180,19 +180,9 @@ const Programs = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        <MotoGPHero
-          backgroundImage={programsHero}
-          headline="Professional Motorcycle Track Training Programs"
-          subtitle="Courses designed for every skill level – from your first track day to championship podiums."
-          badge="PROGRAMS"
-          ctaButtons={[
-            { label: "Explore Programs", to: "#programs", primary: true },
-            { label: "Contact Us", to: "/contact" },
-          ]}
-        />
+        <ProgramHeroBanner />
 
         <ExpertTrainers />
-        <ProgramHeroBanner />
         <LearningPath />
 
         {/* Core Training Programs */}
