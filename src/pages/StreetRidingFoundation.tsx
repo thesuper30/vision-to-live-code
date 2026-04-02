@@ -76,6 +76,9 @@ const StreetRidingFoundation = () => {
           subtitle="This is where serious improvement begins. 4 Days · All Skill Levels · Track-Based Learning"
         />
 
+        <ExpertTrainers />
+        <ProgramHeroBanner headline="India's Premier Motorcycle Riding Foundations Program" />
+
         {/* Program Card + Lead Form */}
         <section className="py-12 sm:py-16 bg-dark-gray">
           <div className="racing-container">
