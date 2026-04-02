@@ -18,14 +18,13 @@ const ProgramHeroBanner = ({
   heroVideo = "/videos/hero-video.mp4",
 }: ProgramHeroBannerProps) => {
   return (
-    <section className="relative bg-racing-black overflow-hidden pt-20 md:pt-24">
+    <section className="relative bg-racing-black pt-20 md:pt-24 min-h-[500px]">
       <div className="racing-container py-12 md:py-16 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
             <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-[1.1] mb-6">
@@ -85,8 +84,7 @@ const ProgramHeroBanner = ({
           {/* Right Side - Hero Video */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
