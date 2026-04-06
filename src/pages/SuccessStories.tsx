@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotoGPHero from "@/components/MotoGPHero";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
 import testimonial1 from "@/assets/testimonial-1.jpg";
 import testimonial2 from "@/assets/testimonial-2.jpg";
 import testimonial3 from "@/assets/testimonial-3.jpg";
+import heroImage from "@/assets/victory-celebration.jpg";
 
 const traineeTestimonials = [
   { quote: "Went from complete beginner to finishing on the podium at the National Championship in under a year. The structured approach and data-driven coaching made all the difference.", name: "Amit Sharma", title: "2024 Rookie Champion", improvement: "Lap time: -12 seconds", image: testimonial1 },
@@ -52,17 +55,14 @@ const SuccessStories = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
-        {/* Hero */}
-        <section className="py-16 lg:py-24 bg-racing-black">
-          <div className="racing-container text-center">
-            <p className="text-pre-heading mb-4">REAL STORIES</p>
-            <h1 className="text-white mb-4">Success Stories</h1>
-            <p className="font-body text-xl text-steel-gray max-w-2xl mx-auto">
-              Real riders. Real results. Hear from the Mad Rabbit community.
-            </p>
-          </div>
-        </section>
+      <main>
+        {/* Hero Section - matching About page design */}
+        <MotoGPHero
+          backgroundImage={heroImage}
+          headline="Success Stories"
+          subtitle="Real riders. Real results. Hear from the Mad Rabbit community — stories of transformation, triumph, and track mastery."
+          badge="REAL STORIES"
+        />
 
         {/* Tabs + Grid */}
         <section className="py-16 bg-dark-gray">
@@ -88,6 +88,28 @@ const SuccessStories = () => {
                   <TestimonialCard t={t} />
                 </motion.div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Buttons Section */}
+        <section className="py-12 bg-racing-black">
+          <div className="racing-container">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                to="/events"
+                className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-sm uppercase px-8 py-4 rounded-xl hover:bg-racing-gold/90 transition-colors"
+              >
+                Explore Upcoming Events
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/programs"
+                className="inline-flex items-center gap-2 border-2 border-white/30 text-white font-heading font-bold text-sm uppercase px-8 py-4 rounded-xl hover:bg-white/10 transition-colors"
+              >
+                View Our Programs
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>

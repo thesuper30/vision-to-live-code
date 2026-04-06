@@ -35,6 +35,8 @@ const galleryItems = [
   { id: 13, src: group2, caption: "Learning together", category: "Training", size: "medium" },
   { id: 14, src: action4, caption: "Professional racing form", category: "Action", size: "medium" },
   { id: 15, src: action2, caption: "Group track session", category: "Training", size: "wide" },
+  { id: 16, src: racing7, caption: "Track day intensity", category: "Action", size: "medium" },
+  { id: 17, src: group1, caption: "Champions in the making", category: "Training", size: "medium" },
 ];
 
 const MagneticCard = ({ 
@@ -127,12 +129,12 @@ const MagneticCard = ({
         </motion.div>
 
         <motion.div
-          className="absolute bottom-0 left-0 right-0 p-4 overflow-hidden"
+          className="absolute bottom-0 left-0 right-0 p-3 md:p-4 overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 20 }}
           transition={{ duration: 0.4, delay: 0.05 }}
         >
-          <p className="font-heading font-bold text-white text-base leading-tight mb-1 truncate">
+          <p className="font-heading font-bold text-white text-sm md:text-base leading-tight mb-1 line-clamp-2 break-words">
             {item.caption}
           </p>
         </motion.div>

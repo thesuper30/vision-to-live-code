@@ -115,15 +115,18 @@ const GallerySection = () => {
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-racing-black/0 group-hover:bg-racing-black/50 transition-colors duration-300" />
-                <div className="absolute inset-0 p-4 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="inline-block self-start px-2 py-0.5 text-xs font-semibold bg-electric-cyan text-racing-black rounded mb-2">
-                    {item.category}
-                  </span>
-                  <p className="text-white font-heading font-bold text-sm">{item.caption}</p>
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+                />
+                <div className="absolute inset-0 border-2 border-racing-gold rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-electric-cyan/90 backdrop-blur-sm text-racing-black text-xs font-heading font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  {item.category}
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <p className="font-heading font-bold text-white text-sm leading-tight line-clamp-2 break-words">{item.caption}</p>
                   <div className="flex items-center gap-1 mt-1">
                     <MapPin className="w-3 h-3 text-white/70" />
                     <span className="text-white/70 text-xs">{item.location} • {item.date}</span>
