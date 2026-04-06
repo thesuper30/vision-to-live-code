@@ -1,34 +1,30 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
-  const prevPathname = useRef(pathname);
+  const { pathname } = useLocation();
 
-  // Always scroll to top when pathname changes — ignore hash completely on new page loads
+  // Immediate scroll before paint
   useLayoutEffect(() => {
-    if (pathname !== prevPathname.current) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      prevPathname.current = pathname;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
 
-      // Override browser's native hash-scroll with a micro-delay
-      if (hash) {
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-        });
-      }
-    }
-  }, [pathname, hash]);
-
-  // Safety net: after paint, force top again for lazy-loaded content
+  // Multiple safety nets to override browser hash-scroll and lazy-loaded layout shifts
   useEffect(() => {
-    if (pathname !== prevPathname.current) return; // already handled above
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+
     const raf = requestAnimationFrame(() => {
-      if (window.scrollY !== 0 && pathname === prevPathname.current) {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     });
-    return () => cancelAnimationFrame(raf);
+
+    const timeout = setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }, 50);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timeout);
+    };
   }, [pathname]);
 
   return null;
