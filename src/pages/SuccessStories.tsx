@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -27,36 +27,15 @@ const trainerTestimonials = [
   { quote: "The one-on-one coaching format allows me to truly customize training for each rider. Every session is different, and every rider leaves measurably better than when they arrived.", name: "Coach Deepak R.", title: "Senior Track Instructor", improvement: "Avg -10s per student", image: testimonial1 },
 ];
 
-const TestimonialCard = ({ t }: { t: typeof traineeTestimonials[0] }) => (
-  <div className="bg-light-gray rounded-2xl p-6 sm:p-8 border border-white/[0.08]">
-    <div className="flex gap-1 mb-4">
-      {[...Array(5)].map((_, i) => (
-        <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
-      ))}
-    </div>
-    <p className="font-body text-steel-gray leading-relaxed mb-6">"{t.quote}"</p>
-    <div className="flex items-center gap-4 pt-6 border-t border-white/[0.08]">
-      <img src={t.image} alt={t.name} className="w-12 h-12 rounded-full object-cover" />
-      <div className="flex-1">
-        <div className="font-heading font-bold text-white">{t.name}</div>
-        <div className="text-sm text-medium-gray">{t.title}</div>
-      </div>
-      <div className="px-3 py-1 bg-racing-gold/15 rounded-full text-xs font-medium text-racing-gold">
-        {t.improvement}
-      </div>
-    </div>
-  </div>
-);
-
 const SuccessStories = () => {
   const [activeTab, setActiveTab] = useState<"trainee" | "trainer">("trainee");
   const testimonials = activeTab === "trainee" ? traineeTestimonials : trainerTestimonials;
+  const duplicatedTestimonials = [...testimonials, ...testimonials];
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        {/* Hero Section - matching About page design */}
         <MotoGPHero
           backgroundImage={heroImage}
           headline="Success Stories"
@@ -64,30 +43,103 @@ const SuccessStories = () => {
           badge="REAL STORIES"
         />
 
-        {/* Tabs + Grid */}
-        <section className="py-16 bg-dark-gray">
-          <div className="racing-container">
-            <div className="flex justify-center gap-4 mb-12">
-              {(["trainee", "trainer"] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-6 py-3 rounded-lg font-heading font-semibold text-sm uppercase tracking-wide transition-all ${
-                    activeTab === tab
-                      ? "bg-racing-gold text-racing-black"
-                      : "bg-light-gray text-steel-gray border border-white/10 hover:text-white"
-                  }`}
-                >
-                  {tab === "trainee" ? "Trainee Testimonials" : "Trainer Testimonials"}
-                </button>
-              ))}
+        {/* Testimonials — matches Home page "Hear From Our Champions" */}
+        <section className="py-12 sm:py-16 lg:py-24 bg-racing-black overflow-hidden">
+          <div className="racing-container mb-12">
+            <div className="text-center">
+              <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-4">
+                Success Stories
+              </p>
+              <h2 className="text-white mb-4">
+                Hear From Our Champions
+              </h2>
+              <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto mb-8">
+                Real results from real riders. 94% of our students achieve podium finishes.
+              </p>
+
+              <div className="flex justify-center gap-3">
+                {(["trainee", "trainer"] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`px-5 py-2.5 rounded-lg font-heading font-semibold text-sm uppercase tracking-wide transition-all ${
+                      activeTab === tab
+                        ? "bg-racing-gold text-racing-black"
+                        : "bg-light-gray text-steel-gray border border-white/10 hover:text-white"
+                    }`}
+                  >
+                    {tab === "trainee" ? "Trainee Testimonials" : "Trainer Testimonials"}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {testimonials.map((t, i) => (
-                <motion.div key={t.name} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-                  <TestimonialCard t={t} />
-                </motion.div>
-              ))}
+          </div>
+
+          {/* Infinite Scroll Testimonials — same as Home page */}
+          <div className="relative">
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-racing-black to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-racing-black to-transparent z-10" />
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                className="flex gap-6"
+                animate={{ x: ["0%", "-50%"] }}
+                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                initial={{ opacity: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                {duplicatedTestimonials.map((testimonial, index) => (
+                  <div
+                    key={`testimonial-${activeTab}-${index}`}
+                    className="flex-shrink-0 w-[320px] sm:w-[400px] bg-light-gray rounded-2xl p-6 sm:p-8 border border-white/[0.08]"
+                  >
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-racing-gold text-racing-gold" />
+                      ))}
+                    </div>
+
+                    <p className="font-body text-steel-gray leading-relaxed mb-6">
+                      "{testimonial.quote}"
+                    </p>
+
+                    <div className="flex items-center gap-4 pt-6 border-t border-white/[0.08]">
+                      <img
+                        src={testimonial.image}
+                        alt={testimonial.name}
+                        className="w-12 h-12 rounded-full object-cover"
+                      />
+                      <div className="flex-1">
+                        <div className="font-heading font-bold text-white">
+                          {testimonial.name}
+                        </div>
+                        <div className="text-sm text-medium-gray">
+                          {testimonial.title}
+                        </div>
+                      </div>
+                      <div className="px-3 py-1 bg-racing-gold/15 rounded-full text-xs font-medium text-racing-gold">
+                        {testimonial.improvement}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Trust Badge */}
+          <div className="racing-container mt-12">
+            <div className="flex flex-wrap justify-center items-center gap-8 text-steel-gray">
+              <div className="flex items-center gap-2">
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-racing-gold text-racing-gold" />
+                  ))}
+                </div>
+                <span className="font-heading font-bold text-white">4.9/5</span>
+                <span className="text-sm">from 247 Google reviews</span>
+              </div>
             </div>
           </div>
         </section>
