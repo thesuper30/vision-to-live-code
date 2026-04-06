@@ -64,11 +64,14 @@ const DynamicSubNav = () => {
   }, [items]);
 
   useEffect(() => {
-    // Auto-scroll active item into view in the nav
+    // Auto-scroll active item into view within the nav bar (horizontal only)
     if (!navRef.current || !active) return;
-    const activeEl = navRef.current.querySelector(`[data-nav-id="${active}"]`);
+    const activeEl = navRef.current.querySelector(`[data-nav-id="${active}"]`) as HTMLElement | null;
     if (activeEl) {
-      activeEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      // Use scrollLeft on the container instead of scrollIntoView to avoid moving the page
+      const container = navRef.current;
+      const scrollLeft = activeEl.offsetLeft - container.offsetWidth / 2 + activeEl.offsetWidth / 2;
+      container.scrollTo({ left: scrollLeft, behavior: "smooth" });
     }
   }, [active]);
 
