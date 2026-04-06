@@ -219,7 +219,7 @@ const Events = () => {
             </div>
             {loadingEvents ? (
               <div className="flex justify-center py-12"><div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" /></div>
-            ) : dbEvents.length === 0 ? (
+            ) : (dbEvents.length === 0 ? dummyEvents : dbEvents).length === 0 ? (
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="space-y-4 max-w-4xl mx-auto mb-10">
