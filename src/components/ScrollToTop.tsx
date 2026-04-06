@@ -1,26 +1,27 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
+  const prevPathname = useRef(pathname);
 
-  // useLayoutEffect fires synchronously before paint
+  // Always scroll to top when the pathname changes (new page)
   useLayoutEffect(() => {
-    if (!hash) {
+    if (pathname !== prevPathname.current) {
       window.scrollTo(0, 0);
+      prevPathname.current = pathname;
     }
-  }, [pathname, hash]);
+  }, [pathname]);
 
-  // Also fire after paint as a safety net for lazy-loaded content
+  // Safety net after paint for lazy-loaded content
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      const raf = requestAnimationFrame(() => {
+    const raf = requestAnimationFrame(() => {
+      if (window.scrollY !== 0) {
         window.scrollTo(0, 0);
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-  }, [pathname, hash]);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
 
   return null;
 };
