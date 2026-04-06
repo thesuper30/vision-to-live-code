@@ -223,7 +223,7 @@ const Events = () => {
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="space-y-4 max-w-4xl mx-auto mb-10">
-                {dbEvents.map((event) => {
+                {(dbEvents.length === 0 ? dummyEvents : dbEvents).map((event) => {
                   const displayPrice = event.early_bird_price || event.price;
                   const hasLowSpots = event.spots_left <= 5;
                   return (
