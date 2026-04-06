@@ -105,8 +105,12 @@ const MagneticCard = ({
           loading="lazy"
         />
         
+        {/* Always-visible gradient for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/30 to-transparent" />
+
+        {/* Enhanced hover gradient */}
         <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-racing-black/90 via-racing-black/40 to-transparent"
           initial={{ opacity: 0 }}
           animate={{ opacity: isHovered ? 1 : 0 }}
           transition={{ duration: 0.4 }}
@@ -128,16 +132,12 @@ const MagneticCard = ({
           {item.category}
         </motion.div>
 
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 p-3 md:p-4 overflow-hidden"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 20 }}
-          transition={{ duration: 0.4, delay: 0.05 }}
-        >
-          <p className="font-heading font-bold text-white text-sm md:text-base leading-tight mb-1 line-clamp-2 break-words">
+        {/* Always-visible caption */}
+        <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-[2]">
+          <p className="font-heading font-bold text-white text-sm md:text-base leading-tight line-clamp-2 break-words drop-shadow-lg">
             {item.caption}
           </p>
-        </motion.div>
+        </div>
 
         <AnimatePresence>
           {isHovered && (

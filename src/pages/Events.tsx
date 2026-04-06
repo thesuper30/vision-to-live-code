@@ -64,6 +64,13 @@ type DBEvent = {
   spots_left: number; total_spots: number;
 };
 
+const dummyEvents: DBEvent[] = [
+  { id: "d1", title: "Level 1 & 2 Foundation Track School", description: null, location: "Bengaluru Track", start_date: "2026-02-24", end_date: "2026-02-25", poster_url: null, price: 12000, early_bird_price: 9999, program: "Level 1 & 2", spots_left: 4, total_spots: 12 },
+  { id: "d2", title: "Level 1 & 2 Foundation Track School", description: null, location: "Kari Motor Speedway", start_date: "2026-03-08", end_date: "2026-03-09", poster_url: null, price: 14000, early_bird_price: 11999, program: "Level 1 & 2", spots_left: 6, total_spots: 10 },
+  { id: "d3", title: "Level 3 & 4 Advanced Track School", description: null, location: "Bengaluru Track", start_date: "2026-03-28", end_date: "2026-03-29", poster_url: null, price: 18000, early_bird_price: 14999, program: "Level 3 & 4", spots_left: 5, total_spots: 8 },
+  { id: "d4", title: "Superbike School Premium", description: null, location: "BIC, Greater Noida", start_date: "2026-03-15", end_date: "2026-03-16", poster_url: null, price: 44999, early_bird_price: null, program: "Superbike", spots_left: 3, total_spots: 8 },
+];
+
 const pastEvents = [
   { title: "Level 1 & 2 Foundation", date: "Jan 20-21, 2026", location: "Bengaluru", students: 12 },
   { title: "Level 1 & 2 Foundation", date: "Jan 13-14, 2026", location: "Kari", students: 10 },
@@ -212,11 +219,11 @@ const Events = () => {
             </div>
             {loadingEvents ? (
               <div className="flex justify-center py-12"><div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" /></div>
-            ) : dbEvents.length === 0 ? (
+            ) : (dbEvents.length === 0 ? dummyEvents : dbEvents).length === 0 ? (
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="space-y-4 max-w-4xl mx-auto mb-10">
-                {dbEvents.map((event) => {
+                {(dbEvents.length === 0 ? dummyEvents : dbEvents).map((event) => {
                   const displayPrice = event.early_bird_price || event.price;
                   const hasLowSpots = event.spots_left <= 5;
                   return (
