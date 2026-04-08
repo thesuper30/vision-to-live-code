@@ -27,7 +27,7 @@ const RegistrationForm = () => {
   const topRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
 
   useEffect(() => {
     topRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
@@ -119,26 +119,29 @@ const RegistrationForm = () => {
   };
 
   const handleProceed = async () => {
-    if (!validate() || !eventId) return;
+    if (!validate() || !eventId || authLoading) return;
     setLoading(true);
 
     try {
-      // Fetch event price
-      const { data: eventData, error: eventError } = await supabase
-        .from("events")
-        .select("price, early_bird_price")
-        .eq("id", eventId)
-        .single();
+      const isAuthenticatedFlow = !!user;
+      let eventPrice = 0;
 
-      if (eventError) {
-        toast({ title: "Error", description: "Could not fetch event details. Please try again.", variant: "destructive" });
-        setLoading(false);
-        return;
+      if (!isAuthenticatedFlow) {
+        const { data: eventData, error: eventError } = await supabase
+          .from("events")
+          .select("price, early_bird_price")
+          .eq("id", eventId)
+          .single();
+
+        if (eventError) {
+          toast({ title: "Error", description: "Could not fetch event details. Please try again.", variant: "destructive" });
+          setLoading(false);
+          return;
+        }
+
+        eventPrice = eventData?.early_bird_price || eventData?.price || 0;
       }
 
-      const eventPrice = eventData?.early_bird_price || eventData?.price || 0;
-
-      // Insert registration — user_id is set for authenticated, null for guest
       const { data, error } = await supabase
         .from("registrations")
         .insert({
@@ -150,11 +153,11 @@ const RegistrationForm = () => {
           city: form.city,
           dob: form.dob,
           blood_group: form.blood_group,
-          session_type: "event",
-          food_preference: "none",
-          tshirt_size: "none",
-          total_price: eventPrice,
-          user_id: user?.id || null,
+          session_type: isAuthenticatedFlow ? "pending" : "event",
+          food_preference: isAuthenticatedFlow ? "pending" : "none",
+          tshirt_size: isAuthenticatedFlow ? "pending" : "none",
+          total_price: isAuthenticatedFlow ? 0 : eventPrice,
+          user_id: isAuthenticatedFlow ? user.id : null,
         })
         .select("id")
         .single();
@@ -345,10 +348,10 @@ const RegistrationForm = () => {
             {/* Proceed */}
             <button
               onClick={handleProceed}
-              disabled={loading}
+                disabled={loading || authLoading}
               className="w-full bg-racing-gold text-racing-black font-heading font-bold uppercase py-3.5 rounded-xl hover:bg-racing-gold/90 transition-colors disabled:opacity-50 mt-4"
             >
-              {loading ? "Saving..." : "Proceed →"}
+                {authLoading ? "Loading..." : loading ? "Saving..." : "Proceed →"}
             </button>
           </div>
         </div>
