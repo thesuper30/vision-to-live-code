@@ -160,8 +160,8 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
               {event.early_bird_price && <span className="text-xs text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>}
               <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
             </div>
-            <Link to={getProgramRoute(event.program)} className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
-              View Details <ArrowRight className="w-3.5 h-3.5" />
+            <Link to={`/book-session/${event.id}`} className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
+              Book Now <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -267,10 +267,10 @@ const Events = () => {
                             <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
                           </div>
                           <Link
-                            to={getProgramRoute(event.program)}
+                            to={`/book-session/${event.id}`}
                             className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
                           >
-                            View Details
+                            Book Now
                             <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
