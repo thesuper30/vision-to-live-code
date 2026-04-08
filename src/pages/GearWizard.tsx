@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, AlertTriangle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -14,9 +15,37 @@ const GearWizard = () => {
   const regId = searchParams.get("reg");
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, loading: authLoading } = useAuth();
 
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [regValid, setRegValid] = useState<boolean | null>(null);
+
+  // Validate that the registration exists and is accessible
+  useEffect(() => {
+    const validateReg = async () => {
+      if (!regId) {
+        setRegValid(false);
+        return;
+      }
+      // Wait for auth to settle
+      if (authLoading) return;
+      
+      const { data, error } = await supabase
+        .from("registrations")
+        .select("id")
+        .eq("id", regId)
+        .maybeSingle();
+      
+      if (error || !data) {
+        console.error("Registration validation failed:", error);
+        setRegValid(false);
+      } else {
+        setRegValid(true);
+      }
+    };
+    validateReg();
+  }, [regId, authLoading, user]);
 
   const [state, setState] = useState({
     sessionType: "" as "" | "training" | "open-practice",
