@@ -167,6 +167,7 @@ export type Database = {
       }
       registrations: {
         Row: {
+          amount_paid: number | null
           approval_status: string | null
           basic_support: boolean | null
           blood_group: string
@@ -187,9 +188,11 @@ export type Database = {
           id: string
           motorcycle_support: boolean | null
           motorcycle_transport: boolean | null
+          notes: string | null
           one_to_one_training: boolean | null
           payment_date: string | null
           payment_id: string | null
+          payment_method: string | null
           payment_status: string | null
           phone: string
           pincode: string
@@ -205,6 +208,7 @@ export type Database = {
           video_photography: boolean | null
         }
         Insert: {
+          amount_paid?: number | null
           approval_status?: string | null
           basic_support?: boolean | null
           blood_group: string
@@ -225,9 +229,11 @@ export type Database = {
           id?: string
           motorcycle_support?: boolean | null
           motorcycle_transport?: boolean | null
+          notes?: string | null
           one_to_one_training?: boolean | null
           payment_date?: string | null
           payment_id?: string | null
+          payment_method?: string | null
           payment_status?: string | null
           phone: string
           pincode: string
@@ -243,6 +249,7 @@ export type Database = {
           video_photography?: boolean | null
         }
         Update: {
+          amount_paid?: number | null
           approval_status?: string | null
           basic_support?: boolean | null
           blood_group?: string
@@ -263,9 +270,11 @@ export type Database = {
           id?: string
           motorcycle_support?: boolean | null
           motorcycle_transport?: boolean | null
+          notes?: string | null
           one_to_one_training?: boolean | null
           payment_date?: string | null
           payment_id?: string | null
+          payment_method?: string | null
           payment_status?: string | null
           phone?: string
           pincode?: string
