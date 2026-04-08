@@ -174,15 +174,15 @@ const GearWizard = () => {
         : "border-border bg-card hover:border-electric-cyan/30"
     }`;
 
-  // Show loading while auth is initializing
-  if (authLoading) {
+  // Show loading while auth is initializing or registration is being validated
+  if (authLoading || regValid === null) {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
         <main className="py-24 px-4">
           <div className="max-w-2xl mx-auto text-center">
             <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-muted-foreground">Loading...</p>
+            <p className="text-muted-foreground">Loading your session...</p>
           </div>
         </main>
         <Footer />
