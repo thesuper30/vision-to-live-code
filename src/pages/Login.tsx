@@ -18,11 +18,11 @@ const Login = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/dashboard";
-  const { user } = useAuth();
+  const { session } = useAuth();
   const { toast } = useToast();
 
-  // Redirect already-authenticated users
-  if (user) {
+  // Redirect only when there's a valid session (not just a user from unconfirmed signup)
+  if (session) {
     return <Navigate to={redirectTo} replace />;
   }
 
