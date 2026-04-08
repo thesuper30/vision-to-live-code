@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 
 import { useToast } from "@/hooks/use-toast";
 import { Plus, X, User, Phone, Bike } from "lucide-react";
@@ -26,6 +27,7 @@ const RegistrationForm = () => {
   const topRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   useEffect(() => {
     topRef.current?.scrollIntoView({ behavior: "auto", block: "start" });
@@ -52,6 +54,34 @@ const RegistrationForm = () => {
   const [showBikeModal, setShowBikeModal] = useState(false);
   const [bikeForm, setBikeForm] = useState<Motorbike>({ brand: "", model: "" });
 
+  // Auto-fill from authenticated user's profile
+  useEffect(() => {
+    if (user) {
+      const fullName = user.user_metadata?.full_name || "";
+      const email = user.email || "";
+      setForm((f) => ({
+        ...f,
+        full_name: fullName,
+        email: email,
+      }));
+
+      // Also try to fetch phone from profile
+      supabase
+        .from("profiles")
+        .select("phone, full_name")
+        .eq("user_id", user.id)
+        .single()
+        .then(({ data }) => {
+          if (data) {
+            setForm((f) => ({
+              ...f,
+              full_name: f.full_name || data.full_name || "",
+              phone: f.phone || data.phone || "",
+            }));
+          }
+        });
+    }
+  }, [user]);
 
   // Auto-fill city from pincode
   useEffect(() => {
@@ -92,62 +122,79 @@ const RegistrationForm = () => {
     if (!validate() || !eventId) return;
     setLoading(true);
 
-    // Get current user (may be null for guest checkout)
-    const { data: { user } } = await supabase.auth.getUser();
+    try {
+      // Fetch event price
+      const { data: eventData, error: eventError } = await supabase
+        .from("events")
+        .select("price, early_bird_price")
+        .eq("id", eventId)
+        .single();
 
-    // Fetch event price
-    const { data: eventData } = await supabase
-      .from("events")
-      .select("price, early_bird_price")
-      .eq("id", eventId)
-      .single();
+      if (eventError) {
+        toast({ title: "Error", description: "Could not fetch event details. Please try again.", variant: "destructive" });
+        setLoading(false);
+        return;
+      }
 
-    const eventPrice = (eventData as any)?.early_bird_price || (eventData as any)?.price || 0;
+      const eventPrice = eventData?.early_bird_price || eventData?.price || 0;
 
-    // Insert registration with event price
-    const { data, error } = await supabase
-      .from("registrations")
-      .insert({
-        event_id: eventId,
-        full_name: form.full_name,
-        email: form.email,
-        phone: form.phone,
-        pincode: form.pincode,
-        city: form.city,
-        dob: form.dob,
-        blood_group: form.blood_group,
-        session_type: "event",
-        food_preference: "none",
-        tshirt_size: "none",
-        total_price: eventPrice,
-        user_id: user?.id || null,
-      })
-      .select("id")
-      .single();
+      // Insert registration — user_id is set for authenticated, null for guest
+      const { data, error } = await supabase
+        .from("registrations")
+        .insert({
+          event_id: eventId,
+          full_name: form.full_name,
+          email: form.email,
+          phone: form.phone,
+          pincode: form.pincode,
+          city: form.city,
+          dob: form.dob,
+          blood_group: form.blood_group,
+          session_type: "event",
+          food_preference: "none",
+          tshirt_size: "none",
+          total_price: eventPrice,
+          user_id: user?.id || null,
+        })
+        .select("id")
+        .single();
 
-    if (error || !data) {
-      toast({ title: "Error", description: error?.message || "Failed to save", variant: "destructive" });
+      if (error || !data) {
+        console.error("Registration insert error:", error);
+        toast({ title: "Error", description: error?.message || "Failed to save registration. Please try again.", variant: "destructive" });
+        setLoading(false);
+        return;
+      }
+
+      const regId = data.id;
+
+      // Insert emergency contacts
+      if (emergencyContacts.length > 0) {
+        const { error: ecError } = await supabase.from("emergency_contacts").insert(
+          emergencyContacts.map((ec) => ({ ...ec, registration_id: regId }))
+        );
+        if (ecError) console.error("Emergency contacts insert error:", ecError);
+      }
+
+      // Insert motorbikes
+      if (motorbikes.length > 0) {
+        const { error: mbError } = await supabase.from("motorbikes").insert(
+          motorbikes.map((mb) => ({ ...mb, registration_id: regId }))
+        );
+        if (mbError) console.error("Motorbikes insert error:", mbError);
+      }
+
+      // Save guest credentials for booking lookup
+      localStorage.setItem("guest_email", form.email);
+      localStorage.setItem("guest_phone", form.phone);
+
+      // Navigate to payment
+      navigate(`/book-session/${eventId}/payment?reg=${regId}`);
+    } catch (err: any) {
+      toast({ title: "Error", description: err.message || "Something went wrong", variant: "destructive" });
+    } finally {
       setLoading(false);
-      return;
     }
-
-    // Insert emergency contacts and motorbikes
-    const regId = data.id;
-
-    if (emergencyContacts.length > 0) {
-      await supabase.from("emergency_contacts").insert(
-        emergencyContacts.map((ec) => ({ ...ec, registration_id: regId }))
-      );
-    }
-    if (motorbikes.length > 0) {
-      await supabase.from("motorbikes").insert(
-        motorbikes.map((mb) => ({ ...mb, registration_id: regId }))
-      );
-    }
-
-    setLoading(false);
-    // Skip gear wizard, go directly to payment
-    navigate(`/book-session/${eventId}/payment?reg=${regId}`);
   };
 
   const addEmergencyContact = () => {
