@@ -123,7 +123,7 @@ const GearWizard = () => {
   const handleFinish = async () => {
     if (!regId) return;
     setLoading(true);
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from("registrations")
       .update({
         session_type: state.sessionType,
@@ -147,11 +147,14 @@ const GearWizard = () => {
         dedicated_pits: state.dedicatedPits,
         total_price: totalPrice,
       })
-      .eq("id", regId);
+      .eq("id", regId)
+      .select("id")
+      .single();
 
     setLoading(false);
     if (error) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      console.error("GearWizard update error:", error);
+      toast({ title: "Error", description: error.message || "Failed to save your selections. Please try again.", variant: "destructive" });
     } else {
       navigate(`/book-session/${eventId}/payment?reg=${regId}`);
     }
