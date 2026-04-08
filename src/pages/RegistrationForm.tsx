@@ -189,7 +189,7 @@ const RegistrationForm = () => {
       localStorage.setItem("guest_phone", form.phone);
 
       // Navigate to payment
-      navigate(`/book-session/${eventId}/payment?reg=${regId}`);
+      navigate(`/book-session/${eventId}/customize?reg=${regId}`);
     } catch (err: any) {
       toast({ title: "Error", description: err.message || "Something went wrong", variant: "destructive" });
     } finally {
