@@ -208,13 +208,22 @@ const Navbar = () => {
           >
             <Phone className="w-4 h-4" />
           </a>
-          <Link
-            to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`}
-            className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-          >
-            <User className="w-4 h-4" />
-            Login
-          </Link>
+          {user ? (
+            <Link
+              to="/dashboard"
+              className="w-10 h-10 flex items-center justify-center rounded-lg bg-racing-gold text-racing-black hover:bg-racing-gold/90 transition-colors"
+            >
+              <User className="w-4 h-4" />
+            </Link>
+          ) : (
+            <Link
+              to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`}
+              className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
+            >
+              <User className="w-4 h-4" />
+              Login
+            </Link>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
