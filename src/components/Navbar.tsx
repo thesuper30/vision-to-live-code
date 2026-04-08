@@ -209,7 +209,7 @@ const Navbar = () => {
             <Phone className="w-4 h-4" />
           </a>
           <Link
-            to="/login"
+            to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`}
             className="flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-sm uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
           >
             <User className="w-4 h-4" />
@@ -310,7 +310,7 @@ const Navbar = () => {
                 </>
               ) : (
                 <Link
-                  to="/login"
+                  to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`}
                   className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
                   onClick={() => setIsOpen(false)}
                 >
