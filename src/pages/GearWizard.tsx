@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, AlertTriangle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -14,9 +15,37 @@ const GearWizard = () => {
   const regId = searchParams.get("reg");
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, loading: authLoading } = useAuth();
 
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [regValid, setRegValid] = useState<boolean | null>(null);
+
+  // Validate that the registration exists and is accessible
+  useEffect(() => {
+    const validateReg = async () => {
+      if (!regId) {
+        setRegValid(false);
+        return;
+      }
+      // Wait for auth to settle
+      if (authLoading) return;
+      
+      const { data, error } = await supabase
+        .from("registrations")
+        .select("id")
+        .eq("id", regId)
+        .maybeSingle();
+      
+      if (error || !data) {
+        console.error("Registration validation failed:", error);
+        setRegValid(false);
+      } else {
+        setRegValid(true);
+      }
+    };
+    validateReg();
+  }, [regId, authLoading, user]);
 
   const [state, setState] = useState({
     sessionType: "" as "" | "training" | "open-practice",
@@ -94,7 +123,7 @@ const GearWizard = () => {
   const handleFinish = async () => {
     if (!regId) return;
     setLoading(true);
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from("registrations")
       .update({
         session_type: state.sessionType,
@@ -118,11 +147,14 @@ const GearWizard = () => {
         dedicated_pits: state.dedicatedPits,
         total_price: totalPrice,
       })
-      .eq("id", regId);
+      .eq("id", regId)
+      .select("id")
+      .single();
 
     setLoading(false);
     if (error) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      console.error("GearWizard update error:", error);
+      toast({ title: "Error", description: error.message || "Failed to save your selections. Please try again.", variant: "destructive" });
     } else {
       navigate(`/book-session/${eventId}/payment?reg=${regId}`);
     }
@@ -141,6 +173,45 @@ const GearWizard = () => {
         ? "border-electric-cyan bg-electric-cyan/10 ring-1 ring-electric-cyan/30"
         : "border-border bg-card hover:border-electric-cyan/30"
     }`;
+
+  // Show loading while auth is initializing
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="py-24 px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-muted-foreground">Loading...</p>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Show error if registration is invalid
+  if (regValid === false) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="py-24 px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <AlertTriangle className="w-12 h-12 text-racing-gold mx-auto mb-4" />
+            <h2 className="font-heading font-bold text-xl text-foreground mb-2">Registration Not Found</h2>
+            <p className="text-muted-foreground mb-6">Your registration session may have expired. Please start the booking process again.</p>
+            <button
+              onClick={() => navigate(`/book-session/${eventId}`)}
+              className="bg-racing-gold text-racing-black font-heading font-bold uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
+            >
+              Start Over
+            </button>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
