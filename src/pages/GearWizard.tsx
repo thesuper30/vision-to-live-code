@@ -174,6 +174,45 @@ const GearWizard = () => {
         : "border-border bg-card hover:border-electric-cyan/30"
     }`;
 
+  // Show loading while auth is initializing
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="py-24 px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-muted-foreground">Loading...</p>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Show error if registration is invalid
+  if (regValid === false) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="py-24 px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <AlertTriangle className="w-12 h-12 text-racing-gold mx-auto mb-4" />
+            <h2 className="font-heading font-bold text-xl text-foreground mb-2">Registration Not Found</h2>
+            <p className="text-muted-foreground mb-6">Your registration session may have expired. Please start the booking process again.</p>
+            <button
+              onClick={() => navigate(`/book-session/${eventId}`)}
+              className="bg-racing-gold text-racing-black font-heading font-bold uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
+            >
+              Start Over
+            </button>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
