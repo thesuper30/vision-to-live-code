@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, Link, useSearchParams, Navigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -52,7 +52,6 @@ const Login = () => {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast({ title: "Welcome back!", description: "You've been logged in successfully." });
-        navigate(redirectTo, { replace: true });
       } else {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -72,7 +71,6 @@ const Login = () => {
         } else if (data.session) {
           // Auto-confirmed (shouldn't happen normally but handle it)
           toast({ title: "Welcome!", description: "Your account has been created." });
-          navigate(redirectTo, { replace: true });
         }
       }
     } catch (error: any) {
