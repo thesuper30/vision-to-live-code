@@ -203,7 +203,7 @@ const Programs = () => {
         <section id="core-programs" data-submenu-label="Core Programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="mb-10">
-              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Row 1</p>
+              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2"></p>
               <h3 className="font-heading font-bold text-2xl text-white uppercase">
                 Core Training <span className="text-racing-gold">Programs</span>
               </h3>
@@ -218,7 +218,7 @@ const Programs = () => {
         <section id="track-experience" data-submenu-label="Track Experience" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="mb-10">
-              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Row 2</p>
+              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2"></p>
               <h3 className="font-heading font-bold text-2xl text-white uppercase">
                 Track Experience <span className="text-racing-gold">Programs</span>
               </h3>
