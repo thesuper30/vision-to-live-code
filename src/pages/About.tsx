@@ -193,6 +193,9 @@ const About = () => {
         {/* Founder Section - Editorial */}
         <FounderEditorial />
 
+        {/* The Crew */}
+        <TheCrewSection />
+
         {/* Timeline Section */}
         <section id="milestones" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
           <div className="absolute top-20 right-0 w-80 h-80 bg-racing-gold/5 rounded-full blur-3xl" />
