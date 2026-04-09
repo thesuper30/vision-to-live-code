@@ -7,6 +7,7 @@ import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import PartnershipOpportunities from "@/components/partner/PartnershipOpportunities";
 import PartnershipTiers from "@/components/partner/PartnershipTiers";
+import PartnerMediaShowcase from "@/components/partner/PartnerMediaShowcase";
 import { ArrowRight, Eye, Users, Globe, Award, Quote } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
