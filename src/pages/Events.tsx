@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
-import { Calendar, MapPin, Users, Check, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, MapPin, Users, Check, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
 import eventsBannerImg from "@/assets/track-hero.jpg";
 import eventImg1 from "@/assets/events/event-1.jpg";
