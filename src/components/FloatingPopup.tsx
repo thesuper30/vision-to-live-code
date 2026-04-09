@@ -82,11 +82,11 @@ const FloatingPopup = () => {
             </h4>
             <p className="text-xs text-gray-500 mb-4">{nextEventDate || "Loading..."}</p>
             <Link
-              to="/book-session"
+              to="/first-racing-form"
               onClick={dismiss}
               className="block w-full text-center bg-racing-red text-white font-heading font-bold text-sm uppercase py-3 rounded-xl hover:bg-racing-red/90 transition-colors"
             >
-              Book Your Spot
+              Register Now
             </Link>
           </div>
         </motion.div>
