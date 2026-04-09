@@ -7,6 +7,7 @@ import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import PartnershipOpportunities from "@/components/partner/PartnershipOpportunities";
 import PartnershipTiers from "@/components/partner/PartnershipTiers";
+import PartnerMediaShowcase from "@/components/partner/PartnerMediaShowcase";
 import { ArrowRight, Eye, Users, Globe, Award, Quote } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -213,6 +214,11 @@ const BecomePartner = () => {
         {/* Partnership Types */}
         <div id="partnership-types" data-submenu-label="Partnership Types">
           <PartnershipTiers />
+        </div>
+
+        {/* Content & Media */}
+        <div id="partner-media" data-submenu-label="Content & Media">
+          <PartnerMediaShowcase />
         </div>
 
         {/* Gallery */}
