@@ -41,11 +41,11 @@ const partnerLogos = [
 ];
 
 const partnershipTypes = [
-  "Brand Sponsorship",
-  "Track Partnership",
-  "Equipment / Gear Partner",
-  "Media Partner",
-  "Other",
+  "Title Sponsorship",
+  "Powered By Sponsorship",
+  "Silver Tier Sponsorship",
+  "Bronze Tier Sponsorship",
+  "Others",
 ];
 
 const benefits = [
