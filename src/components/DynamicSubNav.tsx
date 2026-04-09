@@ -5,6 +5,9 @@ interface SubNavItem {
   label: string;
 }
 
+// Items to exclude from the submenu
+const EXCLUDED_IDS = ["enquiry", "safety"];
+
 const DynamicSubNav = () => {
   const [items, setItems] = useState<SubNavItem[]>([]);
   const [active, setActive] = useState("");
@@ -13,13 +16,15 @@ const DynamicSubNav = () => {
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Scan for sections with data-submenu-label
     const elements = document.querySelectorAll("[data-submenu-label]");
     const detected: SubNavItem[] = [];
+    const seenLabels = new Set<string>();
+
     elements.forEach((el) => {
       const id = el.id;
       const label = el.getAttribute("data-submenu-label");
-      if (id && label) {
+      if (id && label && !EXCLUDED_IDS.includes(id) && !seenLabels.has(label)) {
+        seenLabels.add(label);
         detected.push({ id, label });
       }
     });
@@ -27,7 +32,7 @@ const DynamicSubNav = () => {
     if (detected.length > 0) setActive(detected[0].id);
   }, []);
 
-  // Show sub-nav only after the sentinel (placed in-flow before sections) is scrolled past
+  // Show sub-nav immediately when sentinel scrolls out of view
   useEffect(() => {
     if (!sentinelRef.current) return;
     const observer = new IntersectionObserver(
@@ -52,7 +57,7 @@ const DynamicSubNav = () => {
           setActive(vis[0].target.id);
         }
       },
-      { rootMargin: "-100px 0px -60% 0px", threshold: 0 }
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
     );
 
     items.forEach((item) => {
@@ -64,11 +69,9 @@ const DynamicSubNav = () => {
   }, [items]);
 
   useEffect(() => {
-    // Auto-scroll active item into view within the nav bar (horizontal only)
     if (!navRef.current || !active) return;
     const activeEl = navRef.current.querySelector(`[data-nav-id="${active}"]`) as HTMLElement | null;
     if (activeEl) {
-      // Use scrollLeft on the container instead of scrollIntoView to avoid moving the page
       const container = navRef.current;
       const scrollLeft = activeEl.offsetLeft - container.offsetWidth / 2 + activeEl.offsetWidth / 2;
       container.scrollTo({ left: scrollLeft, behavior: "smooth" });
@@ -79,11 +82,10 @@ const DynamicSubNav = () => {
 
   return (
     <>
-      {/* Sentinel element — when this scrolls out of view, the sticky nav appears */}
       <div ref={sentinelRef} className="h-0 w-0" aria-hidden="true" />
       <div
-        className={`sticky top-[72px] z-40 bg-dark-gray/95 backdrop-blur-md border-b border-white/[0.08] transition-all duration-300 ${
-          visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+        className={`sticky top-[72px] z-40 bg-dark-gray/95 backdrop-blur-md border-b border-white/[0.08] transition-opacity duration-200 ${
+          visible ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
         <div className="racing-container">

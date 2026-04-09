@@ -63,7 +63,7 @@ const ProgramHeroBanner = ({
               ))}
             </div>
 
-            {/* CTA Buttons */}
+            {/* CTA Button — only Book Session, no Upcoming Events */}
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/contact"
@@ -72,16 +72,10 @@ const ProgramHeroBanner = ({
                 Book Your Session — {ctaPrice}
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/events"
-                className="inline-flex items-center gap-2 border-2 border-electric-cyan text-electric-cyan font-heading font-bold text-sm uppercase px-6 py-3 rounded-xl hover:bg-electric-cyan/10 transition-colors"
-              >
-                Upcoming Events
-              </Link>
             </div>
           </motion.div>
 
-          {/* Right Side - Hero Video */}
+          {/* Right Side - Hero Video with circle animation */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -93,7 +87,14 @@ const ProgramHeroBanner = ({
               {nextBatchDate}
             </div>
 
-            <div className="rounded-2xl overflow-hidden aspect-video">
+            {/* Glowing circle animation behind video */}
+            <div className="absolute -inset-4 z-0">
+              <div className="absolute inset-0 rounded-3xl border-2 border-racing-gold/20 animate-[pulse_3s_ease-in-out_infinite]" />
+              <div className="absolute inset-2 rounded-2xl border border-electric-cyan/15 animate-[pulse_4s_ease-in-out_infinite_0.5s]" />
+              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-racing-gold/5 via-transparent to-electric-cyan/5 animate-[spin_20s_linear_infinite]" />
+            </div>
+
+            <div className="rounded-2xl overflow-hidden aspect-video relative z-[1]">
               <video
                 autoPlay
                 loop
@@ -108,7 +109,7 @@ const ProgramHeroBanner = ({
             </div>
 
             {/* Stats Bar */}
-            <div className="mt-4 bg-dark-gray rounded-xl p-4 flex justify-around border border-white/[0.08]">
+            <div className="mt-4 bg-dark-gray rounded-xl p-4 flex justify-around border border-white/[0.08] relative z-[1]">
               {[
                 { value: "47", label: "National Champions" },
                 { value: "15+", label: "Years Experience" },
