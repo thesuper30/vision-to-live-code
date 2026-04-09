@@ -216,6 +216,11 @@ const BecomePartner = () => {
           <PartnershipTiers />
         </div>
 
+        {/* Content & Media */}
+        <div id="partner-media" data-submenu-label="Content & Media">
+          <PartnerMediaShowcase />
+        </div>
+
         {/* Gallery */}
         <div id="partner-gallery" data-submenu-label="Gallery">
           <ProgramGalleryPreview images={galleryPreviewImages} />
