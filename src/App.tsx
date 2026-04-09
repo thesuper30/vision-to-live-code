@@ -44,6 +44,7 @@ import RefundPolicy from "./pages/RefundPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
+import FirstRacingForm from "./pages/FirstRacingForm";
 import FloatingCTA from "./components/FloatingCTA";
 import FloatingPopup from "./components/FloatingPopup";
 
