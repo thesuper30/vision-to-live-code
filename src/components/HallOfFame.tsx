@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 
 const hallOfFameRiders = [
-  { name: "Akhil Rabindra", achievement: "5x National Champion", image: "" },
-  { name: "Sarthak Chavan", achievement: "Junior GP Finalist 2024", image: "" },
-  { name: "Vivek Pillai", achievement: "Kari Track Record Holder", image: "" },
-  { name: "Meera Krishnan", achievement: "Women's Racing Champion", image: "" },
-  { name: "Rohit Nair", achievement: "Superbike Category Winner", image: "" },
-  { name: "Arun Prakash", achievement: "Asia Road Racing Contender", image: "" },
+  { name: "Akhil Rabindra", achievement: "5x National Champion", image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=700&fit=crop" },
+  { name: "Sarthak Chavan", achievement: "Junior GP Finalist 2024", image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=400&h=700&fit=crop" },
+  { name: "Vivek Pillai", achievement: "Kari Track Record Holder", image: "https://images.unsplash.com/photo-1622185135505-2d795003994a?w=400&h=700&fit=crop" },
+  { name: "Meera Krishnan", achievement: "Women's Racing Champion", image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=400&h=700&fit=crop" },
+  { name: "Rohit Nair", achievement: "Superbike Category Winner", image: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?w=400&h=700&fit=crop" },
+  { name: "Arun Prakash", achievement: "Asia Road Racing Contender", image: "https://images.unsplash.com/photo-1590080876351-941da357af6a?w=400&h=700&fit=crop" },
 ];
 
 const HallOfFame = () => {
@@ -33,13 +33,7 @@ const HallOfFame = () => {
               className="relative flex-shrink-0 w-48 sm:w-56 md:w-64 aspect-[9/16] rounded-xl overflow-hidden group cursor-pointer snap-start hover:scale-[1.03] transition-transform duration-300"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-dark-gray to-racing-black">
-                {rider.image ? (
-                  <img src={rider.image} alt={rider.name} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-steel-gray/20 font-heading font-bold text-xs uppercase tracking-widest">Rider Photo</span>
-                  </div>
-                )}
+                <img src={rider.image} alt={rider.name} className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-racing-black via-racing-black/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5">

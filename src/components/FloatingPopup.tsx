@@ -2,10 +2,33 @@ import { useState, useEffect } from "react";
 import { X, Flag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 
 const FloatingPopup = () => {
   const [visible, setVisible] = useState(false);
+  const [nextEventDate, setNextEventDate] = useState<string | null>(null);
   const location = useLocation();
+
+  useEffect(() => {
+    // Fetch next upcoming event date
+    const fetchNextEvent = async () => {
+      const { data } = await supabase
+        .from("events")
+        .select("start_date, title")
+        .eq("is_active", true)
+        .gte("start_date", new Date().toISOString().split("T")[0])
+        .order("start_date", { ascending: true })
+        .limit(1);
+      if (data && data.length > 0) {
+        const d = new Date(data[0].start_date);
+        const formatted = d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+        setNextEventDate(`${formatted} · 10:00 AM`);
+      } else {
+        setNextEventDate("15 May 2025 · 10:00 AM");
+      }
+    };
+    fetchNextEvent();
+  }, []);
 
   useEffect(() => {
     if (sessionStorage.getItem("mrr-popup-dismissed") === "true") return;
@@ -39,7 +62,6 @@ const FloatingPopup = () => {
             <X className="w-4 h-4" />
           </button>
 
-          {/* Video */}
           <div className="aspect-video bg-racing-black">
             <video
               src="/videos/video-102.mp4"
@@ -51,7 +73,6 @@ const FloatingPopup = () => {
             />
           </div>
 
-          {/* Event Info */}
           <div className="p-4">
             <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase bg-racing-gold/10 text-racing-gold px-2.5 py-1 rounded-full mb-3">
               <Flag className="w-3 h-3" /> Tickets Now Available
@@ -59,7 +80,7 @@ const FloatingPopup = () => {
             <h4 className="font-heading font-bold text-racing-black text-sm mb-1">
               Open Track Day — MadRabbit Racing
             </h4>
-            <p className="text-xs text-gray-500 mb-4">Coming Soon — Stay Tuned</p>
+            <p className="text-xs text-gray-500 mb-4">{nextEventDate || "Loading..."}</p>
             <Link
               to="/book-session"
               onClick={dismiss}
