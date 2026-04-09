@@ -5,6 +5,8 @@ import ProgramFAQSection from "@/components/ProgramFAQSection";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
 import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import DynamicSubNav from "@/components/DynamicSubNav";
+import PartnershipOpportunities from "@/components/partner/PartnershipOpportunities";
+import PartnershipTiers from "@/components/partner/PartnershipTiers";
 import { ArrowRight, Eye, Users, Globe, Award, Quote } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -202,6 +204,16 @@ const BecomePartner = () => {
             </div>
           </div>
         </section>
+
+        {/* Powerful Business Opportunities */}
+        <div id="business-opportunities" data-submenu-label="Opportunities">
+          <PartnershipOpportunities />
+        </div>
+
+        {/* Partnership Types */}
+        <div id="partnership-types" data-submenu-label="Partnership Types">
+          <PartnershipTiers />
+        </div>
 
         {/* Gallery */}
         <div id="partner-gallery" data-submenu-label="Gallery">

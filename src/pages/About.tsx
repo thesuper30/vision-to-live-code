@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import FounderEditorial from "@/components/FounderEditorial";
+import TheCrewSection from "@/components/TheCrewSection";
 import HallOfFame from "@/components/HallOfFame";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
@@ -192,6 +193,9 @@ const About = () => {
 
         {/* Founder Section - Editorial */}
         <FounderEditorial />
+
+        {/* The Crew */}
+        <TheCrewSection />
 
         {/* Timeline Section */}
         <section id="milestones" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
