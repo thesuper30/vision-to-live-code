@@ -34,7 +34,7 @@ const MadRabbitRiders = () => {
       <div className="racing-container">
         <div className="text-center mb-10">
           <h2 className="font-heading font-bold text-2xl md:text-3xl text-white uppercase tracking-wide">
-            Mad Rabbit <span className="text-racing-gold">Riders & Trainers</span>
+            MEET THE <span className="text-racing-gold">Speed MASTERS</span>
           </h2>
         </div>
 
