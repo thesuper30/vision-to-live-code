@@ -333,7 +333,65 @@ const Events = () => {
           </div>
         </section>
 
-        <section id="past" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+        {/* Open Track Days */}
+        <section id="open-track-days" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
+          <div className="racing-container">
+            <div className="text-center mb-12">
+              <span className="inline-block px-3 py-1 rounded-full bg-error/20 text-error font-heading font-bold text-xs uppercase tracking-wide mb-4">
+                Open Track Days
+              </span>
+              <h2 className="text-white mb-4">
+                Open Track Days: Unleash Your <span className="text-racing-gold">Machine's Potential</span>
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 mb-12">
+              <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
+                <h4 className="font-heading font-bold text-white text-xl mb-2">Single Session</h4>
+                <div className="font-stat text-4xl text-racing-gold mb-2">₹8,000</div>
+                <p className="text-steel-gray text-sm mb-6">1 Day Track Access</p>
+                <Link to="/contact" className="btn-primary text-sm w-full">Book Track Day</Link>
+              </div>
+              <div className="bg-light-gray rounded-2xl p-8 border border-racing-gold/30 ring-1 ring-racing-gold/20 text-center relative">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">Best Value</span>
+                <h4 className="font-heading font-bold text-white text-xl mb-2">3-Day Bundle</h4>
+                <div className="font-stat text-4xl text-racing-gold mb-2">₹21,000</div>
+                <p className="text-steel-gray text-sm mb-6">Valid 6 months</p>
+                <Link to="/contact" className="btn-primary text-sm w-full">Book Bundle</Link>
+              </div>
+              <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
+                <h4 className="font-heading font-bold text-white text-xl mb-2">Season Pass</h4>
+                <div className="font-stat text-4xl text-racing-gold mb-2">₹75,000</div>
+                <p className="text-steel-gray text-sm mb-6">12 Sessions / 12 months</p>
+                <Link to="/contact" className="btn-primary text-sm w-full">Get Season Pass</Link>
+              </div>
+            </div>
+
+            <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08]">
+              <h4 className="font-heading font-bold text-white text-lg mb-6">Upcoming Sessions</h4>
+              <div className="grid md:grid-cols-3 gap-4">
+                {[
+                  { date: "May 15, 2025", slots: 15, track: "Bengaluru Track" },
+                  { date: "May 29, 2025", slots: 22, track: "Bengaluru Track" },
+                  { date: "June 12, 2025", slots: 20, track: "Kari Speedway" },
+                ].map((session) => (
+                  <div key={session.date} className="flex items-center justify-between p-4 bg-dark-gray rounded-xl border border-white/[0.05]">
+                    <div>
+                      <div className="flex items-center gap-2 text-racing-gold font-heading font-bold text-sm">
+                        <Calendar className="w-4 h-4" />
+                        {session.date}
+                      </div>
+                      <p className="text-steel-gray text-xs mt-1">{session.track}</p>
+                    </div>
+                    <span className="text-xs text-electric-cyan font-semibold">{session.slots} slots</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="past" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12"><h2 className="text-white">PAST <span className="text-racing-gold">EVENTS</span></h2></div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
