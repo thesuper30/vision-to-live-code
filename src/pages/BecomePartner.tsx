@@ -48,9 +48,9 @@ const partnershipTypes = [
 
 const benefits = [
   { icon: Eye, title: "Brand Visibility", description: "Logo placement at events, on-site banners, and digital presence across all channels." },
-  { icon: Users, title: "Access to Racing Community", description: "Connect with 7,000+ passionate motorsport enthusiasts and growing community." },
-  { icon: Globe, title: "Co-branded Events", description: "Joint events, activations, and branded track experiences with national reach." },
-  { icon: Award, title: "National Reach", description: "Presence across multiple circuits and events throughout India." },
+  { icon: Users, title: "Elite Network Access", description: "Connect with 7,000+ passionate motorsport enthusiasts and growing community." },
+  { icon: Globe, title: "Seamless Market Expansion", description: "Reach India and Southeast Asia through one partnership i.e. efficient and cost-effective." },
+  { icon: Award, title: "Brand Positioning", description: "Position your brand with speed, precision, and engineering excellence." },
 ];
 
 const galleryPreviewImages = [
