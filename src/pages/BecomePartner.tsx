@@ -52,7 +52,7 @@ const partnershipTypes = [
 const benefits = [
   { icon: Eye, title: "Brand Visibility", description: "Logo placement at events, on-site banners, and digital presence across all channels." },
   { icon: Users, title: "Elite Network Access", description: "Connect with 7,000+ passionate motorsport enthusiasts and growing community." },
-  { icon: Globe, title: "Seamless Market Expansion", description: "Reach India and Southeast Asia through one partnership i.e. efficient and cost-effective." },
+  { icon: Globe, title: "Market Expansion", description: "Reach India and Southeast Asia through one partnership i.e. efficient and cost-effective." },
   { icon: Award, title: "Brand Positioning", description: "Position your brand with speed, precision, and engineering excellence." },
 ];
 
