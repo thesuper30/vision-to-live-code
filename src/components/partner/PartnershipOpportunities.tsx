@@ -1,14 +1,12 @@
-import { Bike, Shirt, Truck, Image, Smartphone, Mic, Tent, Flag } from "lucide-react";
-
 const opportunities = [
-  { icon: Bike, label: "Motorcycle Branding" },
-  { icon: Shirt, label: "Riders Race Gear & Team Wear" },
-  { icon: Truck, label: "Team Pit Truck Branding" },
-  { icon: Image, label: "Sponsor Wall Banner" },
-  { icon: Smartphone, label: "Social Media Mentions" },
-  { icon: Mic, label: "Post Race Interview Mentions" },
-  { icon: Tent, label: "Marketing Collaterals at Every Event" },
-  { icon: Flag, label: "Integrated Branding at the Pits" },
+  { label: "Motorcycle Branding" },
+  { label: "Riders Race Gear & Team Wear" },
+  { label: "Team Pit Truck Branding" },
+  { label: "Sponsor Wall Banner" },
+  { label: "Social Media Mentions" },
+  { label: "Post Race Interview Mentions" },
+  { label: "Marketing Collaterals at Every Event" },
+  { label: "Integrated Branding at the Pits" },
 ];
 
 const PartnershipOpportunities = () => (
@@ -30,8 +28,12 @@ const PartnershipOpportunities = () => (
             key={o.label}
             className="bg-light-gray border border-white/[0.06] rounded-xl px-5 py-5 flex flex-col items-center gap-3 w-[140px] sm:w-[155px] text-center"
           >
-            <div className="w-11 h-11 rounded-full bg-racing-gold/10 flex items-center justify-center">
-              <o.icon className="w-5 h-5 text-racing-gold" />
+            <div className="w-11 h-11 rounded-lg overflow-hidden bg-muted">
+              <img
+                src="/placeholder.svg"
+                alt={o.label}
+                className="w-full h-full object-cover"
+              />
             </div>
             <span className="text-white text-xs font-medium leading-tight">{o.label}</span>
           </div>

@@ -106,9 +106,6 @@ const TierCard = ({ tier, index }: { tier: Tier; index: number }) => {
             <h3 className="font-heading font-bold text-lg md:text-xl text-foreground uppercase tracking-wide mb-1">
               {tier.name}
             </h3>
-            <p className="text-electric-cyan font-heading font-bold text-2xl mb-5">
-              {tier.price}
-            </p>
 
             <ul className="space-y-2 mb-5">
               {tier.benefits.map((b) => (
@@ -140,7 +137,7 @@ const TierCard = ({ tier, index }: { tier: Tier; index: number }) => {
               loading="lazy"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-card/60 via-transparent to-transparent hidden md:block" />
+            
           </div>
         </div>
       </motion.div>
