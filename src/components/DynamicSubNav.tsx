@@ -30,18 +30,6 @@ const DynamicSubNav = () => {
     if (detected.length > 0) setActive(detected[0].id);
   }, []);
 
-  // Show sub-nav immediately when sentinel scrolls out of view
-  useEffect(() => {
-    if (!sentinelRef.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(!entry.isIntersecting);
-      },
-      { threshold: 0 }
-    );
-    observer.observe(sentinelRef.current);
-    return () => observer.disconnect();
-  }, [items]);
 
   useEffect(() => {
     if (items.length === 0) return;
