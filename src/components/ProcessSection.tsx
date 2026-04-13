@@ -38,7 +38,7 @@ const ProcessSection = () => {
             Your Journey: From Track School to <span className="text-racing-gold">Racing Champion</span>
           </h2>
           <p className="font-body text-lg text-steel-gray max-w-2xl mx-auto">
-            Our proven 4-step methodology has produced 47 national champions
+            Our structured pathway takes you from beginner to race-ready
           </p>
         </div>
 

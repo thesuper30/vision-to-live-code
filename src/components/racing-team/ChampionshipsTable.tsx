@@ -1,11 +1,11 @@
 import { Flag, Award } from "lucide-react";
 
 const championships = [
-  { year: "2024", event: "National Rookie Championship", position: "1st Place", racer: "Amit Sharma" },
-  { year: "2024", event: "Regional Superbike Series", position: "1st Place", racer: "Karthik Reddy" },
-  { year: "2023", event: "Women's Racing Championship", position: "3rd Place", racer: "Sneha Patel" },
-  { year: "2023", event: "National Championship Round 4", position: "2nd Place", racer: "Team Mad Rabbit" },
-  { year: "2022", event: "Rookie of the Year", position: "Winner", racer: "Vikram Singh" },
+  { year: "2025", event: "National Championship", position: "1st Place", racer: "Team Mad Rabbit" },
+  { year: "2025", event: "National Championship", position: "Multiple Podiums", racer: "Mad Rabbit Riders" },
+  { year: "2024", event: "National Championship Rounds", position: "Multiple Podiums", racer: "Team Mad Rabbit" },
+  { year: "2024", event: "Academy to Racing Transition", position: "Successful", racer: "Academy Graduates" },
+  { year: "2023", event: "National Championship", position: "Consistent Improvement", racer: "Team Mad Rabbit" },
 ];
 
 const ChampionshipsTable = () => {

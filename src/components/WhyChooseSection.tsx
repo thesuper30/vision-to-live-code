@@ -9,12 +9,12 @@ const features = [
   {
     icon: Trophy,
     title: "Champion Coaches",
-    description: "Learn from 3x national champions with 15+ years experience",
+    description: "Learn from an 8-time national champion with 15+ years experience",
   },
   {
     icon: Users,
     title: "Small Batches",
-    description: "Maximum 8-10 riders for personalized attention",
+    description: "10–15 riders per batch for personalized attention",
   },
   {
     icon: Clock,
@@ -34,10 +34,10 @@ const features = [
 ];
 
 const stats = [
-  { number: "2,500+", label: "Riders Trained" },
-  { number: "47", label: "National Champions" },
-  { number: "94%", label: "Podium Success Rate" },
-  { number: "15+", label: "Years of Excellence" },
+  { number: "120+", label: "Track Days Annually" },
+  { number: "100+", label: "Riders Trained Annually" },
+  { number: "8x", label: "National Champion (Founder)" },
+  { number: "3,000+", label: "Annual On-Ground Participants" },
 ];
 
 const WhyChooseSection = () => {

@@ -20,40 +20,46 @@ import { motion } from "framer-motion";
 
 const teamMembers = [
   {
-    name: "Rajesh Kumar",
-    role: "Head Coach & Founder",
+    name: "Abhishek Vasudev",
+    role: "Chief Trainer",
     image: coach1,
-    highlights: ["15+ Years", "3x Champion", "2,500+ Riders"],
+    highlights: ["8x National Champion", "15+ Years", "Founder"],
   },
   {
-    name: "Priya Menon",
-    role: "Superbike Specialist",
+    name: "Savion Sabu",
+    role: "Trainer",
     image: coach2,
-    highlights: ["International Racer", "FIM Certified", "1,200+ Riders"],
+    highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
   {
-    name: "Arjun Singh",
-    role: "Track Safety Expert",
+    name: "Mohamed Mikail",
+    role: "Trainer",
     image: coach3,
-    highlights: ["MotoGP Marshal", "10+ Years", "Safety Designer"],
+    highlights: ["2x National Champion", "Asia Talent Cup", "Track Record Holder"],
   },
   {
-    name: "Akhil Rabindra",
-    role: "National Champion Racer",
+    name: "Sachin Jothees",
+    role: "Trainer",
     image: action1,
-    highlights: ["Champion 2023", "47 Podiums", "Track Record"],
+    highlights: ["ADAC Junior Cup", "International Racer", "Rising Star"],
   },
   {
-    name: "Sarthak Chavan",
-    role: "Junior GP Rider",
+    name: "AS James",
+    role: "Trainer",
     image: action2,
-    highlights: ["GP Finalist", "Rising Star", "Under-21"],
+    highlights: ["Multiple Podiums", "Honda NSF 250R", "Aggressive Style"],
   },
   {
-    name: "Vivek Pillai",
-    role: "Endurance Specialist",
+    name: "Ajay Ramanan",
+    role: "Classroom Instructor",
     image: action3,
-    highlights: ["Track Record Holder", "Kari Speedway", "Endurance"],
+    highlights: ["15+ Years Teaching", "Theory Expert", "Strategy"],
+  },
+  {
+    name: "Bernard Mascarenhas",
+    role: "Classroom Instructor",
+    image: coach1,
+    highlights: ["Technical Knowledge", "Race Intelligence", "Discipline"],
   },
 ];
 
@@ -78,7 +84,7 @@ const RacingTeam = () => {
         <MotoGPHero
           backgroundImage={trackHero}
           headline="Mad Rabbit Racing Team"
-          subtitle="India's premier racing team — developing champions and pushing the limits of motorsport excellence."
+          subtitle="Participation in multiple national championship rounds annually. Event types: National Championships, Regional / Zonal Races, Private test sessions. Key circuits: Chennai, Coimbatore, Bangalore, and more."
           badge="RACING TEAM"
         />
 

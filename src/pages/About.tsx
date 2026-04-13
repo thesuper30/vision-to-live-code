@@ -72,11 +72,9 @@ const coaches = [
 
 const milestones = [
   { year: "2014", title: "Foundation", description: "Mad Rabbit Racing established with a vision to transform Indian motorsport" },
-  { year: "2016", title: "First 1000 Students", description: "Reached milestone of training 1000+ riders across India" },
-  { year: "2018", title: "Official Accreditation", description: "Became officially recognized as a certified professional racing academy in India" },
-  { year: "2020", title: "Multi-Track Expansion", description: "Expanded operations to MMRT, Kari Motor Speedway, and BIC" },
-  { year: "2022", title: "50th National Champion", description: "Celebrated 50 students who became national champions" },
-  { year: "2024", title: "7000+ Alumni", description: "Growing community of over 7000 trained riders nationwide" },
+  { year: "2018", title: "Multi-Track Expansion", description: "Expanded operations to MMRT, Kari Motor Speedway, and more circuits across India" },
+  { year: "2022", title: "Championship Success", description: "Multiple podium finishes and successful transition of riders from academy to competitive racing" },
+  { year: "2025", title: "National Champions", description: "2025 National Champions — Team & Riders, with consistent performance improvement across trained riders" },
 ];
 
 const facilities = [
@@ -272,10 +270,14 @@ const About = () => {
               <div className="bg-white rounded-2xl border border-electric-cyan/20 shadow-sm overflow-hidden">
                 <img src={missionImage} alt="Coach mentoring a rider" className="w-full h-56 object-cover" />
                 <div className="p-8">
-                  <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">MISSION</span></h3>
-                  <p className="font-body text-medium-gray leading-relaxed text-lg">
-                    To make professional motorsport training accessible to every passionate rider in India. Through certified programs, world-class safety standards, and championship-proven coaching, we turn raw talent into podium-ready racers.
-                  </p>
+                   <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">MISSION</span></h3>
+                  <div className="font-body text-medium-gray leading-relaxed text-lg">
+                    <ul className="space-y-2 list-disc list-inside">
+                      <li>Building champions</li>
+                      <li>Promoting motorsports culture</li>
+                      <li>Developing professional riders</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
 
@@ -283,10 +285,13 @@ const About = () => {
               <div className="bg-white rounded-2xl border border-electric-cyan/20 shadow-sm overflow-hidden">
                 <img src={visionImage} alt="Ducati racer at Mad Rabbit Racing event" className="w-full h-56 object-cover" />
                 <div className="p-8">
-                  <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">VISION</span></h3>
-                  <p className="font-body text-medium-gray leading-relaxed text-lg">
-                    To build Asia's leading motorsport academy and develop India's next generation of world-class racing champions — a thriving community of skilled, safety-conscious riders who compete on the global stage.
-                  </p>
+                   <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">VISION</span></h3>
+                  <div className="font-body text-medium-gray leading-relaxed text-lg">
+                    <ul className="space-y-2 list-disc list-inside">
+                      <li>To create globally competitive Indian racers</li>
+                      <li>To establish a structured pathway from grassroots to world championships</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -391,10 +396,10 @@ const About = () => {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { number: "7,000+", label: "Students Trained" },
-                { number: "50+", label: "National Champions" },
-                { number: "200+", label: "Podium Finishes" },
-                { number: "98%", label: "Success Rate" },
+                { number: "120+", label: "Track Days Annually" },
+                { number: "100+", label: "Riders Trained Annually" },
+                { number: "8x", label: "National Champion (Founder)" },
+                { number: "3,000+", label: "Annual Participants & Spectators" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
                   <div className="font-stat text-5xl text-gradient-cyan mb-2">{stat.number}</div>

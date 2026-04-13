@@ -42,16 +42,16 @@ const partners = [
 ];
 
 const whyChooseUs = [
-  { icon: Bike, title: "India's Leading Racing Academy", description: "Trusted by thousands of riders since our founding." },
-  { icon: Users, title: "Community Access", description: "Direct access to a passionate community of motorcycle enthusiasts." },
-  { icon: Megaphone, title: "Visibility at Every Level", description: "Your brand is seen at every session, event, and program." },
+  { icon: Bike, title: "High Visibility", description: "High visibility at race tracks and academy events with strong association with speed, performance, and precision." },
+  { icon: Users, title: "Premium Audience", description: "Direct access to youth and premium motorcycling audience through authentic engagement and real experiences." },
+  { icon: Megaphone, title: "Premium Positioning", description: "Premium brand positioning within motorsports with consistent digital impressions via content ecosystem." },
 ];
 
 const categories = [
-  { icon: Shirt, title: "Apparel & Gear Partners", description: "Supply riding gear, helmets, suits, gloves, and boots." },
-  { icon: Flag, title: "Track & Venue Partners", description: "Host our events at premier racing circuits across India." },
-  { icon: Camera, title: "Media & Content Partners", description: "Capture and distribute racing content across media." },
-  { icon: Briefcase, title: "Corporate & Brand Sponsors", description: "Title sponsorships and strategic co-marketing campaigns." },
+  { icon: Shirt, title: "Bike & Rider Branding", description: "Fairings, tank, visor, helmets, and racing suits branding." },
+  { icon: Flag, title: "Team & Trackside Presence", description: "Pit crew uniforms, garage branding, banners, and standees." },
+  { icon: Camera, title: "Digital Exposure", description: "Logo placement in all content, sponsored posts, reels, YouTube features, and rider journey storytelling." },
+  { icon: Briefcase, title: "Academy & Events", description: "Infrastructure branding, track days, academy sessions, and workshop exposure." },
 ];
 
 const partnerTestimonials = [

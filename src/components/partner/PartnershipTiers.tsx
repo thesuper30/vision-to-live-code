@@ -17,66 +17,41 @@ interface Tier {
 
 const tiers: Tier[] = [
   {
-    name: "Title Sponsorship",
-    price: "₹40,00,000",
+    name: "Title Sponsor",
+    price: "",
     image: titleSponsor,
     benefits: [
-      "Motorcycle branding (largest logo placement)",
-      "Riders Race Gear — prominent chest & back logo",
-      "Team Wear — front & back logo",
-      "Team Pit Truck — door branding",
-      "Sponsor Wall Banner",
+      "Maximum visibility across all assets",
+      "Primary branding on bikes, gear and content",
+      "Exclusive integrations",
     ],
     addOns: [
-      "Social media mentions every post",
-      "Post race interview mentions",
-      "Marketing collaterals at every event",
+      "All packages customizable based on brand objectives",
     ],
   },
   {
-    name: "Powered By Sponsorship",
-    price: "₹20,00,000",
+    name: "Co-Sponsor",
+    price: "",
     image: poweredBy,
     benefits: [
-      "Motorcycle branding",
-      "Riders Race Gear — logo on suit & sleeve",
-      "Team Wear — front & back logo",
-      "Team Pit Truck — side logo",
-      "Sponsor Wall Banner",
+      "Prominent secondary branding",
+      "Strong presence across events and digital",
     ],
     addOns: [
-      "Social media mentions",
-      "Post race interview mentions",
-      "Marketing collaterals at every event",
+      "All packages customizable based on brand objectives",
     ],
   },
   {
-    name: "Silver Tier Sponsorship",
-    price: "₹6,00,000",
+    name: "Associate Sponsor",
+    price: "",
     image: silverTier,
     benefits: [
-      "Motorcycle branding",
-      "Riders Race Gear — logo placement",
-      "Team Wear",
-      "Team Pit Truck",
-      "Sponsor Wall Banner",
+      "Supporting branding presence",
+      "Select placements and integrations",
     ],
     addOns: [
-      "Post race interview mentions",
-      "Integrated branding at the pits",
+      "All packages customizable based on brand objectives",
     ],
-  },
-  {
-    name: "Bronze Tier Sponsorship",
-    price: "₹3,00,000",
-    image: bronzeTier,
-    benefits: [
-      "Motorcycle branding",
-      "Team Wear",
-      "Team Pit Truck",
-      "Sponsor Wall Banner",
-    ],
-    addOns: ["Integrated branding at the pits"],
   },
 ];
 
