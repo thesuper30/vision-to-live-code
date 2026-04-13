@@ -1,82 +1,23 @@
-import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import CoachCarousel from "@/components/CoachCarousel";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
 
 const trainers = [
-  {
-    name: "Abhishek Vasudev",
-    title: "Chief Trainer",
-    specialty: "8-time National Champion",
-    image: coach1,
-    experience: "15+ years",
-    credentials: ["8x National Champion", "Founder of Mad Rabbit Racing", "Professional Racer"],
-    studentsCount: "7,000+",
-    quote: "The goal is simple yet powerful: to provide aspiring racers in India a platform where they can discover their potential.",
-    certifications: ["Licensed Professional Racer", "Certified Head Coach"],
-  },
-  {
-    name: "Savion Sabu",
-    title: "Trainer",
-    specialty: "3-time National Vice Champion",
-    image: coach2,
-    experience: "3+ years",
-    credentials: ["3x National Vice Champion", "MSBK Competitor", "Thailand Talent Cup"],
-    studentsCount: "500+",
-    quote: "Racing is about growth and progression — every lap is a chance to be better than the last.",
-    certifications: ["Academy Product", "MSBK Certified"],
-  },
-  {
-    name: "Mohamed Mikail",
-    title: "Trainer",
-    specialty: "2-time National Champion",
-    image: coach3,
-    experience: "5+ years",
-    credentials: ["2x National Champion", "Asia Talent Cup", "Track Record Holder"],
-    studentsCount: "800+",
-    quote: "Precision and consistency are what separate good riders from great racers.",
-    certifications: ["Asia Talent Cup Competitor", "Red Bull Rookies Selection"],
-  },
+  { name: "Abhishek Vasudev", title: "Chief Trainer", image: coach1, bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success." },
+  { name: "Savion Sabu", title: "Trainer", image: coach2, bio: "At just 18, Savion represents the next generation of racing talent. A 3-time National Vice Champion, he has competed in prestigious platforms like MSBK and the Thailand Talent Cup. A proud product of the academy, he embodies its philosophy of growth and progression." },
+  { name: "Mohamed Mikail", title: "Trainer", image: coach3, bio: "A 2-time National Champion, Mikail brings elite-level experience to the team. Having competed in the Asia Talent Cup and participated in Red Bull Rookies Cup selections, he is also a track record holder at both Madras International Circuit and Kari Motor Speedway." },
+  { name: "Sachin Jothees", title: "Trainer", image: coach1, bio: "Young, ambitious, and incredibly quick, Sachin has taken his talent to the international stage by competing in the ADAC Junior Cup in Europe. His hunger to improve and push limits makes him an inspiring mentor for upcoming racers." },
+  { name: "AS James", title: "Trainer", image: coach2, bio: "Known for his aggressive and fearless riding style, James is a multiple podium finisher competing on some of the fastest race machines in the country, including the Honda NSF 250R. His intensity and racecraft bring a competitive edge to the academy." },
+  { name: "Ajay Ramanan", title: "Classroom Instructor", image: coach3, bio: "With over 15 years of teaching experience, Ajay plays a key role in building the theoretical foundation for riders, ensuring they understand the science and strategy behind racing." },
+  { name: "Bernard Mascarenhas", title: "Classroom Instructor", image: coach1, bio: "Bernard brings extensive classroom experience, helping riders connect technical knowledge with on-track performance, and reinforcing the importance of discipline, awareness, and race intelligence." },
 ];
 
 const CoachesSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
-
-  const next = useCallback(() => setActiveIndex((i) => (i + 1) % trainers.length), []);
-  const prev = useCallback(() => setActiveIndex((i) => (i - 1 + trainers.length) % trainers.length), []);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, [isPaused, next]);
-
-  const toggleFlip = (index: number) => {
-    setFlippedIndex((prev) => (prev === index ? null : index));
-  };
-
-  const getVisibleTrainers = () => {
-    const result = [];
-    for (let i = 0; i < 3; i++) {
-      result.push(trainers[(activeIndex + i) % trainers.length]);
-    }
-    return result;
-  };
-
   return (
-    <section
-      id="team"
-      className="py-20 bg-racing-black"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <section id="team" className="py-20 bg-racing-black">
       <div className="racing-container">
-        {/* Header */}
         <div className="text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
             Expert Instructors
@@ -89,67 +30,8 @@ const CoachesSection = () => {
           </p>
         </div>
 
-        {/* Carousel */}
-        <div className="relative">
-          <button
-            onClick={prev}
-            className="absolute -left-1 sm:-left-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-dark-gray text-electric-cyan flex items-center justify-center hover:bg-electric-cyan hover:text-racing-black transition-colors border border-white/[0.08]"
-          >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-          <button
-            onClick={next}
-            className="absolute -right-1 sm:-right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-dark-gray text-electric-cyan flex items-center justify-center hover:bg-electric-cyan hover:text-racing-black transition-colors border border-white/[0.08]"
-          >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
+        <CoachCarousel coaches={trainers} />
 
-          {/* Desktop: 3 cards */}
-          <div className="hidden lg:grid grid-cols-3 gap-6">
-            {getVisibleTrainers().map((trainer, i) => (
-              <TrainerCard
-                key={`${trainer.name}-${i}`}
-                trainer={trainer}
-                isFlipped={flippedIndex === i}
-                onFlip={() => toggleFlip(i)}
-              />
-            ))}
-          </div>
-
-          {/* Mobile: Single card */}
-          <div className="lg:hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.3 }}
-              >
-                <TrainerCard
-                  trainer={trainers[activeIndex]}
-                  isFlipped={flippedIndex === 0}
-                  onFlip={() => toggleFlip(0)}
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Dots */}
-          <div className="flex justify-center gap-2 mt-8">
-            {trainers.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveIndex(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  i === activeIndex ? "bg-racing-gold w-6" : "bg-medium-gray"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* CTA */}
         <div className="text-center mt-10">
           <Link to="/about#coaches" className="btn-secondary">
             Meet The Full Team
@@ -157,120 +39,6 @@ const CoachesSection = () => {
         </div>
       </div>
     </section>
-  );
-};
-
-/* Flip Card Component */
-const TrainerCard = ({
-  trainer,
-  isFlipped,
-  onFlip,
-}: {
-  trainer: (typeof trainers)[0];
-  isFlipped: boolean;
-  onFlip: () => void;
-}) => {
-  return (
-    <div
-      className="relative cursor-pointer"
-      style={{ perspective: "1000px" }}
-      onClick={onFlip}
-    >
-      <motion.div
-        className="relative w-full"
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ duration: 0.6 }}
-        style={{ transformStyle: "preserve-3d" }}
-      >
-        {/* Front */}
-        <div
-          className="bg-light-gray rounded-xl border border-white/[0.08] overflow-hidden hover:border-electric-cyan/30 transition-colors"
-          style={{ backfaceVisibility: "hidden" }}
-        >
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <img
-              src={trainer.image}
-              alt={trainer.name}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-5">
-              <p className="text-electric-cyan font-semibold text-sm mb-1">
-                {trainer.specialty}
-              </p>
-              <h4 className="font-heading font-bold text-xl text-white mb-1">
-                {trainer.name}
-              </h4>
-              <p className="text-white/70 text-sm">{trainer.title}</p>
-            </div>
-          </div>
-
-          <div className="p-5 space-y-3">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-steel-gray">Experience</span>
-              <span className="font-heading font-bold text-white">{trainer.experience}</span>
-            </div>
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-steel-gray">Students Trained</span>
-              <span className="font-heading font-bold text-white">{trainer.studentsCount}</span>
-            </div>
-
-            <ul className="space-y-1 pt-2 border-t border-white/[0.08]">
-              {trainer.credentials.map((c) => (
-                <li key={c} className="text-sm text-steel-gray flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-racing-gold flex-shrink-0" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-3 border-t border-white/[0.08] flex gap-2">
-              <Quote className="w-4 h-4 text-racing-gold flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-steel-gray italic leading-relaxed">
-                "{trainer.quote}"
-              </p>
-            </div>
-
-            <p className="text-xs text-electric-cyan text-center pt-2">
-              Tap to see certifications →
-            </p>
-          </div>
-        </div>
-
-        {/* Back */}
-        <div
-          className="absolute inset-0 bg-dark-gray rounded-xl p-6 flex flex-col justify-center items-center text-center border border-white/[0.08]"
-          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-        >
-          <img
-            src={trainer.image}
-            alt={trainer.name}
-            className="w-20 h-20 rounded-full object-cover border-2 border-racing-gold mb-4"
-          />
-          <h4 className="font-heading font-bold text-xl text-white mb-1">{trainer.name}</h4>
-          <p className="text-electric-cyan text-sm mb-6">{trainer.specialty}</p>
-
-          <h5 className="text-steel-gray text-xs uppercase tracking-widest mb-3">Certifications</h5>
-          <div className="space-y-2 mb-6">
-            {trainer.certifications.map((cert) => (
-              <div key={cert} className="px-4 py-2 rounded-full bg-white/10 text-white text-sm">
-                {cert}
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-3">
-            {trainer.credentials.map((c) => (
-              <span key={c} className="px-3 py-1 rounded-full bg-racing-gold/20 text-racing-gold text-xs font-medium">
-                {c}
-              </span>
-            ))}
-          </div>
-
-          <p className="text-xs text-white/40 mt-6">Tap to flip back</p>
-        </div>
-      </motion.div>
-    </div>
   );
 };
 

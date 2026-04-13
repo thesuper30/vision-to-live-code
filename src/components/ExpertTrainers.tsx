@@ -1,33 +1,16 @@
-import { Trophy } from "lucide-react";
+import CoachCarousel from "@/components/CoachCarousel";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
 import coach3 from "@/assets/coach-3.jpg";
 
 const trainers = [
-  {
-    name: "Rajesh Kumar",
-    title: "Head Coach & Founder",
-    bio: "Multiple-time national champion with 15+ years of experience in professional motorcycle racing and coaching.",
-    image: coach1,
-    championships: 5,
-    experience: 15,
-  },
-  {
-    name: "Arjun Sharma",
-    title: "Senior Racing Instructor",
-    bio: "Specializes in advanced riding techniques and has coached over 500 riders from beginner to podium level.",
-    image: coach2,
-    championships: 3,
-    experience: 8,
-  },
-  {
-    name: "Priya Nair",
-    title: "Advanced Techniques Coach",
-    bio: "One of India's top female racing coaches, known for her precision-driven coaching approach.",
-    image: coach3,
-    championships: 2,
-    experience: 6,
-  },
+  { name: "Abhishek Vasudev", title: "Chief Trainer", image: coach1, bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success." },
+  { name: "Savion Sabu", title: "Trainer", image: coach2, bio: "At just 18, Savion represents the next generation of racing talent. A 3-time National Vice Champion, he has competed in prestigious platforms like MSBK and the Thailand Talent Cup. A proud product of the academy, he embodies its philosophy of growth and progression." },
+  { name: "Mohamed Mikail", title: "Trainer", image: coach3, bio: "A 2-time National Champion, Mikail brings elite-level experience to the team. Having competed in the Asia Talent Cup and participated in Red Bull Rookies Cup selections, he is also a track record holder at both Madras International Circuit and Kari Motor Speedway." },
+  { name: "Sachin Jothees", title: "Trainer", image: coach1, bio: "Young, ambitious, and incredibly quick, Sachin has taken his talent to the international stage by competing in the ADAC Junior Cup in Europe. His hunger to improve and push limits makes him an inspiring mentor for upcoming racers." },
+  { name: "AS James", title: "Trainer", image: coach2, bio: "Known for his aggressive and fearless riding style, James is a multiple podium finisher competing on some of the fastest race machines in the country, including the Honda NSF 250R. His intensity and racecraft bring a competitive edge to the academy." },
+  { name: "Ajay Ramanan", title: "Classroom Instructor", image: coach3, bio: "With over 15 years of teaching experience, Ajay plays a key role in building the theoretical foundation for riders, ensuring they understand the science and strategy behind racing." },
+  { name: "Bernard Mascarenhas", title: "Classroom Instructor", image: coach1, bio: "Bernard brings extensive classroom experience, helping riders connect technical knowledge with on-track performance, and reinforcing the importance of discipline, awareness, and race intelligence." },
 ];
 
 const ExpertTrainers = () => {
@@ -42,44 +25,7 @@ const ExpertTrainers = () => {
             Expert <span className="text-racing-gold">Trainers</span>
           </h2>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {trainers.map((trainer) => (
-            <div
-              key={trainer.name}
-              className="group bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <img
-                  src={trainer.image}
-                  alt={trainer.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-racing-black/80 via-racing-black/20 to-transparent" />
-                <div className="absolute top-4 right-4 w-10 h-10 bg-racing-gold rounded-lg flex items-center justify-center">
-                  <Trophy className="w-5 h-5 text-racing-black" />
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <h4 className="font-heading font-bold text-xl text-white">{trainer.name}</h4>
-                  <p className="text-electric-cyan text-sm font-medium">{trainer.title}</p>
-                </div>
-              </div>
-              <div className="p-5">
-                <p className="text-steel-gray text-sm leading-relaxed mb-4">{trainer.bio}</p>
-                <div className="flex justify-between text-center border-t border-white/[0.08] pt-4">
-                  <div>
-                    <div className="font-stat text-xl text-racing-gold">{trainer.championships}</div>
-                    <div className="text-[10px] text-steel-gray uppercase">Championships</div>
-                  </div>
-                  <div>
-                    <div className="font-stat text-xl text-racing-gold">{trainer.experience}+</div>
-                    <div className="text-[10px] text-steel-gray uppercase">Yrs Exp</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <CoachCarousel coaches={trainers} />
       </div>
     </section>
   );
