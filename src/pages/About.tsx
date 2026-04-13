@@ -26,28 +26,46 @@ import visionImage from "@/assets/vision.jpg";
 
 const coaches = [
   {
-    name: "Rajesh Kumar",
-    title: "Head Coach & Founder",
+    name: "Abhishek Vasudev",
+    title: "Chief Trainer",
     image: coach1,
-    championships: 5,
-    podiums: 47,
-    experience: 15,
+    bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing.",
   },
   {
-    name: "Arjun Sharma",
-    title: "Senior Racing Instructor",
+    name: "Savion Sabu",
+    title: "Trainer",
     image: coach2,
-    championships: 3,
-    podiums: 28,
-    experience: 8,
+    bio: "At just 18, Savion is a 3-time National Vice Champion who has competed in MSBK and the Thailand Talent Cup.",
   },
   {
-    name: "Priya Nair",
-    title: "Advanced Techniques Coach",
+    name: "Mohamed Mikail",
+    title: "Trainer",
     image: coach3,
-    championships: 2,
-    podiums: 19,
-    experience: 6,
+    bio: "A 2-time National Champion who competed in the Asia Talent Cup and holds track records at MMRT and Kari Motor Speedway.",
+  },
+  {
+    name: "Sachin Jothees",
+    title: "Trainer",
+    image: coach1,
+    bio: "Young and ambitious, Sachin has taken his talent international by competing in the ADAC Junior Cup in Europe.",
+  },
+  {
+    name: "AS James",
+    title: "Trainer",
+    image: coach2,
+    bio: "Known for his aggressive riding style, James is a multiple podium finisher competing on the Honda NSF 250R.",
+  },
+  {
+    name: "Ajay Ramanan",
+    title: "Classroom Instructor",
+    image: coach3,
+    bio: "With over 15 years of teaching experience, Ajay builds the theoretical foundation for riders.",
+  },
+  {
+    name: "Bernard Mascarenhas",
+    title: "Classroom Instructor",
+    image: coach1,
+    bio: "Bernard brings extensive classroom experience, connecting technical knowledge with on-track performance.",
   },
 ];
 
@@ -161,7 +179,7 @@ const About = () => {
         <MotoGPHero
           backgroundImage={ourStoryImage}
           headline="About Mad Rabbit Racing"
-          subtitle="Learn about our journey in transforming motorcycle enthusiasts into professional racers. Discover our mission to nurture racing talent in India."
+          subtitle="Mad Rabbit Racing was born from passion, experience, and a relentless drive to build something meaningful for the next generation of racers."
           badge="ABOUT US"
         />
 
@@ -176,10 +194,10 @@ const About = () => {
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                   <p>
-                    Mad Rabbit Racing was born to bridge the gap between street riding and professional racing. Founded by Abhishek Vasudev — a multiple-time national champion — the academy provides structured, certified professional training on India's finest circuits.
+                    After 15 years of coaching across various academies, the journey led to a clear realization — it was time to create a space that truly reflects everything learned on and off the track. With the experience of winning 8 national championships, Mad Rabbit Racing is built on proven knowledge, discipline, and a deep understanding of what it takes to succeed in motorsports.
                   </p>
                   <p>
-                    Our name embodies agility, quick reflexes, and the fearless pursuit of the perfect racing line — qualities we instill in every rider who trains with us.
+                    At Mad Rabbit Racing, we don't just train athletes — we shape racers. Our focus is on creating a structured pathway where individuals can learn the fundamentals, develop advanced skills, compete with confidence, and ultimately prepare for opportunities on the international stage. This is more than an academy. It's a movement to nurture talent, build character, and redefine how racing is learned and experienced in India.
                   </p>
                 </div>
               </div>
@@ -304,18 +322,15 @@ const About = () => {
                     </div>
                   </div>
                   <div className="p-6 bg-gradient-to-r from-racing-black to-dark-gray">
-                    <div className="flex justify-between text-center">
-                      <div><div className="font-stat text-2xl text-racing-gold">{coach.championships}</div><div className="font-body text-xs uppercase tracking-wider text-steel-gray">Championships</div></div>
-                      <div className="w-px bg-white/10" />
-                      <div><div className="font-stat text-2xl text-racing-gold">{coach.podiums}+</div><div className="font-body text-xs uppercase tracking-wider text-steel-gray">Podiums</div></div>
-                      <div className="w-px bg-white/10" />
-                      <div><div className="font-stat text-2xl text-racing-gold">{coach.experience}+</div><div className="font-body text-xs uppercase tracking-wider text-steel-gray">Yrs Exp</div></div>
-                    </div>
+                    <p className="font-body text-sm text-steel-gray leading-relaxed">{coach.bio}</p>
                   </div>
                 </div>
               ))}
-
             </div>
+
+            <p className="font-body text-medium-gray text-center max-w-3xl mx-auto mt-12 leading-relaxed">
+              Together, this team creates a complete ecosystem — combining experience, youth, technical knowledge, and real-world racing exposure — to guide every rider on their journey from learning to competing at the highest levels.
+            </p>
           </div>
         </section>
 

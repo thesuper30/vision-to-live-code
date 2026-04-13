@@ -8,21 +8,20 @@ import action2 from "@/assets/gallery/action-2.jpg";
 import action3 from "@/assets/gallery/action-3.jpg";
 
 const riders = [
-  { name: "Akhil Rabindra", info: "National Champion 2023", image: action1 },
-  { name: "Sarthak Chavan", info: "Junior GP Finalist", image: action2 },
-  { name: "Vivek Pillai", info: "Track Record Holder — Kari", image: action3 },
-  { name: "Meera Krishnan", info: "Women's Racing Champion", image: coach1 },
-  { name: "Rohit Nair", info: "Superbike Category Winner", image: coach2 },
-  { name: "Arun Prakash", info: "Endurance Series Podium", image: coach3 },
+  { name: "Savion Sabu", info: "3x National Vice Champion", image: action1 },
+  { name: "Mohamed Mikail", info: "2x National Champion", image: action2 },
+  { name: "Sachin Jothees", info: "ADAC Junior Cup Competitor", image: action3 },
+  { name: "AS James", info: "Multiple Podium Finisher", image: coach1 },
 ];
 
 const trainers = [
-  { name: "Rajesh Kumar", info: "Head Coach & Founder", image: coach1 },
-  { name: "Arjun Sharma", info: "Senior Racing Instructor", image: coach2 },
-  { name: "Priya Nair", info: "Advanced Techniques Coach", image: coach3 },
-  { name: "Deepak Ravikumar", info: "National Racing Champion", image: action1 },
-  { name: "Anish Shetty", info: "Certified Performance Coach", image: action2 },
-  { name: "Vikram Joshi", info: "Superbike Specialist Coach", image: action3 },
+  { name: "Abhishek Vasudev", info: "Chief Trainer — 8x National Champion", image: coach1 },
+  { name: "Savion Sabu", info: "Trainer — 3x National Vice Champion", image: coach2 },
+  { name: "Mohamed Mikail", info: "Trainer — 2x National Champion", image: coach3 },
+  { name: "Sachin Jothees", info: "Trainer — ADAC Junior Cup", image: action1 },
+  { name: "AS James", info: "Trainer — Honda NSF 250R", image: action2 },
+  { name: "Ajay Ramanan", info: "Classroom Instructor", image: action3 },
+  { name: "Bernard Mascarenhas", info: "Classroom Instructor", image: coach1 },
 ];
 
 const MadRabbitRiders = () => {
