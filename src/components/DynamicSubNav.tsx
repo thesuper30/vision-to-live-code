@@ -12,7 +12,6 @@ const DynamicSubNav = () => {
   const [items, setItems] = useState<SubNavItem[]>([]);
   const [active, setActive] = useState("");
   const navRef = useRef<HTMLDivElement>(null);
-  const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const elements = document.querySelectorAll("[data-submenu-label]");
