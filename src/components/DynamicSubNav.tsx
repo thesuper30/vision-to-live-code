@@ -11,7 +11,6 @@ const EXCLUDED_IDS = ["enquiry", "safety"];
 const DynamicSubNav = () => {
   const [items, setItems] = useState<SubNavItem[]>([]);
   const [active, setActive] = useState("");
-  const [visible, setVisible] = useState(true);
   const navRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
