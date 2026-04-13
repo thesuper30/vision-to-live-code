@@ -1,13 +1,14 @@
 import { Users } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-const roles = [
-  "Abhishek Vasudev — Chief Trainer",
-  "Savion Sabu — Trainer",
-  "Mohamed Mikail — Trainer",
-  "Sachin Jothees — Trainer",
-  "AS James — Trainer",
-  "Ajay Ramanan — Classroom Instructor",
-  "Bernard Mascarenhas — Classroom Instructor",
+const crew = [
+  { name: "Abhishek Vasudev", role: "Chief Trainer", initials: "AV", hue: 45 },
+  { name: "Savion Sabu", role: "Trainer", initials: "SS", hue: 200 },
+  { name: "Mohamed Mikail", role: "Trainer", initials: "MM", hue: 160 },
+  { name: "Sachin Jothees", role: "Trainer", initials: "SJ", hue: 280 },
+  { name: "AS James", role: "Trainer", initials: "AJ", hue: 20 },
+  { name: "Ajay Ramanan", role: "Classroom Instructor", initials: "AR", hue: 340 },
+  { name: "Bernard Mascarenhas", role: "Classroom Instructor", initials: "BM", hue: 120 },
 ];
 
 const TheCrewSection = () => (
@@ -25,13 +26,25 @@ const TheCrewSection = () => (
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 justify-center sm:justify-start">
-        {roles.map((role, i) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {crew.map((member) => (
           <div
-            key={`${role}-${i}`}
-            className="bg-light-gray border border-white/[0.06] rounded-xl px-6 py-4 text-white text-sm font-medium"
+            key={member.name}
+            className="flex items-center gap-4 bg-light-gray rounded-2xl px-5 py-4 border border-white/[0.06]"
           >
-            {role}
+            <Avatar className="h-12 w-12 shrink-0">
+              <AvatarImage src={`https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(member.name)}&backgroundColor=${member.hue.toString(16).padStart(2, "0")}4030`} alt={member.name} />
+              <AvatarFallback
+                className="text-sm font-bold text-white"
+                style={{ backgroundColor: `hsl(${member.hue}, 50%, 35%)` }}
+              >
+                {member.initials}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="text-white font-semibold text-sm leading-tight truncate">{member.name}</p>
+              <p className="text-steel-gray text-xs mt-0.5 truncate">{member.role}</p>
+            </div>
           </div>
         ))}
       </div>
