@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import founderImage from "@/assets/founder.jpg";
 
 const stats = [
-  { value: "47+", label: "National Titles Coached" },
-  { value: "15+", label: "Years on Track" },
-  { value: "2,500+", label: "Riders Trained" },
-  { value: "94%", label: "Podium Rate" },
+  { value: "8x", label: "National Champion" },
+  { value: "15+", label: "Years Coaching" },
+  { value: "7,000+", label: "Riders Trained" },
+  { value: "50+", label: "Champions Produced" },
 ];
 
 const FounderEditorial = () => {
@@ -54,17 +54,17 @@ const FounderEditorial = () => {
             <div className="relative">
               <span className="text-racing-gold text-7xl md:text-8xl font-heading leading-none absolute -top-4 -left-2 opacity-30">"</span>
               <blockquote className="font-heading text-xl md:text-2xl text-white italic leading-relaxed pl-8 pt-6">
-                Every rider has untapped potential. Our mission is to unlock it — safely, systematically, and with the intensity of a championship paddock.
+                The goal is simple yet powerful: to provide aspiring racers in India a platform where they can discover their potential, express themselves freely, and grow with purpose.
               </blockquote>
             </div>
 
             {/* Bio */}
             <div className="space-y-4 font-body text-steel-gray leading-relaxed">
               <p>
-                Abhishek Vasudev's motorsport journey began on the streets of India, evolving from weekend rides into a relentless pursuit of speed and mastery on the racetrack. After earning multiple championship titles and a professional racing license, he founded Mad Rabbit Racing to bridge the gap between street riding and professional racing.
+                After 15 years of coaching across various academies, the journey led to a clear realization — it was time to create a space that truly reflects everything learned on and off the track. With the experience of winning 8 national championships, Mad Rabbit Racing is built on proven knowledge, discipline, and a deep understanding of what it takes to succeed in motorsports.
               </p>
               <p>
-                Built on the belief that every passionate rider deserves world-class training, the academy delivers structured, safe, and transformative track experiences on India's premier circuits. Today, Mad Rabbit Racing stands as India's most trusted racing academy.
+                At Mad Rabbit Racing, we don't just train athletes — we shape racers. Our focus is on creating a structured pathway where individuals can learn the fundamentals, develop advanced skills, compete with confidence, and ultimately prepare for opportunities on the international stage.
               </p>
             </div>
 

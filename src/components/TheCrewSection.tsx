@@ -1,14 +1,13 @@
 import { Users } from "lucide-react";
 
 const roles = [
-  "Team Principal",
-  "Team Manager",
-  "Race Engineer",
-  "Suspension Technician",
-  "Technician",
-  "Technician",
-  "Asst. Technician",
-  "Marketing & Social Media",
+  "Abhishek Vasudev — Chief Trainer",
+  "Savion Sabu — Trainer",
+  "Mohamed Mikail — Trainer",
+  "Sachin Jothees — Trainer",
+  "AS James — Trainer",
+  "Ajay Ramanan — Classroom Instructor",
+  "Bernard Mascarenhas — Classroom Instructor",
 ];
 
 const TheCrewSection = () => (
