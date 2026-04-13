@@ -119,7 +119,7 @@ const BecomePartner = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero with Form */}
-        <section className="py-16 lg:py-24 bg-racing-black">
+        <section id="partner-form" className="py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
               {/* Left */}

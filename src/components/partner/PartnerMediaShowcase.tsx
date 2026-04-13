@@ -73,38 +73,34 @@ const PartnerMediaShowcase = () => {
             </ul>
           </div>
 
-          {/* Right – 3D Auto Carousel with nav buttons */}
+          {/* Right – Fan-spread card stack */}
           <div className="relative flex flex-col items-center">
             <div className="relative flex items-center justify-center h-[480px] md:h-[540px] w-full">
               {thumbnails.map((thumb, i) => {
-                const offset = (i - activeIndex + thumbnails.length) % thumbnails.length;
-                const positions: Record<number, { x: number; z: number; rotateY: number; opacity: number; scale: number }> = {
-                  0: { x: 0, z: 0, rotateY: 0, opacity: 1, scale: 1 },
-                  1: { x: 120, z: -80, rotateY: -15, opacity: 0.6, scale: 0.85 },
-                  2: { x: 200, z: -160, rotateY: -25, opacity: 0.3, scale: 0.7 },
-                  3: { x: -200, z: -160, rotateY: 25, opacity: 0.3, scale: 0.7 },
-                  4: { x: -120, z: -80, rotateY: 15, opacity: 0.6, scale: 0.85 },
-                };
-
-                const pos = positions[offset] || { x: 0, z: -200, rotateY: 0, opacity: 0, scale: 0.6 };
+                const total = thumbnails.length;
+                const mid = Math.floor(total / 2);
+                const spread = i - mid;
+                const rotateZ = spread * 6;
+                const translateX = spread * 30;
+                const translateY = Math.abs(spread) * 12;
+                const isActive = i === activeIndex;
 
                 return (
                   <motion.div
                     key={i}
                     className="absolute rounded-xl overflow-hidden shadow-2xl shadow-black/40 cursor-pointer"
                     style={{
-                      width: "16rem",
+                      width: "14rem",
                       aspectRatio: "9/16",
-                      perspective: "1000px",
                     }}
                     animate={{
-                      x: pos.x,
-                      scale: pos.scale,
-                      rotateY: pos.rotateY,
-                      opacity: pos.opacity,
-                      zIndex: offset === 0 ? 10 : 5 - Math.abs(offset),
+                      rotate: rotateZ,
+                      x: translateX,
+                      y: translateY,
+                      scale: isActive ? 1.08 : 1,
+                      zIndex: isActive ? 10 : total - Math.abs(spread),
                     }}
-                    transition={{ duration: 0.7, ease: "easeInOut" }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
                     onClick={() => setActiveIndex(i)}
                   >
                     <img
@@ -112,7 +108,7 @@ const PartnerMediaShowcase = () => {
                       alt={`Media showcase ${i + 1}`}
                       className="w-full h-full object-cover"
                     />
-                    {offset === 0 && (
+                    {isActive && (
                       <div className="absolute inset-0 flex items-center justify-center bg-black/20">
                         <div className="w-12 h-12 rounded-full bg-racing-gold/90 flex items-center justify-center">
                           <Play className="w-5 h-5 text-white fill-white ml-0.5" />
