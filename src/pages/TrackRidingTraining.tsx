@@ -96,8 +96,8 @@ const TrackRidingTraining = () => {
           </section>
         </div>
 
-        <MadRabbitRiders />
         <DynamicSubNav />
+        <MadRabbitRiders />
 
         <div id="what-youll-learn" data-submenu-label="What You'll Learn">
           <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering advanced track riding and racing techniques" />

@@ -98,10 +98,10 @@ const StreetRidingFoundation = () => {
           </section>
         </div>
 
+        <DynamicSubNav />
+
         {/* 3. Mad Rabbit Riders & Trainers */}
         <MadRabbitRiders />
-
-        <DynamicSubNav />
 
         {/* 4. What You'll Learn */}
         <div id="what-youll-learn" data-submenu-label="What You'll Learn">
