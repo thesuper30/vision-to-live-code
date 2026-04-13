@@ -94,7 +94,7 @@ const TierCard = ({ tier, index }: { tier: Tier; index: number }) => {
             <p className="text-xs text-racing-gold font-heading font-semibold uppercase tracking-widest mb-2">
               Add Ons
             </p>
-            <ul className="space-y-1.5">
+            <ul className="space-y-1.5 mb-6">
               {tier.addOns.map((a) => (
                 <li key={a} className="flex items-start gap-2 text-xs text-muted-foreground">
                   <ChevronRight className="w-3.5 h-3.5 text-racing-gold/60 shrink-0 mt-0.5" />
@@ -102,6 +102,16 @@ const TierCard = ({ tier, index }: { tier: Tier; index: number }) => {
                 </li>
               ))}
             </ul>
+
+            <button
+              onClick={() => {
+                document.getElementById("partner-form")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-racing-gold text-racing-black font-heading font-bold text-sm uppercase tracking-wider rounded-lg hover:bg-racing-gold/90 transition-colors w-fit"
+            >
+              Enquire Now
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
 
           {/* Right – Image */}
