@@ -68,11 +68,8 @@ const DynamicSubNav = () => {
 
   return (
     <>
-      <div ref={sentinelRef} className="h-0 w-0" aria-hidden="true" />
       <div
-        className={`sticky top-[72px] z-40 bg-dark-gray/95 backdrop-blur-md border-b border-white/[0.08] transition-opacity duration-200 ${
-          visible ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+        className="sticky top-[72px] z-40 bg-dark-gray/95 backdrop-blur-md border-b border-white/[0.08]"
       >
         <div className="racing-container">
           <div ref={navRef} className="flex items-center gap-1 overflow-x-auto py-3 scrollbar-hide">
