@@ -42,10 +42,9 @@ const partnerLogos = [
 ];
 
 const partnershipTypes = [
-  "Title Sponsorship",
-  "Powered By Sponsorship",
-  "Silver Tier Sponsorship",
-  "Bronze Tier Sponsorship",
+  "Title Sponsor",
+  "Co-Sponsor",
+  "Associate Sponsor",
   "Others",
 ];
 
@@ -130,7 +129,7 @@ const BecomePartner = () => {
                   Partner With <span className="text-racing-gold">Mad Rabbit Racing</span>
                 </h1>
                 <p className="font-body text-xl text-steel-gray leading-relaxed mb-10">
-                  Join India's most trusted motorcycle racing academy as a partner. Whether you're a brand, track, or organization, let's build something great together.
+                  Join India's premier motorcycle racing team and academy as a partner. High visibility at race tracks and academy events with direct access to a passionate motorsport audience.
                 </p>
 
                 {/* Static 3x3 Logo Grid */}
