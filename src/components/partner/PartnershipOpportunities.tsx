@@ -1,12 +1,12 @@
 const opportunities = [
-  { label: "Motorcycle Branding" },
-  { label: "Riders Race Gear & Team Wear" },
-  { label: "Team Pit Truck Branding" },
-  { label: "Sponsor Wall Banner" },
-  { label: "Social Media Mentions" },
-  { label: "Post Race Interview Mentions" },
-  { label: "Marketing Collaterals at Every Event" },
-  { label: "Integrated Branding at the Pits" },
+  { label: "Bike Branding: Fairings, Tank, Visor" },
+  { label: "Rider Gear: Helmets, Racing Suits" },
+  { label: "Team Presence: Pit Crew Uniforms, Garage Branding" },
+  { label: "Trackside: Banners, Standees" },
+  { label: "Academy: Infrastructure Branding" },
+  { label: "National Race Tracks Exposure" },
+  { label: "Track Days & Academy Sessions" },
+  { label: "Workshops & Rider Training Events" },
 ];
 
 const PartnershipOpportunities = () => (

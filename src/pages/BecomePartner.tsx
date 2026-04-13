@@ -42,18 +42,17 @@ const partnerLogos = [
 ];
 
 const partnershipTypes = [
-  "Title Sponsorship",
-  "Powered By Sponsorship",
-  "Silver Tier Sponsorship",
-  "Bronze Tier Sponsorship",
+  "Title Sponsor",
+  "Co-Sponsor",
+  "Associate Sponsor",
   "Others",
 ];
 
 const benefits = [
-  { icon: Eye, title: "Brand Visibility", description: "Logo placement at events, on-site banners, and digital presence across all channels." },
-  { icon: Users, title: "Elite Network Access", description: "Connect with 7,000+ passionate motorsport enthusiasts and growing community." },
-  { icon: Globe, title: "Market Expansion", description: "Reach India and Southeast Asia through one partnership i.e. efficient and cost-effective." },
-  { icon: Award, title: "Brand Positioning", description: "Position your brand with speed, precision, and engineering excellence." },
+  { icon: Eye, title: "High Visibility", description: "High visibility at race tracks and academy events with strong association with speed, performance, and precision." },
+  { icon: Users, title: "Premium Audience Access", description: "Direct access to youth and premium motorcycling audience through authentic engagement and real experiences." },
+  { icon: Globe, title: "Market Expansion", description: "High-frequency brand exposure across 150+ track days with estimated thousands of on-ground impressions annually." },
+  { icon: Award, title: "Premium Brand Positioning", description: "Premium brand positioning within motorsports with consistent digital impressions via content ecosystem." },
 ];
 
 const galleryPreviewImages = [
@@ -130,7 +129,7 @@ const BecomePartner = () => {
                   Partner With <span className="text-racing-gold">Mad Rabbit Racing</span>
                 </h1>
                 <p className="font-body text-xl text-steel-gray leading-relaxed mb-10">
-                  Join India's most trusted motorcycle racing academy as a partner. Whether you're a brand, track, or organization, let's build something great together.
+                  Join India's premier motorcycle racing team and academy as a partner. High visibility at race tracks and academy events with direct access to a passionate motorsport audience.
                 </p>
 
                 {/* Static 3x3 Logo Grid */}

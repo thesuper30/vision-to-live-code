@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 
 const hallOfFameRiders = [
-  { name: "Akhil Rabindra", achievement: "5x National Champion", image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=700&fit=crop" },
-  { name: "Sarthak Chavan", achievement: "Junior GP Finalist 2024", image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=400&h=700&fit=crop" },
-  { name: "Vivek Pillai", achievement: "Kari Track Record Holder", image: "https://images.unsplash.com/photo-1622185135505-2d795003994a?w=400&h=700&fit=crop" },
-  { name: "Meera Krishnan", achievement: "Women's Racing Champion", image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=400&h=700&fit=crop" },
-  { name: "Rohit Nair", achievement: "Superbike Category Winner", image: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?w=400&h=700&fit=crop" },
-  { name: "Arun Prakash", achievement: "Asia Road Racing Contender", image: "https://images.unsplash.com/photo-1590080876351-941da357af6a?w=400&h=700&fit=crop" },
+  { name: "Abhishek Vasudev", achievement: "8x National Champion & Founder", image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=700&fit=crop" },
+  { name: "Savion Sabu", achievement: "3x National Vice Champion", image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=400&h=700&fit=crop" },
+  { name: "Mohamed Mikail", achievement: "2x National Champion & Track Record Holder", image: "https://images.unsplash.com/photo-1622185135505-2d795003994a?w=400&h=700&fit=crop" },
+  { name: "Sachin Jothees", achievement: "ADAC Junior Cup - International Racer", image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=400&h=700&fit=crop" },
+  { name: "AS James", achievement: "Multiple Podium Finisher - Honda NSF 250R", image: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?w=400&h=700&fit=crop" },
 ];
 
 const HallOfFame = () => {

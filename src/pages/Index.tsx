@@ -36,8 +36,8 @@ const Index = () => {
         <MotoGPHero
           backgroundImage={heroImage}
           backgroundVideo="/videos/hero-video.mp4"
-          headline="Premier Motorcycle Racing Academy & Training in India"
-          subtitle="Certified professional training from your first lap to championship podiums. 2,500+ riders trained by national champion coaches."
+          headline="Building India's Next Generation of Racers"
+          subtitle="Precision. Performance. Progression."
           ctaButtons={[
             { label: "Book Your Session", to: "/contact", primary: true },
             { label: "Upcoming Events", to: "/events" },

@@ -17,10 +17,11 @@ const thumbnails = [
 ];
 
 const bulletPoints = [
-  { highlight: "Promotional Videos", text: "Professionally Produced" },
-  { highlight: "Brand Ambassador Features", text: "", suffix: " with Team Riders" },
-  { highlight: "Behind-the-Scenes", text: "", suffix: " Storytelling Assets" },
-  { highlight: "Activations & Digital Campaigns", text: "Custom Social Media" },
+  { highlight: "Logo placement", text: "in all content" },
+  { highlight: "Sponsored posts", text: "and announcements" },
+  { highlight: "Reels & storytelling", text: "", suffix: " integrations" },
+  { highlight: "YouTube feature", text: "", suffix: " integrations" },
+  { highlight: "Rider journey", text: "", suffix: " storytelling" },
 ];
 
 const PartnerMediaShowcase = () => {
@@ -52,8 +53,8 @@ const PartnerMediaShowcase = () => {
               Your Brand, <span className="text-racing-gold">Our Stage</span>
             </h2>
             <p className="font-body text-muted-foreground text-base leading-relaxed mb-8">
-              We produce high-quality media content that puts your brand
-              front-and-center across every touchpoint.
+              Active on Instagram (reels, training content, race highlights) and YouTube (race coverage, academy insights).
+              Content types include training sessions, rider onboard videos, race highlights, and behind-the-scenes paddock content.
             </p>
 
             <ul className="space-y-4">
