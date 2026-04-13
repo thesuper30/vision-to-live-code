@@ -99,8 +99,8 @@ const OpenTrackDays = () => {
           </section>
         </div>
 
-        <MadRabbitRiders />
         <DynamicSubNav />
+        <MadRabbitRiders />
 
         <div id="what-youll-learn" data-submenu-label="What You'll Learn">
           <StackingModules modules={expectations} heading="What to Expect" />
