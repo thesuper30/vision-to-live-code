@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown, User, LogOut } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, User, LogOut, Shield } from "lucide-react";
 import logo from "@/assets/logo-mrr.png";
 import BookingFormModal from "@/components/BookingFormModal";
 import { useAuth } from "@/contexts/AuthContext";
+import { useUserRole } from "@/hooks/useUserRole";
 
 interface NavSubItem {
   label: string;
