@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown, User, LogOut } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, User, LogOut, Shield } from "lucide-react";
 import logo from "@/assets/logo-mrr.png";
 import BookingFormModal from "@/components/BookingFormModal";
 import { useAuth } from "@/contexts/AuthContext";
+import { useUserRole } from "@/hooks/useUserRole";
 
 interface NavSubItem {
   label: string;
@@ -93,7 +94,7 @@ const Navbar = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { user, signOut } = useAuth();
-
+  const { isAdmin } = useUserRole();
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -209,12 +210,23 @@ const Navbar = () => {
             <Phone className="w-4 h-4" />
           </a>
           {user ? (
-            <Link
-              to="/dashboard"
-              className="w-10 h-10 flex items-center justify-center rounded-lg bg-racing-gold text-racing-black hover:bg-racing-gold/90 transition-colors"
-            >
-              <User className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center gap-2">
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="w-10 h-10 flex items-center justify-center rounded-lg border border-racing-gold/30 text-racing-gold hover:bg-racing-gold/10 transition-colors"
+                  title="Admin Panel"
+                >
+                  <Shield className="w-4 h-4" />
+                </Link>
+              )}
+              <Link
+                to="/dashboard"
+                className="w-10 h-10 flex items-center justify-center rounded-lg bg-racing-gold text-racing-black hover:bg-racing-gold/90 transition-colors"
+              >
+                <User className="w-4 h-4" />
+              </Link>
+            </div>
           ) : (
             <Link
               to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`}
@@ -303,6 +315,15 @@ const Navbar = () => {
             <div className="pt-6 border-t border-white/[0.08] space-y-4">
               {user ? (
                 <>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      className="block w-full text-center bg-racing-gold/10 text-racing-gold font-heading font-bold uppercase py-4 rounded-xl border border-racing-gold/20"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <span className="flex items-center justify-center gap-2"><Shield className="w-4 h-4" /> Admin Panel</span>
+                    </Link>
+                  )}
                   <Link
                     to="/dashboard"
                     className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
@@ -312,7 +333,7 @@ const Navbar = () => {
                   </Link>
                   <button
                     onClick={() => { signOut(); setIsOpen(false); }}
-                    className="block w-full text-center text-red-400 font-heading font-semibold uppercase py-3 rounded-xl border border-red-400/20"
+                    className="block w-full text-center text-destructive font-heading font-semibold uppercase py-3 rounded-xl border border-destructive/20"
                   >
                     Logout
                   </button>
