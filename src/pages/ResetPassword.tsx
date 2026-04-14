@@ -10,35 +10,56 @@ const ResetPassword = () => {
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
   const [ready, setReady] = useState(false);
+  const [checking, setChecking] = useState(true);
   const navigate = useNavigate();
   const { toast } = useToast();
 
   useEffect(() => {
-    // Listen for the PASSWORD_RECOVERY event from Supabase auth
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+    let isMounted = true;
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!isMounted) return;
       if (event === "PASSWORD_RECOVERY") {
         setReady(true);
+        setChecking(false);
       }
     });
 
-    // Also check hash for recovery token (email link redirect)
+    // Check if we already have a session (user arrived via recovery link)
+    // The recovery link exchanges the token and creates a session
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!isMounted) return;
+      
+      if (session) {
+        // User has a valid session - they likely came from a recovery link
+        setReady(true);
+      }
+      setChecking(false);
+    };
+
+    // Also check URL for recovery indicators
     const hash = window.location.hash;
-    if (hash.includes("type=recovery")) {
+    const search = window.location.search;
+    if (hash.includes("type=recovery") || search.includes("type=recovery")) {
       setReady(true);
+      setChecking(false);
+    } else {
+      checkSession();
     }
 
-    // Fallback: if no recovery detected after 3s, redirect
-    const timeout = setTimeout(() => {
-      if (!ready) {
-        navigate("/login", { replace: true });
-      }
-    }, 3000);
-
     return () => {
+      isMounted = false;
       subscription.unsubscribe();
-      clearTimeout(timeout);
     };
-  }, [navigate, ready]);
+  }, []);
+
+  // Redirect only after checking is done and no recovery detected
+  useEffect(() => {
+    if (!checking && !ready) {
+      navigate("/login", { replace: true });
+    }
+  }, [checking, ready, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,11 +78,12 @@ const ResetPassword = () => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
       toast({ title: "Password updated!", description: "You can now login with your new password." });
+      await supabase.auth.signOut();
       navigate("/login");
     }
   };
 
-  if (!ready) {
+  if (checking || !ready) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" />

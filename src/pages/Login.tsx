@@ -22,8 +22,13 @@ const Login = () => {
   const { toast } = useToast();
 
   // Redirect only when there's a valid session (not just a user from unconfirmed signup)
+  // Don't redirect if the user is in a password recovery flow
   if (session) {
-    return <Navigate to={redirectTo} replace />;
+    const hash = window.location.hash;
+    const isRecovery = hash.includes("type=recovery") || window.location.search.includes("type=recovery");
+    if (!isRecovery) {
+      return <Navigate to={redirectTo} replace />;
+    }
   }
 
   const validate = () => {
