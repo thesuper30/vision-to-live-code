@@ -54,6 +54,26 @@ const RegistrationForm = () => {
   const [showBikeModal, setShowBikeModal] = useState(false);
   const [bikeForm, setBikeForm] = useState<Motorbike>({ brand: "", model: "" });
 
+  // Check if user already registered for this event
+  useEffect(() => {
+    if (user && eventId) {
+      supabase
+        .from("registrations")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("event_id", eventId)
+        .then(({ data }) => {
+          if (data && data.length > 0) {
+            setAlreadyRegistered(true);
+            toast({
+              title: "Already Registered",
+              description: "You have already registered for this event. Check your booking history for details.",
+            });
+          }
+        });
+    }
+  }, [user, eventId]);
+
   // Auto-fill from authenticated user's profile
   useEffect(() => {
     if (user) {
@@ -65,7 +85,6 @@ const RegistrationForm = () => {
         email: email,
       }));
 
-      // Also try to fetch phone from profile
       supabase
         .from("profiles")
         .select("phone, full_name")
