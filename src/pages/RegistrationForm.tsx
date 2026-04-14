@@ -47,7 +47,7 @@ const RegistrationForm = () => {
   const [motorbikes, setMotorbikes] = useState<Motorbike[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
-
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   // Modal states
   const [showECModal, setShowECModal] = useState(false);
   const [ecForm, setEcForm] = useState<EmergencyContact>({ full_name: "", relationship: "", phone: "" });
