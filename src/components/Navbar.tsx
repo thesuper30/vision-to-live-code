@@ -94,7 +94,7 @@ const Navbar = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { user, signOut } = useAuth();
-
+  const { isAdmin } = useUserRole();
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
