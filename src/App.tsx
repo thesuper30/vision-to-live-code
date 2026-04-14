@@ -92,12 +92,12 @@ const App = () => (
             <Route path="/reset-password" element={<ResetPassword />} />
             {/* Protected Routes */}
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-            <Route path="/book-session" element={<BookSession />} />
-            <Route path="/book-session/:eventId" element={<RegistrationForm />} />
-            <Route path="/book-session/:eventId/customize" element={<GearWizard />} />
-            <Route path="/book-session/:eventId/payment" element={<PaymentPage />} />
-            <Route path="/payment-success" element={<PaymentSuccess />} />
-            <Route path="/booking-history" element={<BookingHistory />} />
+            <Route path="/book-session" element={<ProtectedRoute><BookSession /></ProtectedRoute>} />
+            <Route path="/book-session/:eventId" element={<ProtectedRoute><RegistrationForm /></ProtectedRoute>} />
+            <Route path="/book-session/:eventId/customize" element={<ProtectedRoute><GearWizard /></ProtectedRoute>} />
+            <Route path="/book-session/:eventId/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
+            <Route path="/payment-success" element={<ProtectedRoute><PaymentSuccess /></ProtectedRoute>} />
+            <Route path="/booking-history" element={<ProtectedRoute><BookingHistory /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
