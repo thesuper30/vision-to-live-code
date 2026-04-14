@@ -9,15 +9,36 @@ const ResetPassword = () => {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
+  const [ready, setReady] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
   useEffect(() => {
+    // Listen for the PASSWORD_RECOVERY event from Supabase auth
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setReady(true);
+      }
+    });
+
+    // Also check hash for recovery token (email link redirect)
     const hash = window.location.hash;
-    if (!hash.includes("type=recovery")) {
-      navigate("/login", { replace: true });
+    if (hash.includes("type=recovery")) {
+      setReady(true);
     }
-  }, [navigate]);
+
+    // Fallback: if no recovery detected after 3s, redirect
+    const timeout = setTimeout(() => {
+      if (!ready) {
+        navigate("/login", { replace: true });
+      }
+    }, 3000);
+
+    return () => {
+      subscription.unsubscribe();
+      clearTimeout(timeout);
+    };
+  }, [navigate, ready]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +60,14 @@ const ResetPassword = () => {
       navigate("/login");
     }
   };
+
+  if (!ready) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
