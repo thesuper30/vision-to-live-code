@@ -315,6 +315,15 @@ const Navbar = () => {
             <div className="pt-6 border-t border-white/[0.08] space-y-4">
               {user ? (
                 <>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      className="block w-full text-center bg-racing-gold/10 text-racing-gold font-heading font-bold uppercase py-4 rounded-xl border border-racing-gold/20"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <span className="flex items-center justify-center gap-2"><Shield className="w-4 h-4" /> Admin Panel</span>
+                    </Link>
+                  )}
                   <Link
                     to="/dashboard"
                     className="block w-full text-center bg-electric-cyan/10 text-electric-cyan font-heading font-bold uppercase py-4 rounded-xl border border-electric-cyan/20"
@@ -324,7 +333,7 @@ const Navbar = () => {
                   </Link>
                   <button
                     onClick={() => { signOut(); setIsOpen(false); }}
-                    className="block w-full text-center text-red-400 font-heading font-semibold uppercase py-3 rounded-xl border border-red-400/20"
+                    className="block w-full text-center text-destructive font-heading font-semibold uppercase py-3 rounded-xl border border-destructive/20"
                   >
                     Logout
                   </button>
