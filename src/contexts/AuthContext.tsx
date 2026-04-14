@@ -31,6 +31,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!isMounted) return;
       if (event === "INITIAL_SESSION" && !initialSessionResolvedRef.current) return;
 
+      // Redirect to reset-password page on password recovery
+      if (event === "PASSWORD_RECOVERY" && window.location.pathname !== "/reset-password") {
+        window.location.href = "/reset-password";
+        return;
+      }
+
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
       setLoading(false);
