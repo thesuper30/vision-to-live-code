@@ -47,6 +47,8 @@ import NotFound from "./pages/NotFound";
 import FirstRacingForm from "./pages/FirstRacingForm";
 import FloatingCTA from "./components/FloatingCTA";
 import FloatingPopup from "./components/FloatingPopup";
+import AdminRoute from "./components/AdminRoute";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const queryClient = new QueryClient();
 
@@ -101,6 +103,7 @@ const App = () => (
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/first-racing-form" element={<FirstRacingForm />} />
+            <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
