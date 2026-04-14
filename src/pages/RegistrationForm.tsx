@@ -254,6 +254,20 @@ const RegistrationForm = () => {
             <p className="text-muted-foreground text-sm">This info will be used for your certificate and communication</p>
           </div>
 
+          {alreadyRegistered && (
+            <div className="bg-racing-gold/10 border border-racing-gold/30 rounded-xl p-4 flex items-start gap-3 mb-2">
+              <AlertTriangle className="w-5 h-5 text-racing-gold shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-heading font-semibold text-foreground">You're already registered for this event</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  You can view your existing registration in your{" "}
+                  <Link to="/booking-history" className="text-electric-cyan hover:underline">booking history</Link>.
+                  Submitting again will create a duplicate registration.
+                </p>
+              </div>
+            </div>
+          )}
+
           <div className="bg-card border border-border rounded-xl p-6 sm:p-8 space-y-5">
             {/* Full Name */}
             <div>
