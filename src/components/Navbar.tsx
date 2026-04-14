@@ -210,12 +210,23 @@ const Navbar = () => {
             <Phone className="w-4 h-4" />
           </a>
           {user ? (
-            <Link
-              to="/dashboard"
-              className="w-10 h-10 flex items-center justify-center rounded-lg bg-racing-gold text-racing-black hover:bg-racing-gold/90 transition-colors"
-            >
-              <User className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center gap-2">
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="w-10 h-10 flex items-center justify-center rounded-lg border border-racing-gold/30 text-racing-gold hover:bg-racing-gold/10 transition-colors"
+                  title="Admin Panel"
+                >
+                  <Shield className="w-4 h-4" />
+                </Link>
+              )}
+              <Link
+                to="/dashboard"
+                className="w-10 h-10 flex items-center justify-center rounded-lg bg-racing-gold text-racing-black hover:bg-racing-gold/90 transition-colors"
+              >
+                <User className="w-4 h-4" />
+              </Link>
+            </div>
           ) : (
             <Link
               to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`}
