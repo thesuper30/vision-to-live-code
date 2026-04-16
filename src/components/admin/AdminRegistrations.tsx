@@ -8,11 +8,12 @@ interface Props {
   onRefresh: () => void;
 }
 
+type TransactionFilter = "all" | "recent" | "new_payment" | "pending_payment" | "new_course" | "failed";
+
 const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [approvalFilter, setApprovalFilter] = useState<string>("all");
+  const [txFilter, setTxFilter] = useState<TransactionFilter>("all");
 
   const filtered = registrations.filter((r) => {
     const matchSearch =
@@ -20,9 +21,31 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
       r.full_name?.toLowerCase().includes(search.toLowerCase()) ||
       r.email?.toLowerCase().includes(search.toLowerCase()) ||
       r.phone?.includes(search);
-    const matchStatus = statusFilter === "all" || r.payment_status === statusFilter;
-    const matchApproval = approvalFilter === "all" || r.approval_status === approvalFilter;
-    return matchSearch && matchStatus && matchApproval;
+
+    let matchFilter = true;
+    const now = new Date();
+    const created = new Date(r.created_at);
+    const daysDiff = (now.getTime() - created.getTime()) / (1000 * 60 * 60 * 24);
+
+    switch (txFilter) {
+      case "recent":
+        matchFilter = daysDiff <= 7;
+        break;
+      case "new_payment":
+        matchFilter = r.payment_status === "paid" && daysDiff <= 7;
+        break;
+      case "pending_payment":
+        matchFilter = r.payment_status === "pending";
+        break;
+      case "new_course":
+        matchFilter = r.session_type?.toLowerCase().includes("course") && daysDiff <= 7;
+        break;
+      case "failed":
+        matchFilter = r.payment_status === "failed";
+        break;
+    }
+
+    return matchSearch && matchFilter;
   });
 
   const handleApproval = async (id: string, status: "approved" | "rejected") => {
@@ -45,7 +68,7 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `registrations_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `transactions_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("CSV exported");
@@ -66,9 +89,31 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
     );
   };
 
+  const filterOptions: { key: TransactionFilter; label: string }[] = [
+    { key: "all", label: "All" },
+    { key: "recent", label: "Recent Registrations" },
+    { key: "new_payment", label: "New Payments" },
+    { key: "pending_payment", label: "Pending Payments" },
+    { key: "new_course", label: "New Course Registrations" },
+    { key: "failed", label: "Failed Payments" },
+  ];
+
   return (
     <div className="space-y-4">
-      {/* Filters */}
+      {/* Filter pills */}
+      <div className="flex flex-wrap gap-2">
+        {filterOptions.map((f) => (
+          <button
+            key={f.key}
+            onClick={() => setTxFilter(f.key)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${txFilter === f.key ? "bg-racing-gold text-background" : "bg-card border border-border text-muted-foreground hover:text-foreground"}`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Search & Export */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -80,27 +125,15 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
             className="w-full pl-9 pr-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold"
           />
         </div>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground">
-          <option value="all">All Payment</option>
-          <option value="paid">Paid</option>
-          <option value="pending">Pending</option>
-          <option value="failed">Failed</option>
-        </select>
-        <select value={approvalFilter} onChange={(e) => setApprovalFilter(e.target.value)} className="bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground">
-          <option value="all">All Approval</option>
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
-        </select>
         <button onClick={exportCSV} className="flex items-center gap-2 px-4 py-2 bg-racing-gold/10 text-racing-gold rounded-lg text-sm font-semibold hover:bg-racing-gold/20 transition-colors">
           <Download className="w-4 h-4" /> Export CSV
         </button>
       </div>
 
-      <p className="text-xs text-muted-foreground">{filtered.length} of {registrations.length} registrations</p>
+      <p className="text-xs text-muted-foreground">{filtered.length} of {registrations.length} transactions</p>
 
       {filtered.length === 0 ? (
-        <p className="text-muted-foreground text-center py-12">No registrations found.</p>
+        <p className="text-muted-foreground text-center py-12">No transactions found.</p>
       ) : (
         filtered.map((reg) => (
           <div key={reg.id} className="bg-card border border-border rounded-xl overflow-hidden">

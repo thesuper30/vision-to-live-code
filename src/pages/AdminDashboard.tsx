@@ -6,15 +6,17 @@ import AdminStatsCards from "@/components/admin/AdminStatsCards";
 import AdminRegistrations from "@/components/admin/AdminRegistrations";
 import AdminEvents from "@/components/admin/AdminEvents";
 import AdminUsers from "@/components/admin/AdminUsers";
-import { CalendarDays, Users, CreditCard, LayoutDashboard } from "lucide-react";
+import AdminCourses from "@/components/admin/AdminCourses";
+import { CalendarDays, Users, CreditCard, LayoutDashboard, BookOpen } from "lucide-react";
 
-type Tab = "overview" | "transactions" | "events" | "users";
+type Tab = "overview" | "transactions" | "events" | "courses" | "users";
 
 const AdminDashboard = () => {
   const [tab, setTab] = useState<Tab>("overview");
   const [registrations, setRegistrations] = useState<any[]>([]);
   const [events, setEvents] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
+  const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -24,14 +26,16 @@ const AdminDashboard = () => {
 
   const fetchAll = async () => {
     setLoading(true);
-    const [regRes, evRes, usRes] = await Promise.all([
+    const [regRes, evRes, usRes, coRes] = await Promise.all([
       supabase.from("registrations").select("*, events(title)").order("created_at", { ascending: false }),
       supabase.from("events").select("*").order("start_date", { ascending: false }),
       supabase.from("profiles").select("*").order("created_at", { ascending: false }),
+      supabase.from("courses").select("*").order("batch_start_date", { ascending: false }),
     ]);
     setRegistrations(regRes.data || []);
     setEvents(evRes.data || []);
     setUsers(usRes.data || []);
+    setCourses(coRes.data || []);
     setLoading(false);
   };
 
@@ -39,8 +43,12 @@ const AdminDashboard = () => {
     { key: "overview", label: "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
     { key: "transactions", label: "Transactions", icon: <CreditCard className="w-4 h-4" /> },
     { key: "events", label: "Events", icon: <CalendarDays className="w-4 h-4" /> },
+    { key: "courses", label: "Courses", icon: <BookOpen className="w-4 h-4" /> },
     { key: "users", label: "Users", icon: <Users className="w-4 h-4" /> },
   ];
+
+  const now = new Date();
+  const upcomingCoursesList = courses.filter((c) => !c.is_archived && new Date(c.batch_start_date) > now).slice(0, 5);
 
   return (
     <div className="min-h-screen bg-background">
@@ -50,7 +58,7 @@ const AdminDashboard = () => {
           <h1 className="font-heading font-bold text-3xl text-foreground mb-2">
             Admin <span className="text-racing-gold">Dashboard</span>
           </h1>
-          <p className="text-muted-foreground mb-8">Manage transactions, events and users.</p>
+          <p className="text-muted-foreground mb-8">Manage transactions, events, courses and users.</p>
 
           {/* Tabs */}
           <div className="flex gap-2 mb-8 border-b border-border overflow-x-auto">
@@ -78,7 +86,7 @@ const AdminDashboard = () => {
             <>
               {tab === "overview" && (
                 <div>
-                  <AdminStatsCards registrations={registrations} events={events} users={users} />
+                  <AdminStatsCards registrations={registrations} events={events} users={users} courses={courses} />
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="bg-card border border-border rounded-xl p-5">
                       <h3 className="font-heading font-bold text-foreground mb-3">Recent Transactions</h3>
@@ -97,7 +105,7 @@ const AdminDashboard = () => {
                     <div className="bg-card border border-border rounded-xl p-5">
                       <h3 className="font-heading font-bold text-foreground mb-3">Upcoming Events</h3>
                       {events
-                        .filter((e) => new Date(e.start_date) > new Date())
+                        .filter((e) => !e.is_archived && new Date(e.start_date) > now)
                         .slice(0, 5)
                         .map((e) => (
                           <div key={e.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
@@ -108,12 +116,34 @@ const AdminDashboard = () => {
                             <span className="text-xs text-muted-foreground">{e.spots_left}/{e.total_spots} spots</span>
                           </div>
                         ))}
+                      {events.filter((e) => !e.is_archived && new Date(e.start_date) > now).length === 0 && (
+                        <p className="text-sm text-muted-foreground py-4 text-center">No upcoming events.</p>
+                      )}
+                    </div>
+                    <div className="bg-card border border-border rounded-xl p-5 md:col-span-2">
+                      <h3 className="font-heading font-bold text-foreground mb-3">Upcoming Courses</h3>
+                      {upcomingCoursesList.length === 0 ? (
+                        <p className="text-sm text-muted-foreground py-4 text-center">No upcoming courses.</p>
+                      ) : (
+                        upcomingCoursesList.map((c) => (
+                          <div key={c.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
+                            <div>
+                              <p className="text-sm font-semibold text-foreground">{c.title}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {c.location} • {new Date(c.batch_start_date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} – {new Date(c.batch_end_date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                              </p>
+                            </div>
+                            <span className="text-xs text-muted-foreground">{c.spots_left}/{c.total_spots} spots</span>
+                          </div>
+                        ))
+                      )}
                     </div>
                   </div>
                 </div>
               )}
               {tab === "transactions" && <AdminRegistrations registrations={registrations} onRefresh={fetchAll} />}
               {tab === "events" && <AdminEvents events={events} onRefresh={fetchAll} />}
+              {tab === "courses" && <AdminCourses courses={courses} onRefresh={fetchAll} />}
               {tab === "users" && <AdminUsers />}
             </>
           )}
