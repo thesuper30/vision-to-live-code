@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock } from "lucide-react";
+import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock, Plus, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
@@ -54,6 +54,9 @@ const AdminUsers = () => {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [subTab, setSubTab] = useState<"users" | "logs">("users");
   const [bulkAction, setBulkAction] = useState("");
+  const [showAddAdmin, setShowAddAdmin] = useState(false);
+  const [newAdminEmail, setNewAdminEmail] = useState("");
+  const [addingAdmin, setAddingAdmin] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -123,7 +126,50 @@ const AdminUsers = () => {
     setUpdating(null);
   };
 
-  // Bulk actions
+  const handleAddAdmin = async () => {
+    if (!newAdminEmail.trim()) {
+      toast.error("Please enter an email address");
+      return;
+    }
+    setAddingAdmin(true);
+    try {
+      // Find user by email in profiles
+      const { data: profile, error: profileErr } = await supabase
+        .from("profiles")
+        .select("user_id, full_name, email")
+        .eq("email", newAdminEmail.trim())
+        .maybeSingle();
+
+      if (profileErr) throw profileErr;
+
+      if (!profile) {
+        toast.error("No user found with that email. They must sign up first.");
+        setAddingAdmin(false);
+        return;
+      }
+
+      // Check if already admin
+      const existingRoles = getUserRoles(profile.user_id);
+      if (existingRoles.includes("admin")) {
+        toast.error("This user is already an admin");
+        setAddingAdmin(false);
+        return;
+      }
+
+      const { error } = await supabase.from("user_roles").insert({ user_id: profile.user_id, role: "admin" as any });
+      if (error) throw error;
+
+      await logActivity("role_assigned", profile.user_id, `Assigned 'admin' role to ${profile.full_name || profile.email}`);
+      toast.success(`Admin role assigned to ${profile.full_name || profile.email}`);
+      setNewAdminEmail("");
+      setShowAddAdmin(false);
+      await fetchData();
+    } catch (err: any) {
+      toast.error(err.message || "Failed to add admin");
+    }
+    setAddingAdmin(false);
+  };
+
   const toggleSelect = (id: string) => {
     setSelected((prev) => {
       const next = new Set(prev);
@@ -302,7 +348,38 @@ const AdminUsers = () => {
             <button onClick={exportCSV} className="flex items-center gap-2 px-4 py-2 bg-racing-gold/10 text-racing-gold rounded-lg text-sm font-semibold hover:bg-racing-gold/20 transition-colors">
               <Download className="w-4 h-4" /> Export
             </button>
+            <button onClick={() => setShowAddAdmin(true)} className="flex items-center gap-2 px-4 py-2 bg-racing-gold text-background rounded-lg text-sm font-bold hover:bg-racing-gold/90 transition-colors">
+              <Plus className="w-4 h-4" /> Add Admin
+            </button>
           </div>
+
+          {/* Add Admin Modal */}
+          {showAddAdmin && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+              <div className="bg-card border border-border rounded-2xl p-6 w-full max-w-md">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-heading font-bold text-lg text-foreground">Add Admin</h2>
+                  <button onClick={() => { setShowAddAdmin(false); setNewAdminEmail(""); }}><X className="w-5 h-5 text-muted-foreground" /></button>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">Enter the email of a registered user to grant admin access.</p>
+                <input
+                  type="email"
+                  placeholder="user@example.com"
+                  value={newAdminEmail}
+                  onChange={(e) => setNewAdminEmail(e.target.value)}
+                  className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold mb-4"
+                  onKeyDown={(e) => e.key === "Enter" && handleAddAdmin()}
+                />
+                <button
+                  onClick={handleAddAdmin}
+                  disabled={addingAdmin}
+                  className="w-full py-2.5 bg-racing-gold text-background rounded-lg font-bold text-sm hover:bg-racing-gold/90 transition-colors disabled:opacity-50"
+                >
+                  {addingAdmin ? "Adding..." : "Grant Admin Access"}
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Bulk actions bar */}
           {selected.size > 0 && (
