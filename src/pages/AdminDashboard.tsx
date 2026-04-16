@@ -50,7 +50,7 @@ const AdminDashboard = () => {
           <h1 className="font-heading font-bold text-3xl text-foreground mb-2">
             Admin <span className="text-racing-gold">Dashboard</span>
           </h1>
-          <p className="text-muted-foreground mb-8">Manage registrations, events and users.</p>
+          <p className="text-muted-foreground mb-8">Manage transactions, events and users.</p>
 
           {/* Tabs */}
           <div className="flex gap-2 mb-8 border-b border-border overflow-x-auto">
@@ -81,7 +81,7 @@ const AdminDashboard = () => {
                   <AdminStatsCards registrations={registrations} events={events} users={users} />
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="bg-card border border-border rounded-xl p-5">
-                      <h3 className="font-heading font-bold text-foreground mb-3">Recent Registrations</h3>
+                      <h3 className="font-heading font-bold text-foreground mb-3">Recent Transactions</h3>
                       {registrations.slice(0, 5).map((r) => (
                         <div key={r.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
                           <div>
@@ -112,7 +112,7 @@ const AdminDashboard = () => {
                   </div>
                 </div>
               )}
-              {tab === "registrations" && <AdminRegistrations registrations={registrations} onRefresh={fetchAll} />}
+              {tab === "transactions" && <AdminRegistrations registrations={registrations} onRefresh={fetchAll} />}
               {tab === "events" && <AdminEvents events={events} onRefresh={fetchAll} />}
               {tab === "users" && <AdminUsers />}
             </>
