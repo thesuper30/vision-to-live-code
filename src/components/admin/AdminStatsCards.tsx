@@ -18,7 +18,6 @@ const AdminStatsCards = ({ registrations, events, users }: StatsProps) => {
     { label: "Paid", value: paidCount, icon: TrendingUp, color: "text-green-400" },
     { label: "Pending Approval", value: pendingCount, icon: Clock, color: "text-yellow-400" },
     { label: "Upcoming Events", value: upcomingEvents, icon: CalendarDays, color: "text-blue-400" },
-    { label: "Total Users", value: users.length, icon: Users, color: "text-purple-400" },
   ];
 
   return (
