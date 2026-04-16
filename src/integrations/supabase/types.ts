@@ -41,6 +41,60 @@ export type Database = {
         }
         Relationships: []
       }
+      courses: {
+        Row: {
+          batch_end_date: string
+          batch_start_date: string
+          created_at: string | null
+          description: string | null
+          early_bird_price: number | null
+          id: string
+          is_active: boolean | null
+          is_archived: boolean | null
+          location: string
+          poster_url: string | null
+          price: number | null
+          program: string | null
+          spots_left: number | null
+          title: string
+          total_spots: number | null
+        }
+        Insert: {
+          batch_end_date: string
+          batch_start_date: string
+          created_at?: string | null
+          description?: string | null
+          early_bird_price?: number | null
+          id?: string
+          is_active?: boolean | null
+          is_archived?: boolean | null
+          location: string
+          poster_url?: string | null
+          price?: number | null
+          program?: string | null
+          spots_left?: number | null
+          title: string
+          total_spots?: number | null
+        }
+        Update: {
+          batch_end_date?: string
+          batch_start_date?: string
+          created_at?: string | null
+          description?: string | null
+          early_bird_price?: number | null
+          id?: string
+          is_active?: boolean | null
+          is_archived?: boolean | null
+          location?: string
+          poster_url?: string | null
+          price?: number | null
+          program?: string | null
+          spots_left?: number | null
+          title?: string
+          total_spots?: number | null
+        }
+        Relationships: []
+      }
       emergency_contacts: {
         Row: {
           created_at: string | null
