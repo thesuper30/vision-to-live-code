@@ -114,7 +114,7 @@ const AdminDashboard = () => {
               )}
               {tab === "registrations" && <AdminRegistrations registrations={registrations} onRefresh={fetchAll} />}
               {tab === "events" && <AdminEvents events={events} onRefresh={fetchAll} />}
-              {tab === "users" && <AdminUsers users={users} />}
+              {tab === "users" && <AdminUsers />}
             </>
           )}
         </div>
