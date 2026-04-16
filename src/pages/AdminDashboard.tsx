@@ -6,9 +6,9 @@ import AdminStatsCards from "@/components/admin/AdminStatsCards";
 import AdminRegistrations from "@/components/admin/AdminRegistrations";
 import AdminEvents from "@/components/admin/AdminEvents";
 import AdminUsers from "@/components/admin/AdminUsers";
-import { CalendarDays, Users, FileText, LayoutDashboard } from "lucide-react";
+import { CalendarDays, Users, CreditCard, LayoutDashboard } from "lucide-react";
 
-type Tab = "overview" | "registrations" | "events" | "users";
+type Tab = "overview" | "transactions" | "events" | "users";
 
 const AdminDashboard = () => {
   const [tab, setTab] = useState<Tab>("overview");
@@ -27,7 +27,6 @@ const AdminDashboard = () => {
     const [regRes, evRes, usRes] = await Promise.all([
       supabase.from("registrations").select("*, events(title)").order("created_at", { ascending: false }),
       supabase.from("events").select("*").order("start_date", { ascending: false }),
-      // Note: admin_read RLS policy allows admins to see all events including archived
       supabase.from("profiles").select("*").order("created_at", { ascending: false }),
     ]);
     setRegistrations(regRes.data || []);
@@ -38,7 +37,7 @@ const AdminDashboard = () => {
 
   const tabs: { key: Tab; label: string; icon: React.ReactNode }[] = [
     { key: "overview", label: "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
-    { key: "registrations", label: "Registrations", icon: <FileText className="w-4 h-4" /> },
+    { key: "transactions", label: "Transactions", icon: <CreditCard className="w-4 h-4" /> },
     { key: "events", label: "Events", icon: <CalendarDays className="w-4 h-4" /> },
     { key: "users", label: "Users", icon: <Users className="w-4 h-4" /> },
   ];
