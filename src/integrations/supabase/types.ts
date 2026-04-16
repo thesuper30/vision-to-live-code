@@ -84,6 +84,7 @@ export type Database = {
           end_date: string
           id: string
           is_active: boolean | null
+          is_archived: boolean
           location: string
           poster_url: string | null
           price: number | null
@@ -100,6 +101,7 @@ export type Database = {
           end_date: string
           id?: string
           is_active?: boolean | null
+          is_archived?: boolean
           location: string
           poster_url?: string | null
           price?: number | null
@@ -116,6 +118,7 @@ export type Database = {
           end_date?: string
           id?: string
           is_active?: boolean | null
+          is_archived?: boolean
           location?: string
           poster_url?: string | null
           price?: number | null

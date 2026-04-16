@@ -27,6 +27,7 @@ const AdminDashboard = () => {
     const [regRes, evRes, usRes] = await Promise.all([
       supabase.from("registrations").select("*, events(title)").order("created_at", { ascending: false }),
       supabase.from("events").select("*").order("start_date", { ascending: false }),
+      // Note: admin_read RLS policy allows admins to see all events including archived
       supabase.from("profiles").select("*").order("created_at", { ascending: false }),
     ]);
     setRegistrations(regRes.data || []);
