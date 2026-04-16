@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_logs: {
+        Row: {
+          action: string
+          created_at: string
+          details: string | null
+          id: string
+          performed_by: string
+          target_user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          details?: string | null
+          id?: string
+          performed_by: string
+          target_user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          details?: string | null
+          id?: string
+          performed_by?: string
+          target_user_id?: string | null
+        }
+        Relationships: []
+      }
       emergency_contacts: {
         Row: {
           created_at: string | null
@@ -143,6 +170,7 @@ export type Database = {
           full_name: string | null
           id: string
           is_active: boolean
+          last_sign_in_at: string | null
           phone: string | null
           updated_at: string | null
           user_id: string
@@ -154,6 +182,7 @@ export type Database = {
           full_name?: string | null
           id?: string
           is_active?: boolean
+          last_sign_in_at?: string | null
           phone?: string | null
           updated_at?: string | null
           user_id: string
@@ -165,6 +194,7 @@ export type Database = {
           full_name?: string | null
           id?: string
           is_active?: boolean
+          last_sign_in_at?: string | null
           phone?: string | null
           updated_at?: string | null
           user_id?: string

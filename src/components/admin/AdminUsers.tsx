@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp } from "lucide-react";
+import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 
 interface UserProfile {
@@ -11,6 +12,7 @@ interface UserProfile {
   phone: string | null;
   is_active: boolean;
   created_at: string | null;
+  last_sign_in_at: string | null;
 }
 
 interface UserRole {
@@ -18,8 +20,17 @@ interface UserRole {
   role: string;
 }
 
+interface ActivityLog {
+  id: string;
+  action: string;
+  target_user_id: string | null;
+  details: string | null;
+  performed_by: string;
+  created_at: string;
+}
+
 const ROLE_OPTIONS = ["admin", "moderator", "employee", "client", "user"] as const;
-type AppRole = typeof ROLE_OPTIONS[number];
+type AppRole = (typeof ROLE_OPTIONS)[number];
 
 const ROLE_COLORS: Record<string, string> = {
   admin: "bg-racing-red/15 text-racing-red border-racing-red/30",
@@ -30,14 +41,19 @@ const ROLE_COLORS: Record<string, string> = {
 };
 
 const AdminUsers = () => {
+  const { user: currentUser } = useAuth();
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [roles, setRoles] = useState<UserRole[]>([]);
+  const [logs, setLogs] = useState<ActivityLog[]>([]);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [expandedUser, setExpandedUser] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [subTab, setSubTab] = useState<"users" | "logs">("users");
+  const [bulkAction, setBulkAction] = useState("");
 
   useEffect(() => {
     fetchData();
@@ -45,35 +61,44 @@ const AdminUsers = () => {
 
   const fetchData = async () => {
     setLoading(true);
-    const [profilesRes, rolesRes] = await Promise.all([
+    const [profilesRes, rolesRes, logsRes] = await Promise.all([
       supabase.from("profiles").select("*").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
+      supabase.from("activity_logs").select("*").order("created_at", { ascending: false }).limit(100),
     ]);
     setUsers((profilesRes.data as UserProfile[]) || []);
     setRoles((rolesRes.data as UserRole[]) || []);
+    setLogs((logsRes.data as ActivityLog[]) || []);
     setLoading(false);
   };
 
   const getUserRoles = (userId: string): string[] =>
     roles.filter((r) => r.user_id === userId).map((r) => r.role);
 
+  const logActivity = async (action: string, targetUserId: string | null, details: string) => {
+    if (!currentUser) return;
+    await supabase.from("activity_logs").insert({
+      action,
+      target_user_id: targetUserId,
+      details,
+      performed_by: currentUser.id,
+    });
+  };
+
   const toggleRole = async (userId: string, role: AppRole) => {
     setUpdating(userId);
     const hasRole = getUserRoles(userId).includes(role);
+    const targetUser = users.find((u) => u.user_id === userId);
     try {
       if (hasRole) {
-        const { error } = await supabase
-          .from("user_roles")
-          .delete()
-          .eq("user_id", userId)
-          .eq("role", role);
+        const { error } = await supabase.from("user_roles").delete().eq("user_id", userId).eq("role", role);
         if (error) throw error;
+        await logActivity("role_removed", userId, `Removed '${role}' role from ${targetUser?.full_name || userId}`);
         toast.success(`Removed ${role} role`);
       } else {
-        const { error } = await supabase
-          .from("user_roles")
-          .insert({ user_id: userId, role: role as any });
+        const { error } = await supabase.from("user_roles").insert({ user_id: userId, role: role as any });
         if (error) throw error;
+        await logActivity("role_assigned", userId, `Assigned '${role}' role to ${targetUser?.full_name || userId}`);
         toast.success(`Assigned ${role} role`);
       }
       await fetchData();
@@ -85,16 +110,61 @@ const AdminUsers = () => {
 
   const toggleActive = async (user: UserProfile) => {
     setUpdating(user.id);
+    const newStatus = !user.is_active;
     try {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ is_active: !user.is_active })
-        .eq("id", user.id);
+      const { error } = await supabase.from("profiles").update({ is_active: newStatus }).eq("id", user.id);
       if (error) throw error;
-      toast.success(user.is_active ? "User deactivated" : "User activated");
+      await logActivity(newStatus ? "user_activated" : "user_deactivated", user.user_id, `${newStatus ? "Activated" : "Deactivated"} ${user.full_name || user.email || user.user_id}`);
+      toast.success(newStatus ? "User activated" : "User deactivated");
       await fetchData();
     } catch (err: any) {
       toast.error(err.message || "Failed to update status");
+    }
+    setUpdating(null);
+  };
+
+  // Bulk actions
+  const toggleSelect = (id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  const toggleSelectAll = () => {
+    if (selected.size === filtered.length) {
+      setSelected(new Set());
+    } else {
+      setSelected(new Set(filtered.map((u) => u.id)));
+    }
+  };
+
+  const executeBulkAction = async () => {
+    if (!bulkAction || selected.size === 0) return;
+    const targets = users.filter((u) => selected.has(u.id));
+    setUpdating("bulk");
+
+    try {
+      if (bulkAction === "activate" || bulkAction === "deactivate") {
+        const newStatus = bulkAction === "activate";
+        for (const u of targets) {
+          await supabase.from("profiles").update({ is_active: newStatus }).eq("id", u.id);
+        }
+        await logActivity(`bulk_${bulkAction}`, null, `${bulkAction === "activate" ? "Activated" : "Deactivated"} ${targets.length} users`);
+        toast.success(`${targets.length} users ${bulkAction}d`);
+      } else if (ROLE_OPTIONS.includes(bulkAction as any)) {
+        for (const u of targets) {
+          await supabase.from("user_roles").insert({ user_id: u.user_id, role: bulkAction as any }).select();
+        }
+        await logActivity("bulk_role_assign", null, `Assigned '${bulkAction}' role to ${targets.length} users`);
+        toast.success(`Assigned ${bulkAction} to ${targets.length} users`);
+      }
+      setSelected(new Set());
+      setBulkAction("");
+      await fetchData();
+    } catch (err: any) {
+      toast.error(err.message || "Bulk action failed");
     }
     setUpdating(null);
   };
@@ -115,13 +185,14 @@ const AdminUsers = () => {
   });
 
   const exportCSV = () => {
-    const headers = ["Name", "Email", "Phone", "Roles", "Status", "Joined"];
+    const headers = ["Name", "Email", "Phone", "Roles", "Status", "Last Login", "Joined"];
     const rows = filtered.map((u) => [
       u.full_name || "",
       u.email || "",
       u.phone || "",
       getUserRoles(u.user_id).join("; ") || "user",
       u.is_active ? "Active" : "Inactive",
+      u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString("en-IN") : "Never",
       u.created_at ? new Date(u.created_at).toLocaleDateString("en-IN") : "",
     ]);
     const csv = [headers, ...rows].map((r) => r.map((v) => `"${v}"`).join(",")).join("\n");
@@ -134,6 +205,23 @@ const AdminUsers = () => {
     URL.revokeObjectURL(url);
   };
 
+  const getProfileName = (userId: string) => {
+    const p = users.find((u) => u.user_id === userId);
+    return p?.full_name || p?.email || userId.slice(0, 8);
+  };
+
+  const formatTimeAgo = (date: string) => {
+    const diff = Date.now() - new Date(date).getTime();
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    if (days < 30) return `${days}d ago`;
+    return new Date(date).toLocaleDateString("en-IN");
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center py-20">
@@ -144,147 +232,223 @@ const AdminUsers = () => {
 
   return (
     <div className="space-y-4">
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search by name, email, or phone..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold"
-          />
-        </div>
-        <select
-          value={roleFilter}
-          onChange={(e) => setRoleFilter(e.target.value)}
-          className="px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold"
-        >
-          <option value="all">All Roles</option>
-          {ROLE_OPTIONS.map((r) => (
-            <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>
-          ))}
-        </select>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold"
-        >
-          <option value="all">All Status</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-        </select>
+      {/* Sub-tabs */}
+      <div className="flex gap-4 border-b border-border mb-4">
         <button
-          onClick={exportCSV}
-          className="flex items-center gap-2 px-4 py-2 bg-racing-gold/10 text-racing-gold rounded-lg text-sm font-semibold hover:bg-racing-gold/20 transition-colors"
+          onClick={() => setSubTab("users")}
+          className={`pb-2 text-sm font-heading font-semibold border-b-2 -mb-px transition-colors ${subTab === "users" ? "border-racing-gold text-racing-gold" : "border-transparent text-muted-foreground hover:text-foreground"}`}
         >
-          <Download className="w-4 h-4" /> Export
+          User Management
+        </button>
+        <button
+          onClick={() => setSubTab("logs")}
+          className={`pb-2 text-sm font-heading font-semibold border-b-2 -mb-px transition-colors flex items-center gap-1.5 ${subTab === "logs" ? "border-racing-gold text-racing-gold" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+        >
+          <Clock className="w-3.5 h-3.5" /> Activity Log
         </button>
       </div>
 
-      <p className="text-xs text-muted-foreground">{filtered.length} users</p>
+      {subTab === "logs" ? (
+        <div className="space-y-2">
+          {logs.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-10 text-center">No activity logged yet.</p>
+          ) : (
+            logs.map((log) => (
+              <div key={log.id} className="flex items-start gap-3 py-3 px-4 bg-card border border-border rounded-lg">
+                <div className={`mt-1 w-2 h-2 rounded-full flex-shrink-0 ${
+                  log.action.includes("activated") ? "bg-green-400" :
+                  log.action.includes("deactivated") ? "bg-red-400" :
+                  log.action.includes("role") ? "bg-purple-400" :
+                  "bg-racing-gold"
+                }`} />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm text-foreground">{log.details}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    by {getProfileName(log.performed_by)} · {formatTimeAgo(log.created_at)}
+                  </p>
+                </div>
+                <span className="text-[10px] font-mono text-muted-foreground bg-muted px-1.5 py-0.5 rounded flex-shrink-0">
+                  {log.action}
+                </span>
+              </div>
+            ))
+          )}
+        </div>
+      ) : (
+        <>
+          {/* Filters */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search by name, email, or phone..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold"
+              />
+            </div>
+            <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold">
+              <option value="all">All Roles</option>
+              {ROLE_OPTIONS.map((r) => (
+                <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>
+              ))}
+            </select>
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <button onClick={exportCSV} className="flex items-center gap-2 px-4 py-2 bg-racing-gold/10 text-racing-gold rounded-lg text-sm font-semibold hover:bg-racing-gold/20 transition-colors">
+              <Download className="w-4 h-4" /> Export
+            </button>
+          </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border text-left text-muted-foreground">
-              <th className="py-3 px-3 font-heading">Name</th>
-              <th className="py-3 px-3 font-heading">Email</th>
-              <th className="py-3 px-3 font-heading">Phone</th>
-              <th className="py-3 px-3 font-heading">Roles</th>
-              <th className="py-3 px-3 font-heading">Status</th>
-              <th className="py-3 px-3 font-heading">Joined</th>
-              <th className="py-3 px-3 font-heading text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((u) => {
-              const userRoles = getUserRoles(u.user_id);
-              const isExpanded = expandedUser === u.id;
-              return (
-                <>
-                  <tr
-                    key={u.id}
-                    className={`border-b border-border/50 hover:bg-muted/20 cursor-pointer ${!u.is_active ? "opacity-50" : ""}`}
-                    onClick={() => setExpandedUser(isExpanded ? null : u.id)}
-                  >
-                    <td className="py-3 px-3 font-semibold text-foreground">{u.full_name || "—"}</td>
-                    <td className="py-3 px-3 text-muted-foreground">{u.email || "—"}</td>
-                    <td className="py-3 px-3 text-muted-foreground">{u.phone || "—"}</td>
-                    <td className="py-3 px-3">
-                      <div className="flex flex-wrap gap-1">
-                        {userRoles.length > 0 ? (
-                          userRoles.map((r) => (
-                            <span key={r} className={`text-xs font-semibold px-2 py-0.5 rounded border ${ROLE_COLORS[r] || ROLE_COLORS.user}`}>
-                              {r}
-                            </span>
-                          ))
-                        ) : (
-                          <span className={`text-xs font-semibold px-2 py-0.5 rounded border ${ROLE_COLORS.user}`}>user</span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="py-3 px-3">
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${u.is_active ? "bg-green-500/10 text-green-400" : "bg-red-500/10 text-red-400"}`}>
-                        {u.is_active ? "Active" : "Inactive"}
-                      </span>
-                    </td>
-                    <td className="py-3 px-3 text-muted-foreground">
-                      {u.created_at ? new Date(u.created_at).toLocaleDateString("en-IN") : "—"}
-                    </td>
-                    <td className="py-3 px-3 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          onClick={(e) => { e.stopPropagation(); toggleActive(u); }}
-                          disabled={updating === u.id}
-                          className={`p-1.5 rounded-lg transition-colors ${u.is_active ? "hover:bg-red-500/10 text-red-400" : "hover:bg-green-500/10 text-green-400"}`}
-                          title={u.is_active ? "Deactivate" : "Activate"}
-                        >
-                          {u.is_active ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
-                        </button>
-                        {isExpanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
-                      </div>
-                    </td>
-                  </tr>
-                  {isExpanded && (
-                    <tr key={`${u.id}-expand`} className="border-b border-border/50 bg-muted/10">
-                      <td colSpan={7} className="py-4 px-6">
-                        <div className="space-y-3">
-                          <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-wider">
-                            <Shield className="w-3.5 h-3.5 inline mr-1 -mt-0.5" /> Manage Roles
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {ROLE_OPTIONS.map((role) => {
-                              const active = userRoles.includes(role);
-                              return (
-                                <button
-                                  key={role}
-                                  onClick={() => toggleRole(u.user_id, role)}
-                                  disabled={updating === u.user_id}
-                                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
-                                    active
-                                      ? ROLE_COLORS[role] + " ring-1 ring-current"
-                                      : "bg-card border-border text-muted-foreground hover:border-foreground/30"
-                                  }`}
-                                >
-                                  {active ? "✓ " : "+ "}
-                                  {role.charAt(0).toUpperCase() + role.slice(1)}
-                                </button>
-                              );
-                            })}
+          {/* Bulk actions bar */}
+          {selected.size > 0 && (
+            <div className="flex items-center gap-3 bg-racing-gold/5 border border-racing-gold/20 rounded-lg px-4 py-2.5">
+              <span className="text-sm font-semibold text-racing-gold">{selected.size} selected</span>
+              <select value={bulkAction} onChange={(e) => setBulkAction(e.target.value)} className="px-2 py-1.5 bg-card border border-border rounded text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-racing-gold">
+                <option value="">Choose action...</option>
+                <optgroup label="Status">
+                  <option value="activate">Activate</option>
+                  <option value="deactivate">Deactivate</option>
+                </optgroup>
+                <optgroup label="Assign Role">
+                  {ROLE_OPTIONS.map((r) => (
+                    <option key={r} value={r}>Add {r.charAt(0).toUpperCase() + r.slice(1)} role</option>
+                  ))}
+                </optgroup>
+              </select>
+              <button
+                onClick={executeBulkAction}
+                disabled={!bulkAction || updating === "bulk"}
+                className="px-3 py-1.5 bg-racing-gold text-background text-sm font-semibold rounded hover:bg-racing-gold/90 transition-colors disabled:opacity-50"
+              >
+                Apply
+              </button>
+              <button onClick={() => setSelected(new Set())} className="text-xs text-muted-foreground hover:text-foreground ml-auto">
+                Clear
+              </button>
+            </div>
+          )}
+
+          <p className="text-xs text-muted-foreground">{filtered.length} users</p>
+
+          {/* Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-muted-foreground">
+                  <th className="py-3 px-2 w-8">
+                    <button onClick={toggleSelectAll} className="text-muted-foreground hover:text-foreground">
+                      {selected.size === filtered.length && filtered.length > 0 ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
+                    </button>
+                  </th>
+                  <th className="py-3 px-3 font-heading">Name</th>
+                  <th className="py-3 px-3 font-heading">Email</th>
+                  <th className="py-3 px-3 font-heading">Phone</th>
+                  <th className="py-3 px-3 font-heading">Roles</th>
+                  <th className="py-3 px-3 font-heading">Status</th>
+                  <th className="py-3 px-3 font-heading">Last Login</th>
+                  <th className="py-3 px-3 font-heading text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((u) => {
+                  const userRoles = getUserRoles(u.user_id);
+                  const isExpanded = expandedUser === u.id;
+                  const isSelected = selected.has(u.id);
+                  return (
+                    <>
+                      <tr
+                        key={u.id}
+                        className={`border-b border-border/50 hover:bg-muted/20 ${!u.is_active ? "opacity-50" : ""} ${isSelected ? "bg-racing-gold/5" : ""}`}
+                      >
+                        <td className="py-3 px-2">
+                          <button onClick={() => toggleSelect(u.id)} className="text-muted-foreground hover:text-foreground">
+                            {isSelected ? <CheckSquare className="w-4 h-4 text-racing-gold" /> : <Square className="w-4 h-4" />}
+                          </button>
+                        </td>
+                        <td className="py-3 px-3 font-semibold text-foreground cursor-pointer" onClick={() => setExpandedUser(isExpanded ? null : u.id)}>{u.full_name || "—"}</td>
+                        <td className="py-3 px-3 text-muted-foreground">{u.email || "—"}</td>
+                        <td className="py-3 px-3 text-muted-foreground">{u.phone || "—"}</td>
+                        <td className="py-3 px-3">
+                          <div className="flex flex-wrap gap-1">
+                            {userRoles.length > 0 ? (
+                              userRoles.map((r) => (
+                                <span key={r} className={`text-xs font-semibold px-2 py-0.5 rounded border ${ROLE_COLORS[r] || ROLE_COLORS.user}`}>
+                                  {r}
+                                </span>
+                              ))
+                            ) : (
+                              <span className={`text-xs font-semibold px-2 py-0.5 rounded border ${ROLE_COLORS.user}`}>user</span>
+                            )}
                           </div>
-                        </div>
-                      </td>
-                    </tr>
-                  )}
-                </>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                        </td>
+                        <td className="py-3 px-3">
+                          <span className={`text-xs font-bold px-2 py-0.5 rounded ${u.is_active ? "bg-green-500/10 text-green-400" : "bg-red-500/10 text-red-400"}`}>
+                            {u.is_active ? "Active" : "Inactive"}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3 text-muted-foreground text-xs">
+                          {u.last_sign_in_at ? formatTimeAgo(u.last_sign_in_at) : "Never"}
+                        </td>
+                        <td className="py-3 px-3 text-right">
+                          <div className="flex items-center justify-end gap-2">
+                            <button
+                              onClick={(e) => { e.stopPropagation(); toggleActive(u); }}
+                              disabled={updating === u.id}
+                              className={`p-1.5 rounded-lg transition-colors ${u.is_active ? "hover:bg-red-500/10 text-red-400" : "hover:bg-green-500/10 text-green-400"}`}
+                              title={u.is_active ? "Deactivate" : "Activate"}
+                            >
+                              {u.is_active ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
+                            </button>
+                            <button onClick={() => setExpandedUser(isExpanded ? null : u.id)}>
+                              {isExpanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      {isExpanded && (
+                        <tr key={`${u.id}-expand`} className="border-b border-border/50 bg-muted/10">
+                          <td colSpan={8} className="py-4 px-6">
+                            <div className="space-y-3">
+                              <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-wider">
+                                <Shield className="w-3.5 h-3.5 inline mr-1 -mt-0.5" /> Manage Roles
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {ROLE_OPTIONS.map((role) => {
+                                  const active = userRoles.includes(role);
+                                  return (
+                                    <button
+                                      key={role}
+                                      onClick={() => toggleRole(u.user_id, role)}
+                                      disabled={updating === u.user_id}
+                                      className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
+                                        active
+                                          ? ROLE_COLORS[role] + " ring-1 ring-current"
+                                          : "bg-card border-border text-muted-foreground hover:border-foreground/30"
+                                      }`}
+                                    >
+                                      {active ? "- " : "+ "}
+                                      {role.charAt(0).toUpperCase() + role.slice(1)}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </div>
   );
 };
