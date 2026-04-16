@@ -6,9 +6,9 @@ import AdminStatsCards from "@/components/admin/AdminStatsCards";
 import AdminRegistrations from "@/components/admin/AdminRegistrations";
 import AdminEvents from "@/components/admin/AdminEvents";
 import AdminUsers from "@/components/admin/AdminUsers";
-import { CalendarDays, Users, FileText, LayoutDashboard } from "lucide-react";
+import { CalendarDays, Users, CreditCard, LayoutDashboard } from "lucide-react";
 
-type Tab = "overview" | "registrations" | "events" | "users";
+type Tab = "overview" | "transactions" | "events" | "users";
 
 const AdminDashboard = () => {
   const [tab, setTab] = useState<Tab>("overview");
@@ -27,7 +27,6 @@ const AdminDashboard = () => {
     const [regRes, evRes, usRes] = await Promise.all([
       supabase.from("registrations").select("*, events(title)").order("created_at", { ascending: false }),
       supabase.from("events").select("*").order("start_date", { ascending: false }),
-      // Note: admin_read RLS policy allows admins to see all events including archived
       supabase.from("profiles").select("*").order("created_at", { ascending: false }),
     ]);
     setRegistrations(regRes.data || []);
@@ -38,7 +37,7 @@ const AdminDashboard = () => {
 
   const tabs: { key: Tab; label: string; icon: React.ReactNode }[] = [
     { key: "overview", label: "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
-    { key: "registrations", label: "Registrations", icon: <FileText className="w-4 h-4" /> },
+    { key: "transactions", label: "Transactions", icon: <CreditCard className="w-4 h-4" /> },
     { key: "events", label: "Events", icon: <CalendarDays className="w-4 h-4" /> },
     { key: "users", label: "Users", icon: <Users className="w-4 h-4" /> },
   ];
@@ -51,7 +50,7 @@ const AdminDashboard = () => {
           <h1 className="font-heading font-bold text-3xl text-foreground mb-2">
             Admin <span className="text-racing-gold">Dashboard</span>
           </h1>
-          <p className="text-muted-foreground mb-8">Manage registrations, events and users.</p>
+          <p className="text-muted-foreground mb-8">Manage transactions, events and users.</p>
 
           {/* Tabs */}
           <div className="flex gap-2 mb-8 border-b border-border overflow-x-auto">
@@ -82,7 +81,7 @@ const AdminDashboard = () => {
                   <AdminStatsCards registrations={registrations} events={events} users={users} />
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="bg-card border border-border rounded-xl p-5">
-                      <h3 className="font-heading font-bold text-foreground mb-3">Recent Registrations</h3>
+                      <h3 className="font-heading font-bold text-foreground mb-3">Recent Transactions</h3>
                       {registrations.slice(0, 5).map((r) => (
                         <div key={r.id} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
                           <div>
@@ -113,7 +112,7 @@ const AdminDashboard = () => {
                   </div>
                 </div>
               )}
-              {tab === "registrations" && <AdminRegistrations registrations={registrations} onRefresh={fetchAll} />}
+              {tab === "transactions" && <AdminRegistrations registrations={registrations} onRefresh={fetchAll} />}
               {tab === "events" && <AdminEvents events={events} onRefresh={fetchAll} />}
               {tab === "users" && <AdminUsers />}
             </>
