@@ -19,7 +19,7 @@ const AdminStatsCards = ({ registrations, events, users, courses }: StatsProps) 
   const cards = [
     { label: "Total Registrations", value: registrations.length, icon: FileText, color: "text-racing-gold" },
     { label: "Revenue Collected", value: `₹${totalRevenue.toLocaleString("en-IN")}`, icon: IndianRupee, color: "text-green-400" },
-    { label: "Paid", value: paidCount, icon: TrendingUp, color: "text-green-400" },
+    
     { label: "Pending Transactions", value: pendingCount, icon: Clock, color: "text-yellow-400" },
     { label: "Upcoming Events", value: upcomingEvents, icon: CalendarDays, color: "text-blue-400" },
     { label: "Total Courses", value: totalCourses, icon: BookOpen, color: "text-purple-400" },

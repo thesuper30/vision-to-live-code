@@ -32,7 +32,7 @@ const FloatingPopup = () => {
 
   useEffect(() => {
     if (sessionStorage.getItem("mrr-popup-dismissed") === "true") return;
-    if (location.pathname.startsWith("/book-session") || location.pathname === "/login") return;
+    if (location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return;
 
     const timer = setTimeout(() => setVisible(true), 20000);
     return () => clearTimeout(timer);
@@ -43,7 +43,7 @@ const FloatingPopup = () => {
     sessionStorage.setItem("mrr-popup-dismissed", "true");
   };
 
-  if (location.pathname.startsWith("/book-session") || location.pathname === "/login") return null;
+  if (location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return null;
 
   return (
     <AnimatePresence>
