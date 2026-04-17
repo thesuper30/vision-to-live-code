@@ -43,7 +43,7 @@ const FloatingPopup = () => {
     sessionStorage.setItem("mrr-popup-dismissed", "true");
   };
 
-  if (location.pathname.startsWith("/book-session") || location.pathname === "/login") return null;
+  if (location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return null;
 
   return (
     <AnimatePresence>
