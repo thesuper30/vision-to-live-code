@@ -22,6 +22,17 @@ const AdminDashboard = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     fetchAll();
+
+    const channel = supabase
+      .channel("admin-dashboard-changes")
+      .on("postgres_changes", { event: "*", schema: "public", table: "events" }, () => fetchAll())
+      .on("postgres_changes", { event: "*", schema: "public", table: "courses" }, () => fetchAll())
+      .on("postgres_changes", { event: "*", schema: "public", table: "registrations" }, () => fetchAll())
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   const fetchAll = async () => {
