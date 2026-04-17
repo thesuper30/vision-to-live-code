@@ -132,7 +132,7 @@ const Navbar = () => {
           : "bg-white/[0.08] backdrop-blur-xl border-b border-white/[0.12] py-4"
       }`}
     >
-      <div className="racing-container flex items-center justify-between gap-2 max-w-full overflow-hidden">
+      <div className="racing-container flex items-center justify-between gap-2">
         {/* Logo */}
         <Link to="/" className="flex-shrink-0">
           <img
