@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock, Plus, X } from "lucide-react";
+import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock, Plus, X, MapPin, Monitor } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
@@ -29,6 +29,16 @@ interface ActivityLog {
   created_at: string;
 }
 
+interface LoginRecord {
+  id: string;
+  ip_address: string | null;
+  user_agent: string | null;
+  city: string | null;
+  country: string | null;
+  region: string | null;
+  created_at: string;
+}
+
 const ROLE_OPTIONS = ["admin", "moderator", "employee", "client", "user"] as const;
 type AppRole = (typeof ROLE_OPTIONS)[number];
 
@@ -49,6 +59,8 @@ const AdminUsers = () => {
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [expandedUser, setExpandedUser] = useState<string | null>(null);
+  const [loginHistory, setLoginHistory] = useState<Record<string, LoginRecord[]>>({});
+  const [loadingHistory, setLoadingHistory] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -77,6 +89,45 @@ const AdminUsers = () => {
 
   const getUserRoles = (userId: string): string[] =>
     roles.filter((r) => r.user_id === userId).map((r) => r.role);
+
+  const fetchLoginHistory = async (userId: string) => {
+    if (loginHistory[userId]) return;
+    setLoadingHistory(userId);
+    const { data } = await supabase
+      .from("login_history")
+      .select("id, ip_address, user_agent, city, country, region, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(10);
+    setLoginHistory((prev) => ({ ...prev, [userId]: (data as LoginRecord[]) || [] }));
+    setLoadingHistory(null);
+  };
+
+  const handleExpand = (profileId: string, userId: string) => {
+    const next = expandedUser === profileId ? null : profileId;
+    setExpandedUser(next);
+    if (next) fetchLoginHistory(userId);
+  };
+
+  const parseDevice = (ua: string | null): string => {
+    if (!ua) return "Unknown";
+    if (/iPhone/i.test(ua)) return "iPhone";
+    if (/iPad/i.test(ua)) return "iPad";
+    if (/Android/i.test(ua)) return "Android";
+    if (/Macintosh/i.test(ua)) return "Mac";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Linux/i.test(ua)) return "Linux";
+    return "Unknown";
+  };
+
+  const parseBrowser = (ua: string | null): string => {
+    if (!ua) return "";
+    if (/Edg\//i.test(ua)) return "Edge";
+    if (/Chrome\//i.test(ua) && !/Chromium/i.test(ua)) return "Chrome";
+    if (/Firefox\//i.test(ua)) return "Firefox";
+    if (/Safari\//i.test(ua)) return "Safari";
+    return "";
+  };
 
   const logActivity = async (action: string, targetUserId: string | null, details: string) => {
     if (!currentUser) return;
@@ -447,7 +498,7 @@ const AdminUsers = () => {
                             {isSelected ? <CheckSquare className="w-4 h-4 text-racing-gold" /> : <Square className="w-4 h-4" />}
                           </button>
                         </td>
-                        <td className="py-3 px-3 font-semibold text-foreground cursor-pointer" onClick={() => setExpandedUser(isExpanded ? null : u.id)}>{u.full_name || "—"}</td>
+                        <td className="py-3 px-3 font-semibold text-foreground cursor-pointer" onClick={() => handleExpand(u.id, u.user_id)}>{u.full_name || "—"}</td>
                         <td className="py-3 px-3 text-muted-foreground">{u.email || "—"}</td>
                         <td className="py-3 px-3 text-muted-foreground">{u.phone || "—"}</td>
                         <td className="py-3 px-3">
@@ -481,7 +532,7 @@ const AdminUsers = () => {
                             >
                               {u.is_active ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
                             </button>
-                            <button onClick={() => setExpandedUser(isExpanded ? null : u.id)}>
+                            <button onClick={() => handleExpand(u.id, u.user_id)}>
                               {isExpanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
                             </button>
                           </div>
@@ -513,6 +564,41 @@ const AdminUsers = () => {
                                     </button>
                                   );
                                 })}
+                              </div>
+
+                              <div className="pt-2">
+                                <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                                  <Clock className="w-3.5 h-3.5 inline mr-1 -mt-0.5" /> Last 10 Logins
+                                </p>
+                                {loadingHistory === u.user_id ? (
+                                  <p className="text-xs text-muted-foreground py-2">Loading...</p>
+                                ) : !loginHistory[u.user_id] || loginHistory[u.user_id].length === 0 ? (
+                                  <p className="text-xs text-muted-foreground py-2">No login history recorded yet.</p>
+                                ) : (
+                                  <div className="space-y-1.5">
+                                    {loginHistory[u.user_id].map((log) => {
+                                      const loc = [log.city, log.region, log.country].filter(Boolean).join(", ");
+                                      const device = parseDevice(log.user_agent);
+                                      const browser = parseBrowser(log.user_agent);
+                                      return (
+                                        <div key={log.id} className="flex items-center gap-3 text-xs bg-card border border-border/50 rounded px-3 py-2">
+                                          <span className="text-muted-foreground whitespace-nowrap">
+                                            {new Date(log.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                                          </span>
+                                          <span className="font-mono text-foreground">{log.ip_address || "—"}</span>
+                                          {loc && (
+                                            <span className="flex items-center gap-1 text-muted-foreground">
+                                              <MapPin className="w-3 h-3" /> {loc}
+                                            </span>
+                                          )}
+                                          <span className="flex items-center gap-1 text-muted-foreground ml-auto">
+                                            <Monitor className="w-3 h-3" /> {device}{browser ? ` · ${browser}` : ""}
+                                          </span>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </td>
