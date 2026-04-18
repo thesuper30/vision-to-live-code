@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock, Plus, X } from "lucide-react";
+import { Search, Download, Shield, UserCheck, UserX, ChevronDown, ChevronUp, CheckSquare, Square, Clock, Plus, X, MapPin, Monitor } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
@@ -29,6 +29,16 @@ interface ActivityLog {
   created_at: string;
 }
 
+interface LoginRecord {
+  id: string;
+  ip_address: string | null;
+  user_agent: string | null;
+  city: string | null;
+  country: string | null;
+  region: string | null;
+  created_at: string;
+}
+
 const ROLE_OPTIONS = ["admin", "moderator", "employee", "client", "user"] as const;
 type AppRole = (typeof ROLE_OPTIONS)[number];
 
@@ -49,6 +59,8 @@ const AdminUsers = () => {
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [expandedUser, setExpandedUser] = useState<string | null>(null);
+  const [loginHistory, setLoginHistory] = useState<Record<string, LoginRecord[]>>({});
+  const [loadingHistory, setLoadingHistory] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());

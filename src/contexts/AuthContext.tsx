@@ -37,6 +37,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
+      // Log login history (fire-and-forget) on actual sign-in
+      if (event === "SIGNED_IN" && nextSession) {
+        setTimeout(() => {
+          supabase.functions.invoke("log-login").catch(() => {
+            // silent fail — non-critical
+          });
+        }, 0);
+      }
+
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
       setLoading(false);
