@@ -189,6 +189,10 @@ const RegistrationForm = () => {
           final_url: leadSource.final_url,
           source_url: leadSource.source_url,
           capture_form: leadSource.capture_form,
+          ip_address: leadSource.ip_address,
+          lead_city: leadSource.lead_city,
+          lead_state: leadSource.lead_state,
+          lead_country: leadSource.lead_country,
         })
         .select("id")
         .single();

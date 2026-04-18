@@ -217,6 +217,10 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
                     <Detail label="UTM Term" value={reg.utm_term} />
                     <Detail label="UTM Content" value={reg.utm_content} />
                     <Detail label="Capture Form" value={reg.capture_form} />
+                    <Detail label="IP" value={reg.ip_address} />
+                    <Detail label="Lead City" value={reg.lead_city} />
+                    <Detail label="Lead State" value={reg.lead_state} />
+                    <Detail label="Lead Country" value={reg.lead_country} />
                   </div>
                   <div className="mt-3 space-y-2 text-sm">
                     <SourceLink label="First URL" value={reg.first_url} />
