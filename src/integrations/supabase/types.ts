@@ -315,6 +315,10 @@ export type Database = {
           gp_group: string | null
           helmet: boolean | null
           id: string
+          ip_address: string | null
+          lead_city: string | null
+          lead_country: string | null
+          lead_state: string | null
           motorcycle_support: boolean | null
           motorcycle_transport: boolean | null
           notes: string | null
@@ -365,6 +369,10 @@ export type Database = {
           gp_group?: string | null
           helmet?: boolean | null
           id?: string
+          ip_address?: string | null
+          lead_city?: string | null
+          lead_country?: string | null
+          lead_state?: string | null
           motorcycle_support?: boolean | null
           motorcycle_transport?: boolean | null
           notes?: string | null
@@ -415,6 +423,10 @@ export type Database = {
           gp_group?: string | null
           helmet?: boolean | null
           id?: string
+          ip_address?: string | null
+          lead_city?: string | null
+          lead_country?: string | null
+          lead_state?: string | null
           motorcycle_support?: boolean | null
           motorcycle_transport?: boolean | null
           notes?: string | null
