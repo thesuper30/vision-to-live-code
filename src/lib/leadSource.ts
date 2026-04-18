@@ -25,9 +25,19 @@ export interface LeadSource extends StoredSource {
  */
 export const captureLeadSource = () => {
   if (typeof window === "undefined") return;
-  if (sessionStorage.getItem(STORAGE_KEY)) return; // already captured
 
   const params = new URLSearchParams(window.location.search);
+  const hasUtm = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
+    .some((k) => params.get(k));
+
+  const existingRaw = sessionStorage.getItem(STORAGE_KEY);
+  const existing: StoredSource | null = existingRaw
+    ? (() => { try { return JSON.parse(existingRaw) as StoredSource; } catch { return null; } })()
+    : null;
+
+  // If we already captured AND this visit has no new UTMs, keep the original.
+  if (existing && !hasUtm) return;
+
   const referrer = document.referrer || null;
   const sameOriginRef =
     referrer && (() => {
@@ -36,13 +46,13 @@ export const captureLeadSource = () => {
     })();
 
   const data: StoredSource = {
-    utm_source: params.get("utm_source"),
-    utm_medium: params.get("utm_medium"),
-    utm_campaign: params.get("utm_campaign"),
-    utm_term: params.get("utm_term"),
-    utm_content: params.get("utm_content"),
-    first_url: window.location.href,
-    source_url: sameOriginRef ? null : referrer,
+    utm_source: params.get("utm_source") ?? existing?.utm_source ?? null,
+    utm_medium: params.get("utm_medium") ?? existing?.utm_medium ?? null,
+    utm_campaign: params.get("utm_campaign") ?? existing?.utm_campaign ?? null,
+    utm_term: params.get("utm_term") ?? existing?.utm_term ?? null,
+    utm_content: params.get("utm_content") ?? existing?.utm_content ?? null,
+    first_url: existing?.first_url ?? window.location.href,
+    source_url: existing?.source_url ?? (sameOriginRef ? null : referrer),
   };
 
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
