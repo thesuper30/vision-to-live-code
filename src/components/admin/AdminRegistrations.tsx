@@ -151,8 +151,8 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 flex-wrap">
                   <span className="font-heading font-bold text-foreground">{reg.full_name}</span>
-                  {statusBadge(reg.payment_status)}
-                  {statusBadge(reg.approval_status)}
+                  {statusBadge(reg.payment_status, "payment")}
+                  {statusBadge(reg.approval_status, "approval")}
                 </div>
                 <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
                   <span>{reg.events?.title || "—"}</span>
