@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Plus, X, User, Phone, Bike, AlertTriangle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getLeadSource } from "@/lib/leadSource";
 
 const bloodGroups = ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
 const bikebrands = ["Benelli", "Ducati", "Yamaha", "Honda", "KTM", "Kawasaki", "Suzuki", "BMW", "Aprilia", "TVS", "Royal Enfield", "Triumph", "Harley-Davidson", "Other"];
@@ -161,6 +162,8 @@ const RegistrationForm = () => {
         eventPrice = eventData?.early_bird_price || eventData?.price || 0;
       }
 
+      const leadSource = getLeadSource("form-registration");
+
       const { data, error } = await supabase
         .from("registrations")
         .insert({
@@ -177,6 +180,15 @@ const RegistrationForm = () => {
           tshirt_size: isAuthenticatedFlow ? "pending" : "none",
           total_price: isAuthenticatedFlow ? 0 : eventPrice,
           user_id: isAuthenticatedFlow ? user.id : null,
+          utm_source: leadSource.utm_source,
+          utm_medium: leadSource.utm_medium,
+          utm_campaign: leadSource.utm_campaign,
+          utm_term: leadSource.utm_term,
+          utm_content: leadSource.utm_content,
+          first_url: leadSource.first_url,
+          final_url: leadSource.final_url,
+          source_url: leadSource.source_url,
+          capture_form: leadSource.capture_form,
         })
         .select("id")
         .single();
