@@ -74,7 +74,7 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
     toast.success("CSV exported");
   };
 
-  const statusBadge = (status: string | null) => {
+  const statusBadge = (status: string | null, kind: "payment" | "approval") => {
     const colors: Record<string, string> = {
       paid: "bg-green-500/10 text-green-400",
       pending: "bg-racing-gold/10 text-racing-gold",
@@ -82,9 +82,16 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
       approved: "bg-green-500/10 text-green-400",
       rejected: "bg-destructive/10 text-destructive",
     };
+    const s = status || "pending";
+    const label =
+      s === "pending"
+        ? kind === "payment"
+          ? "Transaction Pending"
+          : "Approval Pending"
+        : s;
     return (
-      <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${colors[status || "pending"] || "bg-muted text-muted-foreground"}`}>
-        {status || "pending"}
+      <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${colors[s] || "bg-muted text-muted-foreground"}`}>
+        {label}
       </span>
     );
   };
