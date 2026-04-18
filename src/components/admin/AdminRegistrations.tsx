@@ -207,6 +207,24 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
                   </div>
                 </div>
 
+                {/* Source / Attribution */}
+                <div className="pt-3 border-t border-border">
+                  <p className="text-xs font-heading font-bold text-foreground uppercase tracking-wider mb-3">Source</p>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                    <Detail label="UTM Source" value={reg.utm_source} />
+                    <Detail label="UTM Medium" value={reg.utm_medium} />
+                    <Detail label="UTM Campaign" value={reg.utm_campaign} />
+                    <Detail label="UTM Term" value={reg.utm_term} />
+                    <Detail label="UTM Content" value={reg.utm_content} />
+                    <Detail label="Capture Form" value={reg.capture_form} />
+                  </div>
+                  <div className="mt-3 space-y-2 text-sm">
+                    <SourceLink label="First URL" value={reg.first_url} />
+                    <SourceLink label="Final URL" value={reg.final_url} />
+                    <SourceLink label="Source URL" value={reg.source_url} />
+                  </div>
+                </div>
+
                 {/* Approve/Reject Actions */}
                 {reg.approval_status === "pending" && (
                   <div className="flex gap-2 pt-2 border-t border-border">
@@ -236,7 +254,25 @@ const AdminRegistrations = ({ registrations, onRefresh }: Props) => {
 const Detail = ({ label, value }: { label: string; value: string | null }) => (
   <div>
     <span className="text-muted-foreground text-xs">{label}</span>
-    <p className="text-foreground font-medium">{value || "—"}</p>
+    <p className="text-foreground font-medium break-words">{value || "—"}</p>
+  </div>
+);
+
+const SourceLink = ({ label, value }: { label: string; value: string | null }) => (
+  <div>
+    <span className="text-muted-foreground text-xs">{label}</span>
+    {value ? (
+      <a
+        href={value}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block text-electric-cyan hover:underline break-all text-xs mt-0.5"
+      >
+        {value}
+      </a>
+    ) : (
+      <p className="text-foreground font-medium">—</p>
+    )}
   </div>
 );
 
