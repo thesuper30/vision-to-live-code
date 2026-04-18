@@ -498,7 +498,7 @@ const AdminUsers = () => {
                             {isSelected ? <CheckSquare className="w-4 h-4 text-racing-gold" /> : <Square className="w-4 h-4" />}
                           </button>
                         </td>
-                        <td className="py-3 px-3 font-semibold text-foreground cursor-pointer" onClick={() => setExpandedUser(isExpanded ? null : u.id)}>{u.full_name || "—"}</td>
+                        <td className="py-3 px-3 font-semibold text-foreground cursor-pointer" onClick={() => handleExpand(u.id, u.user_id)}>{u.full_name || "—"}</td>
                         <td className="py-3 px-3 text-muted-foreground">{u.email || "—"}</td>
                         <td className="py-3 px-3 text-muted-foreground">{u.phone || "—"}</td>
                         <td className="py-3 px-3">
@@ -532,7 +532,7 @@ const AdminUsers = () => {
                             >
                               {u.is_active ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
                             </button>
-                            <button onClick={() => setExpandedUser(isExpanded ? null : u.id)}>
+                            <button onClick={() => handleExpand(u.id, u.user_id)}>
                               {isExpanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
                             </button>
                           </div>
