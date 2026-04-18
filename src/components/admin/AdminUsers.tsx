@@ -565,6 +565,41 @@ const AdminUsers = () => {
                                   );
                                 })}
                               </div>
+
+                              <div className="pt-2">
+                                <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                                  <Clock className="w-3.5 h-3.5 inline mr-1 -mt-0.5" /> Last 10 Logins
+                                </p>
+                                {loadingHistory === u.user_id ? (
+                                  <p className="text-xs text-muted-foreground py-2">Loading...</p>
+                                ) : !loginHistory[u.user_id] || loginHistory[u.user_id].length === 0 ? (
+                                  <p className="text-xs text-muted-foreground py-2">No login history recorded yet.</p>
+                                ) : (
+                                  <div className="space-y-1.5">
+                                    {loginHistory[u.user_id].map((log) => {
+                                      const loc = [log.city, log.region, log.country].filter(Boolean).join(", ");
+                                      const device = parseDevice(log.user_agent);
+                                      const browser = parseBrowser(log.user_agent);
+                                      return (
+                                        <div key={log.id} className="flex items-center gap-3 text-xs bg-card border border-border/50 rounded px-3 py-2">
+                                          <span className="text-muted-foreground whitespace-nowrap">
+                                            {new Date(log.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                                          </span>
+                                          <span className="font-mono text-foreground">{log.ip_address || "—"}</span>
+                                          {loc && (
+                                            <span className="flex items-center gap-1 text-muted-foreground">
+                                              <MapPin className="w-3 h-3" /> {loc}
+                                            </span>
+                                          )}
+                                          <span className="flex items-center gap-1 text-muted-foreground ml-auto">
+                                            <Monitor className="w-3 h-3" /> {device}{browser ? ` · ${browser}` : ""}
+                                          </span>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           </td>
                         </tr>
