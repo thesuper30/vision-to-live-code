@@ -297,6 +297,7 @@ export type Database = {
           approval_status: string | null
           basic_support: boolean | null
           blood_group: string
+          capture_form: string | null
           city: string
           created_at: string | null
           data_analysis: boolean | null
@@ -304,6 +305,8 @@ export type Database = {
           dob: string
           email: string
           event_id: string
+          final_url: string | null
+          first_url: string | null
           food_preference: string
           fuel_supply: boolean | null
           full_leather_suit: boolean | null
@@ -326,11 +329,17 @@ export type Database = {
           razorpay_order_id: string | null
           safety_gears: boolean | null
           session_type: string
+          source_url: string | null
           suspension_setup: boolean | null
           total_price: number
           training_level: string | null
           tshirt_size: string
           user_id: string | null
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
           video_photography: boolean | null
         }
         Insert: {
@@ -338,6 +347,7 @@ export type Database = {
           approval_status?: string | null
           basic_support?: boolean | null
           blood_group: string
+          capture_form?: string | null
           city: string
           created_at?: string | null
           data_analysis?: boolean | null
@@ -345,6 +355,8 @@ export type Database = {
           dob: string
           email: string
           event_id: string
+          final_url?: string | null
+          first_url?: string | null
           food_preference: string
           fuel_supply?: boolean | null
           full_leather_suit?: boolean | null
@@ -367,11 +379,17 @@ export type Database = {
           razorpay_order_id?: string | null
           safety_gears?: boolean | null
           session_type: string
+          source_url?: string | null
           suspension_setup?: boolean | null
           total_price?: number
           training_level?: string | null
           tshirt_size: string
           user_id?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
           video_photography?: boolean | null
         }
         Update: {
@@ -379,6 +397,7 @@ export type Database = {
           approval_status?: string | null
           basic_support?: boolean | null
           blood_group?: string
+          capture_form?: string | null
           city?: string
           created_at?: string | null
           data_analysis?: boolean | null
@@ -386,6 +405,8 @@ export type Database = {
           dob?: string
           email?: string
           event_id?: string
+          final_url?: string | null
+          first_url?: string | null
           food_preference?: string
           fuel_supply?: boolean | null
           full_leather_suit?: boolean | null
@@ -408,11 +429,17 @@ export type Database = {
           razorpay_order_id?: string | null
           safety_gears?: boolean | null
           session_type?: string
+          source_url?: string | null
           suspension_setup?: boolean | null
           total_price?: number
           training_level?: string | null
           tshirt_size?: string
           user_id?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
           video_photography?: boolean | null
         }
         Relationships: [
