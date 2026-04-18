@@ -90,6 +90,45 @@ const AdminUsers = () => {
   const getUserRoles = (userId: string): string[] =>
     roles.filter((r) => r.user_id === userId).map((r) => r.role);
 
+  const fetchLoginHistory = async (userId: string) => {
+    if (loginHistory[userId]) return;
+    setLoadingHistory(userId);
+    const { data } = await supabase
+      .from("login_history")
+      .select("id, ip_address, user_agent, city, country, region, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(10);
+    setLoginHistory((prev) => ({ ...prev, [userId]: (data as LoginRecord[]) || [] }));
+    setLoadingHistory(null);
+  };
+
+  const handleExpand = (profileId: string, userId: string) => {
+    const next = expandedUser === profileId ? null : profileId;
+    setExpandedUser(next);
+    if (next) fetchLoginHistory(userId);
+  };
+
+  const parseDevice = (ua: string | null): string => {
+    if (!ua) return "Unknown";
+    if (/iPhone/i.test(ua)) return "iPhone";
+    if (/iPad/i.test(ua)) return "iPad";
+    if (/Android/i.test(ua)) return "Android";
+    if (/Macintosh/i.test(ua)) return "Mac";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Linux/i.test(ua)) return "Linux";
+    return "Unknown";
+  };
+
+  const parseBrowser = (ua: string | null): string => {
+    if (!ua) return "";
+    if (/Edg\//i.test(ua)) return "Edge";
+    if (/Chrome\//i.test(ua) && !/Chromium/i.test(ua)) return "Chrome";
+    if (/Firefox\//i.test(ua)) return "Firefox";
+    if (/Safari\//i.test(ua)) return "Safari";
+    return "";
+  };
+
   const logActivity = async (action: string, targetUserId: string | null, details: string) => {
     if (!currentUser) return;
     await supabase.from("activity_logs").insert({
