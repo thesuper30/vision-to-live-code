@@ -30,7 +30,7 @@ const coaches = [
     name: "Abhishek Vasudev",
     title: "Chief Trainer",
     image: coach1,
-    bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success.",
+    bio: "Abhishek Vasudev is a multiple-time National Champion with over 16 years of competitive racing experience on FMSCI circuits, widely recognized as one of India's fastest motorcycle racers. As the Founder & Chief Instructor of Madrabbit Racing Academy, he has spent 14+ years coaching thousands of riders — from everyday street riders to competitive racers.",
   },
   {
     name: "Savion Sabu",
