@@ -44,13 +44,10 @@ const FounderSection = () => {
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
-                  Abhishek Vasudev is a multiple-time National Champion and one of India's fastest motorcycle racers, with over 16 years of competitive experience on FMSCI national circuits. His elite racecraft is defined by precision, control, and rider intelligence not just speed.
+                  Madrabbit Racing Academy was founded in 2023 in Bangalore by Abhishek Vasudev to bridge the gap between street riding and professional motorsport in India. With over 16 years of racing and 14+ years of coaching experience, he set out to create a structured, performance-driven system that blends real racecraft, technical understanding, and data-led coaching—helping riders not just go faster, but think and evolve.
                 </p>
                 <p>
-                  As Founder & Chief Instructor of Madrabbit Racing Academy, he has spent 14+ years coaching thousands of riders across India from street riding fundamentals to track performance and competitive racing. Operating across Bangalore, Coimbatore, and beyond, the academy is built on structured learning, data-driven improvement, and mental conditioning disciplines rarely found in traditional riding schools.
-                </p>
-                <p>
-                  Abhishek continues to race actively while opening pathways for Indian riders on international platforms, making Madrabbit a benchmark for rider development in the country.
+                  Starting small, the academy grew through strong rider results and word of mouth, expanding into cities like Bangalore and Coimbatore while building credibility by turning street riders into track riders and racers. In 2025, Madrabbit Racing became a National Championship-winning team, cementing its place as both a training academy and competitive force. Today, it stands as a leading rider development ecosystem in India, offering a clear pathway from grassroots riding to professional motorsport.
                 </p>
               </div>
             </div>
