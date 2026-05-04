@@ -61,10 +61,10 @@ const FounderEditorial = () => {
             {/* Bio */}
             <div className="space-y-4 font-body text-steel-gray leading-relaxed">
               <p>
-                After 15 years of coaching across various academies, the journey led to a clear realization — it was time to create a space that truly reflects everything learned on and off the track. With the experience of winning 8 national championships, Mad Rabbit Racing is built on proven knowledge, discipline, and a deep understanding of what it takes to succeed in motorsports.
+                Abhishek Vasudev is a multiple-time National Champion with over 16 years of competitive racing experience on FMSCI circuits, widely recognized as one of India's fastest motorcycle racers.
               </p>
               <p>
-                At Mad Rabbit Racing, we don't just train athletes — we shape racers. Our focus is on creating a structured pathway where individuals can learn the fundamentals, develop advanced skills, compete with confidence, and ultimately prepare for opportunities on the international stage.
+                As the Founder & Chief Instructor of Madrabbit Racing Academy, he has spent 14+ years coaching thousands of riders — from everyday street riders to competitive racers. Operating across Bangalore, Coimbatore, and beyond, the academy stands out for its focus on structured learning, data-driven progress, and mental conditioning. Abhishek continues to race actively while creating pathways for Indian riders to reach international platforms, establishing Madrabbit as a leading name in rider development across the country.
               </p>
             </div>
 
