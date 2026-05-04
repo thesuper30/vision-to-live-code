@@ -44,10 +44,13 @@ const FounderSection = () => {
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
-                  Abhishek Vasudev is a multiple-time National Champion with over 16 years of competitive racing experience on FMSCI circuits, widely recognized as one of India's fastest motorcycle racers.
+                  Founded in 2023 by Abhishek Vasudev in Bangalore, Madrabbit Racing Academy was built to fill a critical void in Indian motorsport, the lack of a structured path from street riding to professional racing. Drawing on 14+ years of coaching and elite-level racing experience, Abhishek set out to create the platform he wished had existed when he started out.
                 </p>
                 <p>
-                  As the Founder & Chief Instructor of Madrabbit Racing Academy, he has spent 14+ years coaching thousands of riders — from everyday street riders to competitive racers. Operating across Bangalore, Coimbatore, and beyond, the academy stands out for its focus on structured learning, data-driven progress, and mental conditioning. Abhishek continues to race actively while creating pathways for Indian riders to reach international platforms, establishing Madrabbit as a leading name in rider development across the country.
+                  The academy grew steadily through a curriculum-driven approach, hands-on coaching, and data-backed training expanding across Bangalore and Coimbatore and earning strong credibility through real rider results. In 2025, Madrabbit Racing claimed the National Championship title, marking a defining milestone in its journey.
+                </p>
+                <p>
+                  Today, it operates as a complete rider development ecosystem training thousands across all skill levels and opening doors for Indian riders on the international stage, establishing itself as a true benchmark for motorsport training in India.
                 </p>
               </div>
             </div>
