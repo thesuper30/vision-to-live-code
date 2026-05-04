@@ -30,7 +30,7 @@ const coaches = [
     name: "Abhishek Vasudev",
     title: "Chief Trainer",
     image: coach1,
-    bio: "Abhishek Vasudev is a multiple-time National Champion and one of India's fastest motorcycle racers, with over 16 years of competitive experience on FMSCI national circuits. His elite racecraft is defined by precision, control, and rider intelligence not just speed.",
+    bio: "Madrabbit Racing Academy was founded in 2023 in Bangalore by Abhishek Vasudev to bridge the gap between street riding and professional motorsport in India. With over 16 years of racing and 14+ years of coaching experience, he set out to create a structured, performance-driven system that blends real racecraft, technical understanding, and data-led coaching—helping riders not just go faster, but think and evolve.",
   },
   {
     name: "Savion Sabu",
@@ -193,13 +193,10 @@ const About = () => {
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                     <p>
-                      Abhishek Vasudev is a multiple-time National Champion and one of India's fastest motorcycle racers, with over 16 years of competitive experience on FMSCI national circuits. His elite racecraft is defined by precision, control, and rider intelligence not just speed.
+                      Madrabbit Racing Academy was founded in 2023 in Bangalore by Abhishek Vasudev to bridge the gap between street riding and professional motorsport in India. With over 16 years of racing and 14+ years of coaching experience, he set out to create a structured, performance-driven system that blends real racecraft, technical understanding, and data-led coaching—helping riders not just go faster, but think and evolve.
                     </p>
                     <p>
-                      As Founder & Chief Instructor of Madrabbit Racing Academy, he has spent 14+ years coaching thousands of riders across India from street riding fundamentals to track performance and competitive racing. Operating across Bangalore, Coimbatore, and beyond, the academy is built on structured learning, data-driven improvement, and mental conditioning disciplines rarely found in traditional riding schools.
-                    </p>
-                    <p>
-                      Abhishek continues to race actively while opening pathways for Indian riders on international platforms, making Madrabbit a benchmark for rider development in the country.
+                      Starting small, the academy grew through strong rider results and word of mouth, expanding into cities like Bangalore and Coimbatore while building credibility by turning street riders into track riders and racers. In 2025, Madrabbit Racing became a National Championship-winning team, cementing its place as both a training academy and competitive force. Today, it stands as a leading rider development ecosystem in India, offering a clear pathway from grassroots riding to professional motorsport.
                     </p>
                 </div>
               </div>
@@ -275,11 +272,9 @@ const About = () => {
                 <div className="p-8">
                    <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">MISSION</span></h3>
                   <div className="font-body text-medium-gray leading-relaxed text-lg">
-                    <ul className="space-y-2 list-disc list-inside">
-                      <li>Building champions</li>
-                      <li>Promoting motorsports culture</li>
-                      <li>Developing professional riders</li>
-                    </ul>
+                    <p>
+                      Madrabbit Racing’s mission is to develop safer, faster, more consistent riders by bridging street riding and professional motorsport through performance-driven training, real racecraft, data-led coaching, and personalised development.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -290,10 +285,9 @@ const About = () => {
                 <div className="p-8">
                    <h3 className="text-racing-black mb-4">OUR <span className="text-racing-gold">VISION</span></h3>
                   <div className="font-body text-medium-gray leading-relaxed text-lg">
-                    <ul className="space-y-2 list-disc list-inside">
-                      <li>To create globally competitive Indian racers</li>
-                      <li>To establish a structured pathway from grassroots to world championships</li>
-                    </ul>
+                    <p>
+                      To become India’s leading rider development ecosystem and a globally recognised pathway for racers, producing talent capable of competing at the highest levels of international motorsport.
+                    </p>
                   </div>
                 </div>
               </div>
