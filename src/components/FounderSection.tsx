@@ -44,13 +44,13 @@ const FounderSection = () => {
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
-                  Founded in 2023 by Abhishek Vasudev in Bangalore, Madrabbit Racing Academy was built to fill a critical void in Indian motorsport, the lack of a structured path from street riding to professional racing. Drawing on 14+ years of coaching and elite-level racing experience, Abhishek set out to create the platform he wished had existed when he started out.
+                  Abhishek Vasudev is a multiple-time National Champion and one of India's fastest motorcycle racers, with over 16 years of competitive experience on FMSCI national circuits. His elite racecraft is defined by precision, control, and rider intelligence not just speed.
                 </p>
                 <p>
-                  The academy grew steadily through a curriculum-driven approach, hands-on coaching, and data-backed training expanding across Bangalore and Coimbatore and earning strong credibility through real rider results. In 2025, Madrabbit Racing claimed the National Championship title, marking a defining milestone in its journey.
+                  As Founder & Chief Instructor of Madrabbit Racing Academy, he has spent 14+ years coaching thousands of riders across India from street riding fundamentals to track performance and competitive racing. Operating across Bangalore, Coimbatore, and beyond, the academy is built on structured learning, data-driven improvement, and mental conditioning disciplines rarely found in traditional riding schools.
                 </p>
                 <p>
-                  Today, it operates as a complete rider development ecosystem training thousands across all skill levels and opening doors for Indian riders on the international stage, establishing itself as a true benchmark for motorsport training in India.
+                  Abhishek continues to race actively while opening pathways for Indian riders on international platforms, making Madrabbit a benchmark for rider development in the country.
                 </p>
               </div>
             </div>
