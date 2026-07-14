@@ -1,173 +1,161 @@
-import { ArrowRight, Clock, Users, Check } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw } from "lucide-react";
 import { Link } from "react-router-dom";
-import programLevel1 from "@/assets/program-level1-new.jpg";
-import programLevel3 from "@/assets/program-level3-new.jpg";
-import programSuperbike from "@/assets/program-superbike-new.jpg";
-import programPersonal from "@/assets/program-personal-new.jpg";
+import trackLayout from "@/assets/bic-track-layout.jpg";
 
-const programs = [
+const slides = [
   {
-    title: "Level 1 & 2 Foundation",
-    subtitle: "Beginner to intermediate",
-    description: "Master essential track basics through to advanced fundamentals: body positioning, braking, racing lines, and race craft introduction.",
-    price: "₹12,000",
-    originalPrice: "₹15,000",
-    priceNote: "Level 1 | Level 2: ₹14,000",
-    duration: "4 Days",
-    batchSize: "8-10",
-    image: programLevel1,
-    popular: true,
-    detailRoute: "/courses/street-riding-foundation",
-    badge: "FOUNDATION\nlevel 1 & 2",
-    badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Bike included", "Safety gear", "Level 1 & 2 cert"],
+    id: 1,
+    eventName: "Round 1 · Buddh International Circuit",
+    date: "Season Opener",
   },
   {
-    title: "Level 3 & 4 Advanced",
-    subtitle: "Competitive racing skills",
-    description: "Race craft, overtaking strategies, race starts, competitive positioning, and championship-level techniques.",
-    price: "₹19,500",
-    originalPrice: "₹34,999",
-    duration: "2 Days",
-    batchSize: "6-8",
-    image: programLevel3,
-    badge: "ADVANCED\nlevel 3 & 4",
-    badgeColor: "bg-racing-gold text-racing-black",
-    detailRoute: "/track-riding-training",
-    requiresLevel: "Requires Level 1 & 2",
-    includes: ["Bike included", "Data logging", "License guidance"],
+    id: 2,
+    eventName: "Round 2 · Buddh International Circuit",
+    date: "Mid Season",
   },
   {
-    title: "Open Track",
-    subtitle: "Bring your own bike",
-    description: "Our national champions ride with you — on track and off. Get real-time tips, personalized guidance, and champion-level mentorship in an open, relaxed track environment. Whether you're just starting out or fine-tuning advanced skills, this is your chance to ride alongside India's best.",
-    price: "₹5,000",
-    originalPrice: "₹7,000",
-    duration: "1 Day",
-    batchSize: "15-20",
-    image: programSuperbike,
-    badge: "OPEN",
-    badgeColor: "bg-racing-gold text-racing-black",
-    includes: ["Safety marshals", "Medical standby", "Track briefing"],
+    id: 3,
+    eventName: "Round 3 · Buddh International Circuit",
+    date: "Season Finale",
+  },
+];
+
+const levelTiers = [
+  {
+    label: "Level 1 & 2",
+    subtitle: "Foundation · Intermediate",
+    price: "₹50,000",
+  },
+  {
+    label: "Level 3 & 4",
+    subtitle: "Advanced · Race Craft",
+    price: "₹60,000",
   },
 ];
 
 const ProgramsSection = () => {
+  const [index, setIndex] = useState(0);
+  const total = slides.length;
+  const next = () => setIndex((i) => (i + 1) % total);
+  const prev = () => setIndex((i) => (i - 1 + total) % total);
+  const current = slides[index];
+
   return (
     <section id="programs" className="py-20 bg-racing-black">
       <div className="racing-container">
         {/* Section Header */}
-        <div className="text-center mb-14">
-          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
-            Professional Training
-          </p>
+        <div className="text-center mb-12">
           <h2 className="text-white mb-4">
-            Professional Motorcycle <span className="text-racing-gold">Racing Programs</span>
+            Professional Motorcycle <span className="text-racing-gold">Training</span>
           </h2>
-          <p className="font-body text-steel-gray max-w-xl mx-auto">
-            From complete beginners to superbike owners – structured paths for every rider
+          <p className="text-sm uppercase tracking-[0.3em] text-electric-cyan font-semibold">
+            Select an Event
           </p>
         </div>
 
-        {/* Program Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10 max-w-5xl mx-auto">
-          {programs.map((program) => (
-            <div
-              key={program.title}
-              className={`group bg-light-gray rounded-xl overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative ${
-                program.popular 
-                  ? "border-racing-gold/30 ring-1 ring-racing-gold/20" 
-                  : "border-white/[0.08] hover:border-racing-gold/30"
-              }`}
-            >
-              {program.requiresLevel && (
-                <div className="bg-racing-gold/20 text-racing-gold text-[10px] font-heading font-bold text-center py-1 uppercase tracking-wide">
-                  {program.requiresLevel}
+        {/* Carousel */}
+        <div className="relative max-w-6xl mx-auto">
+          <div className="bg-light-gray border border-white/[0.08] rounded-2xl overflow-hidden">
+            <div className="grid lg:grid-cols-2">
+              {/* Track image */}
+              <div className="relative bg-racing-black p-6 flex flex-col justify-between min-h-[380px]">
+                <div className="flex items-center gap-2 text-electric-cyan text-xs uppercase tracking-widest font-heading font-bold">
+                  <MapPin className="w-4 h-4" /> {current.date}
                 </div>
-              )}
-              {/* Badge */}
-              <div className={`${program.badgeColor} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide whitespace-pre-line`}>
-                {program.badge}
-              </div>
-              
-              {/* Image */}
-              <div className="relative h-48 overflow-hidden">
                 <img
-                  src={program.image}
-                  alt={program.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  src={trackLayout}
+                  alt="Buddh International Circuit track layout"
+                  loading="lazy"
+                  width={1280}
+                  height={720}
+                  className="w-full h-auto object-contain my-4"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-racing-black/60 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3">
-                  <p className="text-xs text-white/80 font-medium">{program.subtitle}</p>
-                  <h3 className="font-heading font-bold text-lg text-white leading-tight">
-                    {program.title}
+                <div>
+                  <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
+                    {current.eventName}
                   </h3>
+                  <div className="flex flex-wrap gap-4">
+                    <div className="flex items-center gap-2 text-steel-gray text-sm">
+                      <Route className="w-4 h-4 text-racing-gold" />
+                      <span>Track Length: <span className="text-white font-semibold">5.125 km</span></span>
+                    </div>
+                    <div className="flex items-center gap-2 text-steel-gray text-sm">
+                      <RotateCw className="w-4 h-4 text-racing-gold" />
+                      <span>Turns: <span className="text-white font-semibold">16</span></span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="p-4">
-                <p className="font-body text-steel-gray text-sm mb-4 leading-relaxed line-clamp-2">
-                  {program.description}
-                </p>
-
-                {/* Meta */}
-                <div className="flex items-center gap-4 mb-4 text-xs text-steel-gray">
-                  <div className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-electric-cyan" />
-                    <span>{program.duration}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5 text-electric-cyan" />
-                    <span>{program.batchSize} riders</span>
+              {/* Levels + CTA */}
+              <div className="p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                  <p className="text-pre-heading mb-4">Training Levels</p>
+                  <div className="space-y-3 mb-6">
+                    {levelTiers.map((tier) => (
+                      <div
+                        key={tier.label}
+                        className="flex items-center justify-between p-4 rounded-xl bg-racing-black border border-white/[0.08] hover:border-racing-gold/40 transition-colors"
+                      >
+                        <div>
+                          <div className="font-heading font-bold text-white text-lg">{tier.label}</div>
+                          <div className="text-steel-gray text-xs uppercase tracking-wide">{tier.subtitle}</div>
+                        </div>
+                        <div className="font-stat text-2xl text-racing-gold">{tier.price}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Includes */}
-                <div className="mb-4 space-y-1.5">
-                  {program.includes.slice(0, 3).map((item) => (
-                    <div key={item} className="flex items-center gap-2 text-xs text-steel-gray">
-                      <Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Price & CTA */}
-                <div className="pt-4 border-t border-white/[0.08]">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      {program.originalPrice && (
-                        <span className="text-xs text-medium-gray line-through block">
-                          {program.originalPrice}
-                        </span>
-                      )}
-                      <span className="font-stat text-2xl text-racing-gold">{program.price}</span>
-                    </div>
-                    <Link
-                      to={program.detailRoute || "/events#upcoming"}
-                      className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-                    >
-                      View Details
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link
+                    to="/contact"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-sm uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
+                  >
+                    Book Event
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/programs"
+                    className="flex-1 inline-flex items-center justify-center gap-2 border-2 border-white/30 text-white font-heading font-bold text-sm uppercase px-6 py-3 rounded-xl hover:bg-white/10 transition-colors"
+                  >
+                    Know More
+                  </Link>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center">
-          <Link 
-            to="/programs" 
-            className="inline-flex items-center gap-2 text-electric-cyan font-heading font-semibold text-sm uppercase hover:underline"
+          {/* Controls */}
+          <button
+            onClick={prev}
+            aria-label="Previous event"
+            className="absolute -left-3 md:-left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-racing-gold text-racing-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
           >
-            Compare all programs in detail
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={next}
+            aria-label="Next event"
+            className="absolute -right-3 md:-right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-racing-gold text-racing-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Dots */}
+          <div className="flex justify-center gap-2 mt-6">
+            {slides.map((s, i) => (
+              <button
+                key={s.id}
+                onClick={() => setIndex(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  i === index ? "bg-racing-gold w-8" : "bg-white/20 w-2"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
