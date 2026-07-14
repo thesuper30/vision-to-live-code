@@ -36,8 +36,8 @@ const Index = () => {
         <MotoGPHero
           backgroundImage={heroImage}
           backgroundVideo="/videos/hero-video.mp4"
-          headline="Building India's Next Generation of Racers"
-          subtitle="Precision. Performance. Progression."
+          headline="Become a Better Rider"
+          subtitle="Precision, Performance, Control."
           ctaButtons={[
             { label: "Book Your Session", to: "/contact", primary: true },
             { label: "Upcoming Events", to: "/events" },

@@ -1,5 +1,6 @@
 import { Award, Flag, Users, Star } from "lucide-react";
-import founderImage from "@/assets/founder.jpg";
+import founderAsset from "@/assets/abhishek-vasudev.jpeg.asset.json";
+const founderImage = founderAsset.url;
 
 const achievements = [
   { icon: Award, label: "Multiple National Championship titles" },
@@ -15,7 +16,6 @@ const FounderSection = () => {
 
       <div className="racing-container relative z-10">
         <div className="text-center mb-16">
-          <span className="text-pre-heading mb-4 block">THE MAN BEHIND THE MISSION</span>
           <h2 className="text-white">
             MEET THE <span className="text-racing-gold">FOUNDER</span>
           </h2>
