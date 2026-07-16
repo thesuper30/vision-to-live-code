@@ -1,4 +1,5 @@
 import { Award, Flag, Users, Star } from "lucide-react";
+import { Link } from "react-router-dom";
 import founderAsset from "@/assets/abhishek-vasudev.jpeg.asset.json";
 const founderImage = founderAsset.url;
 
@@ -44,10 +45,7 @@ const FounderSection = () => {
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
-                  Madrabbit Racing Academy was founded in 2023 in Bangalore by Abhishek Vasudev to bridge the gap between street riding and professional motorsport in India. With over 16 years of racing and 14+ years of coaching experience, he set out to create a structured, performance-driven system that blends real racecraft, technical understanding, and data-led coaching—helping riders not just go faster, but think and evolve.
-                </p>
-                <p>
-                  Starting small, the academy grew through strong rider results and word of mouth, expanding into cities like Bangalore and Coimbatore while building credibility by turning street riders into track riders and racers. In 2025, Madrabbit Racing became a National Championship-winning team, cementing its place as both a training academy and competitive force. Today, it stands as a leading rider development ecosystem in India, offering a clear pathway from grassroots riding to professional motorsport.
+                  With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success.
                 </p>
               </div>
             </div>
@@ -59,12 +57,22 @@ const FounderSection = () => {
                   key={item.label}
                   className="flex items-start gap-3 p-4 rounded-xl bg-white shadow-sm border border-steel-gray/10"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-electric-cyan/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <item.icon className="w-5 h-5 text-electric-cyan" />
+                  <div className="w-9 h-9 rounded-lg bg-racing-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <item.icon className="w-5 h-5 text-racing-gold" />
                   </div>
                   <span className="font-body text-sm text-racing-black font-medium leading-snug">{item.label}</span>
                 </div>
               ))}
+            </div>
+
+            {/* CTA */}
+            <div className="pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-racing-gold text-racing-black font-heading font-bold text-sm uppercase tracking-wider hover:bg-racing-gold/90 transition-colors"
+              >
+                Know More About Mad Rabbit Racing
+              </Link>
             </div>
           </div>
         </div>
