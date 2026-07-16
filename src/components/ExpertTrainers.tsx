@@ -1,15 +1,19 @@
 import CoachCarousel from "@/components/CoachCarousel";
+import abhishekImg from "@/assets/trainers/abhishek.jpg.asset.json";
+import ajayImg from "@/assets/trainers/ajay.jpg.asset.json";
+import jamesImg from "@/assets/trainers/james.jpg.asset.json";
+import mikailImg from "@/assets/trainers/mikail.jpg.asset.json";
+import sachinImg from "@/assets/trainers/sachin.jpg.asset.json";
+import savionImg from "@/assets/trainers/savion.png.asset.json";
 import coach1 from "@/assets/coach-1.jpg";
-import coach2 from "@/assets/coach-2.jpg";
-import coach3 from "@/assets/coach-3.jpg";
 
 const trainers = [
-  { name: "Abhishek Vasudev", title: "Chief Trainer", image: coach1, bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success." },
-  { name: "Savion Sabu", title: "Trainer", image: coach2, bio: "At just 18, Savion represents the next generation of racing talent. A 3-time National Vice Champion, he has competed in prestigious platforms like MSBK and the Thailand Talent Cup. A proud product of the academy, he embodies its philosophy of growth and progression." },
-  { name: "Mohamed Mikail", title: "Trainer", image: coach3, bio: "A 2-time National Champion, Mikail brings elite-level experience to the team. Having competed in the Asia Talent Cup and participated in Red Bull Rookies Cup selections, he is also a track record holder at both Madras International Circuit and Kari Motor Speedway." },
-  { name: "Sachin Jothees", title: "Trainer", image: coach1, bio: "Young, ambitious, and incredibly quick, Sachin has taken his talent to the international stage by competing in the ADAC Junior Cup in Europe. His hunger to improve and push limits makes him an inspiring mentor for upcoming racers." },
-  { name: "AS James", title: "Trainer", image: coach2, bio: "Known for his aggressive and fearless riding style, James is a multiple podium finisher competing on some of the fastest race machines in the country, including the Honda NSF 250R. His intensity and racecraft bring a competitive edge to the academy." },
-  { name: "Ajay Ramanan", title: "Classroom Instructor", image: coach3, bio: "With over 15 years of teaching experience, Ajay plays a key role in building the theoretical foundation for riders, ensuring they understand the science and strategy behind racing." },
+  { name: "Abhishek Vasudev", title: "Chief Trainer", image: abhishekImg.url, bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success." },
+  { name: "Savion Sabu", title: "Trainer", image: savionImg.url, bio: "At just 18, Savion represents the next generation of racing talent. A 3-time National Vice Champion, he has competed in prestigious platforms like MSBK and the Thailand Talent Cup. A proud product of the academy, he embodies its philosophy of growth and progression." },
+  { name: "Mohamed Mikail", title: "Trainer", image: mikailImg.url, bio: "A 2-time National Champion, Mikail brings elite-level experience to the team. Having competed in the Asia Talent Cup and participated in Red Bull Rookies Cup selections, he is also a track record holder at both Madras International Circuit and Kari Motor Speedway." },
+  { name: "Sachin Jothees", title: "Trainer", image: sachinImg.url, bio: "Young, ambitious, and incredibly quick, Sachin has taken his talent to the international stage by competing in the ADAC Junior Cup in Europe. His hunger to improve and push limits makes him an inspiring mentor for upcoming racers." },
+  { name: "AS James", title: "Trainer", image: jamesImg.url, bio: "Known for his aggressive and fearless riding style, James is a multiple podium finisher competing on some of the fastest race machines in the country, including the Honda NSF 250R. His intensity and racecraft bring a competitive edge to the academy." },
+  { name: "Ajay Ramanan", title: "Classroom Instructor", image: ajayImg.url, bio: "With over 15 years of teaching experience, Ajay plays a key role in building the theoretical foundation for riders, ensuring they understand the science and strategy behind racing." },
   { name: "Bernard Mascarenhas", title: "Classroom Instructor", image: coach1, bio: "Bernard brings extensive classroom experience, helping riders connect technical knowledge with on-track performance, and reinforcing the importance of discipline, awareness, and race intelligence." },
 ];
 
