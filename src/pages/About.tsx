@@ -302,28 +302,6 @@ const About = () => {
           </div>
         </section>
 
-        {/* Meet Our Coaches */}
-        <section id="coaches" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-light-gray/30 to-background relative overflow-hidden">
-          <div className="absolute top-20 left-0 w-96 h-96 bg-electric-cyan/5 rounded-full blur-3xl" />
-          
-          <div className="racing-container relative z-10">
-            <div className="text-center mb-16">
-              <span className="text-pre-heading mb-4 block">EXPERT INSTRUCTION</span>
-              <h2 className="text-white mb-6">
-                MEET OUR <span className="text-racing-gold">COACHES</span>
-              </h2>
-              <p className="font-body text-lg text-medium-gray max-w-2xl mx-auto leading-relaxed">
-                Learn from national champions who've competed at the highest levels and now dedicate themselves to developing the next generation.
-              </p>
-            </div>
-
-            <CoachCarousel coaches={coaches} />
-
-            <p className="font-body text-medium-gray text-center max-w-3xl mx-auto mt-12 leading-relaxed">
-              Together, this team creates a complete ecosystem — combining experience, youth, technical knowledge, and real-world racing exposure — to guide every rider on their journey from learning to competing at the highest levels.
-            </p>
-          </div>
-        </section>
 
         {/* Become Our Partners */}
         <PartnerCarouselSection />
