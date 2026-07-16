@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import CoachCarousel from "@/components/CoachCarousel";
 import coach1 from "@/assets/coach-1.jpg";
 import coach2 from "@/assets/coach-2.jpg";
