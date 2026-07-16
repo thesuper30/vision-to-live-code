@@ -193,12 +193,19 @@ const About = () => {
                 </h2>
                 <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                     <p>
-                      Madrabbit Racing Academy was founded in 2023 in Bangalore by Abhishek Vasudev to bridge the gap between street riding and professional motorsport in India. With over 16 years of racing and 14+ years of coaching experience, he set out to create a structured, performance-driven system that blends real racecraft, technical understanding, and data-led coaching—helping riders not just go faster, but think and evolve.
+                      Mad Rabbit Racing was born from passion, experience, and a relentless drive to build something meaningful for the next generation of racers. After 15 years of coaching across various academies, the journey led to a clear realization, it was time to create a space that truly reflects everything learned on and off the track.
                     </p>
                     <p>
-                      Starting small, the academy grew through strong rider results and word of mouth, expanding into cities like Bangalore and Coimbatore while building credibility by turning street riders into track riders and racers. In 2025, Madrabbit Racing became a National Championship-winning team, cementing its place as both a training academy and competitive force. Today, it stands as a leading rider development ecosystem in India, offering a clear pathway from grassroots riding to professional motorsport.
+                      With the experience of winning 8 national championships, Mad Rabbit Racing is built on proven knowledge, discipline, and a deep understanding of what it takes to succeed in motorsports. The goal is simple yet powerful: to provide aspiring racers in India a platform where they can discover their potential, express themselves freely, and grow with purpose.
+                    </p>
+                    <p>
+                      At Mad Rabbit Racing, we don't just train athletes, we shape racers. Our focus is on creating a structured pathway where individuals can learn the fundamentals, develop advanced skills, compete with confidence, and ultimately prepare for opportunities on the international stage.
+                    </p>
+                    <p>
+                      This is more than an academy. It's a movement to nurture talent, build character, and redefine how racing is learned and experienced in India.
                     </p>
                 </div>
+
               </div>
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-to-br from-electric-cyan/20 to-racing-gold/20 rounded-3xl blur-2xl" />
