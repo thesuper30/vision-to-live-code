@@ -18,24 +18,19 @@ const CoachesSection = () => {
     <section id="team" className="py-20 bg-racing-black">
       <div className="racing-container">
         <div className="text-center mb-14">
-          <p className="text-sm uppercase tracking-widest text-electric-cyan font-semibold mb-3">
-            Expert Instructors
-          </p>
           <h2 className="text-white mb-4">
-            Expert <span className="text-electric-cyan">Trainers</span>
+            Our Team <span className="text-electric-cyan">– Mad Rabbit Racing</span>
           </h2>
-          <p className="font-body text-steel-gray max-w-xl mx-auto">
-            Learn from national champions who've competed at the highest levels and now dedicate themselves to developing the next generation.
+          <p className="font-body text-steel-gray max-w-3xl mx-auto">
+            At Mad Rabbit Racing, our strength lies in our people, a team of racers, mentors, and educators who bring together experience, speed, and a deep passion for the sport.
           </p>
         </div>
 
         <CoachCarousel coaches={trainers} />
 
-        <div className="text-center mt-10">
-          <Link to="/about#coaches" className="btn-secondary">
-            Meet The Full Team
-          </Link>
-        </div>
+        <p className="font-body text-steel-gray max-w-3xl mx-auto text-center mt-10">
+          Together, this team creates a complete ecosystem, combining experience, youth, technical knowledge, and real-world racing exposure, to guide every rider on their journey from learning to competing at the highest levels.
+        </p>
       </div>
     </section>
   );
