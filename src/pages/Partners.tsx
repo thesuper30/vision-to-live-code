@@ -171,7 +171,7 @@ const Partners = () => {
 
         <DynamicSubNav />
         <div id="partner-gallery" data-submenu-label="Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="partner-blogs" data-submenu-label="Blogs & Articles"><ProgramBlogPreview /></div>
+        <div id="partner-blogs" data-submenu-label="Blogs & Articles"><ProgramBlogPreview hidePreHeading /></div>
         <div id="partner-testimonials" data-submenu-label="Testimonials">
           <section className="py-16 lg:py-24 bg-dark-gray">
             <div className="racing-container">
