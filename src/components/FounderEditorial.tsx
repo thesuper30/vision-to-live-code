@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import founderImage from "@/assets/founder.jpg";
+import founderImage from "@/assets/founder-about.jpg.asset.json";
 
 const stats = [
   { value: "8x", label: "National Champion" },
@@ -30,7 +30,7 @@ const FounderEditorial = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border-l-4 border-racing-gold shadow-2xl">
               <img
-                src={founderImage}
+                src={founderImage.url}
                 alt="Abhishek Vasudev – Founder of Mad Rabbit Racing"
                 className="w-full aspect-[3/4] object-cover"
               />
