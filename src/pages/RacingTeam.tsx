@@ -23,37 +23,37 @@ const teamMembers = [
   {
     name: "Abhishek Vasudev",
     role: "Chief Trainer",
-    image: coach1,
+    image: abhishekImg.url,
     highlights: ["8x National Champion", "15+ Years", "Founder"],
   },
   {
     name: "Savion Sabu",
     role: "Trainer",
-    image: coach2,
+    image: savionImg.url,
     highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
   {
     name: "Mohamed Mikail",
     role: "Trainer",
-    image: coach3,
+    image: mikailImg.url,
     highlights: ["2x National Champion", "Asia Talent Cup", "Track Record Holder"],
   },
   {
     name: "Sachin Jothees",
     role: "Trainer",
-    image: action1,
+    image: sachinImg.url,
     highlights: ["ADAC Junior Cup", "International Racer", "Rising Star"],
   },
   {
     name: "AS James",
     role: "Trainer",
-    image: action2,
+    image: jamesImg.url,
     highlights: ["Multiple Podiums", "Honda NSF 250R", "Aggressive Style"],
   },
   {
     name: "Ajay Ramanan",
     role: "Classroom Instructor",
-    image: action3,
+    image: ajayImg.url,
     highlights: ["15+ Years Teaching", "Theory Expert", "Strategy"],
   },
   {
