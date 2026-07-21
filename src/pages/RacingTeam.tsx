@@ -10,11 +10,12 @@ import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import trackHero from "@/assets/track-hero.jpg";
 import coach1 from "@/assets/coach-1.jpg";
-import coach2 from "@/assets/coach-2.jpg";
-import coach3 from "@/assets/coach-3.jpg";
-import action1 from "@/assets/gallery/action-1.jpg";
-import action2 from "@/assets/gallery/action-2.jpg";
-import action3 from "@/assets/gallery/action-3.jpg";
+import abhishekImg from "@/assets/trainers/abhishek.jpg.asset.json";
+import ajayImg from "@/assets/trainers/ajay.jpg.asset.json";
+import jamesImg from "@/assets/trainers/james.jpg.asset.json";
+import mikailImg from "@/assets/trainers/mikail.jpg.asset.json";
+import sachinImg from "@/assets/trainers/sachin.jpg.asset.json";
+import savionImg from "@/assets/trainers/savion.png.asset.json";
 import { ArrowRight, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -22,37 +23,37 @@ const teamMembers = [
   {
     name: "Abhishek Vasudev",
     role: "Chief Trainer",
-    image: coach1,
+    image: abhishekImg.url,
     highlights: ["8x National Champion", "15+ Years", "Founder"],
   },
   {
     name: "Savion Sabu",
     role: "Trainer",
-    image: coach2,
+    image: savionImg.url,
     highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
   {
     name: "Mohamed Mikail",
     role: "Trainer",
-    image: coach3,
+    image: mikailImg.url,
     highlights: ["2x National Champion", "Asia Talent Cup", "Track Record Holder"],
   },
   {
     name: "Sachin Jothees",
     role: "Trainer",
-    image: action1,
+    image: sachinImg.url,
     highlights: ["ADAC Junior Cup", "International Racer", "Rising Star"],
   },
   {
     name: "AS James",
     role: "Trainer",
-    image: action2,
+    image: jamesImg.url,
     highlights: ["Multiple Podiums", "Honda NSF 250R", "Aggressive Style"],
   },
   {
     name: "Ajay Ramanan",
     role: "Classroom Instructor",
-    image: action3,
+    image: ajayImg.url,
     highlights: ["15+ Years Teaching", "Theory Expert", "Strategy"],
   },
   {
