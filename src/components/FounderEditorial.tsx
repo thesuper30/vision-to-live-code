@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import founderImage from "@/assets/founder.jpg";
+import founderImage from "@/assets/founder-about.jpg.asset.json";
 
 const stats = [
   { value: "8x", label: "National Champion" },
