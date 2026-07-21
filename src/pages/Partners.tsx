@@ -100,7 +100,6 @@ const Partners = () => {
         <section className="py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-14">
-              <p className="text-pre-heading mb-3">OUR NETWORK</p>
               <h2 className="text-white">Trusted <span className="text-racing-gold">Partners</span></h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -120,7 +119,6 @@ const Partners = () => {
         <section id="key-benefits" data-submenu-label="Key Benefits" className="py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-14">
-              <p className="text-pre-heading mb-3">WHY PARTNER WITH US</p>
               <h2 className="text-white">Why Our Partners <span className="text-racing-gold">Choose Us</span></h2>
             </div>
             <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -157,7 +155,6 @@ const Partners = () => {
         <section className="py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
             <div className="text-center mb-14">
-              <p className="text-pre-heading mb-3">OPPORTUNITIES</p>
               <h2 className="text-white">Partnership <span className="text-racing-gold">Categories</span></h2>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
