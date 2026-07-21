@@ -36,12 +36,16 @@ const posts = [
   },
 ];
 
-const ProgramBlogPreview = () => {
+interface ProgramBlogPreviewProps {
+  hidePreHeading?: boolean;
+}
+
+const ProgramBlogPreview = ({ hidePreHeading = false }: ProgramBlogPreviewProps) => {
   return (
     <section className="py-16 bg-dark-gray">
       <div className="racing-container">
         <div className="text-center mb-12">
-          <p className="text-pre-heading mb-4">Blog & Articles</p>
+          {!hidePreHeading && <p className="text-pre-heading mb-4">Blog & Articles</p>}
           <h2 className="text-white mb-4">
             Racing <span className="text-gradient-gold">Blog</span>
           </h2>
