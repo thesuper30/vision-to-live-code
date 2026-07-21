@@ -7,7 +7,7 @@ import ChampionshipsTable from "@/components/racing-team/ChampionshipsTable";
 import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCategories";
 import RacingTeamCTA from "@/components/racing-team/RacingTeamCTA";
 import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
+
 import trackHero from "@/assets/track-hero.jpg";
 import coach1 from "@/assets/coach-1.jpg";
 import abhishekImg from "@/assets/trainers/abhishek.jpg.asset.json";
@@ -148,7 +148,7 @@ const RacingTeam = () => {
         <ChampionshipsTable />
         <RacingGalleryCategories />
         <WhatToWatch />
-        <Documentaries />
+        
         <RacingTeamCTA />
       </main>
       <Footer />
