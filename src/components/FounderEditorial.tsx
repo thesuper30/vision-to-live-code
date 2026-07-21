@@ -30,7 +30,7 @@ const FounderEditorial = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border-l-4 border-racing-gold shadow-2xl">
               <img
-                src={founderImage}
+                src={founderImage.url}
                 alt="Abhishek Vasudev – Founder of Mad Rabbit Racing"
                 className="w-full aspect-[3/4] object-cover"
               />
