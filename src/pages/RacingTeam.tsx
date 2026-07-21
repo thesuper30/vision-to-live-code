@@ -10,11 +10,12 @@ import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import trackHero from "@/assets/track-hero.jpg";
 import coach1 from "@/assets/coach-1.jpg";
-import coach2 from "@/assets/coach-2.jpg";
-import coach3 from "@/assets/coach-3.jpg";
-import action1 from "@/assets/gallery/action-1.jpg";
-import action2 from "@/assets/gallery/action-2.jpg";
-import action3 from "@/assets/gallery/action-3.jpg";
+import abhishekImg from "@/assets/trainers/abhishek.jpg.asset.json";
+import ajayImg from "@/assets/trainers/ajay.jpg.asset.json";
+import jamesImg from "@/assets/trainers/james.jpg.asset.json";
+import mikailImg from "@/assets/trainers/mikail.jpg.asset.json";
+import sachinImg from "@/assets/trainers/sachin.jpg.asset.json";
+import savionImg from "@/assets/trainers/savion.png.asset.json";
 import { ArrowRight, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 
