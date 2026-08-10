@@ -1,100 +1,29 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown, User, LogOut, Shield } from "lucide-react";
+import { Menu, X, Phone, User, LogOut, Shield } from "lucide-react";
 import logo from "@/assets/logo-mrr.png";
 import BookingFormModal from "@/components/BookingFormModal";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
 
-interface NavSubItem {
-  label: string;
-  href: string;
-  description?: string;
-}
-
-interface NavItem {
-  label: string;
-  href: string;
-  subItems?: NavSubItem[];
-}
-
-const navItems: NavItem[] = [
-  {
-    label: "About Us",
-    href: "/about",
-    subItems: [
-      { label: "Our Story", href: "/about#story", description: "How it all began" },
-      { label: "Mission & Vision", href: "/about#mission", description: "What drives us" },
-      { label: "Meet Our Coaches", href: "/about#coaches", description: "Learn from champions" },
-      { label: "Our Track Record", href: "/about#achievements", description: "Achievements unlocked" },
-      { label: "Success Stories", href: "/success-stories", description: "Real rider results" },
-    ],
-  },
-  {
-    label: "Programs",
-    href: "/programs",
-    subItems: [
-      { label: "Level 1 & 2 Foundation", href: "/courses/street-riding-foundation", description: "Beginner to Intermediate" },
-      { label: "Level 3 & 4 Advanced", href: "/track-riding-training", description: "Competitive Racing" },
-      { label: "Superbike School", href: "/courses/superbike-school", description: "Premium Track Experience" },
-      { label: "One-on-One Coaching", href: "/courses/one-on-one-coaching", description: "Personalized Training" },
-      { label: "---", href: "" },
-      { label: "Corporate Training", href: "/courses/corporate-training", description: "Team Building Programs" },
-      { label: "Open Track Days", href: "/courses/open-track-days", description: "Bring Your Own Bike" },
-      { label: "---", href: "" },
-      { label: "View All Programs", href: "/programs", description: "Compare all options" },
-    ],
-  },
-  {
-    label: "Racing Team",
-    href: "/racing-team",
-    subItems: [
-      { label: "Our Racers", href: "/racing-team#team", description: "Meet the team" },
-      { label: "Championships", href: "/racing-team#championships", description: "Our victories" },
-      { label: "Join Our Team", href: "/contact", description: "Become a racer" },
-    ],
-  },
-  {
-    label: "Resources",
-    href: "/resources",
-    subItems: [
-      { label: "Gallery", href: "/resources#gallery", description: "Photos & Videos" },
-      { label: "Blog & Articles", href: "/resources#blog", description: "Tips & Updates" },
-      { label: "Rider Testimonials", href: "/resources#testimonials", description: "Success Stories" },
-      { label: "FAQ", href: "/resources#faq", description: "Common Questions" },
-      { label: "Safety Guidelines", href: "/resources#safety-guidelines", description: "Riding Safe" },
-    ],
-  },
-  {
-    label: "Events",
-    href: "/events",
-    subItems: [
-      { label: "Upcoming Sessions", href: "/events#upcoming", description: "Book your spot" },
-      { label: "Past Events", href: "/events#past", description: "Event history" },
-      { label: "Event Calendar", href: "/events#calendar", description: "Full schedule" },
-    ],
-  },
-  {
-    label: "Partners",
-    href: "/partners",
-    subItems: [
-      { label: "Partners", href: "/partners", description: "Our brand partners" },
-      { label: "Become Our Partner", href: "/become-a-partner", description: "Partner with us" },
-    ],
-  },
+const navItems = [
+  { label: "About Us", href: "/about" },
+  { label: "Programs", href: "/programs" },
+  { label: "Racing Team", href: "/racing-team" },
+  { label: "Resources", href: "/resources" },
+  { label: "Events", href: "/events" },
+  { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isAdmin } = useUserRole();
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -104,19 +33,7 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setActiveDropdown(null);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  useEffect(() => {
     setIsOpen(false);
-    setActiveDropdown(null);
-    setMobileExpanded(null);
   }, [location.pathname]);
 
   const isActive = (href: string) => {
@@ -143,68 +60,27 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden xl:flex items-center gap-0.5" ref={dropdownRef}>
+        <div className="hidden xl:flex items-center gap-0.5">
           {navItems.map((item) => (
-            <div
+            <Link
               key={item.label}
-              className="relative flex items-center"
-              onMouseEnter={() => item.subItems && setActiveDropdown(item.label)}
-              onMouseLeave={() => setActiveDropdown(null)}
+              to={item.href}
+              className={`px-2 2xl:px-3 py-2 font-heading font-semibold text-sm 2xl:text-base uppercase tracking-wide transition-colors rounded-lg leading-none whitespace-nowrap flex-shrink-0 ${
+                isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
+              }`}
             >
-              <Link
-                to={item.href}
-                className={`flex items-center gap-1 px-2 2xl:px-3 py-2 font-heading font-semibold text-sm 2xl:text-base uppercase tracking-wide transition-colors rounded-lg leading-none whitespace-nowrap flex-shrink-0 ${
-                  isActive(item.href) ? "text-electric-cyan" : "text-white hover:text-racing-gold"
-                }`}
-              >
-                {item.label}
-                {item.label === "Events" && (
-                  <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none">Upcoming</span>
-                )}
-                {item.subItems && (
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      activeDropdown === item.label ? "rotate-180" : ""
-                    }`}
-                  />
-                )}
-              </Link>
-
-              {/* Dropdown Menu */}
-              {item.subItems && activeDropdown === item.label && (
-                <div className="absolute top-full left-0 pt-2">
-                  <div className="bg-light-gray rounded-xl shadow-lg border border-white/[0.08] py-2 min-w-[240px]">
-                    {item.subItems.map((subItem, idx) => (
-                      subItem.label === "---" ? (
-                        <div key={`divider-${idx}`} className="my-1 border-t border-white/[0.08]" />
-                      ) : (
-                        <Link
-                          key={subItem.label}
-                          to={subItem.href}
-                          className="block px-4 py-2.5 hover:bg-dark-gray transition-colors group"
-                        >
-                          <span className="font-heading font-semibold text-sm text-white group-hover:text-racing-gold transition-colors">
-                            {subItem.label}
-                          </span>
-                          {subItem.description && (
-                            <span className="block text-xs text-medium-gray mt-0.5">
-                              {subItem.description}
-                            </span>
-                          )}
-                        </Link>
-                      )
-                    ))}
-                  </div>
-                </div>
+              {item.label}
+              {item.label === "Events" && (
+                <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none ml-1.5">Upcoming</span>
               )}
-            </div>
+            </Link>
           ))}
         </div>
 
         {/* Desktop CTA */}
         <div className="hidden xl:flex items-center gap-3">
-          <a 
-            href="tel:+919148642590" 
+          <a
+            href="tel:+919148642590"
             className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 text-white hover:border-racing-gold hover:text-racing-gold transition-colors"
           >
             <Phone className="w-4 h-4" />
@@ -254,61 +130,19 @@ const Navbar = () => {
           <div className="h-full overflow-y-auto p-6 flex flex-col">
             <div className="flex-1 space-y-1">
               {navItems.map((item) => (
-                <div key={item.label}>
-                  {item.subItems ? (
-                    <>
-                      <button
-                        onClick={() =>
-                          setMobileExpanded(mobileExpanded === item.label ? null : item.label)
-                        }
-                        className={`w-full flex items-center justify-between py-3 px-4 font-heading font-semibold text-lg uppercase rounded-lg ${
-                          isActive(item.href) ? "text-electric-cyan" : "text-white"
-                        }`}
-                      >
-                        {item.label}
-                        {item.label === "Events" && (
-                          <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none ml-1">Upcoming</span>
-                        )}
-                        <ChevronDown
-                          className={`w-5 h-5 transition-transform ${
-                            mobileExpanded === item.label ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-                      {mobileExpanded === item.label && (
-                        <div className="pl-4 space-y-1 pb-2">
-                        {item.subItems.map((subItem, idx) => (
-                          subItem.label === "---" ? (
-                            <div key={`m-divider-${idx}`} className="my-1 border-t border-white/[0.08] mx-4" />
-                          ) : (
-                            <Link
-                              key={subItem.label}
-                              to={subItem.href}
-                              onClick={() => setIsOpen(false)}
-                              className="block py-2.5 px-4 text-steel-gray hover:text-racing-gold rounded-lg"
-                            >
-                              <span className="font-medium">{subItem.label}</span>
-                              {subItem.description && (
-                                <span className="block text-xs text-medium-gray mt-0.5">{subItem.description}</span>
-                              )}
-                            </Link>
-                          )
-                        ))}
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <Link
-                      to={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className={`block py-3 px-4 font-heading font-semibold text-lg uppercase rounded-lg ${
-                        isActive(item.href) ? "text-electric-cyan" : "text-white"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block py-3 px-4 font-heading font-semibold text-lg uppercase rounded-lg ${
+                    isActive(item.href) ? "text-electric-cyan" : "text-white"
+                  }`}
+                >
+                  {item.label}
+                  {item.label === "Events" && (
+                    <span className="bg-racing-gold text-racing-black text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full leading-none ml-1.5">Upcoming</span>
                   )}
-                </div>
+                </Link>
               ))}
             </div>
 
@@ -355,7 +189,7 @@ const Navbar = () => {
                 Book Your Session
               </Link>
               <a
-              href="tel:+919148642590"
+                href="tel:+919148642590"
                 className="flex items-center justify-center gap-2 text-steel-gray"
               >
                 <Phone className="w-5 h-5" />
