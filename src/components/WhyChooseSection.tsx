@@ -18,7 +18,7 @@ const features = [
   },
   {
     icon: Clock,
-    title: "80% Track Time",
+    title: "Max Track Time",
     description: "Maximum riding, minimal classroom. Guaranteed.",
   },
   {

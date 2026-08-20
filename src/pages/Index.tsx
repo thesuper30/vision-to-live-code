@@ -17,7 +17,7 @@ import Footer from "@/components/Footer";
 import PageFAQSection from "@/components/PageFAQSection";
 import HallOfFame from "@/components/HallOfFame";
 import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
+
 import heroImage from "@/assets/hero-new.jpg";
 
 const homeFaqs = [
@@ -56,7 +56,7 @@ const Index = () => {
         <TestimonialsSection />
         <HallOfFame />
         <WhatToWatch />
-        <Documentaries />
+        
         <LogoMarquee />
         <PageFAQSection faqs={homeFaqs} title="Common questions about Mad Rabbit Racing" />
         <CTASection />
