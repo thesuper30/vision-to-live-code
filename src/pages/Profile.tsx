@@ -11,6 +11,32 @@ const Profile = () => {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwLoading, setPwLoading] = useState(false);
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword.length < 8) {
+      toast({ title: "Password too short", description: "Use at least 8 characters.", variant: "destructive" });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast({ title: "Passwords don't match", variant: "destructive" });
+      return;
+    }
+    setPwLoading(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setPwLoading(false);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      setNewPassword("");
+      setConfirmPassword("");
+      toast({ title: "Password updated!" });
+    }
+  };
+
 
   useEffect(() => {
     if (!user) return;
@@ -89,7 +115,42 @@ const Profile = () => {
               {loading ? "Saving..." : "Save Profile"}
             </button>
           </form>
+
+          <form
+            onSubmit={handleChangePassword}
+            className="space-y-5 bg-card border border-border rounded-xl p-8 mt-6"
+          >
+            <h2 className="font-heading font-bold text-foreground uppercase text-sm">Change Password</h2>
+            <div>
+              <label className="block text-sm font-heading font-semibold text-foreground mb-1.5">New Password</label>
+              <input
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-racing-gold/50"
+                placeholder="Enter new password"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-heading font-semibold text-foreground mb-1.5">Confirm New Password</label>
+              <input
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-racing-gold/50"
+                placeholder="Confirm new password"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={pwLoading}
+              className="w-full bg-racing-gold text-racing-black font-heading font-bold uppercase py-3 rounded-xl hover:bg-racing-gold/90 transition-colors disabled:opacity-50"
+            >
+              {pwLoading ? "Updating..." : "Change Password"}
+            </button>
+          </form>
         </div>
+
       </main>
       <Footer />
     </div>

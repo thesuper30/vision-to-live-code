@@ -81,14 +81,55 @@ const BookingHistory = () => {
     return <Clock className="w-4 h-4" />;
   };
 
+  const now = Date.now();
+  const eventTime = (reg: any) => {
+    const d = reg.events?.start_date || reg.events?.date || reg.events?.event_date;
+    return d ? new Date(d).getTime() : null;
+  };
+  const summary = {
+    participated: registrations.length,
+    finished: registrations.filter((r) => {
+      const t = eventTime(r);
+      return t !== null && t < now;
+    }).length,
+    upcoming: registrations.filter((r) => {
+      const t = eventTime(r);
+      return t === null || t >= now;
+    }).length,
+    pendingPayments: registrations.filter((r) => (r.payment_status || "pending") !== "paid").length,
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="pt-36 pb-24 px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="font-heading font-bold text-3xl text-foreground mb-8">
-            Booking <span className="text-racing-gold">History</span>
+          <h1 className="font-heading font-bold text-3xl text-foreground mb-2">
+            My Session <span className="text-racing-gold">History</span>
           </h1>
+          <p className="text-muted-foreground text-sm mb-8">
+            Track your participation in our racing sessions and events
+          </p>
+
+          {looked && registrations.length > 0 && (
+            <div className="bg-card border border-border rounded-xl p-6 mb-8">
+              <p className="font-heading font-bold text-foreground uppercase text-xs mb-4">Session Summary</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                {[
+                  { label: "Participated", value: summary.participated, color: "text-racing-gold" },
+                  { label: "Finished", value: summary.finished, color: "text-green-400" },
+                  { label: "Upcoming", value: summary.upcoming, color: "text-electric-cyan" },
+                  { label: "Pending Payments", value: summary.pendingPayments, color: "text-destructive" },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <p className={`font-stat text-3xl ${s.color}`}>{s.value}</p>
+                    <p className="text-[10px] uppercase tracking-wide text-muted-foreground mt-1">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
 
           {/* Guest Lookup Form (shown when not logged in) */}
           {!user && (
@@ -180,8 +221,11 @@ const BookingHistory = () => {
                     }`}
                   >
                     <StatusIcon status={reg.payment_status || "pending"} />
-                    {reg.payment_status || "pending"}
+                    {(reg.payment_status || "pending") === "pending"
+                      ? "Transaction Pending"
+                      : reg.payment_status}
                   </div>
+
                 </div>
               ))}
             </div>
