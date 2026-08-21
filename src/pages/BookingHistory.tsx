@@ -221,8 +221,11 @@ const BookingHistory = () => {
                     }`}
                   >
                     <StatusIcon status={reg.payment_status || "pending"} />
-                    {reg.payment_status || "pending"}
+                    {(reg.payment_status || "pending") === "pending"
+                      ? "Transaction Pending"
+                      : reg.payment_status}
                   </div>
+
                 </div>
               ))}
             </div>
