@@ -53,8 +53,11 @@ const trainerTestimonials = [
 
 const TestimonialsSection = () => {
   const [activeTab, setActiveTab] = useState<"trainee" | "trainer">("trainee");
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const testimonials = activeTab === "trainee" ? traineeTestimonials : trainerTestimonials;
   const duplicatedTestimonials = [...testimonials, ...testimonials];
+
 
   return (
     <section className="py-12 sm:py-16 lg:py-24 bg-racing-black overflow-hidden">
