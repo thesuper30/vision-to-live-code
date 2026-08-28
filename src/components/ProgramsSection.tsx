@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import micTrack from "@/assets/circuits/mic-track.jpg.asset.json";
-import bicTrack from "@/assets/circuits/bic-track.jpg.asset.json";
+import bicTrack from "@/assets/circuits/bic-layout.png.asset.json";
 import coasttTrack from "@/assets/circuits/coastt-track.webp.asset.json";
 import aruaniTrack from "@/assets/circuits/aruani-track.webp.asset.json";
 
@@ -31,7 +31,7 @@ const slides = [
     venue: "Buddh International Circuit (BIC), Greater Noida",
     date: "Sep 18 & 19 · Buddh International Circuit",
     image: bicTrack.url,
-    imageAlt: "Buddh International Circuit pit straight and grandstand",
+    imageAlt: "Buddh International Circuit track layout with numbered turns",
     trackLength: "5.125 km",
     turns: "16",
   },
@@ -113,7 +113,7 @@ const ProgramsSection = () => {
                   loading="lazy"
                   width={1280}
                   height={720}
-                  className="w-full h-auto object-cover rounded-xl my-4 max-h-[320px]"
+                  className="w-full h-auto object-contain bg-racing-black rounded-xl my-4 max-h-[320px]"
                 />
                 <div>
                   <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
