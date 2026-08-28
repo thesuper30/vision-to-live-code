@@ -35,6 +35,18 @@ const slides = [
     date: "Jan 8, 9 & 10 · Round 4",
   },
 ];
+const levelTiers = [
+  {
+    label: "Level 1 & 2",
+    subtitle: "Foundation · Intermediate",
+    price: "₹50,000",
+  },
+  {
+    label: "Level 3 & 4",
+    subtitle: "Advanced · Race Craft",
+    price: "₹60,000",
+  },
+];
 
 const ProgramsSection = () => {
   const [index, setIndex] = useState(0);
