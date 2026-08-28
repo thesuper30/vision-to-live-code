@@ -105,11 +105,16 @@ const galleryImages = [
 
 const formatDateRange = (start: string, end?: string) => {
   const startDate = new Date(start);
+  const sameYear = (d1: Date, d2: Date) => d1.getFullYear() === d2.getFullYear();
+  const sameMonth = (d1: Date, d2: Date) => d1.getMonth() === d2.getMonth() && sameYear(d1, d2);
   if (end) {
     const endDate = new Date(end);
-    return `${startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric" })} - ${endDate.toLocaleDateString("en-IN", { day: "numeric", year: "numeric" })}`;
+    if (sameMonth(startDate, endDate)) {
+      return `${startDate.getDate()} - ${endDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
+    }
+    return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} - ${endDate.getDate()} ${endDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
   }
-  return startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
+  return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
 };
 
 const getProgramRoute = (program: string) => {
