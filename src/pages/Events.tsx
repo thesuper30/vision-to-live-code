@@ -120,6 +120,8 @@ const getProgramRoute = (program: string) => {
     case "1-on-1": return "/courses/one-on-one-coaching";
     case "Corporate": return "/courses/corporate-training";
     case "Open Track": return "/courses/open-track-days";
+    case "Racing Challenge": return "/racing-team";
+    case "Academy Track Day": return "/programs";
     default: return "/programs";
   }
 };
@@ -130,6 +132,8 @@ const getProgramBadgeColor = (program: string) => {
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
     case "1-on-1": return "bg-electric-cyan text-racing-black";
+    case "Racing Challenge": return "bg-red-500 text-white";
+    case "Academy Track Day": return "bg-racing-gold text-racing-black";
     default: return "bg-racing-gold text-racing-black";
   }
 };
