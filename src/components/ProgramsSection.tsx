@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
-import trackLayout from "@/assets/bic-track-layout.jpg";
+import micTrack from "@/assets/circuits/mic-track.jpg.asset.json";
+import bicTrack from "@/assets/circuits/bic-track.jpg.asset.json";
+import coasttTrack from "@/assets/circuits/coastt-track.webp.asset.json";
+import aruaniTrack from "@/assets/circuits/aruani-track.webp.asset.json";
 
 const slides = [
   {
@@ -9,30 +12,48 @@ const slides = [
     eventName: "MRF Indian National Racing Challenge 2W 2026",
     venue: "Madras International Circuit (MIC), Chennai",
     date: "Aug 14, 15 & 16 · Round 1",
+    image: micTrack.url,
+    imageAlt: "Madras International Circuit race track",
+    trackLength: "3.717 km",
+    turns: "17",
   },
   {
     id: 2,
     eventName: "MADRIDES – Circuit Training / Academy & Track Day",
     venue: "CoASTT High Performance Centre, Coimbatore",
     date: "Aug 22 & 23",
+    image: coasttTrack.url,
+    imageAlt: "CoASTT High Performance Centre track",
   },
   {
     id: 3,
     eventName: "MADRIDES – Circuit Training / Academy & Track Day",
     venue: "Buddh International Circuit (BIC), Greater Noida",
     date: "Sep 18 & 19 · Buddh International Circuit",
+    image: bicTrack.url,
+    imageAlt: "Buddh International Circuit pit straight and grandstand",
+    trackLength: "5.125 km",
+    turns: "16",
   },
   {
     id: 4,
     eventName: "ONE ON ONE TRAINING",
     venue: "Aruani Grid",
     date: "Aug 27 & 28",
+    image: aruaniTrack.url,
+    imageAlt: "Aruani Grid go-kart track",
+    trackLength: "1.0 km",
+    turns: "14",
   },
   {
     id: 5,
     eventName: "MRF Indian National Racing Challenge 2W 2026",
     venue: "Madras International Circuit (MIC), Chennai",
     date: "Jan 8, 9 & 10 · Round 4",
+    image: micTrack.url,
+    imageAlt: "Madras International Circuit race track",
+    trackLength: "3.717 km",
+    turns: "17",
   },
 ];
 const levelTiers = [
