@@ -62,8 +62,15 @@ const ProgramsSection = () => {
             <div className="grid lg:grid-cols-2">
               {/* Track image */}
               <div className="relative bg-racing-black p-6 flex flex-col justify-between min-h-[380px]">
-                <div className="flex items-center gap-2 text-electric-cyan text-xs uppercase tracking-widest font-heading font-bold">
-                  <MapPin className="w-4 h-4" /> {current.date}
+                <div className="flex flex-col gap-2 text-electric-cyan text-xs uppercase tracking-widest font-heading font-bold">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    <span>{current.date}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-steel-gray normal-case tracking-normal">
+                    <MapPin className="w-4 h-4 text-racing-gold" />
+                    <span>{current.venue}</span>
+                  </div>
                 </div>
                 <img
                   src={trackLayout}
