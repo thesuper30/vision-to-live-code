@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import micTrack from "@/assets/circuits/mic-track.jpg.asset.json";
-import bicTrack from "@/assets/circuits/bic-track.jpg.asset.json";
+import bicTrack from "@/assets/circuits/bic-layout.png.asset.json";
 import coasttTrack from "@/assets/circuits/coastt-track.webp.asset.json";
 import aruaniTrack from "@/assets/circuits/aruani-track.webp.asset.json";
 
