@@ -1,9 +1,37 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Star, Play, X } from "lucide-react";
 import testimonial1 from "@/assets/testimonial-1.jpg";
 import testimonial2 from "@/assets/testimonial-2.jpg";
 import testimonial3 from "@/assets/testimonial-3.jpg";
+import video1 from "@/assets/testimonial-videos/testimonial-1.mp4.asset.json";
+import video2 from "@/assets/testimonial-videos/testimonial-2.mp4.asset.json";
+import video3 from "@/assets/testimonial-videos/testimonial-3.mp4.asset.json";
+import video4 from "@/assets/testimonial-videos/testimonial-4.mp4.asset.json";
+import video5 from "@/assets/testimonial-videos/testimonial-5.mp4.asset.json";
+import video6 from "@/assets/testimonial-videos/testimonial-6.mp4.asset.json";
+import video7 from "@/assets/testimonial-videos/testimonial-7.mp4.asset.json";
+import video8 from "@/assets/testimonial-videos/testimonial-8.mp4.asset.json";
+import poster1 from "@/assets/testimonial-videos/poster-1.jpg.asset.json";
+import poster2 from "@/assets/testimonial-videos/poster-2.jpg.asset.json";
+import poster3 from "@/assets/testimonial-videos/poster-3.jpg.asset.json";
+import poster4 from "@/assets/testimonial-videos/poster-4.jpg.asset.json";
+import poster5 from "@/assets/testimonial-videos/poster-5.jpg.asset.json";
+import poster6 from "@/assets/testimonial-videos/poster-6.jpg.asset.json";
+import poster7 from "@/assets/testimonial-videos/poster-7.jpg.asset.json";
+import poster8 from "@/assets/testimonial-videos/poster-8.jpg.asset.json";
+
+const videoStories = [
+  { src: video1.url, poster: poster1.url },
+  { src: video2.url, poster: poster2.url },
+  { src: video3.url, poster: poster3.url },
+  { src: video4.url, poster: poster4.url },
+  { src: video5.url, poster: poster5.url },
+  { src: video6.url, poster: poster6.url },
+  { src: video7.url, poster: poster7.url },
+  { src: video8.url, poster: poster8.url },
+];
+
 
 const traineeTestimonials = [
   { quote: "Went from complete beginner to finishing on the podium at the National Championship in under a year. The structured approach and data-driven coaching made all the difference.", name: "Amit Sharma", title: "2024 Rookie Champion", improvement: "Lap time: -12 seconds", image: testimonial1 },
