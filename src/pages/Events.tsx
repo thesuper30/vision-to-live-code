@@ -65,10 +65,18 @@ type DBEvent = {
 };
 
 const dummyEvents: DBEvent[] = [
-  { id: "d1", title: "Level 1 & 2 Foundation Track School", description: null, location: "Bengaluru Track", start_date: "2026-02-24", end_date: "2026-02-25", poster_url: null, price: 12000, early_bird_price: 9999, program: "Level 1 & 2", spots_left: 4, total_spots: 12 },
-  { id: "d2", title: "Level 1 & 2 Foundation Track School", description: null, location: "Kari Motor Speedway", start_date: "2026-03-08", end_date: "2026-03-09", poster_url: null, price: 14000, early_bird_price: 11999, program: "Level 1 & 2", spots_left: 6, total_spots: 10 },
-  { id: "d3", title: "Level 3 & 4 Advanced Track School", description: null, location: "Bengaluru Track", start_date: "2026-03-28", end_date: "2026-03-29", poster_url: null, price: 18000, early_bird_price: 14999, program: "Level 3 & 4", spots_left: 5, total_spots: 8 },
-  { id: "d4", title: "Superbike School Premium", description: null, location: "BIC, Greater Noida", start_date: "2026-03-15", end_date: "2026-03-16", poster_url: null, price: 44999, early_bird_price: null, program: "Superbike", spots_left: 3, total_spots: 8 },
+  { id: "d1", title: "MRF Indian National Racing Challenge 2W 2026 – Round 1", description: "Round 1 of the MRF Indian National Racing Challenge 2W 2026.", location: "Madras International Circuit (MIC), Chennai", start_date: "2026-08-14", end_date: "2026-08-16", poster_url: null, price: 0, early_bird_price: null, program: "Racing Challenge", spots_left: 12, total_spots: 12 },
+  { id: "d2", title: "MADRIDES – Circuit Training / Academy & Track Day", description: "Circuit training, academy sessions and track day at CoASTT High Performance Centre.", location: "CoASTT High Performance Centre, Coimbatore", start_date: "2026-08-22", end_date: "2026-08-23", poster_url: null, price: 50000, early_bird_price: null, program: "Academy Track Day", spots_left: 10, total_spots: 10 },
+  { id: "d3", title: "ONE ON ONE TRAINING at Aruani Grid", description: "Personalised one-on-one training session at Aruani Grid.", location: "Aruani Grid", start_date: "2026-08-27", end_date: "2026-08-28", poster_url: null, price: 0, early_bird_price: null, program: "1-on-1", spots_left: 5, total_spots: 5 },
+  { id: "d4", title: "MRF Indian National Racing Challenge 2W 2026 – Round 2", description: "Round 2 of the MRF Indian National Racing Challenge 2W 2026.", location: "Madras International Circuit (MIC), Chennai", start_date: "2026-09-04", end_date: "2026-09-06", poster_url: null, price: 0, early_bird_price: null, program: "Racing Challenge", spots_left: 12, total_spots: 12 },
+  { id: "d5", title: "MADRIDES – Buddh International Circuit", description: "Circuit training, academy sessions and track day at Buddh International Circuit.", location: "Buddh International Circuit (BIC), Greater Noida", start_date: "2026-09-18", end_date: "2026-09-19", poster_url: null, price: 60000, early_bird_price: null, program: "Academy Track Day", spots_left: 8, total_spots: 8 },
+  { id: "d6", title: "ONE ON ONE TRAINING at Aruani Grid", description: "Personalised one-on-one training session at Aruani Grid.", location: "Aruani Grid", start_date: "2026-09-24", end_date: "2026-09-25", poster_url: null, price: 0, early_bird_price: null, program: "1-on-1", spots_left: 5, total_spots: 5 },
+  { id: "d7", title: "MRF Indian National Racing Challenge 2W 2026 – Round 3", description: "Round 3 of the MRF Indian National Racing Challenge 2W 2026.", location: "Madras International Circuit (MIC), Chennai or Kari Motor Speedway, Coimbatore", start_date: "2026-10-02", end_date: "2026-10-04", poster_url: null, price: 0, early_bird_price: null, program: "Racing Challenge", spots_left: 12, total_spots: 12 },
+  { id: "d8", title: "ONE ON ONE TRAINING at Aruani Grid", description: "Personalised one-on-one training session at Aruani Grid.", location: "Aruani Grid", start_date: "2026-10-14", end_date: "2026-10-16", poster_url: null, price: 0, early_bird_price: null, program: "1-on-1", spots_left: 5, total_spots: 5 },
+  { id: "d9", title: "MADRIDES – Circuit Training / Academy & Track Day", description: "Circuit training, academy sessions and track day at CoASTT High Performance Centre.", location: "CoASTT High Performance Centre, Coimbatore", start_date: "2026-10-24", end_date: "2026-10-25", poster_url: null, price: 50000, early_bird_price: null, program: "Academy Track Day", spots_left: 10, total_spots: 10 },
+  { id: "d10", title: "MADRIDES – Circuit Training / Academy & Track Day", description: "End of year circuit training, academy sessions and track day at CoASTT High Performance Centre.", location: "CoASTT High Performance Centre, Coimbatore", start_date: "2026-12-26", end_date: "2026-12-27", poster_url: null, price: 50000, early_bird_price: null, program: "Academy Track Day", spots_left: 10, total_spots: 10 },
+  { id: "d11", title: "MRF Indian National Racing Challenge 2W 2026 – Round 4", description: "Round 4 of the MRF Indian National Racing Challenge 2W 2026.", location: "Madras International Circuit (MIC), Chennai", start_date: "2026-01-08", end_date: "2026-01-10", poster_url: null, price: 0, early_bird_price: null, program: "Racing Challenge", spots_left: 12, total_spots: 12 },
+  { id: "d12", title: "MRF Indian National Racing Challenge 2W 2026 – Round 5", description: "Round 5 of the MRF Indian National Racing Challenge 2W 2026.", location: "Madras International Circuit (MIC), Chennai", start_date: "2026-02-05", end_date: "2026-02-07", poster_url: null, price: 0, early_bird_price: null, program: "Racing Challenge", spots_left: 12, total_spots: 12 },
 ];
 
 const pastEvents = [
@@ -97,11 +105,16 @@ const galleryImages = [
 
 const formatDateRange = (start: string, end?: string) => {
   const startDate = new Date(start);
+  const sameYear = (d1: Date, d2: Date) => d1.getFullYear() === d2.getFullYear();
+  const sameMonth = (d1: Date, d2: Date) => d1.getMonth() === d2.getMonth() && sameYear(d1, d2);
   if (end) {
     const endDate = new Date(end);
-    return `${startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric" })} - ${endDate.toLocaleDateString("en-IN", { day: "numeric", year: "numeric" })}`;
+    if (sameMonth(startDate, endDate)) {
+      return `${startDate.getDate()} - ${endDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
+    }
+    return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} - ${endDate.getDate()} ${endDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
   }
-  return startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
+  return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
 };
 
 const getProgramRoute = (program: string) => {
@@ -112,6 +125,8 @@ const getProgramRoute = (program: string) => {
     case "1-on-1": return "/courses/one-on-one-coaching";
     case "Corporate": return "/courses/corporate-training";
     case "Open Track": return "/courses/open-track-days";
+    case "Racing Challenge": return "/racing-team";
+    case "Academy Track Day": return "/programs";
     default: return "/programs";
   }
 };
@@ -122,6 +137,8 @@ const getProgramBadgeColor = (program: string) => {
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
     case "1-on-1": return "bg-electric-cyan text-racing-black";
+    case "Racing Challenge": return "bg-red-500 text-white";
+    case "Academy Track Day": return "bg-racing-gold text-racing-black";
     default: return "bg-racing-gold text-racing-black";
   }
 };

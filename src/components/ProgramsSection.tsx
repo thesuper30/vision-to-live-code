@@ -1,26 +1,40 @@
 import { useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import trackLayout from "@/assets/bic-track-layout.jpg";
 
 const slides = [
   {
     id: 1,
-    eventName: "Round 1 · Buddh International Circuit",
-    date: "Season Opener",
+    eventName: "MRF Indian National Racing Challenge 2W 2026",
+    venue: "Madras International Circuit (MIC), Chennai",
+    date: "Aug 14, 15 & 16 · Round 1",
   },
   {
     id: 2,
-    eventName: "Round 2 · Buddh International Circuit",
-    date: "Mid Season",
+    eventName: "MADRIDES – Circuit Training / Academy & Track Day",
+    venue: "CoASTT High Performance Centre, Coimbatore",
+    date: "Aug 22 & 23",
   },
   {
     id: 3,
-    eventName: "Round 3 · Buddh International Circuit",
-    date: "Season Finale",
+    eventName: "MADRIDES – Circuit Training / Academy & Track Day",
+    venue: "Buddh International Circuit (BIC), Greater Noida",
+    date: "Sep 18 & 19 · Buddh International Circuit",
+  },
+  {
+    id: 4,
+    eventName: "ONE ON ONE TRAINING",
+    venue: "Aruani Grid",
+    date: "Aug 27 & 28",
+  },
+  {
+    id: 5,
+    eventName: "MRF Indian National Racing Challenge 2W 2026",
+    venue: "Madras International Circuit (MIC), Chennai",
+    date: "Jan 8, 9 & 10 · Round 4",
   },
 ];
-
 const levelTiers = [
   {
     label: "Level 1 & 2",
@@ -60,8 +74,15 @@ const ProgramsSection = () => {
             <div className="grid lg:grid-cols-2">
               {/* Track image */}
               <div className="relative bg-racing-black p-6 flex flex-col justify-between min-h-[380px]">
-                <div className="flex items-center gap-2 text-electric-cyan text-xs uppercase tracking-widest font-heading font-bold">
-                  <MapPin className="w-4 h-4" /> {current.date}
+                <div className="flex flex-col gap-2 text-electric-cyan text-xs uppercase tracking-widest font-heading font-bold">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    <span>{current.date}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-steel-gray normal-case tracking-normal">
+                    <MapPin className="w-4 h-4 text-racing-gold" />
+                    <span>{current.venue}</span>
+                  </div>
                 </div>
                 <img
                   src={trackLayout}

@@ -17,60 +17,61 @@ type Event = {
 const upcomingEvents: Event[] = [
   {
     id: "1",
-    title: "Level 1 & 2 Foundation Track School",
-    program: "Level 1 & 2",
-    date: "2026-02-24",
-    endDate: "2026-02-25",
-    location: "Bengaluru Track",
-    spotsLeft: 4,
+    title: "MRF Indian National Racing Challenge 2W 2026 – Round 1",
+    program: "Racing Challenge",
+    date: "2026-08-14",
+    endDate: "2026-08-16",
+    location: "Madras International Circuit (MIC), Chennai",
+    spotsLeft: 12,
     totalSpots: 12,
-    price: "₹12,000",
-    earlyBird: "₹9,999",
+    price: "₹0",
   },
   {
     id: "2",
-    title: "Level 1 & 2 Foundation Track School",
-    program: "Level 1 & 2",
-    date: "2026-03-08",
-    endDate: "2026-03-09",
-    location: "Kari Motor Speedway",
-    spotsLeft: 6,
+    title: "MADRIDES – Circuit Training / Academy & Track Day",
+    program: "Academy Track Day",
+    date: "2026-08-22",
+    endDate: "2026-08-23",
+    location: "CoASTT High Performance Centre, Coimbatore",
+    spotsLeft: 10,
     totalSpots: 10,
-    price: "₹14,000",
-    earlyBird: "₹11,999",
-  },
-  {
-    id: "6",
-    title: "Level 3 & 4 Advanced Track School",
-    program: "Level 3 & 4",
-    date: "2026-03-28",
-    endDate: "2026-03-29",
-    location: "Bengaluru Track",
-    spotsLeft: 5,
-    totalSpots: 8,
-    price: "₹18,000",
-    earlyBird: "₹14,999",
+    price: "₹50,000",
   },
   {
     id: "3",
-    title: "Superbike School Premium",
-    program: "Superbike",
-    date: "2026-03-15",
-    endDate: "2026-03-16",
-    location: "BIC, Greater Noida",
-    spotsLeft: 3,
+    title: "MADRIDES – Buddh International Circuit",
+    program: "Academy Track Day",
+    date: "2026-09-18",
+    endDate: "2026-09-19",
+    location: "Buddh International Circuit (BIC), Greater Noida",
+    spotsLeft: 8,
     totalSpots: 8,
-    price: "₹44,999",
+    price: "₹60,000",
+  },
+  {
+    id: "4",
+    title: "ONE ON ONE TRAINING at Aruani Grid",
+    program: "1-on-1",
+    date: "2026-08-27",
+    endDate: "2026-08-28",
+    location: "Aruani Grid",
+    spotsLeft: 5,
+    totalSpots: 5,
+    price: "₹0",
   },
 ];
 
 const formatDateRange = (start: string, end?: string) => {
   const startDate = new Date(start);
+  const sameMonth = (d1: Date, d2: Date) => d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
   if (end) {
     const endDate = new Date(end);
-    return `${startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric" })} - ${endDate.toLocaleDateString("en-IN", { day: "numeric", year: "numeric" })}`;
+    if (sameMonth(startDate, endDate)) {
+      return `${startDate.getDate()} - ${endDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
+    }
+    return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} - ${endDate.getDate()} ${endDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
   }
-  return startDate.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
+  return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
 };
 
 const getProgramColor = (program: string) => {
@@ -78,6 +79,9 @@ const getProgramColor = (program: string) => {
     case "Level 1 & 2": return "bg-electric-cyan text-racing-black";
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
+    case "1-on-1": return "bg-electric-cyan text-racing-black";
+    case "Racing Challenge": return "bg-red-500 text-white";
+    case "Academy Track Day": return "bg-racing-gold text-racing-black";
     default: return "bg-dark-gray text-white";
   }
 };
@@ -87,6 +91,9 @@ const getProgramRoute = (program: string) => {
     case "Level 1 & 2": return "/courses/street-riding-foundation";
     case "Level 3 & 4": return "/track-riding-training";
     case "Superbike": return "/courses/superbike-school";
+    case "1-on-1": return "/courses/one-on-one-coaching";
+    case "Racing Challenge": return "/racing-team";
+    case "Academy Track Day": return "/programs";
     default: return "/programs";
   }
 };
