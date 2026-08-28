@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
-import micTrack from "@/assets/circuits/mic-track.jpg.asset.json";
 import micLayout from "@/assets/circuits/mic-layout.png.asset.json";
-import bicTrack from "@/assets/circuits/bic-track.jpg.asset.json";
 import bicLayout from "@/assets/circuits/bic-layout.png.asset.json";
-import coasttTrack from "@/assets/circuits/coastt-track.webp.asset.json";
 import coasttLayout from "@/assets/circuits/coastt-layout.png.asset.json";
-import aruaniTrack from "@/assets/circuits/aruani-track.webp.asset.json";
 import aruaniLayout from "@/assets/circuits/aruani-layout.png.asset.json";
 
 const slides = [
@@ -16,8 +12,6 @@ const slides = [
     eventName: "MRF Indian National Racing Challenge 2W 2026",
     venue: "Madras International Circuit (MIC), Chennai",
     date: "Aug 14, 15 & 16 · Round 1",
-    image: micTrack.url,
-    imageAlt: "Madras International Circuit race track",
     layout: micLayout.url,
     layoutAlt: "Madras International Circuit 2D track map",
     trackLength: "3.717 km",
@@ -28,8 +22,6 @@ const slides = [
     eventName: "MADRIDES – Circuit Training / Academy & Track Day",
     venue: "CoASTT High Performance Centre, Coimbatore",
     date: "Aug 22 & 23",
-    image: coasttTrack.url,
-    imageAlt: "CoASTT High Performance Centre track",
     layout: coasttLayout.url,
     layoutAlt: "CoASTT High Performance Centre 2D track map",
   },
@@ -38,8 +30,6 @@ const slides = [
     eventName: "MADRIDES – Circuit Training / Academy & Track Day",
     venue: "Buddh International Circuit (BIC), Greater Noida",
     date: "Sep 18 & 19 · Buddh International Circuit",
-    image: bicTrack.url,
-    imageAlt: "Buddh International Circuit aerial view",
     layout: bicLayout.url,
     layoutAlt: "Buddh International Circuit 2D track layout with numbered turns",
     trackLength: "5.125 km",
@@ -50,8 +40,6 @@ const slides = [
     eventName: "ONE ON ONE TRAINING",
     venue: "Aruani Grid",
     date: "Aug 27 & 28",
-    image: aruaniTrack.url,
-    imageAlt: "Aruani Grid go-kart track",
     layout: aruaniLayout.url,
     layoutAlt: "Aruani Grid 2D track map",
     trackLength: "1.0 km",
@@ -62,8 +50,6 @@ const slides = [
     eventName: "MRF Indian National Racing Challenge 2W 2026",
     venue: "Madras International Circuit (MIC), Chennai",
     date: "Jan 8, 9 & 10 · Round 4",
-    image: micTrack.url,
-    imageAlt: "Madras International Circuit race track",
     layout: micLayout.url,
     layoutAlt: "Madras International Circuit 2D track map",
     trackLength: "3.717 km",
@@ -121,24 +107,17 @@ const ProgramsSection = () => {
                     <span>{current.venue}</span>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3 my-4">
-                  <img
-                    src={current.image}
-                    alt={current.imageAlt}
-                    loading="lazy"
-                    width={1280}
-                    height={720}
-                    className="w-full h-full object-cover bg-racing-black rounded-xl border border-white/[0.08] aspect-[4/3]"
-                  />
+                <div className="my-4">
                   <img
                     src={current.layout}
                     alt={current.layoutAlt}
                     loading="lazy"
-                    width={1024}
-                    height={768}
-                    className="w-full h-full object-contain bg-racing-black rounded-xl border border-racing-gold/20 aspect-[4/3]"
+                    width={1280}
+                    height={720}
+                    className="w-full h-full object-contain bg-racing-black rounded-xl border border-racing-gold/20 aspect-[16/9]"
                   />
                 </div>
+
                 <div>
                   <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
                     {current.eventName}
