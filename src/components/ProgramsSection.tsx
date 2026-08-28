@@ -31,7 +31,7 @@ const slides = [
     venue: "Buddh International Circuit (BIC), Greater Noida",
     date: "Sep 18 & 19 · Buddh International Circuit",
     image: bicTrack.url,
-    imageAlt: "Buddh International Circuit pit straight and grandstand",
+    imageAlt: "Buddh International Circuit track layout with numbered turns",
     trackLength: "5.125 km",
     turns: "16",
   },
