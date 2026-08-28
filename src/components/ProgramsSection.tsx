@@ -121,24 +121,17 @@ const ProgramsSection = () => {
                     <span>{current.venue}</span>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3 my-4">
-                  <img
-                    src={current.image}
-                    alt={current.imageAlt}
-                    loading="lazy"
-                    width={1280}
-                    height={720}
-                    className="w-full h-full object-cover bg-racing-black rounded-xl border border-white/[0.08] aspect-[4/3]"
-                  />
+                <div className="my-4">
                   <img
                     src={current.layout}
                     alt={current.layoutAlt}
                     loading="lazy"
-                    width={1024}
-                    height={768}
-                    className="w-full h-full object-contain bg-racing-black rounded-xl border border-racing-gold/20 aspect-[4/3]"
+                    width={1280}
+                    height={720}
+                    className="w-full h-full object-contain bg-racing-black rounded-xl border border-racing-gold/20 aspect-[16/9]"
                   />
                 </div>
+
                 <div>
                   <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
                     {current.eventName}
