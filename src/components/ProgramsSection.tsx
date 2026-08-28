@@ -113,7 +113,7 @@ const ProgramsSection = () => {
                   loading="lazy"
                   width={1280}
                   height={720}
-                  className="w-full h-auto object-cover rounded-xl my-4 max-h-[320px]"
+                  className="w-full h-auto object-contain bg-racing-black rounded-xl my-4 max-h-[320px]"
                 />
                 <div>
                   <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
