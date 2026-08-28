@@ -75,6 +75,9 @@ const getProgramColor = (program: string) => {
     case "Level 1 & 2": return "bg-electric-cyan text-racing-black";
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
+    case "1-on-1": return "bg-electric-cyan text-racing-black";
+    case "Racing Challenge": return "bg-red-500 text-white";
+    case "Academy Track Day": return "bg-racing-gold text-racing-black";
     default: return "bg-dark-gray text-white";
   }
 };
@@ -84,6 +87,9 @@ const getProgramRoute = (program: string) => {
     case "Level 1 & 2": return "/courses/street-riding-foundation";
     case "Level 3 & 4": return "/track-riding-training";
     case "Superbike": return "/courses/superbike-school";
+    case "1-on-1": return "/courses/one-on-one-coaching";
+    case "Racing Challenge": return "/racing-team";
+    case "Academy Track Day": return "/programs";
     default: return "/programs";
   }
 };
