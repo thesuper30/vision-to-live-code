@@ -108,26 +108,30 @@ const ProgramsSection = () => {
                   </div>
                 </div>
                 <img
-                  src={trackLayout}
-                  alt="Buddh International Circuit track layout"
+                  src={current.image}
+                  alt={current.imageAlt}
                   loading="lazy"
                   width={1280}
                   height={720}
-                  className="w-full h-auto object-contain my-4"
+                  className="w-full h-auto object-cover rounded-xl my-4 max-h-[320px]"
                 />
                 <div>
                   <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
                     {current.eventName}
                   </h3>
                   <div className="flex flex-wrap gap-4">
-                    <div className="flex items-center gap-2 text-steel-gray text-sm">
-                      <Route className="w-4 h-4 text-racing-gold" />
-                      <span>Track Length: <span className="text-white font-semibold">5.125 km</span></span>
-                    </div>
-                    <div className="flex items-center gap-2 text-steel-gray text-sm">
-                      <RotateCw className="w-4 h-4 text-racing-gold" />
-                      <span>Turns: <span className="text-white font-semibold">16</span></span>
-                    </div>
+                    {current.trackLength && (
+                      <div className="flex items-center gap-2 text-steel-gray text-sm">
+                        <Route className="w-4 h-4 text-racing-gold" />
+                        <span>Track Length: <span className="text-white font-semibold">{current.trackLength}</span></span>
+                      </div>
+                    )}
+                    {current.turns && (
+                      <div className="flex items-center gap-2 text-steel-gray text-sm">
+                        <RotateCw className="w-4 h-4 text-racing-gold" />
+                        <span>Turns: <span className="text-white font-semibold">{current.turns}</span></span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
