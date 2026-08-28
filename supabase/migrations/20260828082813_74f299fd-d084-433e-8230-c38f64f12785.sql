@@ -1,0 +1,21 @@
+-- Archive existing outdated events so the public calendar reflects the 2026 Activities Calendar
+UPDATE public.events SET is_active = false, is_archived = true WHERE is_active = true;
+
+-- Insert 2026 Activities Calendar events
+INSERT INTO public.events (title, description, location, start_date, end_date, is_active, is_archived, price, program, spots_left, total_spots, early_bird_price) VALUES
+('MRF Indian National Racing Challenge 2W 2026 – Round 1', 'Round 1 of the MRF Indian National Racing Challenge 2W 2026.', 'Madras International Circuit (MIC), Chennai', '2026-08-14', '2026-08-16', true, false, 0, 'Racing Challenge', 12, 12, null),
+('MADRIDES – Circuit Training / Academy & Track Day', 'Circuit training, academy sessions and track day at CoASTT High Performance Centre.', 'CoASTT High Performance Centre, Coimbatore', '2026-08-22', '2026-08-23', true, false, 50000, 'Academy Track Day', 10, 10, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-08-27', '2026-08-28', true, false, 0, '1-on-1', 5, 5, null),
+('MRF Indian National Racing Challenge 2W 2026 – Round 2', 'Round 2 of the MRF Indian National Racing Challenge 2W 2026.', 'Madras International Circuit (MIC), Chennai', '2026-09-04', '2026-09-06', true, false, 0, 'Racing Challenge', 12, 12, null),
+('MADRIDES – Buddh International Circuit', 'Circuit training, academy sessions and track day at Buddh International Circuit.', 'Buddh International Circuit (BIC), Greater Noida', '2026-09-18', '2026-09-19', true, false, 60000, 'Academy Track Day', 8, 8, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-09-24', '2026-09-25', true, false, 0, '1-on-1', 5, 5, null),
+('MRF Indian National Racing Challenge 2W 2026 – Round 3', 'Round 3 of the MRF Indian National Racing Challenge 2W 2026.', 'Madras International Circuit (MIC), Chennai or Kari Motor Speedway, Coimbatore', '2026-10-02', '2026-10-04', true, false, 0, 'Racing Challenge', 12, 12, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-10-14', '2026-10-16', true, false, 0, '1-on-1', 5, 5, null),
+('MADRIDES – Circuit Training / Academy & Track Day', 'Circuit training, academy sessions and track day at CoASTT High Performance Centre.', 'CoASTT High Performance Centre, Coimbatore', '2026-10-24', '2026-10-25', true, false, 50000, 'Academy Track Day', 10, 10, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-10-28', '2026-10-30', true, false, 0, '1-on-1', 5, 5, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-11-11', '2026-11-13', true, false, 0, '1-on-1', 5, 5, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-11-25', '2026-11-27', true, false, 0, '1-on-1', 5, 5, null),
+('ONE ON ONE TRAINING at Aruani Grid', 'Personalised one-on-one training session at Aruani Grid.', 'Aruani Grid', '2026-12-09', '2026-12-11', true, false, 0, '1-on-1', 5, 5, null),
+('MADRIDES – Circuit Training / Academy & Track Day', 'End of year circuit training, academy sessions and track day at CoASTT High Performance Centre.', 'CoASTT High Performance Centre, Coimbatore', '2026-12-26', '2026-12-27', true, false, 50000, 'Academy Track Day', 10, 10, null),
+('MRF Indian National Racing Challenge 2W 2026 – Round 4', 'Round 4 of the MRF Indian National Racing Challenge 2W 2026.', 'Madras International Circuit (MIC), Chennai', '2026-01-08', '2026-01-10', true, false, 0, 'Racing Challenge', 12, 12, null),
+('MRF Indian National Racing Challenge 2W 2026 – Round 5', 'Round 5 of the MRF Indian National Racing Challenge 2W 2026.', 'Madras International Circuit (MIC), Chennai', '2026-02-05', '2026-02-07', true, false, 0, 'Racing Challenge', 12, 12, null);
