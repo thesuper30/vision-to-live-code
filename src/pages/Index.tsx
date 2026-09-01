@@ -38,7 +38,7 @@ const Index = () => {
           headline="Become a Better Rider"
           subtitle="Precision, Performance, Control."
           ctaButtons={[
-            { label: "Book Your Session", to: "/contact", primary: true },
+            { label: "Book Your Event", to: "/contact", primary: true },
             { label: "Upcoming Events", to: "/events" },
           ]}
           showTabs

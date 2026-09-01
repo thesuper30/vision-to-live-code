@@ -43,7 +43,7 @@ const CTASection = () => {
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl hover:bg-racing-gold/90 transition-colors"
               >
-                Book Your Session
+                Book Your Event
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
