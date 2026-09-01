@@ -5,8 +5,6 @@ import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import FounderEditorial from "@/components/FounderEditorial";
 import TheCrewSection from "@/components/TheCrewSection";
-import HallOfFame from "@/components/HallOfFame";
-import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import { MapPin, Stethoscope, Shield, Award, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import CoachCarousel from "@/components/CoachCarousel";
