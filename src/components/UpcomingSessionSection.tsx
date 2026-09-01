@@ -83,17 +83,6 @@ const UpcomingSessionSection = () => {
               </div>
             </div>
 
-            {/* Pricing */}
-            <div className="flex items-end gap-4 mb-8">
-              <div>
-                <span className="text-sm text-medium-gray line-through">₹18,000</span>
-                <div className="font-stat text-3xl sm:text-5xl text-racing-gold">₹16,000</div>
-              </div>
-              <span className="px-3 py-1 bg-electric-cyan/15 text-electric-cyan text-sm font-semibold rounded-full mb-2">
-                Save ₹2,000 • Early Bird
-              </span>
-            </div>
-
             <Link
               to="/book-session"
               className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base sm:text-lg uppercase tracking-wide px-6 sm:px-10 py-4 sm:py-5 rounded-xl hover:bg-racing-gold/90 transition-colors w-full sm:w-auto justify-center"
@@ -135,7 +124,7 @@ const UpcomingSessionSection = () => {
               </div>
 
               <p className="text-sm text-steel-gray">
-                After this, price goes back to ₹18,000
+                Reserve early to secure your spot
               </p>
             </div>
 

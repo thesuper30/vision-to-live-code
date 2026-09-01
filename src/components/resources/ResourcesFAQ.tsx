@@ -47,7 +47,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "Do you offer group discounts or corporate packages?",
-        answer: "Yes! We offer corporate packages starting from ₹25,000 for groups of 10+ participants. We also provide discounts for students booking multiple levels together. Contact our team for custom pricing.",
+        answer: "Yes! We offer corporate packages for groups of 10+ participants and discounts for students booking multiple levels together. Contact our team for custom pricing.",
       },
       {
         question: "What's your cancellation and rescheduling policy?",

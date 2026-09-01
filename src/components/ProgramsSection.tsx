@@ -60,12 +60,10 @@ const levelTiers = [
   {
     label: "Level 1 & 2",
     subtitle: "Foundation · Intermediate",
-    price: "₹50,000",
   },
   {
     label: "Level 3 & 4",
     subtitle: "Advanced · Race Craft",
-    price: "₹60,000",
   },
 ];
 
@@ -147,13 +145,12 @@ const ProgramsSection = () => {
                     {levelTiers.map((tier) => (
                       <div
                         key={tier.label}
-                        className="flex items-center justify-between p-4 rounded-xl bg-racing-black border border-white/[0.08] hover:border-racing-gold/40 transition-colors"
+                        className="flex items-center p-4 rounded-xl bg-racing-black border border-white/[0.08] hover:border-racing-gold/40 transition-colors"
                       >
                         <div>
                           <div className="font-heading font-bold text-white text-lg">{tier.label}</div>
                           <div className="text-steel-gray text-xs uppercase tracking-wide">{tier.subtitle}</div>
                         </div>
-                        <div className="font-stat text-2xl text-racing-gold">{tier.price}</div>
                       </div>
                     ))}
                   </div>

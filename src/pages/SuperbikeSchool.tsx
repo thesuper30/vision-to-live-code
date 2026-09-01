@@ -66,7 +66,6 @@ const SuperbikeSchool = () => {
       <main>
         <ProgramHeroBanner
           headline="Premier Superbike School & High-Performance Training in India"
-          ctaPrice="₹22,000"
           nextBatchDate="Next batch: May 5"
         />
 

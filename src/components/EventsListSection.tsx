@@ -10,8 +10,6 @@ type Event = {
   location: string;
   spotsLeft: number;
   totalSpots: number;
-  price: string;
-  earlyBird?: string;
 };
 
 const upcomingEvents: Event[] = [
@@ -24,7 +22,6 @@ const upcomingEvents: Event[] = [
     location: "Madras International Circuit (MIC), Chennai",
     spotsLeft: 12,
     totalSpots: 12,
-    price: "₹0",
   },
   {
     id: "2",
@@ -35,7 +32,6 @@ const upcomingEvents: Event[] = [
     location: "CoASTT High Performance Centre, Coimbatore",
     spotsLeft: 10,
     totalSpots: 10,
-    price: "₹50,000",
   },
   {
     id: "3",
@@ -46,7 +42,6 @@ const upcomingEvents: Event[] = [
     location: "Buddh International Circuit (BIC), Greater Noida",
     spotsLeft: 8,
     totalSpots: 8,
-    price: "₹60,000",
   },
   {
     id: "4",
@@ -57,7 +52,6 @@ const upcomingEvents: Event[] = [
     location: "Aruani Grid",
     spotsLeft: 5,
     totalSpots: 5,
-    price: "₹0",
   },
 ];
 
@@ -148,21 +142,13 @@ const EventsListSection = () => {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="text-right">
-                    {event.earlyBird && (
-                      <span className="text-sm text-medium-gray line-through block">{event.price}</span>
-                    )}
-                    <span className="font-stat text-2xl text-racing-gold">{event.earlyBird || event.price}</span>
-                  </div>
-                  <Link
-                    to={getProgramRoute(event.program)}
-                    className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-                  >
-                    View Details
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+                <Link
+                  to={getProgramRoute(event.program)}
+                  className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
+                >
+                  View Details
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           ))}

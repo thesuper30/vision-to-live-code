@@ -7,14 +7,12 @@ interface ProgramHeroBannerProps {
   headline?: string;
   highlightWords?: { text: string; color: "gold" | "cyan" }[];
   nextBatchDate?: string;
-  ctaPrice?: string;
   heroVideo?: string;
 }
 
 const ProgramHeroBanner = ({
   headline = "Premier Motorcycle Racing Academy & Training in India",
   nextBatchDate = "Next batch: March 15",
-  ctaPrice = "₹16,000",
   heroVideo = "/videos/hero-video.mp4",
 }: ProgramHeroBannerProps) => {
   return (
@@ -69,7 +67,7 @@ const ProgramHeroBanner = ({
                 to="/contact"
                 className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-sm uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
               >
-                Book Your Session — {ctaPrice}
+                Book Your Event
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

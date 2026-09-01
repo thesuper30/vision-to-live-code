@@ -286,7 +286,7 @@ const HeroSection = () => {
                     whileHover={{ x: "200%" }}
                     transition={{ duration: 0.6 }}
                   />
-                  <span className="relative z-10">Book Your Session – ₹16,000</span>
+                  <span className="relative z-10">Book Your Event</span>
                   <ArrowRight className="w-5 h-5 relative z-10" />
                 </motion.div>
               </Link>
