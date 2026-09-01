@@ -103,12 +103,6 @@ const trackDaySessions = [
   { date: "April 12, 2026", slots: 20, track: "Kari Speedway" },
 ];
 
-const corporatePackages = [
-  { name: "Bronze", pax: "15 Pax", duration: "Half-day", features: ["Training bikes", "Basic coaching", "Certificates"] },
-  { name: "Silver", pax: "25 Pax", duration: "Full-day", features: ["Full coaching", "Meals included", "Team Awards"], popular: true },
-  { name: "Gold", pax: "40 Pax", duration: "Full-day Premium", features: ["Photo/Video package", "Merchandise", "Awards ceremony"] },
-  { name: "Platinum", pax: "40+ Pax", duration: "Multi-day", features: ["Exclusive booking", "Awards Gala", "Full customization"] },
-];
 
 const ProgramCard = ({ program }: { program: typeof corePrograms[0] }) => (
   <Link
