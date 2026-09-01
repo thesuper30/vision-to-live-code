@@ -88,10 +88,10 @@ const pastEvents = [
 ];
 
 const corporatePackages = [
-  { name: "Bronze", price: "₹25,000", pax: "15 Pax", duration: "Half-day", features: ["Training bikes", "Basic coaching", "Certificates"] },
-  { name: "Silver", price: "₹45,000", pax: "25 Pax", duration: "Full-day", features: ["Full coaching", "Meals included", "Team Awards"], popular: true },
-  { name: "Gold", price: "₹75,000", pax: "40 Pax", duration: "Full-day Premium", features: ["Photo/Video package", "Merchandise", "Awards ceremony"] },
-  { name: "Platinum", price: "Custom", pax: "40+ Pax", duration: "Multi-day", features: ["Exclusive booking", "Awards Gala", "Full customization"] },
+  { name: "Bronze", pax: "15 Pax", duration: "Half-day", features: ["Training bikes", "Basic coaching", "Certificates"] },
+  { name: "Silver", pax: "25 Pax", duration: "Full-day", features: ["Full coaching", "Meals included", "Team Awards"], popular: true },
+  { name: "Gold", pax: "40 Pax", duration: "Full-day Premium", features: ["Photo/Video package", "Merchandise", "Awards ceremony"] },
+  { name: "Platinum", pax: "40+ Pax", duration: "Multi-day", features: ["Exclusive booking", "Awards Gala", "Full customization"] },
 ];
 
 const galleryImages = [
@@ -144,7 +144,6 @@ const getProgramBadgeColor = (program: string) => {
 };
 
 const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => {
-  const displayPrice = event.early_bird_price || event.price;
   const hasLowSpots = event.spots_left <= 5;
   const fallbackImage = eventPreviewImages[index % eventPreviewImages.length];
 
@@ -172,15 +171,9 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
           <div className="flex items-center gap-2 text-xs text-steel-gray"><Users className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{event.spots_left}/{event.total_spots} available</span></div>
         </div>
         <div className="pt-4 border-t border-white/[0.08]">
-          <div className="flex items-center justify-between">
-            <div>
-              {event.early_bird_price && <span className="text-xs text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>}
-              <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
-            </div>
-            <Link to={`/book-session/${event.id}`} className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
-              Book Now <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+          <Link to={`/book-session/${event.id}`} className="inline-flex items-center justify-center gap-1.5 w-full bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
+            Book Now <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </div>
@@ -241,7 +234,6 @@ const Events = () => {
             ) : (
               <div className="space-y-4 max-w-4xl mx-auto mb-10">
                 {(dbEvents.length === 0 ? dummyEvents : dbEvents).map((event) => {
-                  const displayPrice = event.early_bird_price || event.price;
                   const hasLowSpots = event.spots_left <= 5;
                   return (
                     <div
@@ -276,21 +268,13 @@ const Events = () => {
                             </div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-4">
-                          <div className="text-right">
-                            {event.early_bird_price && (
-                              <span className="text-sm text-medium-gray line-through block">₹{event.price.toLocaleString("en-IN")}</span>
-                            )}
-                            <span className="font-stat text-2xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</span>
-                          </div>
-                          <Link
-                            to={`/book-session/${event.id}`}
-                            className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-                          >
-                            Book Now
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
-                        </div>
+                        <Link
+                          to={`/book-session/${event.id}`}
+                          className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
+                        >
+                          Book Now
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
                     </div>
                   );
