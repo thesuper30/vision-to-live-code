@@ -78,7 +78,6 @@ const EventDetail = () => {
     );
   }
 
-  const displayPrice = event.early_bird_price || event.price || 0;
   const includes = ["Bike rental included", "Full safety gear", "Certificate", "Lunch & refreshments", "Video of your rides", "Post-training support"];
 
   return (
@@ -151,21 +150,6 @@ const EventDetail = () => {
                       </div>
                     ))}
                   </div>
-                </div>
-
-                {/* Pricing */}
-                <div className="flex items-end gap-4 mb-8">
-                  <div>
-                    {event.early_bird_price && event.price && (
-                      <span className="text-sm text-medium-gray line-through">₹{event.price.toLocaleString("en-IN")}</span>
-                    )}
-                    <div className="font-stat text-3xl sm:text-5xl text-racing-gold">₹{displayPrice.toLocaleString("en-IN")}</div>
-                  </div>
-                  {event.early_bird_price && (
-                    <span className="px-3 py-1 bg-electric-cyan/15 text-electric-cyan text-sm font-semibold rounded-full mb-2">
-                      Early Bird Pricing
-                    </span>
-                  )}
                 </div>
 
                 <Link
