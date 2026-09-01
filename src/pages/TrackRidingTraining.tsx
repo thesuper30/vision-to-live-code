@@ -72,7 +72,6 @@ const TrackRidingTraining = () => {
       <main>
         <ProgramHeroBanner
           headline="Advanced Riding Techniques & Track Mastery Training in India"
-          ctaPrice="₹18,000"
           nextBatchDate="Next batch: April 25"
         />
 

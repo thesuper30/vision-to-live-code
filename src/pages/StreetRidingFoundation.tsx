@@ -73,7 +73,6 @@ const StreetRidingFoundation = () => {
         {/* 1. Hero */}
         <ProgramHeroBanner
           headline="Premier Riding Foundations & Track-Based Training in India"
-          ctaPrice="₹12,000"
           nextBatchDate="Next batch: April 20"
         />
 
