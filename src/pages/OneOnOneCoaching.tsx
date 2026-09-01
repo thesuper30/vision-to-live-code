@@ -66,7 +66,6 @@ const OneOnOneCoaching = () => {
       <main>
         <ProgramHeroBanner
           headline="Exclusive One-on-One Coaching & Personal Training in India"
-          ctaPrice="₹25,000"
           nextBatchDate="Available on request"
         />
 

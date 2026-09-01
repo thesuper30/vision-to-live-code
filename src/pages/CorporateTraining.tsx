@@ -66,7 +66,6 @@ const CorporateTraining = () => {
       <main>
         <ProgramHeroBanner
           headline="Premium Corporate Track Day & Team Training in India"
-          ctaPrice="₹35,000"
           nextBatchDate="Custom dates available"
         />
 

@@ -60,7 +60,7 @@ const faqData = [
   ]},
   { title: "Enrollment", icon: "📝", items: [
     { question: "How do I enroll?", answer: "You can enroll directly through our website by selecting Level 1 & 2 Foundation and choosing an available date." },
-    { question: "What is the fee structure?", answer: "Level 1 starts at ₹12,000 and Level 2 at ₹14,000. The fee includes track bike rental, safety gear, expert coaching, full track access, lunch, and certificate." },
+    { question: "What is the fee structure?", answer: "Program fees include track bike rental, safety gear, expert coaching, full track access, lunch, and certificate. Contact us for current pricing." },
     { question: "Can I get a refund if I cancel?", answer: "Cancellations 15+ days before: full refund minus processing fees. 7-14 days: 50% refund. Within 7 days: non-refundable." },
   ]},
 ];

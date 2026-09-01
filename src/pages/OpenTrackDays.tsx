@@ -75,7 +75,6 @@ const OpenTrackDays = () => {
       <main>
         <ProgramHeroBanner
           headline="Premier Open Track Days & Guided Racing in India"
-          ctaPrice="₹8,000"
           nextBatchDate="Next batch: April 15"
         />
 
