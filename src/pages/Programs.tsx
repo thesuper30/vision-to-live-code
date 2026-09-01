@@ -5,10 +5,8 @@ import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
 import LearningPath from "@/components/LearningPath";
-import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
 import DynamicSubNav from "@/components/DynamicSubNav";
-import { Clock, Users, Check, X, ArrowRight, ChevronRight, Shield, Calendar, Zap } from "lucide-react";
+import { Clock, Check, X, ArrowRight, ChevronRight, Calendar } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
@@ -105,12 +103,6 @@ const trackDaySessions = [
   { date: "April 12, 2026", slots: 20, track: "Kari Speedway" },
 ];
 
-const corporatePackages = [
-  { name: "Bronze", pax: "15 Pax", duration: "Half-day", features: ["Training bikes", "Basic coaching", "Certificates"] },
-  { name: "Silver", pax: "25 Pax", duration: "Full-day", features: ["Full coaching", "Meals included", "Team Awards"], popular: true },
-  { name: "Gold", pax: "40 Pax", duration: "Full-day Premium", features: ["Photo/Video package", "Merchandise", "Awards ceremony"] },
-  { name: "Platinum", pax: "40+ Pax", duration: "Multi-day", features: ["Exclusive booking", "Awards Gala", "Full customization"] },
-];
 
 const ProgramCard = ({ program }: { program: typeof corePrograms[0] }) => (
   <Link
@@ -324,53 +316,9 @@ const Programs = () => {
           </div>
         </section>
 
-        {/* 7. Corporate Team Building */}
-        <section id="corporate-training" data-submenu-label="Corporate Training" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <h2 className="text-white mb-4">
-                Corporate Team Building: <span className="text-racing-gold">Accelerate Team Performance</span>
-              </h2>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {corporatePackages.map((pkg) => (
-                <div key={pkg.name} className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"}`}>
-                  {pkg.popular && (
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">Most Popular</span>
-                  )}
-                  <h4 className="font-heading font-bold text-white text-xl mb-1">{pkg.name}</h4>
-                  <p className="text-steel-gray text-xs mb-1">{pkg.pax} • {pkg.duration}</p>
-                  <ul className="space-y-2 mt-4 mb-6">
-                    {pkg.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-xs text-steel-gray">
-                        <Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to="/contact" className="btn-secondary text-xs w-full py-2.5">
-                    Contact Us
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 8. Expert Trainers */}
+        {/* 7. Expert Trainers */}
         <div id="expert-trainers" data-submenu-label="Expert Trainers">
           <ExpertTrainers />
-        </div>
-
-        {/* 9. What to Watch */}
-        <div id="what-to-watch" data-submenu-label="What to Watch">
-          <WhatToWatch />
-        </div>
-
-        {/* 10. Hear Your Mentors */}
-        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors">
-          <Documentaries />
         </div>
 
         {/* 11. Ready to Begin */}
