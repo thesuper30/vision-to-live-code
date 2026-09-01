@@ -10,8 +10,6 @@ const programs = [
     subtitle: "Best for complete beginners to intermediate",
     description:
       "Master essential track basics and advance your fundamentals. Complete beginner program covering body positioning, braking, racing lines, trail braking, aggressive lean angles, and race craft introduction. Perfect for riders aged 16+ with zero to basic track experience.",
-    price: "₹26,000",
-    originalPrice: "₹32,000",
     duration: "4 Days",
     ageGroup: "16+ years",
     skillLevel: "No experience required for Level 1",
@@ -33,8 +31,6 @@ const programs = [
     subtitle: "Race-ready performance for serious competitors",
     description:
       "Advanced race craft, overtaking strategies, and competition preparation. Master race starts, defensive riding, qualifying techniques, and championship-level performance. For serious riders aiming to compete at national and international level.",
-    price: "₹33,500",
-    originalPrice: "₹41,000",
     duration: "5 Days",
     ageGroup: "16+ years",
     skillLevel: "Level 2 certified required",
@@ -139,19 +135,11 @@ const ProgramCards = () => {
                   ))}
                 </div>
 
-                {/* Price & CTA */}
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                  <div>
-                    {program.originalPrice && (
-                      <span className="text-xs text-medium-gray line-through block">
-                        {program.originalPrice}
-                      </span>
-                    )}
-                    <span className="font-stat text-2xl text-racing-gold">{program.price}</span>
-                  </div>
+                {/* CTA */}
+                <div className="pt-4 border-t border-white/[0.08]">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-xl hover:shadow-glow-gold transition-all duration-300 hover:-translate-y-0.5"
+                    className="inline-flex items-center justify-center gap-2 w-full bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-xl hover:shadow-glow-gold transition-all duration-300 hover:-translate-y-0.5"
                   >
                     Enroll Now
                     <ArrowRight className="w-3.5 h-3.5" />
