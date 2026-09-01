@@ -304,11 +304,6 @@ const About = () => {
         {/* Become Our Partners */}
         <PartnerCarouselSection />
 
-        <HallOfFame />
-        <WhatToWatch />
-        
-
-
         {/* Facilities & Tracks */}
         <section id="facilities" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-background to-light-gray/30">
           <div className="racing-container">
