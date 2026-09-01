@@ -89,7 +89,6 @@ const trackPrograms = [
 ];
 
 const comparisonData = [
-  { feature: "Price", foundation: "₹12,000 + ₹14,000", advanced: "₹19,500", superbike: "₹32,000", oneOnOne: "₹45,000" },
   { feature: "Skill Level", foundation: "Beginner → Intermediate", advanced: "Advanced", superbike: "All Levels", oneOnOne: "Custom" },
   { feature: "Duration", foundation: "4 Days (2+2)", advanced: "2 Days", superbike: "1 Day", oneOnOne: "Flexible" },
   { feature: "Batch Size", foundation: "8-10", advanced: "6-8", superbike: "4-6", oneOnOne: "1" },
