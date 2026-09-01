@@ -322,12 +322,11 @@ const Events = () => {
                 <div key={pkg.name} className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"}`}>
                   {pkg.popular && <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">Most Popular</span>}
                   <h4 className="font-heading font-bold text-white text-xl mb-1">{pkg.name}</h4>
-                  <div className="font-stat text-2xl text-racing-gold mb-1">{pkg.price}</div>
                   <p className="text-steel-gray text-xs mb-1">{pkg.pax} • {pkg.duration}</p>
                   <ul className="space-y-2 mt-4 mb-6">
                     {pkg.features.map((f) => <li key={f} className="flex items-center gap-2 text-xs text-steel-gray"><Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />{f}</li>)}
                   </ul>
-                  <Link to="/contact" className="btn-secondary text-xs w-full py-2.5">{pkg.price === "Custom" ? "Request Quote" : "Contact Us"}</Link>
+                  <Link to="/contact" className="btn-secondary text-xs w-full py-2.5">Contact Us</Link>
                 </div>
               ))}
             </div>
@@ -349,20 +348,17 @@ const Events = () => {
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
                 <h4 className="font-heading font-bold text-white text-xl mb-2">Single Session</h4>
-                <div className="font-stat text-4xl text-racing-gold mb-2">₹8,000</div>
                 <p className="text-steel-gray text-sm mb-6">1 Day Track Access</p>
                 <Link to="/contact" className="btn-primary text-sm w-full">Book Track Day</Link>
               </div>
               <div className="bg-light-gray rounded-2xl p-8 border border-racing-gold/30 ring-1 ring-racing-gold/20 text-center relative">
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">Best Value</span>
                 <h4 className="font-heading font-bold text-white text-xl mb-2">3-Day Bundle</h4>
-                <div className="font-stat text-4xl text-racing-gold mb-2">₹21,000</div>
                 <p className="text-steel-gray text-sm mb-6">Valid 6 months</p>
                 <Link to="/contact" className="btn-primary text-sm w-full">Book Bundle</Link>
               </div>
               <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
                 <h4 className="font-heading font-bold text-white text-xl mb-2">Season Pass</h4>
-                <div className="font-stat text-4xl text-racing-gold mb-2">₹75,000</div>
                 <p className="text-steel-gray text-sm mb-6">12 Sessions / 12 months</p>
                 <Link to="/contact" className="btn-primary text-sm w-full">Get Season Pass</Link>
               </div>
