@@ -74,7 +74,7 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "Is riding gear included?",
-        answer: "Helmets are provided for all participants. Full racing gear (suit, boots, gloves) can be rented for ₹2,000-3,000/day. We recommend bringing your own helmet and gloves if you have them.",
+        answer: "Helmets are provided for all participants. Full racing gear (suit, boots, gloves) is available for rent. We recommend bringing your own helmet and gloves if you have them.",
       },
       {
         question: "Do you provide accommodation?",
