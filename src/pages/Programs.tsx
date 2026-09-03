@@ -86,13 +86,6 @@ const comparisonData = [
   { feature: "Best For", foundation: "First Track Day", advanced: "Pro Racing", superbike: "SBK Owners", oneOnOne: "Personal Goals" },
 ];
 
-const trackDaySessions = [
-  { date: "March 15, 2026", slots: 15, track: "Bengaluru Track" },
-  { date: "March 29, 2026", slots: 22, track: "Bengaluru Track" },
-  { date: "April 12, 2026", slots: 20, track: "Kari Speedway" },
-];
-
-
 const ProgramCard = ({ program }: { program: typeof corePrograms[0] }) => (
   <Link
     to={program.detailRoute}
