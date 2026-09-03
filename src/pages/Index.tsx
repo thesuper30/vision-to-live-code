@@ -49,9 +49,9 @@ const Index = () => {
         <ProcessSection />
         <WhyChooseSection />
         <EventsListSection />
+        <TestimonialsSection />
         <CoachesSection />
         <MagneticGallery />
-        <TestimonialsSection />
         <HallOfFame />
         <WhatToWatch />
         
