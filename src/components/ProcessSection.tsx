@@ -72,7 +72,7 @@ const ProcessSection = () => {
         {/* CTA */}
         <div className="text-center">
           <Link
-            to="/programs"
+            to="/events"
             className="inline-flex items-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-base uppercase tracking-wide px-8 py-4 rounded-xl hover:bg-racing-gold/90 transition-colors"
           >
             Start Your Journey Today
