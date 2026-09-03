@@ -14,7 +14,6 @@ import LogoMarquee from "@/components/LogoMarquee";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import PageFAQSection from "@/components/PageFAQSection";
-import HallOfFame from "@/components/HallOfFame";
 import WhatToWatch from "@/components/WhatToWatch";
 
 import heroImage from "@/assets/hero-new.jpg";
@@ -52,7 +51,6 @@ const Index = () => {
         <TestimonialsSection />
         <CoachesSection />
         <MagneticGallery />
-        <HallOfFame />
         <WhatToWatch />
         
         <LogoMarquee />
