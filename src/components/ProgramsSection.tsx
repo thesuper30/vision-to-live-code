@@ -154,6 +154,14 @@ const ProgramsSection = () => {
                       </div>
                     ))}
                   </div>
+
+                  {/* Open Track Days */}
+                  <div className="p-4 rounded-xl bg-racing-gold/10 border border-racing-gold/30 mb-6">
+                    <div className="font-heading font-bold text-racing-gold text-lg mb-1">Open Track Days</div>
+                    <p className="text-steel-gray text-sm leading-relaxed">
+                      Exclusive track access for academy graduates to practice, refine racecraft, and build pace in a controlled environment.
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
