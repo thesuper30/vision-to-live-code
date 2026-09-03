@@ -6,7 +6,7 @@ import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
 import LearningPath from "@/components/LearningPath";
 import DynamicSubNav from "@/components/DynamicSubNav";
-import { Clock, Check, X, ArrowRight, ChevronRight, Calendar } from "lucide-react";
+import { Clock, Check, X, ArrowRight, ChevronRight } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
