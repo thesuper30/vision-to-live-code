@@ -51,7 +51,6 @@ const Index = () => {
         <TestimonialsSection />
         <CoachesSection />
         <MagneticGallery />
-        <HallOfFame />
         <WhatToWatch />
         
         <LogoMarquee />
