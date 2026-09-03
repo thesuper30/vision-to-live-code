@@ -147,10 +147,6 @@ const Footer = () => {
         </div>
       </div>
 
-
-      {/* Partner Logo Marquee */}
-      <FooterPartnerMarquee />
-
       {/* Bottom Bar */}
       <div className="border-t border-white/[0.08]">
         <div className="racing-container py-6 flex flex-col md:flex-row justify-between items-center gap-4">
