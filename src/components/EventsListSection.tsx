@@ -14,16 +14,6 @@ type Event = {
 
 const upcomingEvents: Event[] = [
   {
-    id: "1",
-    title: "MRF Indian National Racing Challenge 2W 2026 – Round 1",
-    program: "Racing Challenge",
-    date: "2026-08-14",
-    endDate: "2026-08-16",
-    location: "Madras International Circuit (MIC), Chennai",
-    spotsLeft: 12,
-    totalSpots: 12,
-  },
-  {
     id: "2",
     title: "MADRIDES – Circuit Training / Academy & Track Day",
     program: "Academy Track Day",
@@ -34,16 +24,6 @@ const upcomingEvents: Event[] = [
     totalSpots: 10,
   },
   {
-    id: "3",
-    title: "MADRIDES – Buddh International Circuit",
-    program: "Academy Track Day",
-    date: "2026-09-18",
-    endDate: "2026-09-19",
-    location: "Buddh International Circuit (BIC), Greater Noida",
-    spotsLeft: 8,
-    totalSpots: 8,
-  },
-  {
     id: "4",
     title: "ONE ON ONE TRAINING at Aruani Grid",
     program: "1-on-1",
@@ -52,6 +32,16 @@ const upcomingEvents: Event[] = [
     location: "Aruani Grid",
     spotsLeft: 5,
     totalSpots: 5,
+  },
+  {
+    id: "3",
+    title: "MADRIDES – Buddh International Circuit",
+    program: "Academy Track Day",
+    date: "2026-09-18",
+    endDate: "2026-09-19",
+    location: "Buddh International Circuit (BIC), Greater Noida",
+    spotsLeft: 8,
+    totalSpots: 8,
   },
 ];
 
