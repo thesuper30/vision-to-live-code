@@ -36,7 +36,7 @@ const TestimonialsSection = () => {
   return (
     <section className="py-12 sm:py-16 lg:py-24 bg-racing-black overflow-hidden">
       {/* Video Testimonials */}
-      <div className="racing-container mt-16">
+      <div className="racing-container">
         <div className="text-center mb-8">
           <h3 className="text-white text-2xl sm:text-3xl font-heading font-bold mb-2">
             Watch Their <span className="text-racing-gold">Stories</span>
