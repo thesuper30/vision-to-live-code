@@ -52,17 +52,6 @@ const corePrograms = [
 
 const trackPrograms = [
   {
-    id: "open-track-mentorship",
-    detailRoute: "/courses/open-track-days",
-    title: "Open Track Days",
-    tagline: "Ride with national champions — champion mentorship at every turn",
-    image: programLevel1,
-    badge: "OPEN",
-    badgeColor: "bg-racing-gold",
-    duration: "1 Day",
-    level: "All Levels",
-  },
-  {
     id: "private-track",
     detailRoute: "/courses/corporate-training",
     title: "Private Track Days (Corporate)",
