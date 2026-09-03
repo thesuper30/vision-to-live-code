@@ -41,7 +41,7 @@ const FounderSection = () => {
           <div className="space-y-6">
             <div>
               <h3 className="font-heading font-bold text-2xl text-white mb-4">
-                From Street Rider to <span className="text-racing-gold">Racing Champion</span>
+                From Aspiring Rider to <span className="text-racing-gold">Racing Champion</span>
               </h3>
               <div className="space-y-4 font-body text-medium-gray leading-relaxed">
                 <p>
