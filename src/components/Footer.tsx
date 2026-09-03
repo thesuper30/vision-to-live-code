@@ -44,7 +44,7 @@ const Footer = () => {
           <div>
             <img src={logo} alt="Mad Rabbit Racing" className="h-14 mb-6" />
             <p className="text-steel-gray text-sm leading-relaxed mb-6">
-              India's premier racing academy. From first lap to championship podium since 2009.
+              India's premier racing academy. From first lap to championship podium.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
