@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useInView, useMotionValue, useSpring }
 import { Link } from "react-router-dom";
 import { useRef, useEffect, useState, useCallback } from "react";
 import heroImage from "@/assets/hero-new.jpg";
+import nowEnrolling from "@/assets/now-enrolling.png.asset.json";
 
 // Animated counter hook
 const useCounter = (target: number, duration = 2000, inView: boolean) => {
