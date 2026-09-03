@@ -1,7 +1,6 @@
 import { Instagram, Facebook, Youtube, Twitter, Phone, Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo-mrr.png";
-import FooterPartnerMarquee from "@/components/FooterPartnerMarquee";
 
 const Footer = () => {
   const quickLinks = [
