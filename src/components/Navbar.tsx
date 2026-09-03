@@ -8,10 +8,10 @@ import { useUserRole } from "@/hooks/useUserRole";
 
 const navItems = [
   { label: "About Us", href: "/about" },
+  { label: "Events", href: "/events" },
   { label: "Programs", href: "/programs" },
   { label: "Racing Team", href: "/racing-team" },
   { label: "Resources", href: "/resources" },
-  { label: "Events", href: "/events" },
   { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
