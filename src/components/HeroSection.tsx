@@ -199,6 +199,24 @@ const HeroSection = () => {
             style={{ y: textY }}
           >
 
+            {/* Now Enrolling Button */}
+            <motion.div
+              className="mb-5 flex justify-center lg:justify-start"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            >
+              <Link to="/events" aria-label="View latest upcoming events">
+                <motion.img
+                  src={nowEnrolling.url}
+                  alt="Now Enrolling"
+                  className="h-10 sm:h-12 w-auto cursor-pointer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.98 }}
+                />
+              </Link>
+            </motion.div>
+
             {/* Main Headline */}
             <div className="mb-6">
               <motion.span
