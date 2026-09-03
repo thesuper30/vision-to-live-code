@@ -95,7 +95,7 @@ const CTASection = () => {
                 </div>
                 <div>
                   <div className="text-sm text-steel-gray">Visit us</div>
-                  <div className="font-heading font-bold text-lg">MMRT, Chennai</div>
+                  <div className="font-heading font-bold text-lg">Bangalore</div>
                 </div>
               </div>
             </div>
