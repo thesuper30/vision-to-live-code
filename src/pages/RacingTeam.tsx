@@ -73,17 +73,20 @@ const RacingTeam = () => {
           badge="RACING TEAM"
         />
 
-        {/* Team Members — Program Card Style */}
+        {/* Racers — Who's Racing For Us */}
         <section id="team" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
-              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Our Team</p>
+              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Racing For Us</p>
               <h2 className="font-heading font-bold text-2xl md:text-3xl text-white uppercase">
-                Meet The <span className="text-racing-gold">Team</span>
+                Meet The <span className="text-racing-gold">Racers</span>
               </h2>
+              <p className="text-steel-gray text-sm mt-3 max-w-xl mx-auto">
+                The riders carrying Mad Rabbit Racing colours into national championship competition — and the categories they're performing in.
+              </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {teamMembers.map((member, index) => (
+              {racers.map((member, index) => (
                 <motion.div
                   key={member.name}
                   initial={{ opacity: 0, y: 30 }}
