@@ -11,7 +11,7 @@ import trackHero from "@/assets/track-mmrt.jpg";
 import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
 import partnerCarousel2 from "@/assets/partner-carousel-2.jpg";
 import partnerCarousel3 from "@/assets/partner-carousel-3.jpg";
-import partnerCarousel4 from "@/assets/partner-carousel-4.jpg";
+
 
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
 import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
