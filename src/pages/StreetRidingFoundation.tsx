@@ -5,7 +5,6 @@ import StackingModules from "@/components/StackingModules";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
-import MadRabbitRiders from "@/components/MadRabbitRiders";
 import WhatToWatch from "@/components/WhatToWatch";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
@@ -65,7 +64,7 @@ const StreetRidingFoundation = () => {
       <main>
         {/* 1. Lead Form / Enquiry */}
         <div id="enquiry" data-submenu-label="Enquiry">
-          <section className="py-12 sm:py-16 bg-dark-gray">
+          <section className="pb-12 pt-28 sm:pb-16 sm:pt-32 bg-dark-gray">
             <div className="racing-container">
               <div className="grid lg:grid-cols-2 gap-8 items-start">
                 <div className="bg-light-gray rounded-2xl overflow-hidden border border-white/[0.08]">
@@ -86,10 +85,7 @@ const StreetRidingFoundation = () => {
 
         <DynamicSubNav />
 
-        {/* 2. Mad Rabbit Riders & Trainers */}
-        <MadRabbitRiders />
-
-        {/* 3. What You'll Learn */}
+        {/* 2. What You'll Learn */}
         <div id="what-youll-learn" data-submenu-label="What You'll Learn">
           <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering everything from basics to advanced riding techniques" />
         </div>
