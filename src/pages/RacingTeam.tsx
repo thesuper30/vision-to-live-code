@@ -4,63 +4,47 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ChampionshipsTable from "@/components/racing-team/ChampionshipsTable";
-import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCategories";
 import RacingTeamCTA from "@/components/racing-team/RacingTeamCTA";
-import WhatToWatch from "@/components/WhatToWatch";
 
 import trackHero from "@/assets/track-hero.jpg";
-import coach1 from "@/assets/coach-1.jpg";
 import abhishekImg from "@/assets/trainers/abhishek.jpg.asset.json";
-import ajayImg from "@/assets/trainers/ajay.jpg.asset.json";
 import jamesImg from "@/assets/trainers/james.jpg.asset.json";
 import mikailImg from "@/assets/trainers/mikail.jpg.asset.json";
 import sachinImg from "@/assets/trainers/sachin.jpg.asset.json";
 import savionImg from "@/assets/trainers/savion.png.asset.json";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 
-const teamMembers = [
+const racers = [
   {
     name: "Abhishek Vasudev",
-    role: "Chief Trainer",
+    category: "Pro-Stock / Superbike Class",
     image: abhishekImg.url,
-    highlights: ["8x National Champion", "15+ Years", "Founder"],
+    highlights: ["8x National Champion", "15+ Years Racing", "Team Principal"],
   },
   {
     name: "Savion Sabu",
-    role: "Trainer",
+    category: "Pro-Stock 165cc",
     image: savionImg.url,
     highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
   {
     name: "Mohamed Mikail",
-    role: "Trainer",
+    category: "SuperSport 300–400cc",
     image: mikailImg.url,
     highlights: ["2x National Champion", "Asia Talent Cup", "Track Record Holder"],
   },
   {
     name: "Sachin Jothees",
-    role: "Trainer",
+    category: "Stock 165cc",
     image: sachinImg.url,
     highlights: ["ADAC Junior Cup", "International Racer", "Rising Star"],
   },
   {
     name: "AS James",
-    role: "Trainer",
+    category: "One Make Championship — Honda NSF 250R",
     image: jamesImg.url,
     highlights: ["Multiple Podiums", "Honda NSF 250R", "Aggressive Style"],
-  },
-  {
-    name: "Ajay Ramanan",
-    role: "Classroom Instructor",
-    image: ajayImg.url,
-    highlights: ["15+ Years Teaching", "Theory Expert", "Strategy"],
-  },
-  {
-    name: "Bernard Mascarenhas",
-    role: "Classroom Instructor",
-    image: coach1,
-    highlights: ["Technical Knowledge", "Race Intelligence", "Discipline"],
   },
 ];
 
@@ -89,17 +73,20 @@ const RacingTeam = () => {
           badge="RACING TEAM"
         />
 
-        {/* Team Members — Program Card Style */}
+        {/* Racers — Who's Racing For Us */}
         <section id="team" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
           <div className="racing-container">
             <div className="text-center mb-12">
-              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Our Team</p>
+              <p className="text-xs uppercase tracking-widest text-electric-cyan font-semibold mb-2">Racing For Us</p>
               <h2 className="font-heading font-bold text-2xl md:text-3xl text-white uppercase">
-                Meet The <span className="text-racing-gold">Team</span>
+                Meet The <span className="text-racing-gold">Racers</span>
               </h2>
+              <p className="text-steel-gray text-sm mt-3 max-w-xl mx-auto">
+                The riders carrying Mad Rabbit Racing colours into national championship competition — and the categories they're performing in.
+              </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {teamMembers.map((member, index) => (
+              {racers.map((member, index) => (
                 <motion.div
                   key={member.name}
                   initial={{ opacity: 0, y: 30 }}
@@ -124,7 +111,9 @@ const RacingTeam = () => {
                       <h3 className="font-heading font-bold text-xl text-white mb-1 group-hover:text-racing-gold transition-colors">
                         {member.name}
                       </h3>
-                      <p className="text-steel-gray text-sm mb-4">{member.role}</p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-racing-black bg-racing-gold px-2.5 py-1 rounded-full mb-4 uppercase tracking-wide">
+                        <Trophy className="w-3 h-3" /> {member.category}
+                      </span>
 
                       <div className="flex flex-wrap gap-2 mb-4">
                         {member.highlights.map((h) => (
@@ -146,9 +135,7 @@ const RacingTeam = () => {
         </section>
 
         <ChampionshipsTable />
-        <RacingGalleryCategories />
-        <WhatToWatch />
-        
+
         <RacingTeamCTA />
       </main>
       <Footer />
