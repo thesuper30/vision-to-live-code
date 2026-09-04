@@ -37,11 +37,6 @@ const partners = [
   { name: "Kari Speedway", logo: kariSpeedwayLogo, type: "Track Partner" },
 ];
 
-const whyChooseUs = [
-  { icon: Bike, title: "High Visibility", description: "High visibility at race tracks and academy events with strong association with speed, performance, and precision." },
-  { icon: Users, title: "Premium Audience", description: "Direct access to youth and premium motorcycling audience through authentic engagement and real experiences." },
-  { icon: Megaphone, title: "Premium Positioning", description: "Premium brand positioning within motorsports with consistent digital impressions via content ecosystem." },
-];
 
 const categories = [
   { icon: Shirt, title: "Bike & Rider Branding", description: "Fairings, tank, visor, helmets, and racing suits branding." },
