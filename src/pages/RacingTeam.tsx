@@ -4,63 +4,47 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ChampionshipsTable from "@/components/racing-team/ChampionshipsTable";
-import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCategories";
 import RacingTeamCTA from "@/components/racing-team/RacingTeamCTA";
-import WhatToWatch from "@/components/WhatToWatch";
 
 import trackHero from "@/assets/track-hero.jpg";
-import coach1 from "@/assets/coach-1.jpg";
 import abhishekImg from "@/assets/trainers/abhishek.jpg.asset.json";
-import ajayImg from "@/assets/trainers/ajay.jpg.asset.json";
 import jamesImg from "@/assets/trainers/james.jpg.asset.json";
 import mikailImg from "@/assets/trainers/mikail.jpg.asset.json";
 import sachinImg from "@/assets/trainers/sachin.jpg.asset.json";
 import savionImg from "@/assets/trainers/savion.png.asset.json";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 
-const teamMembers = [
+const racers = [
   {
     name: "Abhishek Vasudev",
-    role: "Chief Trainer",
+    category: "Pro-Stock / Superbike Class",
     image: abhishekImg.url,
-    highlights: ["8x National Champion", "15+ Years", "Founder"],
+    highlights: ["8x National Champion", "15+ Years Racing", "Team Principal"],
   },
   {
     name: "Savion Sabu",
-    role: "Trainer",
+    category: "Pro-Stock 165cc",
     image: savionImg.url,
     highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
   {
     name: "Mohamed Mikail",
-    role: "Trainer",
+    category: "SuperSport 300–400cc",
     image: mikailImg.url,
     highlights: ["2x National Champion", "Asia Talent Cup", "Track Record Holder"],
   },
   {
     name: "Sachin Jothees",
-    role: "Trainer",
+    category: "Stock 165cc",
     image: sachinImg.url,
     highlights: ["ADAC Junior Cup", "International Racer", "Rising Star"],
   },
   {
     name: "AS James",
-    role: "Trainer",
+    category: "One Make Championship — Honda NSF 250R",
     image: jamesImg.url,
     highlights: ["Multiple Podiums", "Honda NSF 250R", "Aggressive Style"],
-  },
-  {
-    name: "Ajay Ramanan",
-    role: "Classroom Instructor",
-    image: ajayImg.url,
-    highlights: ["15+ Years Teaching", "Theory Expert", "Strategy"],
-  },
-  {
-    name: "Bernard Mascarenhas",
-    role: "Classroom Instructor",
-    image: coach1,
-    highlights: ["Technical Knowledge", "Race Intelligence", "Discipline"],
   },
 ];
 
