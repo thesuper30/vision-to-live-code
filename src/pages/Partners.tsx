@@ -58,14 +58,12 @@ const partnerTestimonials = [
   { quote: "The co-branded events we've run with Mad Rabbit have delivered outstanding ROI.", name: "RiderTech", role: "Technology Partner" },
 ];
 
-const actionImages = [courseGallery1, courseGallery2, courseGallery3];
+const actionImages = [partnerCarousel1, partnerCarousel2, partnerCarousel3];
 const galleryPreviewImages = [
-  { src: courseGallery1, caption: "Partner branding at track events" },
-  { src: courseGallery2, caption: "Sponsored rider gear showcase" },
-  { src: courseGallery3, caption: "Co-branded paddock setup" },
-  { src: courseGallery4, caption: "Partnership activation day" },
-  { src: courseGallery5, caption: "Sponsor banners on track" },
-  { src: courseGallery6, caption: "Partner meet and greet" },
+  { src: partnerCarousel1, caption: "Partner branding at track events" },
+  { src: partnerCarousel2, caption: "Sponsored rider gear showcase" },
+  { src: partnerCarousel3, caption: "Co-branded paddock setup" },
+  { src: partnerCarousel4, caption: "Partnership activation day" },
 ];
 
 const partnerFAQs = [
