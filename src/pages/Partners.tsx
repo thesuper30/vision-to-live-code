@@ -10,12 +10,10 @@ import Documentaries from "@/components/Documentaries";
 import { Link } from "react-router-dom";
 import { ArrowRight, Bike, Users, Megaphone, Shirt, Flag, Camera, Briefcase, Quote } from "lucide-react";
 import trackHero from "@/assets/track-mmrt.jpg";
-import courseGallery1 from "@/assets/course-gallery-1.jpg";
-import courseGallery2 from "@/assets/course-gallery-2.jpg";
-import courseGallery3 from "@/assets/course-gallery-3.jpg";
-import courseGallery4 from "@/assets/course-gallery-4.jpg";
-import courseGallery5 from "@/assets/course-gallery-5.jpg";
-import courseGallery6 from "@/assets/course-gallery-6.jpg";
+import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
+import partnerCarousel2 from "@/assets/partner-carousel-2.jpg";
+import partnerCarousel3 from "@/assets/partner-carousel-3.jpg";
+import partnerCarousel4 from "@/assets/partner-carousel-4.jpg";
 
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
 import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
