@@ -311,10 +311,10 @@ const About = () => {
               <div className="order-2 lg:order-1">
                 <span className="text-pre-heading mb-4 block">WORLD-CLASS VENUES</span>
                 <h2 className="text-white mb-6">
-                  OUR <span className="text-racing-gold">FACILITIES</span>
+                  OUR <span className="text-racing-gold">TRACK PARTNERS</span>
                 </h2>
                 <p className="font-body text-medium-gray mb-8 leading-relaxed">
-                  We partner with India's premier racing circuits to provide the ultimate training environment. Our facilities include professional medical support, state-of-the-art equipment, and dedicated classroom spaces.
+                  We partner with India's premier racing circuits to provide the ultimate training environment — from fast, flowing layouts to technical street-circuit-style tracks.
                 </p>
 
                 <div className="space-y-4">
