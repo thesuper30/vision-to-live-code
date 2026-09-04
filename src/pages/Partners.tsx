@@ -98,22 +98,6 @@ const Partners = () => {
           </div>
         </section>
 
-        <section id="key-benefits" data-submenu-label="Key Benefits" className="py-16 lg:py-24 bg-racing-black">
-          <div className="racing-container">
-            <div className="text-center mb-14">
-              <h2 className="text-white">Why Our Partners <span className="text-racing-gold">Choose Us</span></h2>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {whyChooseUs.map((item) => (
-                <div key={item.title} className="racing-card text-center">
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-racing-gold/10 flex items-center justify-center"><item.icon className="w-7 h-7 text-racing-gold" /></div>
-                  <h4 className="font-heading font-bold text-xl text-white mb-2">{item.title}</h4>
-                  <p className="font-body text-steel-gray text-sm">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section className="py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
           <div className="absolute inset-0 opacity-10"><img src={trackHero} alt="" className="w-full h-full object-cover" /></div>
