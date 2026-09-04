@@ -6,7 +6,7 @@ import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
 import LearningPath from "@/components/LearningPath";
 import DynamicSubNav from "@/components/DynamicSubNav";
-import { Clock, Check, X, ArrowRight, ChevronRight } from "lucide-react";
+import { Clock, ArrowRight, ChevronRight } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
 import programSuperbike from "@/assets/program-superbike-new.jpg";
@@ -75,16 +75,6 @@ const trackPrograms = [
   },
 ];
 
-const comparisonData = [
-  { feature: "Skill Level", foundation: "Beginner → Intermediate", advanced: "Advanced", superbike: "All Levels", oneOnOne: "Custom" },
-  { feature: "Duration", foundation: "4 Days (2+2)", advanced: "2 Days", superbike: "1 Day", oneOnOne: "Flexible" },
-  { feature: "Batch Size", foundation: "8-10", advanced: "6-8", superbike: "4-6", oneOnOne: "1" },
-  { feature: "Bike Included", foundation: true, advanced: true, superbike: false, oneOnOne: "Optional" },
-  { feature: "Certificate", foundation: true, advanced: true, superbike: true, oneOnOne: false },
-  { feature: "Video Analysis", foundation: "Level 2", advanced: "Advanced", superbike: "Full Session", oneOnOne: "Comprehensive" },
-  { feature: "Data Logging", foundation: false, advanced: true, superbike: "Telemetry", oneOnOne: true },
-  { feature: "Best For", foundation: "First Track Day", advanced: "Pro Racing", superbike: "SBK Owners", oneOnOne: "Personal Goals" },
-];
 
 const ProgramCard = ({ program }: { program: typeof corePrograms[0] }) => (
   <Link
@@ -198,51 +188,6 @@ const Programs = () => {
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {trackPrograms.map((p) => <ProgramCard key={p.id} program={p} />)}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Compare Programs */}
-        <section id="compare-programs" data-submenu-label="Compare Programs" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <span className="text-pre-heading mb-4 block">COMPARE PROGRAMS</span>
-              <h2 className="text-white">
-                Compare Track Training Programs: <span className="text-racing-gold">Choose Wisely</span>
-              </h2>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full bg-light-gray rounded-2xl overflow-hidden shadow-lg">
-                <thead>
-                  <tr className="bg-dark-gray text-white">
-                    <th className="p-5 text-left font-heading font-bold uppercase text-sm">Feature</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 1 & 2</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Level 3 & 4</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">Superbike</th>
-                    <th className="p-5 text-center font-heading font-bold uppercase text-sm">One-on-One</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonData.map((row, index) => (
-                    <tr key={row.feature} className={`border-t border-white/[0.05] ${index % 2 === 0 ? "bg-light-gray" : "bg-dark-gray/50"}`}>
-                      <td className="p-5 font-body font-semibold text-white">{row.feature}</td>
-                      {["foundation", "advanced", "superbike", "oneOnOne"].map((key) => {
-                        const val = row[key as keyof typeof row];
-                        return (
-                          <td key={key} className={`p-5 text-center ${key === "superbike" ? "bg-racing-gold/5" : ""}`}>
-                            {typeof val === "boolean" ? (
-                              val ? <Check className="w-5 h-5 text-racing-gold mx-auto" /> : <X className="w-5 h-5 text-medium-gray mx-auto" />
-                            ) : (
-                              <span className="font-body text-steel-gray text-sm">{val}</span>
-                            )}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           </div>
         </section>
