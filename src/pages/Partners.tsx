@@ -6,7 +6,7 @@ import DynamicSubNav from "@/components/DynamicSubNav";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import { Link } from "react-router-dom";
-import { ArrowRight, Bike, Users, Megaphone, Shirt, Flag, Camera, Briefcase } from "lucide-react";
+import { ArrowRight, Shirt, Flag, Camera, Briefcase } from "lucide-react";
 import trackHero from "@/assets/track-mmrt.jpg";
 import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
 import partnerCarousel2 from "@/assets/partner-carousel-2.jpg";
