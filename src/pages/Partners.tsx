@@ -2,18 +2,16 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
-import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
-import ProgramBlogPreview from "@/components/program/ProgramBlogPreview";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import { Link } from "react-router-dom";
-import { ArrowRight, Bike, Users, Megaphone, Shirt, Flag, Camera, Briefcase, Quote } from "lucide-react";
+import { ArrowRight, Shirt, Flag, Camera, Briefcase } from "lucide-react";
 import trackHero from "@/assets/track-mmrt.jpg";
 import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
 import partnerCarousel2 from "@/assets/partner-carousel-2.jpg";
 import partnerCarousel3 from "@/assets/partner-carousel-3.jpg";
-import partnerCarousel4 from "@/assets/partner-carousel-4.jpg";
+
 
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
 import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
@@ -39,11 +37,6 @@ const partners = [
   { name: "Kari Speedway", logo: kariSpeedwayLogo, type: "Track Partner" },
 ];
 
-const whyChooseUs = [
-  { icon: Bike, title: "High Visibility", description: "High visibility at race tracks and academy events with strong association with speed, performance, and precision." },
-  { icon: Users, title: "Premium Audience", description: "Direct access to youth and premium motorcycling audience through authentic engagement and real experiences." },
-  { icon: Megaphone, title: "Premium Positioning", description: "Premium brand positioning within motorsports with consistent digital impressions via content ecosystem." },
-];
 
 const categories = [
   { icon: Shirt, title: "Bike & Rider Branding", description: "Fairings, tank, visor, helmets, and racing suits branding." },
@@ -52,19 +45,7 @@ const categories = [
   { icon: Briefcase, title: "Academy & Events", description: "Infrastructure branding, track days, academy sessions, and workshop exposure." },
 ];
 
-const partnerTestimonials = [
-  { quote: "Partnering with Mad Rabbit Racing gave us direct access to a highly engaged motorsport community.", name: "Racing Gear Co.", role: "Gear Partner" },
-  { quote: "Our association with Mad Rabbit has strengthened our positioning in the Indian motorsport market.", name: "Circuit India", role: "Track Partner" },
-  { quote: "The co-branded events we've run with Mad Rabbit have delivered outstanding ROI.", name: "RiderTech", role: "Technology Partner" },
-];
-
 const actionImages = [partnerCarousel1, partnerCarousel2, partnerCarousel3];
-const galleryPreviewImages = [
-  { src: partnerCarousel1, caption: "Partner branding at track events" },
-  { src: partnerCarousel2, caption: "Sponsored rider gear showcase" },
-  { src: partnerCarousel3, caption: "Co-branded paddock setup" },
-  { src: partnerCarousel4, caption: "Partnership activation day" },
-];
 
 const partnerFAQs = [
   { title: "Partnership Basics", icon: "🤝", items: [
@@ -112,22 +93,6 @@ const Partners = () => {
           </div>
         </section>
 
-        <section id="key-benefits" data-submenu-label="Key Benefits" className="py-16 lg:py-24 bg-racing-black">
-          <div className="racing-container">
-            <div className="text-center mb-14">
-              <h2 className="text-white">Why Our Partners <span className="text-racing-gold">Choose Us</span></h2>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {whyChooseUs.map((item) => (
-                <div key={item.title} className="racing-card text-center">
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-racing-gold/10 flex items-center justify-center"><item.icon className="w-7 h-7 text-racing-gold" /></div>
-                  <h4 className="font-heading font-bold text-xl text-white mb-2">{item.title}</h4>
-                  <p className="font-body text-steel-gray text-sm">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section className="py-16 lg:py-24 bg-dark-gray relative overflow-hidden">
           <div className="absolute inset-0 opacity-10"><img src={trackHero} alt="" className="w-full h-full object-cover" /></div>
@@ -166,27 +131,6 @@ const Partners = () => {
         </section>
 
         <DynamicSubNav />
-        <div id="partner-gallery" data-submenu-label="Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="partner-blogs" data-submenu-label="Blogs & Articles"><ProgramBlogPreview hidePreHeading /></div>
-        <div id="partner-testimonials" data-submenu-label="Testimonials">
-          <section className="py-16 lg:py-24 bg-dark-gray">
-            <div className="racing-container">
-              <div className="text-center mb-14">
-                <p className="text-pre-heading mb-3">TESTIMONIALS</p>
-                <h2 className="text-white">What Our Partners <span className="text-racing-gold">Say</span></h2>
-              </div>
-              <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                {partnerTestimonials.map((t) => (
-                  <div key={t.name} className="bg-light-gray rounded-xl p-6 border border-white/[0.08]">
-                    <Quote className="w-8 h-8 text-racing-gold/20 mb-3" />
-                    <p className="font-body text-steel-gray text-sm leading-relaxed mb-6">"{t.quote}"</p>
-                    <div><h4 className="font-heading font-semibold text-white text-sm">{t.name}</h4><p className="text-xs text-racing-gold">{t.role}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        </div>
         <div id="partner-faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={partnerFAQs} programName="partnerships" /></div>
 
         <WhatToWatch />
