@@ -7,7 +7,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
-import MadRabbitRiders from "@/components/MadRabbitRiders";
 import WhatToWatch from "@/components/WhatToWatch";
 import Documentaries from "@/components/Documentaries";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
@@ -90,8 +89,6 @@ const CorporateTraining = () => {
         </div>
 
         <DynamicSubNav />
-        <MadRabbitRiders />
-
         <div id="what-youll-learn" data-submenu-label="What You'll Learn">
           <StackingModules modules={highlights} heading="What We Handle" />
         </div>
