@@ -111,7 +111,9 @@ const RacingTeam = () => {
                       <h3 className="font-heading font-bold text-xl text-white mb-1 group-hover:text-racing-gold transition-colors">
                         {member.name}
                       </h3>
-                      <p className="text-steel-gray text-sm mb-4">{member.role}</p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-racing-black bg-racing-gold px-2.5 py-1 rounded-full mb-4 uppercase tracking-wide">
+                        <Trophy className="w-3 h-3" /> {member.category}
+                      </span>
 
                       <div className="flex flex-wrap gap-2 mb-4">
                         {member.highlights.map((h) => (
@@ -133,9 +135,7 @@ const RacingTeam = () => {
         </section>
 
         <ChampionshipsTable />
-        <RacingGalleryCategories />
-        <WhatToWatch />
-        
+
         <RacingTeamCTA />
       </main>
       <Footer />
