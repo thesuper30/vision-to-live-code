@@ -217,6 +217,42 @@ export type Database = {
         }
         Relationships: []
       }
+      media_enquiries: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          organization: string | null
+          phone: string | null
+          preferred_trainer: string | null
+          subject: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          organization?: string | null
+          phone?: string | null
+          preferred_trainer?: string | null
+          subject: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          organization?: string | null
+          phone?: string | null
+          preferred_trainer?: string | null
+          subject?: string
+        }
+        Relationships: []
+      }
       motorbikes: {
         Row: {
           brand: string
