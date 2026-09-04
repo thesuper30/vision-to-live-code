@@ -11,7 +11,6 @@ const navItems = [
   { label: "Events", href: "/events" },
   { label: "Programs", href: "/programs" },
   { label: "Racing Team", href: "/racing-team" },
-  { label: "Resources", href: "/resources" },
   { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];

@@ -17,7 +17,7 @@ import RacingTeam from "./pages/RacingTeam";
 import Blog from "./pages/Blog";
 import Testimonials from "./pages/Testimonials";
 import Safety from "./pages/Safety";
-import Resources from "./pages/Resources";
+
 import EventDetail from "./pages/EventDetail";
 import Partnership from "./pages/Partnership";
 import StreetRidingFoundation from "./pages/StreetRidingFoundation";
@@ -75,7 +75,7 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/safety" element={<Safety />} />
-            <Route path="/resources" element={<Resources />} />
+            
             <Route path="/partnership" element={<Partnership />} />
             <Route path="/partners" element={<Partners />} />
             <Route path="/become-a-partner" element={<BecomePartner />} />

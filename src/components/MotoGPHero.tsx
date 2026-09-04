@@ -17,7 +17,6 @@ const quickTabs = [
   { label: "Programs", to: "/programs" },
   { label: "Events", to: "/events" },
   { label: "Racing Team", to: "/racing-team" },
-  { label: "Resources", to: "/resources" },
 ];
 
 const MotoGPHero = ({
