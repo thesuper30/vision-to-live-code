@@ -10,12 +10,10 @@ import Documentaries from "@/components/Documentaries";
 import { Link } from "react-router-dom";
 import { ArrowRight, Bike, Users, Megaphone, Shirt, Flag, Camera, Briefcase, Quote } from "lucide-react";
 import trackHero from "@/assets/track-mmrt.jpg";
-import courseGallery1 from "@/assets/course-gallery-1.jpg";
-import courseGallery2 from "@/assets/course-gallery-2.jpg";
-import courseGallery3 from "@/assets/course-gallery-3.jpg";
-import courseGallery4 from "@/assets/course-gallery-4.jpg";
-import courseGallery5 from "@/assets/course-gallery-5.jpg";
-import courseGallery6 from "@/assets/course-gallery-6.jpg";
+import partnerCarousel1 from "@/assets/partner-carousel-1.jpg";
+import partnerCarousel2 from "@/assets/partner-carousel-2.jpg";
+import partnerCarousel3 from "@/assets/partner-carousel-3.jpg";
+import partnerCarousel4 from "@/assets/partner-carousel-4.jpg";
 
 import tvsRacingLogo from "@/assets/logos/tvs-racing.png";
 import mrfTyresLogo from "@/assets/logos/mrf-tyres.jpg";
@@ -60,14 +58,12 @@ const partnerTestimonials = [
   { quote: "The co-branded events we've run with Mad Rabbit have delivered outstanding ROI.", name: "RiderTech", role: "Technology Partner" },
 ];
 
-const actionImages = [courseGallery1, courseGallery2, courseGallery3];
+const actionImages = [partnerCarousel1, partnerCarousel2, partnerCarousel3];
 const galleryPreviewImages = [
-  { src: courseGallery1, caption: "Partner branding at track events" },
-  { src: courseGallery2, caption: "Sponsored rider gear showcase" },
-  { src: courseGallery3, caption: "Co-branded paddock setup" },
-  { src: courseGallery4, caption: "Partnership activation day" },
-  { src: courseGallery5, caption: "Sponsor banners on track" },
-  { src: courseGallery6, caption: "Partner meet and greet" },
+  { src: partnerCarousel1, caption: "Partner branding at track events" },
+  { src: partnerCarousel2, caption: "Sponsored rider gear showcase" },
+  { src: partnerCarousel3, caption: "Co-branded paddock setup" },
+  { src: partnerCarousel4, caption: "Partnership activation day" },
 ];
 
 const partnerFAQs = [
