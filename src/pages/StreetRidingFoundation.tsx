@@ -1,21 +1,15 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Settings, Bike, Gauge, Target, Eye, CornerDownRight, Shield } from "lucide-react";
-import ExpertTrainers from "@/components/ExpertTrainers";
 import StackingModules from "@/components/StackingModules";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
 import MadRabbitRiders from "@/components/MadRabbitRiders";
 import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
-import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
-import ProgramStudentGallery from "@/components/ProgramStudentGallery";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
-import ResourcesTestimonials from "@/components/resources/ResourcesTestimonials";
 import ResourcesSafety from "@/components/resources/ResourcesSafety";
 import courseGallery1 from "@/assets/course-gallery-1.jpg";
 import courseGallery2 from "@/assets/course-gallery-2.jpg";
@@ -37,7 +31,6 @@ const modules = [
   { icon: Settings, title: "COUNTERSTEERING", description: "Practicing countersteering to initiate turns with precision." },
 ];
 
-const galleryImages = [courseGallery1, courseGallery2, courseGallery3, courseGallery4, courseGallery5, courseGallery6];
 const galleryPreviewImages = [
   { src: courseGallery1, caption: "Foundation training session" },
   { src: courseGallery2, caption: "On-track coaching" },
@@ -70,13 +63,7 @@ const StreetRidingFoundation = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>
-        {/* 1. Hero */}
-        <ProgramHeroBanner
-          headline="Premier Riding Foundations & Track-Based Training in India"
-          nextBatchDate="Next batch: April 20"
-        />
-
-        {/* 2. Lead Form / Enquiry */}
+        {/* 1. Lead Form / Enquiry */}
         <div id="enquiry" data-submenu-label="Enquiry">
           <section className="py-12 sm:py-16 bg-dark-gray">
             <div className="racing-container">
@@ -99,38 +86,23 @@ const StreetRidingFoundation = () => {
 
         <DynamicSubNav />
 
-        {/* 3. Mad Rabbit Riders & Trainers */}
+        {/* 2. Mad Rabbit Riders & Trainers */}
         <MadRabbitRiders />
 
-        {/* 4. What You'll Learn */}
+        {/* 3. What You'll Learn */}
         <div id="what-youll-learn" data-submenu-label="What You'll Learn">
           <StackingModules modules={modules} heading="What You Will Learn" subheading="9 modules covering everything from basics to advanced riding techniques" />
         </div>
 
-        {/* 5. Video Testimonials */}
-        <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
-
-        {/* 6. Expert Trainers */}
-        <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
-
-        {/* 7. Success Stories */}
-        <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
-
-        {/* 8. Hear Your Mentors */}
-        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors"><Documentaries /></div>
-
-        {/* 9. Student Achievements */}
-        <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery images={galleryImages} /></div>
-
-        {/* 10. Track Gallery */}
+        {/* 4. Track Gallery */}
         <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 
         <WhatToWatch />
 
-        {/* 11. Safety */}
+        {/* 5. Safety */}
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
 
-        {/* 12. FAQs */}
+        {/* 6. FAQs */}
         <div id="faqs" data-submenu-label="FAQs">
           <ProgramFAQSection faqData={faqData} programName="Level 1 & 2 — Riding Foundations" />
         </div>
