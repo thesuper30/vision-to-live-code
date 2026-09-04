@@ -50,19 +50,7 @@ const categories = [
   { icon: Briefcase, title: "Academy & Events", description: "Infrastructure branding, track days, academy sessions, and workshop exposure." },
 ];
 
-const partnerTestimonials = [
-  { quote: "Partnering with Mad Rabbit Racing gave us direct access to a highly engaged motorsport community.", name: "Racing Gear Co.", role: "Gear Partner" },
-  { quote: "Our association with Mad Rabbit has strengthened our positioning in the Indian motorsport market.", name: "Circuit India", role: "Track Partner" },
-  { quote: "The co-branded events we've run with Mad Rabbit have delivered outstanding ROI.", name: "RiderTech", role: "Technology Partner" },
-];
-
 const actionImages = [partnerCarousel1, partnerCarousel2, partnerCarousel3];
-const galleryPreviewImages = [
-  { src: partnerCarousel1, caption: "Partner branding at track events" },
-  { src: partnerCarousel2, caption: "Sponsored rider gear showcase" },
-  { src: partnerCarousel3, caption: "Co-branded paddock setup" },
-  { src: partnerCarousel4, caption: "Partnership activation day" },
-];
 
 const partnerFAQs = [
   { title: "Partnership Basics", icon: "🤝", items: [
