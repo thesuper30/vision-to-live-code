@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 const stages = [
   {
     level: 1,
-    name: "Level 1 — Noob",
+    name: "Level 1 — Beginner",
     description: "Learn the absolute basics of track riding",
     group: "Foundation",
     groupColor: "bg-racing-gold",
@@ -13,7 +13,7 @@ const stages = [
   },
   {
     level: 2,
-    name: "Level 2 — Rookie Rider",
+    name: "Level 2 — Intermediate",
     description: "Build confidence and core technique",
     group: "Foundation",
     groupColor: "bg-racing-gold",
@@ -22,7 +22,7 @@ const stages = [
   },
   {
     level: 3,
-    name: "Level 3 — Pro",
+    name: "Level 3 — Expert",
     description: "Master advanced body position and trail braking",
     group: "Advanced",
     groupColor: "bg-orange-500",
@@ -31,7 +31,7 @@ const stages = [
   },
   {
     level: 4,
-    name: "Level 4 — Champion",
+    name: "Level 4 — Pro",
     description: "Racecraft, precision, and speed consistency",
     group: "Advanced",
     groupColor: "bg-orange-500",
@@ -40,7 +40,7 @@ const stages = [
   },
   {
     level: 5,
-    name: "Level 5 — Superbike",
+    name: "Level 5 — Racer",
     description: "Elite control of high-performance machines",
     group: "Premium",
     groupColor: "bg-electric-cyan",
