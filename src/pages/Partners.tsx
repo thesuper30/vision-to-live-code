@@ -131,27 +131,6 @@ const Partners = () => {
         </section>
 
         <DynamicSubNav />
-        <div id="partner-gallery" data-submenu-label="Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
-        <div id="partner-blogs" data-submenu-label="Blogs & Articles"><ProgramBlogPreview hidePreHeading /></div>
-        <div id="partner-testimonials" data-submenu-label="Testimonials">
-          <section className="py-16 lg:py-24 bg-dark-gray">
-            <div className="racing-container">
-              <div className="text-center mb-14">
-                <p className="text-pre-heading mb-3">TESTIMONIALS</p>
-                <h2 className="text-white">What Our Partners <span className="text-racing-gold">Say</span></h2>
-              </div>
-              <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                {partnerTestimonials.map((t) => (
-                  <div key={t.name} className="bg-light-gray rounded-xl p-6 border border-white/[0.08]">
-                    <Quote className="w-8 h-8 text-racing-gold/20 mb-3" />
-                    <p className="font-body text-steel-gray text-sm leading-relaxed mb-6">"{t.quote}"</p>
-                    <div><h4 className="font-heading font-semibold text-white text-sm">{t.name}</h4><p className="text-xs text-racing-gold">{t.role}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        </div>
         <div id="partner-faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={partnerFAQs} programName="partnerships" /></div>
 
         <WhatToWatch />
