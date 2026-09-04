@@ -86,7 +86,7 @@ const ProgramBlogPreview = ({ hidePreHeading = false }: ProgramBlogPreviewProps)
           ))}
         </div>
         <div className="text-center mt-10">
-          <Link to="/resources#blog" className="btn-secondary text-sm">View All Articles</Link>
+          <Link to="/blog" className="btn-secondary text-sm">View All Articles</Link>
         </div>
       </div>
     </section>

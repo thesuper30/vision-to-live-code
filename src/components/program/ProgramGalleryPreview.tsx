@@ -44,7 +44,7 @@ const ProgramGalleryPreview = ({ images }: ProgramGalleryPreviewProps) => {
           ))}
         </div>
         <div className="text-center mt-10">
-          <Link to="/resources#gallery" className="btn-secondary text-sm">View Full Gallery</Link>
+          <Link to="/gallery" className="btn-secondary text-sm">View Full Gallery</Link>
         </div>
       </div>
     </section>
