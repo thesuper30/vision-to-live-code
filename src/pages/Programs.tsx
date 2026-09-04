@@ -6,6 +6,7 @@ import MotoGPHero from "@/components/MotoGPHero";
 import ExpertTrainers from "@/components/ExpertTrainers";
 import LearningPath from "@/components/LearningPath";
 import DynamicSubNav from "@/components/DynamicSubNav";
+import RacingGalleryCategories from "@/components/racing-team/RacingGalleryCategories";
 import { Clock, ArrowRight, ChevronRight } from "lucide-react";
 import programLevel1 from "@/assets/program-level1-new.jpg";
 import programLevel3 from "@/assets/program-level3-new.jpg";
@@ -191,6 +192,11 @@ const Programs = () => {
             </div>
           </div>
         </section>
+
+        {/* 5. Gallery — Life On & Off The Track */}
+        <div id="gallery" data-submenu-label="Gallery">
+          <RacingGalleryCategories />
+        </div>
 
         {/* 6. Expert Trainers */}
         <div id="expert-trainers" data-submenu-label="Expert Trainers">
