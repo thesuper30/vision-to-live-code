@@ -79,7 +79,7 @@ const facilities = [
   { name: "Madras Motor Race Track (MMRT)", location: "Chennai, Tamil Nadu" },
   { name: "Kari Motor Speedway", location: "Coimbatore, Tamil Nadu" },
   { name: "Buddh International Circuit (BIC)", location: "Greater Noida, UP" },
-  { name: "CoASTT Motorsport", location: "Hyderabad, Telangana" },
+  { name: "CoASTT Motorsport", location: "Coimbatore, Tamil Nadu" },
 ];
 
 const aboutNavItems = [
