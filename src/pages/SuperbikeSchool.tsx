@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
 import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
+
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import VideoTestimonialsSection from "@/components/VideoTestimonialsSection";
@@ -96,7 +96,6 @@ const SuperbikeSchool = () => {
         <div id="video-testimonials" data-submenu-label="Video Testimonials"><VideoTestimonialsSection /></div>
         <div id="expert-trainers" data-submenu-label="Expert Trainers"><ExpertTrainers /></div>
         <div id="success-stories" data-submenu-label="Success Stories"><ResourcesTestimonials /></div>
-        <div id="hear-your-mentors" data-submenu-label="Hear Your Mentors"><Documentaries /></div>
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="Superbike School Graduates" images={galleryImages} /></div>
         <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 

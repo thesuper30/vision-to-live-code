@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
+
 import { Calendar, MapPin, Users, Check, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
 import eventsBannerImg from "@/assets/track-hero.jpg";
@@ -409,7 +409,6 @@ const Events = () => {
         </section>
 
         <WhatToWatch />
-        <Documentaries />
       </main>
       <Footer />
     </div>

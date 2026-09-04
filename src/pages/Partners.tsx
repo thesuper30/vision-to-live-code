@@ -4,7 +4,7 @@ import MotoGPHero from "@/components/MotoGPHero";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import WhatToWatch from "@/components/WhatToWatch";
-import Documentaries from "@/components/Documentaries";
+
 import { Link } from "react-router-dom";
 import { ArrowRight, Shirt, Flag, Camera, Briefcase } from "lucide-react";
 import trackHero from "@/assets/track-mmrt.jpg";
@@ -134,7 +134,6 @@ const Partners = () => {
         <div id="partner-faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={partnerFAQs} programName="partnerships" /></div>
 
         <WhatToWatch />
-        <Documentaries />
 
         <section className="py-16 bg-racing-black">
           <div className="racing-container text-center">
