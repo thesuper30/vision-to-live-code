@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
-import micLayout from "@/assets/circuits/Madras_Motor.jpg.asset.json";
 import bicLayout from "@/assets/circuits/Buddh_International_Circuit.jpg.asset.json";
 import coasttLayout from "@/assets/circuits/CoASTT.jpg.asset.json";
 import aruaniLayout from "@/assets/circuits/Arunai_Grid.jpg.asset.json";
