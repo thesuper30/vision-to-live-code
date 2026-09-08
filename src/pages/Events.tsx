@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import WhatToWatch from "@/components/WhatToWatch";
 
-import { Calendar, MapPin, Users, Check, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
+import { Calendar, MapPin, Users, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
 import eventsBannerImg from "@/assets/track-hero.jpg";
 import eventImg1 from "@/assets/events/event-1.jpg";
@@ -82,12 +82,6 @@ const pastEvents = [
   { title: "Corporate Training - TechCorp", date: "Dec 15, 2025", location: "BIC", students: 25 },
 ];
 
-const corporatePackages = [
-  { name: "Bronze", pax: "15 Pax", duration: "Half-day", features: ["Training bikes", "Basic coaching", "Certificates"] },
-  { name: "Silver", pax: "25 Pax", duration: "Full-day", features: ["Full coaching", "Meals included", "Team Awards"], popular: true },
-  { name: "Gold", pax: "40 Pax", duration: "Full-day Premium", features: ["Photo/Video package", "Merchandise", "Awards ceremony"] },
-  { name: "Platinum", pax: "40+ Pax", duration: "Multi-day", features: ["Exclusive booking", "Awards Gala", "Full customization"] },
-];
 
 const galleryImages = [
   { src: eventImg1, alt: "Track training session" },
