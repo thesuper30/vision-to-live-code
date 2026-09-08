@@ -80,7 +80,8 @@ const FloatingPopup = () => {
             <h4 className="font-heading font-bold text-racing-black text-sm mb-1">
               Open Track Day — MadRabbit Racing
             </h4>
-            <p className="text-xs text-gray-500 mb-4">{nextEventDate || "Loading..."}</p>
+            <p className="text-xs text-racing-black/70 font-medium mb-1">Mad rides track day and academy</p>
+            <p className="text-xs text-gray-500 mb-4">18-19 September 2026 · 10:00 AM</p>
             <Link
               to="/first-racing-form"
               onClick={dismiss}
