@@ -178,10 +178,15 @@ const Events = () => {
   const [loadingEvents, setLoadingEvents] = useState(true);
   const { hash } = useLocation();
 
+  const isRacingChallenge = (event: DBEvent) =>
+    event.program === "Racing Challenge" ||
+    event.title.toLowerCase().includes("racing challenge") ||
+    event.title.toLowerCase().includes("mrf indian national racing challenge");
+
   useEffect(() => {
     const fetchEvents = async () => {
       const { data } = await supabase.from("events").select("*").eq("is_active", true).order("start_date", { ascending: true });
-      setDbEvents((data as any as DBEvent[]) || []);
+      setDbEvents(((data as any as DBEvent[]) || []).filter((e) => !isRacingChallenge(e)));
       setLoadingEvents(false);
     };
     fetchEvents();
