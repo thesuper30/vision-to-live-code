@@ -120,7 +120,6 @@ const getProgramRoute = (program: string) => {
     case "1-on-1": return "/courses/one-on-one-coaching";
     case "Corporate": return "/courses/corporate-training";
     case "Open Track": return "/courses/open-track-days";
-    case "Racing Challenge": return "/racing-team";
     case "Academy Track Day": return "/programs";
     default: return "/programs";
   }
@@ -132,7 +131,6 @@ const getProgramBadgeColor = (program: string) => {
     case "Level 3 & 4": return "bg-racing-gold text-racing-black";
     case "Superbike": return "bg-red-500 text-white";
     case "1-on-1": return "bg-electric-cyan text-racing-black";
-    case "Racing Challenge": return "bg-red-500 text-white";
     case "Academy Track Day": return "bg-racing-gold text-racing-black";
     default: return "bg-racing-gold text-racing-black";
   }
@@ -180,10 +178,15 @@ const Events = () => {
   const [loadingEvents, setLoadingEvents] = useState(true);
   const { hash } = useLocation();
 
+  const isRacingChallenge = (event: DBEvent) =>
+    event.program === "Racing Challenge" ||
+    event.title.toLowerCase().includes("racing challenge") ||
+    event.title.toLowerCase().includes("mrf indian national racing challenge");
+
   useEffect(() => {
     const fetchEvents = async () => {
       const { data } = await supabase.from("events").select("*").eq("is_active", true).order("start_date", { ascending: true });
-      setDbEvents((data as any as DBEvent[]) || []);
+      setDbEvents(((data as any as DBEvent[]) || []).filter((e) => !isRacingChallenge(e)));
       setLoadingEvents(false);
     };
     fetchEvents();
@@ -224,11 +227,11 @@ const Events = () => {
             </div>
             {loadingEvents ? (
               <div className="flex justify-center py-12"><div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" /></div>
-            ) : (dbEvents.length === 0 ? dummyEvents : dbEvents).length === 0 ? (
+            ) : (dbEvents.length === 0 ? dummyEvents.filter((e) => !isRacingChallenge(e)) : dbEvents).length === 0 ? (
               <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
             ) : (
               <div className="space-y-4 max-w-4xl mx-auto mb-10">
-                {(dbEvents.length === 0 ? dummyEvents : dbEvents).map((event) => {
+                {(dbEvents.length === 0 ? dummyEvents.filter((e) => !isRacingChallenge(e)) : dbEvents).map((event) => {
                   const hasLowSpots = event.spots_left <= 5;
                   return (
                     <div
