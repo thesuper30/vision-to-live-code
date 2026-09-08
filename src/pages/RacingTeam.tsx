@@ -24,7 +24,7 @@ const racers = [
   },
   {
     name: "Savion Sabu",
-    category: "Pro-Stock",
+    category: "Pro Stock 200-300cc",
     image: savionImg.url,
     highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
