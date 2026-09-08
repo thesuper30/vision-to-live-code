@@ -69,6 +69,17 @@ const PageFAQSection = ({ faqs, title = "Frequently Asked Questions" }: PageFAQS
             );
           })}
         </div>
+
+        <div className="text-center mt-12">
+          <p className="text-steel-gray mb-4">For any other queries call</p>
+          <a
+            href="tel:+919148642590"
+            className="inline-flex items-center gap-2 btn-primary text-sm"
+          >
+            <Phone className="w-4 h-4" />
+            +91 91486 42590
+          </a>
+        </div>
       </div>
     </section>
   );

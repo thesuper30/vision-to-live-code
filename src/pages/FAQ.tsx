@@ -213,22 +213,15 @@ const FAQ = () => {
           
           <div className="racing-container relative z-10 text-center">
             <h2 className="text-white mb-6">
-              STILL HAVE <span className="text-gradient-cyan">QUESTIONS?</span>
+              FOR ANY OTHER <span className="text-gradient-cyan">QUERIES CALL</span>
             </h2>
-            <p className="font-body text-lg text-steel-gray/80 max-w-xl mx-auto mb-8 leading-relaxed">
-              Can't find what you're looking for? Our team is ready to help you with any specific queries.
-            </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact" className="btn-primary">
-                Contact Us
-              </Link>
               <a
-                href="https://wa.me/919148642590"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-accent"
+                href="tel:+919148642590"
+                className="btn-primary inline-flex items-center gap-2"
               >
-                WhatsApp Us
+                <Phone className="w-5 h-5" />
+                +91 91486 42590
               </a>
             </div>
           </div>
