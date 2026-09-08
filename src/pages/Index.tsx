@@ -14,7 +14,6 @@ import LogoMarquee from "@/components/LogoMarquee";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import PageFAQSection from "@/components/PageFAQSection";
-import WhatToWatch from "@/components/WhatToWatch";
 
 import heroImage from "@/assets/hero-new.jpg";
 
@@ -51,7 +50,6 @@ const Index = () => {
         <TestimonialsSection />
         <CoachesSection />
         <MagneticGallery />
-        <WhatToWatch />
         
         <LogoMarquee />
         <PageFAQSection faqs={homeFaqs} title="Common questions about Mad Rabbit Racing" />

@@ -5,7 +5,6 @@ import StackingModules from "@/components/StackingModules";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
-import WhatToWatch from "@/components/WhatToWatch";
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
 import ProgramGalleryPreview from "@/components/program/ProgramGalleryPreview";
@@ -93,7 +92,6 @@ const StreetRidingFoundation = () => {
         {/* 4. Track Gallery */}
         <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 
-        <WhatToWatch />
 
         {/* 5. Safety */}
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>

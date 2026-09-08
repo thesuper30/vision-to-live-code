@@ -4,7 +4,6 @@ import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
-import WhatToWatch from "@/components/WhatToWatch";
 
 import { Calendar, MapPin, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
@@ -362,7 +361,6 @@ const Events = () => {
           </div>
         </section>
 
-        <WhatToWatch />
       </main>
       <Footer />
     </div>
