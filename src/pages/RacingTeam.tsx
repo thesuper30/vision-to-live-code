@@ -24,7 +24,7 @@ const racers = [
   },
   {
     name: "Savion Sabu",
-    category: "Pro-Stock 165cc",
+    category: "Pro-Stock",
     image: savionImg.url,
     highlights: ["3x Vice Champion", "MSBK", "Thailand Talent Cup"],
   },
@@ -36,7 +36,7 @@ const racers = [
   },
   {
     name: "Sachin Jothees",
-    category: "Stock 165cc",
+    category: "Stock",
     image: sachinImg.url,
     highlights: ["ADAC Junior Cup", "International Racer", "Rising Star"],
   },
