@@ -54,6 +54,8 @@ const faqData = [
   { title: "Pricing & Booking", icon: "💰", items: [
     { question: "How do we get a quote?", answer: "Fill out the enquiry form on this page or contact us directly." },
     { question: "How far in advance should we book?", answer: "We recommend 4-6 weeks in advance." },
+    { question: "Do participants need their own motorcycle?", answer: "No! For most programs, we provide track-ready motorcycles as part of the package. We also have track-ready motorcycles on rent in case participants can't get their own." },
+    { question: "Do participants need their own riding gear?", answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets." },
   ]},
 ];
 

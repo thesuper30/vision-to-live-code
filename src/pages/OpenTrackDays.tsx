@@ -62,7 +62,7 @@ const faqData = [
   ]},
   { title: "Registration", icon: "📝", items: [
     { question: "How do I register?", answer: "Enquire through the form on this page or visit our Events page." },
-    { question: "What bike and gear do I need?", answer: "Bring your own bike. Full safety gear is mandatory." },
+    { question: "What bike and gear do I need?", answer: "Bring your own bike. Full safety gear is mandatory. We also have track-ready motorcycles on rent in case you can't get your own, and a limited number of safety riding gear on rent except helmets." },
   ]},
 ];
 

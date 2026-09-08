@@ -58,6 +58,8 @@ const faqData = [
   { title: "Logistics", icon: "📍", items: [
     { question: "How many days does the program run?", answer: "Level 3 & 4 is a 2-day intensive program." },
     { question: "What circuits are used?", answer: "MMRT Chennai, Kari Motor Speedway, and other premier racing circuits." },
+    { question: "Do I need my own motorcycle?", answer: "No! For most programs, we provide track-ready motorcycles as part of the package. We also have track-ready motorcycles on rent in case you can't get your own." },
+    { question: "Do I need my own riding gear?", answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets." },
   ]},
 ];
 

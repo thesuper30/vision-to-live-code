@@ -46,6 +46,8 @@ const faqData = [
   { title: "Eligibility", icon: "🎯", items: [
     { question: "What qualifies as a superbike?", answer: "Any motorcycle 600cc and above qualifies." },
     { question: "Do I need Level 1–4 before joining?", answer: "Prior track experience is recommended but not mandatory." },
+    { question: "Do I need my own motorcycle?", answer: "Yes, Superbike School requires you to bring your own superbike (600cc and above). We also have track-ready motorcycles on rent in case you can't get your own." },
+    { question: "Do I need my own riding gear?", answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets." },
   ]},
   { title: "The Program", icon: "📋", items: [
     { question: "What advanced techniques are covered?", answer: "Precision throttle control, advanced braking, high-speed line selection, superbike body positioning, and extreme lean angles." },
