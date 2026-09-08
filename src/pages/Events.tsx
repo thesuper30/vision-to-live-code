@@ -309,27 +309,6 @@ const Events = () => {
           </div>
         </section>
 
-        <section id="corporate" className="py-12 sm:py-16 lg:py-24 bg-dark-gray">
-          <div className="racing-container">
-            <div className="text-center mb-12">
-              <span className="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 font-heading font-bold text-xs uppercase tracking-wide mb-4">Corporate Programs</span>
-              <h2 className="text-white mb-4">Corporate Team Building: <span className="text-racing-gold">Accelerate Team Performance</span></h2>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {corporatePackages.map((pkg) => (
-                <div key={pkg.name} className={`bg-light-gray rounded-2xl p-6 border transition-all hover:-translate-y-1 ${pkg.popular ? "border-racing-gold/30 ring-1 ring-racing-gold/20" : "border-white/[0.08] hover:border-racing-gold/30"}`}>
-                  {pkg.popular && <span className="inline-block px-2 py-0.5 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-[10px] uppercase mb-3">Most Popular</span>}
-                  <h4 className="font-heading font-bold text-white text-xl mb-1">{pkg.name}</h4>
-                  <p className="text-steel-gray text-xs mb-1">{pkg.pax} • {pkg.duration}</p>
-                  <ul className="space-y-2 mt-4 mb-6">
-                    {pkg.features.map((f) => <li key={f} className="flex items-center gap-2 text-xs text-steel-gray"><Check className="w-3.5 h-3.5 text-racing-gold flex-shrink-0" />{f}</li>)}
-                  </ul>
-                  <Link to="/contact" className="btn-secondary text-xs w-full py-2.5">Contact Us</Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Open Track Days */}
         <section id="open-track-days" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
