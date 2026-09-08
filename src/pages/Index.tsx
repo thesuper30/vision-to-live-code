@@ -20,7 +20,8 @@ import heroImage from "@/assets/hero-new.jpg";
 const homeFaqs = [
   { question: "What is Mad Rabbit Racing?", answer: "Mad Rabbit Racing is India's premier motorcycle track racing academy. We offer professional training programs from beginner to advanced levels, helping riders develop their skills in a safe, controlled environment on professional racing circuits." },
   { question: "Who are the programs suitable for?", answer: "Our programs are suitable for everyone — from complete beginners with no track experience to advanced riders looking to refine their skills. We have structured programs for every skill level." },
-  { question: "Do I need my own motorcycle?", answer: "No! For most programs, we provide track-ready motorcycles as part of the package." },
+  { question: "Do I need my own motorcycle?", answer: "No! For most programs, we provide track-ready motorcycles as part of the package. We also have track-ready motorcycles on rent in case you can't get your own." },
+  { question: "Do I need my own riding gear?", answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets." },
   { question: "Where are the training sessions held?", answer: "Training sessions are held at professional racing circuits across India, including tracks in Bengaluru, Chennai, Delhi, Coimbatore, and Pune." },
   { question: "How do I enroll in a program?", answer: "You can enquire through the lead form on any program page, contact us directly, or visit our Events page to see upcoming sessions and register." },
 ];
