@@ -317,27 +317,6 @@ const Events = () => {
               </div>
             </div>
 
-            <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08]">
-              <h4 className="font-heading font-bold text-white text-lg mb-6">Upcoming Sessions</h4>
-              <div className="grid md:grid-cols-3 gap-4">
-                {[
-                  { date: "May 15, 2025", slots: 15, track: "Bengaluru Track" },
-                  { date: "May 29, 2025", slots: 22, track: "Bengaluru Track" },
-                  { date: "June 12, 2025", slots: 20, track: "Kari Speedway" },
-                ].map((session) => (
-                  <div key={session.date} className="flex items-center justify-between p-4 bg-dark-gray rounded-xl border border-white/[0.05]">
-                    <div>
-                      <div className="flex items-center gap-2 text-racing-gold font-heading font-bold text-sm">
-                        <Calendar className="w-4 h-4" />
-                        {session.date}
-                      </div>
-                      <p className="text-steel-gray text-xs mt-1">{session.track}</p>
-                    </div>
-                    <span className="text-xs text-electric-cyan font-semibold">{session.slots} slots</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
