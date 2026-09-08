@@ -7,7 +7,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
-import WhatToWatch from "@/components/WhatToWatch";
 
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
@@ -132,7 +131,6 @@ const OpenTrackDays = () => {
           </div>
         </section>
 
-        <WhatToWatch />
 
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
         <div id="faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={faqData} programName="Open Track Days" /></div>

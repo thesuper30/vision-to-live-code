@@ -7,7 +7,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProgramHeroBanner from "@/components/ProgramHeroBanner";
 import ProgramLeadForm from "@/components/ProgramLeadForm";
-import WhatToWatch from "@/components/WhatToWatch";
 
 import ProgramFAQSection from "@/components/ProgramFAQSection";
 import DynamicSubNav from "@/components/DynamicSubNav";
@@ -99,7 +98,6 @@ const OneOnOneCoaching = () => {
         <div id="student-achievements" data-submenu-label="Student Achievements"><ProgramStudentGallery title="One-on-One Coaching Graduates" images={galleryImages} /></div>
         <div id="track-gallery" data-submenu-label="Track Gallery"><ProgramGalleryPreview images={galleryPreviewImages} /></div>
 
-        <WhatToWatch />
 
         <div id="safety" data-submenu-label="Safety"><ResourcesSafety /></div>
         <div id="faqs" data-submenu-label="FAQs"><ProgramFAQSection faqData={faqData} programName="One-on-One Coaching" /></div>
