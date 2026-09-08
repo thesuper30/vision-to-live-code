@@ -289,15 +289,6 @@ const Events = () => {
         {/* Open Track Days */}
         <section id="open-track-days" className="py-12 sm:py-16 lg:py-24 bg-racing-black">
           <div className="racing-container">
-            <div className="text-center mb-12">
-              <span className="inline-block px-3 py-1 rounded-full bg-error/20 text-error font-heading font-bold text-xs uppercase tracking-wide mb-4">
-                Open Track Days
-              </span>
-              <h2 className="text-white mb-4">
-                Open Track Days: Unleash Your <span className="text-racing-gold">Machine's Potential</span>
-              </h2>
-            </div>
-
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
                 <h4 className="font-heading font-bold text-white text-xl mb-2">Single Session</h4>
