@@ -1,22 +1,11 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
-import micLayout from "@/assets/circuits/Madras_Motor.jpg.asset.json";
 import bicLayout from "@/assets/circuits/Buddh_International_Circuit.jpg.asset.json";
 import coasttLayout from "@/assets/circuits/CoASTT.jpg.asset.json";
 import aruaniLayout from "@/assets/circuits/Arunai_Grid.jpg.asset.json";
 
 const slides = [
-  {
-    id: 1,
-    eventName: "MRF Indian National Racing Challenge 2W 2026",
-    venue: "Madras International Circuit (MIC), Chennai",
-    date: "Aug 14, 15 & 16 · Round 1",
-    layout: micLayout.url,
-    layoutAlt: "Madras International Circuit 2D track map",
-    trackLength: "3.717 km",
-    turns: "17",
-  },
   {
     id: 2,
     eventName: "MADRIDES – Circuit Training / Academy & Track Day",
@@ -44,16 +33,6 @@ const slides = [
     layoutAlt: "Aruani Grid 2D track map",
     trackLength: "1.0 km",
     turns: "14",
-  },
-  {
-    id: 5,
-    eventName: "MRF Indian National Racing Challenge 2W 2026",
-    venue: "Madras International Circuit (MIC), Chennai",
-    date: "Jan 8, 9 & 10 · Round 4",
-    layout: micLayout.url,
-    layoutAlt: "Madras International Circuit 2D track map",
-    trackLength: "3.717 km",
-    turns: "17",
   },
 ];
 const levelTiers = [
