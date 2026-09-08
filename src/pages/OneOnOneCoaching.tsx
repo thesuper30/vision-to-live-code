@@ -54,6 +54,8 @@ const faqData = [
   { title: "Booking", icon: "📝", items: [
     { question: "How do I book?", answer: "Enquire through the form on this page or contact us directly." },
     { question: "Are continuous packages available?", answer: "Yes! We offer monthly and quarterly training packages." },
+    { question: "Do I need my own motorcycle?", answer: "No! For most programs, we provide track-ready motorcycles as part of the package. We also have track-ready motorcycles on rent in case you can't get your own." },
+    { question: "Do I need my own riding gear?", answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets." },
   ]},
 ];
 

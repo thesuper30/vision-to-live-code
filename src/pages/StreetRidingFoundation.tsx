@@ -42,7 +42,8 @@ const faqData = [
   { title: "Getting Started", icon: "🏁", items: [
     { question: "Who is Level 1 & 2 designed for?", answer: "Level 1 & 2 is designed for complete beginners with basic street riding experience, as well as returning riders who want to reset and refine their fundamentals." },
     { question: "Do I need prior track experience to join?", answer: "No prior track experience is required. This program is specifically designed to introduce riders to the track environment safely." },
-    { question: "What motorcycle do I need?", answer: "You don't need your own motorcycle. We provide track-ready bikes as part of the program." },
+    { question: "What motorcycle do I need?", answer: "You don't need your own motorcycle. We provide track-ready bikes as part of the program, and we also have track-ready motorcycles on rent in case you can't get your own." },
+    { question: "Do I need my own riding gear?", answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets." },
   ]},
   { title: "The Program", icon: "📋", items: [
     { question: "What skills will I learn?", answer: "Basic body positioning, racing lines & cornering arcs, vision and target focus, counter steering mechanics, and throttle and brake control fundamentals." },

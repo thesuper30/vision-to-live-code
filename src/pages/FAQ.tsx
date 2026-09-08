@@ -28,7 +28,11 @@ const faqData: FAQCategory[] = [
       },
       {
         question: "Do I need my own motorcycle?",
-        answer: "No! For most programs, we provide track-ready motorcycles as part of the package. If you prefer to bring your own bike (BYOB), that's also an option. Superbike School requires you to bring your own superbike.",
+        answer: "No! For most programs, we provide track-ready motorcycles as part of the package. We also have track-ready motorcycles on rent in case you can't get your own. Superbike School requires you to bring your own superbike.",
+      },
+      {
+        question: "Do I need my own riding gear?",
+        answer: "Always a good idea to get your own, but we also provide a limited number of safety riding gear on rent except helmets.",
       },
       {
         question: "What are the age requirements?",
