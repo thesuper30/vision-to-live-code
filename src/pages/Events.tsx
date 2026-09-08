@@ -193,7 +193,7 @@ const Events = () => {
       <main>
         <MotoGPHero
           backgroundImage={eventsBannerImg}
-          headline="Racing Events & Schedule"
+          headline="Training Events and Schedule"
           subtitle="Book your spot in our upcoming training sessions. Limited seats available for each batch."
           badge="EVENTS"
         />
