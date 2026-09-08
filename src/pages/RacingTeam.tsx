@@ -42,9 +42,9 @@ const racers = [
   },
   {
     name: "AS James",
-    category: "One Make Championship — Honda NSF 250R",
+    category: "Pro Stock",
     image: jamesImg.url,
-    highlights: ["Multiple Podiums", "Honda NSF 250R", "Aggressive Style"],
+    highlights: ["Multiple Podiums", "Aggressive Style"],
   },
 ];
 
