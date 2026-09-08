@@ -8,16 +8,6 @@ import aruaniLayout from "@/assets/circuits/Arunai_Grid.jpg.asset.json";
 
 const slides = [
   {
-    id: 1,
-    eventName: "MRF Indian National Racing Challenge 2W 2026",
-    venue: "Madras International Circuit (MIC), Chennai",
-    date: "Aug 14, 15 & 16 · Round 1",
-    layout: micLayout.url,
-    layoutAlt: "Madras International Circuit 2D track map",
-    trackLength: "3.717 km",
-    turns: "17",
-  },
-  {
     id: 2,
     eventName: "MADRIDES – Circuit Training / Academy & Track Day",
     venue: "CoASTT High Performance Centre, Coimbatore",
@@ -44,16 +34,6 @@ const slides = [
     layoutAlt: "Aruani Grid 2D track map",
     trackLength: "1.0 km",
     turns: "14",
-  },
-  {
-    id: 5,
-    eventName: "MRF Indian National Racing Challenge 2W 2026",
-    venue: "Madras International Circuit (MIC), Chennai",
-    date: "Jan 8, 9 & 10 · Round 4",
-    layout: micLayout.url,
-    layoutAlt: "Madras International Circuit 2D track map",
-    trackLength: "3.717 km",
-    turns: "17",
   },
 ];
 const levelTiers = [
