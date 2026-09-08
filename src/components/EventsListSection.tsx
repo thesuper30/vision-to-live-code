@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Users, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type Event = {
@@ -110,11 +110,6 @@ const EventsListSection = () => {
                     <span className={`px-3 py-0.5 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase font-bold`}>
                       {event.program}
                     </span>
-                    {event.spotsLeft <= 5 && (
-                      <span className="px-3 py-0.5 rounded-full bg-red-500/20 text-red-400 font-heading text-xs uppercase font-bold">
-                        {event.spotsLeft} spots left!
-                      </span>
-                    )}
                   </div>
                   <h4 className="font-heading font-bold text-lg text-white mb-2">{event.title}</h4>
                   <div className="flex flex-wrap gap-4 text-sm text-steel-gray">
@@ -125,10 +120,6 @@ const EventsListSection = () => {
                     <div className="flex items-center gap-1.5">
                       <MapPin className="w-4 h-4 text-electric-cyan" />
                       <span>{event.location}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-electric-cyan" />
-                      <span>{event.spotsLeft}/{event.totalSpots} available</span>
                     </div>
                   </div>
                 </div>
