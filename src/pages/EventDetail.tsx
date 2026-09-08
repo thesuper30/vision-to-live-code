@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Calendar, MapPin, Users, Clock, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, Clock, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -128,15 +128,6 @@ const EventDetail = () => {
                     </div>
                   </div>
 
-                  {event.spots_left != null && (
-                    <div className="flex items-center gap-4 p-4 bg-racing-gold/10 rounded-xl border border-racing-gold/30">
-                      <Users className="w-6 h-6 text-racing-gold" />
-                      <div>
-                        <div className="font-heading font-bold text-white">Only {event.spots_left} spots remaining</div>
-                        <div className="text-sm text-steel-gray">{(event.total_spots || 0) - event.spots_left} of {event.total_spots || 0} spots already booked</div>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 {/* What's Included */}

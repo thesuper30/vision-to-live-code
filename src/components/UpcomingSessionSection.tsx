@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Users, ArrowRight, CheckCircle2 } from "lucide-react";
+import { MapPin, Calendar, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -61,13 +61,6 @@ const UpcomingSessionSection = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-racing-gold/10 rounded-xl border border-racing-gold/30">
-                <Users className="w-6 h-6 text-racing-gold" />
-                <div>
-                  <div className="font-heading font-bold text-white">Only 5 spots remaining</div>
-                  <div className="text-sm text-steel-gray">7 of 12 spots already booked</div>
-                </div>
-              </div>
             </div>
 
             {/* What's Included */}

@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 import WhatToWatch from "@/components/WhatToWatch";
 
-import { Calendar, MapPin, Users, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
+import { Calendar, MapPin, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
 import eventsBannerImg from "@/assets/track-hero.jpg";
 import eventImg1 from "@/assets/events/event-1.jpg";
@@ -131,7 +131,6 @@ const getProgramBadgeColor = (program: string) => {
 };
 
 const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => {
-  const hasLowSpots = event.spots_left <= 5;
   const fallbackImage = eventPreviewImages[index % eventPreviewImages.length];
 
   return (
@@ -143,11 +142,6 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
         <img src={event.poster_url || fallbackImage} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
-          {hasLowSpots && (
-            <span className="inline-block px-2 py-0.5 rounded-full bg-red-500/90 text-white font-heading font-bold text-[10px] uppercase mb-1.5">
-              {event.spots_left} spots left!
-            </span>
-          )}
           <h3 className="font-heading font-bold text-lg text-white leading-tight">{event.title}</h3>
         </div>
       </div>
@@ -155,7 +149,6 @@ const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => 
         <div className="space-y-2 mb-4">
           <div className="flex items-center gap-2 text-xs text-steel-gray"><Calendar className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{formatDateRange(event.start_date, event.end_date)}</span></div>
           <div className="flex items-center gap-2 text-xs text-steel-gray"><MapPin className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{event.location}</span></div>
-          <div className="flex items-center gap-2 text-xs text-steel-gray"><Users className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{event.spots_left}/{event.total_spots} available</span></div>
         </div>
         <div className="pt-4 border-t border-white/[0.08]">
           <Link to={`/book-session/${event.id}`} className="inline-flex items-center justify-center gap-1.5 w-full bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
@@ -226,7 +219,6 @@ const Events = () => {
             ) : (
               <div className="space-y-4 max-w-4xl mx-auto mb-10">
                 {(dbEvents.length === 0 ? dummyEvents.filter((e) => !isRacingChallenge(e)) : dbEvents).map((event) => {
-                  const hasLowSpots = event.spots_left <= 5;
                   return (
                     <div
                       key={event.id}
@@ -238,11 +230,6 @@ const Events = () => {
                             <span className={`px-3 py-0.5 rounded-full ${getProgramBadgeColor(event.program)} font-heading text-xs uppercase font-bold`}>
                               {event.program || "EVENT"}
                             </span>
-                            {hasLowSpots && (
-                              <span className="px-3 py-0.5 rounded-full bg-red-500/20 text-red-400 font-heading text-xs uppercase font-bold">
-                                {event.spots_left} spots left!
-                              </span>
-                            )}
                           </div>
                           <h4 className="font-heading font-bold text-lg text-white mb-2">{event.title}</h4>
                           <div className="flex flex-wrap gap-4 text-sm text-steel-gray">
@@ -253,10 +240,6 @@ const Events = () => {
                             <div className="flex items-center gap-1.5">
                               <MapPin className="w-4 h-4 text-electric-cyan" />
                               <span>{event.location}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                              <Users className="w-4 h-4 text-electric-cyan" />
-                              <span>{event.spots_left}/{event.total_spots} available</span>
                             </div>
                           </div>
                         </div>
