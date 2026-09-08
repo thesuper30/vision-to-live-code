@@ -9,7 +9,7 @@ const features = [
   {
     icon: Trophy,
     title: "Champion Coaches",
-    description: "Learn from an 8-time national champion with 15+ years experience",
+    description: "Learn from multiple time national champions with 10 + yers experience",
   },
   {
     icon: Users,
@@ -19,7 +19,7 @@ const features = [
   {
     icon: Clock,
     title: "Max Track Time",
-    description: "Maximum riding, minimal classroom. Guaranteed.",
+    description: "Maximum riding guranteed",
   },
   {
     icon: Video,
@@ -29,7 +29,7 @@ const features = [
   {
     icon: Shield,
     title: "Full Safety",
-    description: "Medical team, gear included, insurance covered",
+    description: "On-site ambulance, paramedics and safety gear provisions",
   },
 ];
 
