@@ -120,7 +120,6 @@ const getProgramRoute = (program: string) => {
     case "1-on-1": return "/courses/one-on-one-coaching";
     case "Corporate": return "/courses/corporate-training";
     case "Open Track": return "/courses/open-track-days";
-    case "Racing Challenge": return "/racing-team";
     case "Academy Track Day": return "/programs";
     default: return "/programs";
   }
