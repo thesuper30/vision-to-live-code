@@ -56,7 +56,7 @@ const partnerFAQs = [
     { question: "Are there event-specific partnership opportunities?", answer: "Yes! We offer event-specific sponsorships for individual track days and championship rounds." },
   ]},
   { title: "Getting Started", icon: "🚀", items: [
-    { question: "How do I apply to become a partner?", answer: "Simply fill out the partnership enquiry form on our 'Become a Partner' page." },
+    { question: "How do I apply to become a partner?", answer: "Just call us at +919880994992." },
     { question: "How long does the partnership approval process take?", answer: "Typically 1-2 weeks from initial enquiry to partnership confirmation." },
   ]},
 ];
