@@ -40,3 +40,5 @@ Move the data with Lovable's database export at **More → Database → Manage �
 Storage files are not in the export; the `event-images` bucket is currently empty. Do not remove the original backend until sign-in, existing bookings, enquiries, and administration have been verified against the new project.
 
 The full step-by-step package is `madrabbit-supabase-migration/` in the project's Documents folder.
+
+Destination readiness check (14 December 2026): the supplied project's authentication settings respond successfully with its publishable key, but `public.events` and `public.registrations` are absent from the Data API schema cache (`PGRST205`). The application connection has deliberately not been changed. A publishable key provides browser-level access, not permission to restore the database or deploy functions. Complete the official export and destination restore before changing Vercel's environment variables; do not treat the prepared migration package as evidence that accounts or bookings have already moved.

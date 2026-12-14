@@ -3,6 +3,7 @@
 - [x] Package CDN images and videos into Vercel deployments and add deep-link routing.
 - [x] Test media packaging and verify the existing website (38 downloads, 4 tests, image rendering, and video playback passed).
 - [ ] Verify the new deployment on `https://vision-to-live-code.vercel.app/` (requires Vercel to deploy the GitHub update).
-- [x] Migrate accounts, bookings, and uploaded files off Lovable Cloud — destination chosen: the user's own Supabase project. Migration package (`schema.sql`, `log-login` function, step-by-step guide) assembled in Documents.
-- [ ] Run the database export from **More → Database → Manage → Settings** and restore it into the user's Supabase project (user action; needs their project).
-- [ ] Point Vercel's `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` at the new project and verify sign-in, bookings, enquiries, and admin.
+- [x] Prepare the migration package (`schema.sql`, `log-login` function, step-by-step guide) in Documents.
+- [x] Check the supplied destination project: authentication settings respond with HTTP 200 using the supplied publishable key; events and registrations return PGRST205 (missing tables).
+- [ ] Migrate accounts and bookings: obtain the official database export from **More → Database → Manage → Settings** and restore it into the destination (blocked on export and destination administrative access; a publishable key cannot restore a database).
+- [ ] After restoring data and deploying login logging, set Vercel's `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` and verify sign-in, bookings, enquiries, and admin (blocked on completed migration and Vercel settings access).
