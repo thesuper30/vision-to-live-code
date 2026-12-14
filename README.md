@@ -33,6 +33,10 @@ Production builds download all 38 image/video asset pointers into the deployment
 
 ### Existing accounts and bookings
 
-The website still uses Lovable Cloud for accounts, event data, bookings, enquiries, login logging, and administrator-uploaded images. Keep `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` set in Vercel's environment with the current project values (public browser configuration, never a service-role key). Changes require a new deployment. The destination URL must be allowed for email-confirmation and password-reset redirects in the existing authentication service.
+The destination for accounts, event data, bookings, enquiries, and login logging is the user's own Supabase project. The website still reads the Lovable Cloud backend until `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are set in Vercel's environment to the new project's values (public browser configuration, never a service-role key) and redeployed.
 
-To remove the remaining Cloud dependency, first select and provision a compatible destination service. Export the full database and user accounts through Lovable's database export, separately download storage files, and migrate the `supabase/functions/log-login` function and sign-in configuration. Do not remove the original service until sign-in, existing bookings, enquiries, uploaded images, and administration have been verified against the destination. Vercel's static hosting alone does not provide this database/authentication functionality.
+Move the data with Lovable's database export at **More → Database → Manage → Settings → Export project data**, which carries the schema, all rows, and user accounts with password hashes. Restore it into the new project with `pg_restore`, then recreate the `supabase/functions/log-login` edge function with its `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` secrets, and set the new project's Site URL and redirect URLs to the Vercel address.
+
+Storage files are not in the export; the `event-images` bucket is currently empty. Do not remove the original backend until sign-in, existing bookings, enquiries, and administration have been verified against the new project.
+
+The full step-by-step package is `madrabbit-supabase-migration/` in the project's Documents folder.
