@@ -90,7 +90,6 @@ const aboutNavItems = [
   { label: "Mission & Vision", href: "#mission" },
   { label: "Coaches", href: "#coaches" },
   { label: "Facilities", href: "#facilities" },
-  { label: "Achievements", href: "#achievements" },
 ];
 
 const partnerImages = [partnerCarousel1, partnerCarousel2, partnerCarousel3, partnerCarousel4];
@@ -356,40 +355,6 @@ const About = () => {
           </div>
         </section>
 
-        {/* Track Record / Achievements */}
-        <section id="achievements" className="py-12 sm:py-16 lg:py-24 bg-gradient-to-br from-racing-black via-dark-gray to-racing-black relative overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-electric-cyan/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-racing-gold/10 rounded-full blur-3xl" />
-          
-          <div className="racing-container relative z-10">
-            <div className="text-center mb-16">
-              <span className="text-pre-heading mb-4 block">OUR TRACK RECORD</span>
-              <h2 className="text-white mb-6">
-                ACHIEVEMENTS <span className="text-gradient-gold">UNLOCKED</span>
-              </h2>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                { number: "120+", label: "Track Days Annually" },
-                { number: "100+", label: "Riders Trained Annually" },
-                { number: "8x", label: "National Champion (Founder)" },
-                { number: "3,000+", label: "Annual Participants & Spectators" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-                  <div className="font-stat text-5xl text-gradient-cyan mb-2">{stat.number}</div>
-                  <div className="font-body text-sm uppercase tracking-widest text-steel-gray/70">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-16 text-center">
-              <Link to="/programs" className="btn-primary">
-                Join Our Legacy
-              </Link>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </div>

@@ -10,3 +10,5 @@
 - [ ] After restoring data and deploying login logging, set Vercel's `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` and verify sign-in, bookings, enquiries, and admin (blocked on completed migration and Vercel settings access).
 - [x] Vercel builds connect to the owner's Supabase project (verified in a Vercel-mode build; forced over older Vercel settings).
 - [ ] Create the tables in the owner's Supabase project by running `schema.sql` in its SQL Editor (needs the owner; a publishable key cannot create tables).
+- [x] Add Vishwadev Muraleedharan to the instructor listings, replace Bernard Mascarenhas's photo, and hide Achievements Unlocked.
+- [x] Verify both new instructor photos in the browser and package them as same-origin Vercel media.

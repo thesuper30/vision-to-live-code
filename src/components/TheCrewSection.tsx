@@ -13,6 +13,7 @@ const crew = [
   { name: "Mohamed Mikail", role: "Trainer", initials: "MM", hue: 160 },
   { name: "Sachin Jothees", role: "Trainer", initials: "SJ", hue: 280 },
   { name: "AS James", role: "Trainer", initials: "AJ", hue: 20 },
+  { name: "Vishwadev Muraleedharan", role: "Track Coach", initials: "VM", hue: 90 },
   { name: "Ajay Ramanan", role: "Classroom Instructor", initials: "AR", hue: 340 },
   { name: "Bernard Mascarenhas", role: "Classroom Instructor", initials: "BM", hue: 120 },
 ];

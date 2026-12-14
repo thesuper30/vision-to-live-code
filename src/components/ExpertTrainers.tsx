@@ -5,7 +5,8 @@ import jamesImg from "@/assets/trainers/james.jpg.asset.json";
 import mikailImg from "@/assets/trainers/mikail.jpg.asset.json";
 import sachinImg from "@/assets/trainers/sachin.jpg.asset.json";
 import savionImg from "@/assets/trainers/savion.png.asset.json";
-import coach1 from "@/assets/coach-1.jpg";
+import vishwadevImg from "@/assets/trainers/vishwadev-muraleedharan.png.asset.json";
+import bernardImg from "@/assets/trainers/bernard-mascarenhas.png.asset.json";
 
 const trainers = [
   { name: "Abhishek Vasudev", title: "Chief Trainer", image: abhishekImg.url, bio: "With over 15 years of racing and coaching experience, Abhishek is an 8-time National Champion and the driving force behind Mad Rabbit Racing. His vision and expertise form the foundation of the academy, shaping how riders are trained, mentored, and developed for competitive success." },
@@ -13,8 +14,9 @@ const trainers = [
   { name: "Mohamed Mikail", title: "Trainer", image: mikailImg.url, bio: "A 2-time National Champion, Mikail brings elite-level experience to the team. Having competed in the Asia Talent Cup and participated in Red Bull Rookies Cup selections, he is also a track record holder at both Madras International Circuit and Kari Motor Speedway." },
   { name: "Sachin Jothees", title: "Trainer", image: sachinImg.url, bio: "Young, ambitious, and incredibly quick, Sachin has taken his talent to the international stage by competing in the ADAC Junior Cup in Europe. His hunger to improve and push limits makes him an inspiring mentor for upcoming racers." },
   { name: "AS James", title: "Trainer", image: jamesImg.url, bio: "Known for his aggressive and fearless riding style, James is a multiple podium finisher competing on some of the fastest race machines in the country, including the Honda NSF 250R. His intensity and racecraft bring a competitive edge to the academy." },
+  { name: "Vishwadev Muraleedharan", title: "Track Coach", image: vishwadevImg.url, bio: "A national champion and dedicated track coach, Vishwadev brings his racing pedigree and hands on coaching experience to every rider he trains. Crowned National Champion in 2015, he combines competitive instinct with a genuine passion for the sport, helping riders sharpen their skills and build the confidence to perform on track." },
   { name: "Ajay Ramanan", title: "Classroom Instructor", image: ajayImg.url, bio: "With over 15 years of teaching experience, Ajay plays a key role in building the theoretical foundation for riders, ensuring they understand the science and strategy behind racing." },
-  { name: "Bernard Mascarenhas", title: "Classroom Instructor", image: coach1, bio: "Bernard brings extensive classroom experience, helping riders connect technical knowledge with on-track performance, and reinforcing the importance of discipline, awareness, and race intelligence." },
+  { name: "Bernard Mascarenhas", title: "Classroom Instructor", image: bernardImg.url, bio: "Bernard brings extensive classroom experience, helping riders connect technical knowledge with on-track performance, and reinforcing the importance of discipline, awareness, and race intelligence." },
 ];
 
 const ExpertTrainers = () => {
