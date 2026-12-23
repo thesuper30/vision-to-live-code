@@ -102,7 +102,7 @@ const TermsAndConditions = () => {
 
               <section>
                 <h2 className="font-heading font-bold text-xl text-racing-black">12. Contact Us</h2>
-                <p>Email: <a href="mailto:info@madrabbitracing.com" className="text-electric-cyan hover:underline">info@madrabbitracing.com</a></p>
+                <p>Email: <a href="mailto:info@madrabbitracing.co.in" className="text-electric-cyan hover:underline">info@madrabbitracing.co.in</a></p>
                 <p>Website: <a href="https://www.madrabbitracing.com" className="text-electric-cyan hover:underline">www.madrabbitracing.com</a></p>
               </section>
             </div>

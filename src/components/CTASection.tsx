@@ -77,7 +77,7 @@ const CTASection = () => {
               </a>
 
               <a 
-                href="mailto:info@madrabbitracing.com" 
+                href="mailto:info@madrabbitracing.co.in" 
                 className="flex items-center gap-4 text-white hover:text-racing-gold transition-colors group"
               >
                 <div className="w-12 h-12 bg-dark-gray rounded-xl flex items-center justify-center group-hover:bg-racing-gold/20 transition-colors border border-white/[0.08]">
@@ -85,7 +85,7 @@ const CTASection = () => {
                 </div>
                 <div>
                   <div className="text-sm text-steel-gray">Email us</div>
-                  <div className="font-heading font-bold text-lg">info@madrabbitracing.com</div>
+                  <div className="font-heading font-bold text-lg">info@madrabbitracing.co.in</div>
                 </div>
               </a>
 

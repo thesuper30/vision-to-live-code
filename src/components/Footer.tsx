@@ -100,8 +100,8 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-electric-cyan flex-shrink-0 mt-0.5" />
-                <a href="mailto:info@madrabbitracing.com" className="text-steel-gray hover:text-electric-cyan transition-colors text-sm break-all">
-                  info@madrabbitracing.com
+                <a href="mailto:info@madrabbitracing.co.in" className="text-steel-gray hover:text-electric-cyan transition-colors text-sm break-all">
+                  info@madrabbitracing.co.in
                 </a>
               </li>
               <li className="flex items-start gap-3">

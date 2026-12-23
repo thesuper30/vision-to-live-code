@@ -7,14 +7,28 @@ import bikes from "@/assets/gallery/bikes.jpg";
 import riding from "@/assets/gallery/action-1.jpg";
 import coaching from "@/assets/gallery/group-2.jpg";
 import cornering from "@/assets/gallery/action-2.jpg";
+import classroom from "@/assets/classroom-training.jpg";
+import personalCoach from "@/assets/coach-training.jpg";
+import bodyPosition from "@/assets/gallery/action-3.jpg";
+import trackDrill from "@/assets/gallery/action-4.jpg";
+import racingLine from "@/assets/gallery/racing-5.jpg";
+import braking from "@/assets/gallery/racing-6.jpg";
+import racecraft from "@/assets/gallery/racing-7.jpg";
+import raceStart from "@/assets/gallery/racing-8.jpg";
+import trackSpeed from "@/assets/gallery/racing-9.jpg";
+import superbike from "@/assets/gallery/racing-10.jpg";
+import team from "@/assets/gallery/team.jpg";
 
-const defaultImages = [trackBriefing, bikes, coaching, riding, cornering];
-const moduleImage = (title: string, index: number) => {
-  if (/walk|brief|goal|plan|debrief|review|theory/i.test(title)) return trackBriefing;
-  if (/bike|geometry|control|setup|support/i.test(title)) return bikes;
-  if (/body|corner|vision|steer|throttle|brak/i.test(title)) return cornering;
-  if (/coach|shadow|mentor|drill/i.test(title)) return coaching;
-  return defaultImages[index % defaultImages.length];
+const defaultImages = [trackBriefing, bikes, coaching, riding, cornering, classroom, personalCoach, bodyPosition, trackDrill, racingLine, braking, racecraft, raceStart, trackSpeed, superbike, team];
+const moduleImage = (title: string, index: number, used: Set<string>) => {
+  let candidates: string[] = [];
+  if (/walk|brief|goal|plan|debrief|review|theory|rule|flag|official/i.test(title)) candidates = [classroom, trackBriefing, personalCoach, team];
+  else if (/bike|geometry|control|setup|support|tire/i.test(title)) candidates = [bikes, superbike, riding, personalCoach];
+  else if (/body|corner|vision|steer|throttle|brak|line/i.test(title)) candidates = [bodyPosition, racingLine, braking, cornering, racecraft, trackSpeed];
+  else if (/coach|shadow|mentor|drill|adjust/i.test(title)) candidates = [personalCoach, coaching, trackDrill, riding];
+  else if (/start|passing|race/i.test(title)) candidates = [raceStart, racecraft, trackSpeed];
+  const rotated = [...defaultImages.slice(index), ...defaultImages.slice(0, index)];
+  return [...candidates, ...rotated].find((image) => !used.has(image)) || defaultImages[index % defaultImages.length];
 };
 
 interface Module {
@@ -105,6 +119,12 @@ const StackingModules = ({
   subheading,
 }: StackingModulesProps) => {
   const total = modules.length;
+  const usedImages = new Set(modules.flatMap((mod) => mod.image ? [mod.image] : []));
+  const images = modules.map((mod, index) => {
+    const image = mod.image || moduleImage(mod.title, index, usedImages);
+    usedImages.add(image);
+    return image;
+  });
 
   return (
     <section id="what-youll-learn" data-submenu-label="What You'll Learn" className="scroll-mt-24">
@@ -125,7 +145,7 @@ const StackingModules = ({
               mod={mod}
               index={i}
               total={total}
-              image={mod.image || moduleImage(mod.title, i)}
+              image={images[i]}
             />
           ))}
           {/* Spacer so last card has room to stick */}

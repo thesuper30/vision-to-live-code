@@ -143,9 +143,9 @@ const Contact = () => {
                       <div className="w-12 h-12 rounded-xl bg-electric-cyan/10 flex items-center justify-center"><Phone className="w-6 h-6 text-electric-cyan" /></div>
                       <div><div className="font-heading font-bold text-racing-black">Call Us</div><div className="font-body text-medium-gray">+91 91486 42590</div></div>
                     </a>
-                    <a href="mailto:info@madrabbitracing.com" className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <a href="mailto:info@madrabbitracing.co.in" className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
                       <div className="w-12 h-12 rounded-xl bg-racing-gold/10 flex items-center justify-center"><Mail className="w-6 h-6 text-racing-gold" /></div>
-                      <div><div className="font-heading font-bold text-racing-black">Email Us</div><div className="font-body text-medium-gray">info@madrabbitracing.com</div></div>
+                      <div><div className="font-heading font-bold text-racing-black">Email Us</div><div className="font-body text-medium-gray">info@madrabbitracing.co.in</div></div>
                     </a>
                     <a href="https://wa.me/919148642590" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-5 rounded-xl bg-white border border-steel-gray/10 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
                       <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center"><MessageCircle className="w-6 h-6 text-green-500" /></div>
