@@ -3,38 +3,20 @@ import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Route, RotateCw, Calenda
 import { Link } from "react-router-dom";
 import bicLayout from "@/assets/circuits/Buddh_International_Circuit.jpg.asset.json";
 import coasttLayout from "@/assets/circuits/CoASTT.jpg.asset.json";
-import aruaniLayout from "@/assets/circuits/Arunai_Grid.jpg.asset.json";
 
-const slides = [
-  {
-    id: 2,
-    eventName: "MADRIDES – Circuit Training / Academy & Track Day",
-    venue: "CoASTT High Performance Centre, Coimbatore",
-    date: "Aug 22 & 23",
-    layout: coasttLayout.url,
-    layoutAlt: "CoASTT High Performance Centre 2D track map",
-  },
-  {
-    id: 3,
-    eventName: "MADRIDES – Circuit Training / Academy & Track Day",
-    venue: "Buddh International Circuit (BIC), Greater Noida",
-    date: "Sep 18 & 19 · Buddh International Circuit",
-    layout: bicLayout.url,
-    layoutAlt: "Buddh International Circuit 2D track layout with numbered turns",
-    trackLength: "5.125 km",
-    turns: "16",
-  },
-  {
-    id: 4,
-    eventName: "ONE ON ONE TRAINING",
-    venue: "Aruani Grid",
-    date: "Aug 27 & 28",
-    layout: aruaniLayout.url,
-    layoutAlt: "Aruani Grid 2D track map",
-    trackLength: "1.0 km",
-    turns: "14",
-  },
-];
+import { madRidesCalendar, formatActivityDates, activityEnquiryLink } from "@/lib/activitiesCalendar";
+import micLayout from "@/assets/circuits/Madras_Motor.jpg.asset.json";
+
+const slides = madRidesCalendar.map((event) => ({
+  ...event,
+  eventName: event.title,
+  venue: event.location,
+  date: formatActivityDates(event.start_date, event.end_date),
+  layout: event.location.includes("Buddh") ? bicLayout.url : event.location.includes("Madras") ? micLayout.url : coasttLayout.url,
+  layoutAlt: `${event.location} track layout`,
+  trackLength: event.location.includes("Buddh") ? "5.125 km" : undefined,
+  turns: event.location.includes("Buddh") ? "16" : undefined,
+}));
 const levelTiers = [
   {
     label: "Level 1 & 2",
@@ -99,6 +81,7 @@ const ProgramsSection = () => {
                   <h3 className="font-heading font-bold text-white text-xl md:text-2xl uppercase leading-tight mb-4">
                     {current.eventName}
                   </h3>
+                  <p className="text-electric-cyan text-sm mb-3">Tentative · Dates and venues subject to confirmation</p>
                   <div className="flex flex-wrap gap-4">
                     {current.trackLength && (
                       <div className="flex items-center gap-2 text-steel-gray text-sm">
@@ -152,7 +135,7 @@ const ProgramsSection = () => {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
-                    to="/contact"
+                    to={activityEnquiryLink(current)}
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-racing-gold text-racing-black font-heading font-bold text-sm uppercase px-6 py-3 rounded-xl hover:bg-racing-gold/90 transition-colors"
                   >
                     Book Event

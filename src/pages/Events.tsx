@@ -1,11 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import ActivitiesCalendar from "@/components/ActivitiesCalendar";
+import { academyCalendar, madRidesCalendar, upcomingActivities } from "@/lib/activitiesCalendar";
+import madRidesPoster from "@/assets/events/madrides-calendar-2026-2027.jpeg.asset.json";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotoGPHero from "@/components/MotoGPHero";
 
-import { Calendar, MapPin, ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
+import { Calendar, MapPin, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import eventsBannerImg from "@/assets/track-hero.jpg";
 import eventImg1 from "@/assets/events/event-1.jpg";
@@ -56,23 +58,6 @@ const PastEventsCarousel = () => {
   );
 };
 
-type DBEvent = {
-  id: string; title: string; description: string | null; location: string;
-  start_date: string; end_date: string; poster_url: string | null;
-  price: number; early_bird_price: number | null; program: string;
-  spots_left: number; total_spots: number;
-};
-
-const dummyEvents: DBEvent[] = [
-  { id: "d2", title: "MADRIDES – Circuit Training / Academy & Track Day", description: "Circuit training, academy sessions and track day at CoASTT High Performance Centre.", location: "CoASTT High Performance Centre, Coimbatore", start_date: "2026-08-22", end_date: "2026-08-23", poster_url: null, price: 50000, early_bird_price: null, program: "Academy Track Day", spots_left: 10, total_spots: 10 },
-  { id: "d3", title: "ONE ON ONE TRAINING at Aruani Grid", description: "Personalised one-on-one training session at Aruani Grid.", location: "Aruani Grid", start_date: "2026-08-27", end_date: "2026-08-28", poster_url: null, price: 0, early_bird_price: null, program: "1-on-1", spots_left: 5, total_spots: 5 },
-  { id: "d5", title: "MADRIDES – Buddh International Circuit", description: "Circuit training, academy sessions and track day at Buddh International Circuit.", location: "Buddh International Circuit (BIC), Greater Noida", start_date: "2026-09-18", end_date: "2026-09-19", poster_url: null, price: 60000, early_bird_price: null, program: "Academy Track Day", spots_left: 8, total_spots: 8 },
-  { id: "d6", title: "ONE ON ONE TRAINING at Aruani Grid", description: "Personalised one-on-one training session at Aruani Grid.", location: "Aruani Grid", start_date: "2026-09-24", end_date: "2026-09-25", poster_url: null, price: 0, early_bird_price: null, program: "1-on-1", spots_left: 5, total_spots: 5 },
-  { id: "d8", title: "ONE ON ONE TRAINING at Aruani Grid", description: "Personalised one-on-one training session at Aruani Grid.", location: "Aruani Grid", start_date: "2026-10-14", end_date: "2026-10-16", poster_url: null, price: 0, early_bird_price: null, program: "1-on-1", spots_left: 5, total_spots: 5 },
-  { id: "d9", title: "MADRIDES – Circuit Training / Academy & Track Day", description: "Circuit training, academy sessions and track day at CoASTT High Performance Centre.", location: "CoASTT High Performance Centre, Coimbatore", start_date: "2026-10-24", end_date: "2026-10-25", poster_url: null, price: 50000, early_bird_price: null, program: "Academy Track Day", spots_left: 10, total_spots: 10 },
-  { id: "d10", title: "MADRIDES – Circuit Training / Academy & Track Day", description: "End of year circuit training, academy sessions and track day at CoASTT High Performance Centre.", location: "CoASTT High Performance Centre, Coimbatore", start_date: "2026-12-26", end_date: "2026-12-27", poster_url: null, price: 50000, early_bird_price: null, program: "Academy Track Day", spots_left: 10, total_spots: 10 },
-];
-
 const pastEvents = [
   { title: "Level 1 & 2 Foundation", date: "Jan 20-21, 2026", location: "Bengaluru", students: 12 },
   { title: "Level 1 & 2 Foundation", date: "Jan 13-14, 2026", location: "Kari", students: 10 },
@@ -91,92 +76,8 @@ const galleryImages = [
   { src: eventImg7, alt: "Superbike group at track" },
 ];
 
-const formatDateRange = (start: string, end?: string) => {
-  const startDate = new Date(start);
-  const sameYear = (d1: Date, d2: Date) => d1.getFullYear() === d2.getFullYear();
-  const sameMonth = (d1: Date, d2: Date) => d1.getMonth() === d2.getMonth() && sameYear(d1, d2);
-  if (end) {
-    const endDate = new Date(end);
-    if (sameMonth(startDate, endDate)) {
-      return `${startDate.getDate()} - ${endDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
-    }
-    return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} - ${endDate.getDate()} ${endDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
-  }
-  return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
-};
-
-const getProgramRoute = (program: string) => {
-  switch (program) {
-    case "Level 1 & 2": return "/courses/street-riding-foundation";
-    case "Level 3 & 4": return "/track-riding-training";
-    case "Superbike": return "/courses/superbike-school";
-    case "1-on-1": return "/courses/one-on-one-coaching";
-    case "Corporate": return "/courses/corporate-training";
-    case "Open Track": return "/courses/open-track-days";
-    case "Academy Track Day": return "/programs";
-    default: return "/programs";
-  }
-};
-
-const getProgramBadgeColor = (program: string) => {
-  switch (program) {
-    case "Level 1 & 2": return "bg-racing-gold text-racing-black";
-    case "Level 3 & 4": return "bg-racing-gold text-racing-black";
-    case "Superbike": return "bg-red-500 text-white";
-    case "1-on-1": return "bg-electric-cyan text-racing-black";
-    case "Academy Track Day": return "bg-racing-gold text-racing-black";
-    default: return "bg-racing-gold text-racing-black";
-  }
-};
-
-const EventCard = ({ event, index = 0 }: { event: DBEvent; index?: number }) => {
-  const fallbackImage = eventPreviewImages[index % eventPreviewImages.length];
-
-  return (
-    <div className="group bg-light-gray rounded-xl overflow-hidden border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 relative">
-      <div className={`${getProgramBadgeColor(event.program)} text-center py-1.5 text-xs font-heading font-bold uppercase tracking-wide`}>
-        {event.program || "EVENT"}
-      </div>
-      <div className="relative h-48 overflow-hidden bg-racing-black">
-        <img src={event.poster_url || fallbackImage} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-t from-racing-black/70 to-transparent" />
-        <div className="absolute bottom-3 left-3 right-3">
-          <h3 className="font-heading font-bold text-lg text-white leading-tight">{event.title}</h3>
-        </div>
-      </div>
-      <div className="p-4">
-        <div className="space-y-2 mb-4">
-          <div className="flex items-center gap-2 text-xs text-steel-gray"><Calendar className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{formatDateRange(event.start_date, event.end_date)}</span></div>
-          <div className="flex items-center gap-2 text-xs text-steel-gray"><MapPin className="w-3.5 h-3.5 text-electric-cyan flex-shrink-0" /><span>{event.location}</span></div>
-        </div>
-        <div className="pt-4 border-t border-white/[0.08]">
-          <Link to={`/book-session/${event.id}`} className="inline-flex items-center justify-center gap-1.5 w-full bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors">
-            Book Now <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const Events = () => {
-  const [dbEvents, setDbEvents] = useState<DBEvent[]>([]);
-  const [loadingEvents, setLoadingEvents] = useState(true);
   const { hash } = useLocation();
-
-  const isRacingChallenge = (event: DBEvent) =>
-    event.program === "Racing Challenge" ||
-    event.title.toLowerCase().includes("racing challenge") ||
-    event.title.toLowerCase().includes("mrf indian national racing challenge");
-
-  useEffect(() => {
-    const fetchEvents = async () => {
-      const { data } = await supabase.from("events").select("*").eq("is_active", true).order("start_date", { ascending: true });
-      setDbEvents(((data as any as DBEvent[]) || []).filter((e) => !isRacingChallenge(e)));
-      setLoadingEvents(false);
-    };
-    fetchEvents();
-  }, []);
 
   useEffect(() => {
     if (hash) {
@@ -211,50 +112,8 @@ const Events = () => {
                 Book your spot in our next training sessions. Limited seats available.
               </p>
             </div>
-            {loadingEvents ? (
-              <div className="flex justify-center py-12"><div className="w-8 h-8 border-2 border-racing-gold border-t-transparent rounded-full animate-spin" /></div>
-            ) : (dbEvents.length === 0 ? dummyEvents.filter((e) => !isRacingChallenge(e)) : dbEvents).length === 0 ? (
-              <p className="text-center text-steel-gray py-12">No upcoming events at the moment.</p>
-            ) : (
-              <div className="space-y-4 max-w-4xl mx-auto mb-10">
-                {(dbEvents.length === 0 ? dummyEvents.filter((e) => !isRacingChallenge(e)) : dbEvents).map((event) => {
-                  return (
-                    <div
-                      key={event.id}
-                      className="bg-light-gray rounded-xl p-5 border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:-translate-y-0.5"
-                    >
-                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-2">
-                            <span className={`px-3 py-0.5 rounded-full ${getProgramBadgeColor(event.program)} font-heading text-xs uppercase font-bold`}>
-                              {event.program || "EVENT"}
-                            </span>
-                          </div>
-                          <h4 className="font-heading font-bold text-lg text-white mb-2">{event.title}</h4>
-                          <div className="flex flex-wrap gap-4 text-sm text-steel-gray">
-                            <div className="flex items-center gap-1.5">
-                              <Calendar className="w-4 h-4 text-electric-cyan" />
-                              <span>{formatDateRange(event.start_date, event.end_date)}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                              <MapPin className="w-4 h-4 text-electric-cyan" />
-                              <span>{event.location}</span>
-                            </div>
-                          </div>
-                        </div>
-                        <Link
-                          to={`/book-session/${event.id}`}
-                          className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-                        >
-                          Book Now
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+            <p className="text-center text-steel-gray mb-8">2026–2027 Activities Calendar · Venue and confirmation status shown for each date.</p>
+            <ActivitiesCalendar events={upcomingActivities(academyCalendar)} />
             <div className="text-center">
               <Link
                 to="/contact"
@@ -263,6 +122,19 @@ const Events = () => {
                 Contact Us for Custom Sessions
                 <ArrowRight className="w-4 h-4" />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="madrides" className="py-12 sm:py-16 lg:py-24 bg-dark-gray scroll-mt-24">
+          <div className="racing-container">
+            <div className="text-center mb-10">
+              <h2 className="text-white">MADRIDES <span className="text-racing-gold">Track Day & Academy</span></h2>
+              <p className="text-steel-gray mt-4">Separate 2026–2027 tentative calendar · Dates and venues subject to confirmation.</p>
+            </div>
+            <div className="grid lg:grid-cols-[1fr_2fr] gap-8 items-start">
+              <img src={madRidesPoster.url} alt="MADRIDES 2026–2027 tentative calendar" className="w-full rounded-2xl" />
+              <ActivitiesCalendar events={upcomingActivities(madRidesCalendar)} />
             </div>
           </div>
         </section>
@@ -293,7 +165,7 @@ const Events = () => {
               <div className="bg-light-gray rounded-2xl p-8 border border-white/[0.08] text-center hover:border-racing-gold/30 transition-colors">
                 <h4 className="font-heading font-bold text-white text-xl mb-2">Single Session</h4>
                 <p className="text-steel-gray text-sm mb-6">1 Day Track Access</p>
-                <Link to="/contact" className="btn-primary text-sm w-full">Book Track Day</Link>
+                <Link to="/contact?program=single-session" className="btn-primary text-sm w-full">Book Track Day</Link>
               </div>
               <div className="bg-light-gray rounded-2xl p-8 border border-racing-gold/30 ring-1 ring-racing-gold/20 text-center relative">
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-racing-gold text-racing-black font-heading font-bold text-xs uppercase">Best Value</span>

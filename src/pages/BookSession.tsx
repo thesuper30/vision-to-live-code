@@ -5,45 +5,16 @@ import { CalendarDays, MapPin, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-interface EventRow {
-  id: string;
-  title: string;
-  description: string | null;
-  location: string;
-  start_date: string;
-  end_date: string;
-  poster_url: string | null;
-  price?: number | null;
-}
-
+import { academyCalendar, madRidesCalendar, upcomingActivities, activityEnquiryLink, type CalendarActivity } from "@/lib/activitiesCalendar";
 const CATEGORIES = [
   { key: "all", label: "All Activities" },
-  { key: "challenge", label: "MRF National Challenge" },
+  { key: "academy", label: "Academy & BMW Events" },
   { key: "madrides", label: "MADRIDES" },
-  { key: "oneonone", label: "One on One Training" },
 ] as const;
-
 type CategoryKey = (typeof CATEGORIES)[number]["key"];
-
-const getCategory = (title: string): Exclude<CategoryKey, "all"> => {
-  const t = title.toLowerCase();
-  if (t.includes("one on one") || t.includes("one-on-one")) return "oneonone";
-  if (t.includes("madrides")) return "madrides";
-  return "challenge";
-};
-
-const categoryStyle: Record<Exclude<CategoryKey, "all">, string> = {
-  challenge: "bg-racing-red/20 text-racing-red border-racing-red/40",
-  madrides: "bg-racing-gold/20 text-racing-gold border-racing-gold/40",
-  oneonone: "bg-electric-cyan/20 text-electric-cyan border-electric-cyan/40",
-};
-
-const categoryLabel: Record<Exclude<CategoryKey, "all">, string> = {
-  challenge: "MRF National Challenge",
-  madrides: "MADRIDES",
-  oneonone: "One on One Training",
-};
-
+const getCategory = (title: string) => title.includes("MADRIDES") ? "madrides" : "academy";
+const categoryStyle = { academy: "bg-electric-cyan/20 text-electric-cyan border-electric-cyan/40", madrides: "bg-racing-gold/20 text-racing-gold border-racing-gold/40" };
+const categoryLabel = { academy: "Academy / BMW", madrides: "MADRIDES" };
 const monthKey = (d: string) =>
   new Date(d).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 
@@ -61,29 +32,32 @@ const dayRange = (start: string, end: string) => {
 };
 
 const BookSession = () => {
-  const [events, setEvents] = useState<EventRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const events = upcomingActivities([...academyCalendar, ...madRidesCalendar]);
+  const [bookingIds, setBookingIds] = useState<Record<string, string>>({});
+  const loading = false;
   const [filter, setFilter] = useState<CategoryKey>("all");
   const navigate = useNavigate();
 
+  // Preserve booking for real backend events; never use a calendar-only ID in a registration.
   useEffect(() => {
-    const fetchEvents = async () => {
-      const { data } = await supabase
-        .from("events")
-        .select("*")
-        .eq("is_active", true)
-        .order("start_date", { ascending: true });
-      setEvents(data || []);
-      setLoading(false);
-    };
-    fetchEvents();
+    supabase.from("events").select("id, title, start_date, end_date, location").eq("is_active", true)
+      .then(({ data }) => {
+        const ids: Record<string, string> = {};
+        for (const activity of [...academyCalendar, ...madRidesCalendar]) {
+          const row = data?.find(e => e.start_date.slice(0, 10) === activity.start_date && e.end_date.slice(0, 10) === activity.end_date &&
+            e.location.toLowerCase() === activity.location.toLowerCase() &&
+            e.title.toLowerCase().includes("madrides") === activity.title.toLowerCase().includes("madrides"));
+          if (row) ids[activity.id] = row.id;
+        }
+        setBookingIds(ids);
+      });
   }, []);
 
   const grouped = useMemo(() => {
     const filtered = events.filter(
       (e) => filter === "all" || getCategory(e.title) === filter
     );
-    const map = new Map<string, EventRow[]>();
+    const map = new Map<string, CalendarActivity[]>();
     filtered.forEach((e) => {
       const k = monthKey(e.start_date);
       map.set(k, [...(map.get(k) || []), e]);
@@ -99,10 +73,10 @@ const BookSession = () => {
           <div className="text-center mb-10">
             <p className="text-pre-heading mb-3">Step 1</p>
             <h1 className="font-heading font-bold text-3xl text-foreground mb-3">
-              2026 Activities <span className="text-racing-gold">Calendar</span>
+              2026–2027 Activities <span className="text-racing-gold">Calendar</span>
             </h1>
             <p className="text-muted-foreground max-w-lg mx-auto">
-              Pick a date from the official calendar to begin your registration
+              Pick a date from either calendar to enquire. Book available events or enquire about dates awaiting registration.
             </p>
           </div>
 
@@ -152,7 +126,7 @@ const BookSession = () => {
                       return (
                         <button
                           key={event.id}
-                          onClick={() => navigate(`/book-session/${event.id}`)}
+                          onClick={() => navigate(bookingIds[event.id] ? `/book-session/${bookingIds[event.id]}` : activityEnquiryLink(event))}
                           className="group w-full text-left bg-card border border-border rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-racing-gold/40 transition-all duration-300 hover:-translate-y-0.5"
                         >
                           {/* Date block */}
@@ -189,15 +163,9 @@ const BookSession = () => {
 
                           {/* Price + CTA */}
                           <div className="shrink-0 flex items-center gap-4 sm:flex-col sm:items-end sm:gap-1">
-                            {event.price && event.price > 0 ? (
-                              <div className="font-stat text-xl text-racing-gold">
-                                ₹{event.price.toLocaleString("en-IN")}
-                              </div>
-                            ) : (
-                              <div className="text-xs text-muted-foreground">Enquire</div>
-                            )}
+                            <div className="text-xs text-electric-cyan">{event.status}</div>
                             <span className="inline-flex items-center gap-1 text-xs font-heading font-bold uppercase text-foreground group-hover:text-racing-gold transition-colors">
-                              Select <ArrowRight className="w-3.5 h-3.5" />
+                              {bookingIds[event.id] ? "Select" : "Enquire"} <ArrowRight className="w-3.5 h-3.5" />
                             </span>
                           </div>
                         </button>

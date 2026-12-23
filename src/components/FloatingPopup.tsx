@@ -2,37 +2,17 @@ import { useState, useEffect } from "react";
 import { X, Flag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { madRidesCalendar, upcomingActivities, formatActivityDates, activityEnquiryLink } from "@/lib/activitiesCalendar";
+import madRidesPoster from "@/assets/events/madrides-calendar-2026-2027.jpeg.asset.json";
 
 const FloatingPopup = () => {
   const [visible, setVisible] = useState(false);
-  const [nextEventDate, setNextEventDate] = useState<string | null>(null);
+  const nextEvent = upcomingActivities(madRidesCalendar)[0];
   const location = useLocation();
 
   useEffect(() => {
-    // Fetch next upcoming event date
-    const fetchNextEvent = async () => {
-      const { data } = await supabase
-        .from("events")
-        .select("start_date, title")
-        .eq("is_active", true)
-        .gte("start_date", new Date().toISOString().split("T")[0])
-        .order("start_date", { ascending: true })
-        .limit(1);
-      if (data && data.length > 0) {
-        const d = new Date(data[0].start_date);
-        const formatted = d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-        setNextEventDate(`${formatted} · 10:00 AM`);
-      } else {
-        setNextEventDate("15 May 2025 · 10:00 AM");
-      }
-    };
-    fetchNextEvent();
-  }, []);
-
-  useEffect(() => {
     if (sessionStorage.getItem("mrr-popup-dismissed") === "true") return;
-    if (location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return;
+    if (!nextEvent || location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return;
 
     const timer = setTimeout(() => setVisible(true), 20000);
     return () => clearTimeout(timer);
@@ -43,7 +23,7 @@ const FloatingPopup = () => {
     sessionStorage.setItem("mrr-popup-dismissed", "true");
   };
 
-  if (location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return null;
+  if (!nextEvent || location.pathname.startsWith("/book-session") || location.pathname === "/login" || location.pathname.startsWith("/admin")) return null;
 
   return (
     <AnimatePresence>
@@ -57,37 +37,31 @@ const FloatingPopup = () => {
         >
           <button
             onClick={dismiss}
+            aria-label="Dismiss event popup"
             className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="aspect-video bg-racing-black">
-            <video
-              src="/videos/video-102.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
-            />
+            <img src={madRidesPoster.url} alt="MADRIDES 2026–2027 calendar" className="w-full h-full object-cover object-top" />
           </div>
 
           <div className="p-4">
             <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase bg-racing-gold/10 text-racing-gold px-2.5 py-1 rounded-full mb-3">
-              <Flag className="w-3 h-3" /> Tickets Now Available
+              <Flag className="w-3 h-3" /> Tentative Calendar
             </span>
             <h4 className="font-heading font-bold text-racing-black text-sm mb-1">
-              Open Track Day — MadRabbit Racing
+              MADRIDES — Track Day & Academy
             </h4>
-            <p className="text-xs text-racing-black/70 font-medium mb-1">Mad rides track day and academy</p>
-            <p className="text-xs text-gray-500 mb-4">18-19 September 2026 · 10:00 AM</p>
+            <p className="text-xs text-racing-black/70 font-medium mb-1">{nextEvent.location}</p>
+            <p className="text-xs text-gray-500 mb-4">{formatActivityDates(nextEvent.start_date, nextEvent.end_date)}</p>
             <Link
-              to="/first-racing-form"
+              to={activityEnquiryLink(nextEvent)}
               onClick={dismiss}
               className="block w-full text-center bg-racing-red text-white font-heading font-bold text-sm uppercase py-3 rounded-xl hover:bg-racing-red/90 transition-colors"
             >
-              Register Now
+              Enquire Now
             </Link>
           </div>
         </motion.div>

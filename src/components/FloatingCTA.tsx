@@ -8,6 +8,7 @@ const FloatingCTA = () => {
         target="_blank"
         rel="noopener noreferrer"
         title="Chat on WhatsApp"
+        aria-label="Chat on WhatsApp"
         className="group relative w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform animate-pulse-subtle"
       >
         <MessageCircle className="w-6 h-6" />
@@ -18,6 +19,7 @@ const FloatingCTA = () => {
       <a
         href="tel:+919148642590"
         title="Call Us"
+        aria-label="Call Us"
         className="group relative w-14 h-14 rounded-full bg-racing-red text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform animate-pulse-subtle"
       >
         <Phone className="w-6 h-6" />

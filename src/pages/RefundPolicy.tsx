@@ -62,7 +62,7 @@ const RefundPolicy = () => {
               <section>
                 <h2 className="font-heading font-bold text-xl text-racing-black">3. No Refund — Less Than 48 Hours Before Event</h2>
                 <p>Cancellations made within 48 hours of the event start time are not eligible for a monetary refund. However, in this case, you may request a one-time reschedule to a future event of equal or lesser value, subject to availability.</p>
-                <p>To request a reschedule, contact us at least 12 hours before the event at support@madrabbitracing.com.</p>
+                <p>To request a reschedule, contact us at least 12 hours before the event at info@madrabbitracing.com.</p>
               </section>
 
               <section>
@@ -87,7 +87,7 @@ const RefundPolicy = () => {
                   <li>Log in to your account at www.madrabbitracing.com</li>
                   <li>Navigate to 'My Bookings' and select the relevant event</li>
                   <li>Click 'Request Cancellation / Refund' and follow the prompts</li>
-                  <li>Alternatively, email us at support@madrabbitracing.com with your booking reference number</li>
+                  <li>Alternatively, email us at info@madrabbitracing.com with your booking reference number</li>
                 </ul>
                 <p>Our team will review and respond to your request within 2 business days.</p>
               </section>
@@ -109,7 +109,7 @@ const RefundPolicy = () => {
 
               <section>
                 <h2 className="font-heading font-bold text-xl text-racing-black">9. Special Circumstances</h2>
-                <p>We understand that exceptional situations can arise (medical emergencies, bereavement, etc.). If you are unable to attend an event due to such circumstances, please contact us at support@madrabbitracing.com with relevant documentation. We will review these on a case-by-case basis and aim to find a fair resolution.</p>
+                <p>We understand that exceptional situations can arise (medical emergencies, bereavement, etc.). If you are unable to attend an event due to such circumstances, please contact us at info@madrabbitracing.com with relevant documentation. We will review these on a case-by-case basis and aim to find a fair resolution.</p>
               </section>
 
               <section>
@@ -119,7 +119,7 @@ const RefundPolicy = () => {
 
               <section>
                 <h2 className="font-heading font-bold text-xl text-racing-black">11. Contact Us</h2>
-                <p>Email: <a href="mailto:support@madrabbitracing.com" className="text-electric-cyan hover:underline">support@madrabbitracing.com</a></p>
+                <p>Email: <a href="mailto:info@madrabbitracing.com" className="text-electric-cyan hover:underline">info@madrabbitracing.com</a></p>
                 <p>Website: <a href="https://www.madrabbitracing.com" className="text-electric-cyan hover:underline">www.madrabbitracing.com</a></p>
               </section>
             </div>

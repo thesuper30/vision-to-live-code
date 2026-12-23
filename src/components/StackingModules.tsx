@@ -2,21 +2,20 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { LucideIcon } from "lucide-react";
 
-// Default images pool
-import moduleTrackWalk from "@/assets/module-track-walk.jpg";
-import moduleBikeGeometry from "@/assets/module-bike-geometry.jpg";
-import moduleControls from "@/assets/module-controls.jpg";
-import moduleThrottle from "@/assets/module-throttle.jpg";
-import moduleBodyPosition from "@/assets/module-body-position.jpg";
-import moduleVision from "@/assets/module-vision.jpg";
-import moduleCornering from "@/assets/module-cornering.jpg";
-import moduleBraking from "@/assets/module-braking.jpg";
-import moduleCountersteer from "@/assets/module-countersteer.jpg";
+import trackBriefing from "@/assets/gallery/group-1.jpg";
+import bikes from "@/assets/gallery/bikes.jpg";
+import riding from "@/assets/gallery/action-1.jpg";
+import coaching from "@/assets/gallery/group-2.jpg";
+import cornering from "@/assets/gallery/action-2.jpg";
 
-const defaultImages = [
-  moduleTrackWalk, moduleBikeGeometry, moduleControls, moduleThrottle,
-  moduleBodyPosition, moduleVision, moduleCornering, moduleBraking, moduleCountersteer,
-];
+const defaultImages = [trackBriefing, bikes, coaching, riding, cornering];
+const moduleImage = (title: string, index: number) => {
+  if (/walk|brief|goal|plan|debrief|review|theory/i.test(title)) return trackBriefing;
+  if (/bike|geometry|control|setup|support/i.test(title)) return bikes;
+  if (/body|corner|vision|steer|throttle|brak/i.test(title)) return cornering;
+  if (/coach|shadow|mentor|drill/i.test(title)) return coaching;
+  return defaultImages[index % defaultImages.length];
+};
 
 interface Module {
   icon: LucideIcon;
@@ -126,7 +125,7 @@ const StackingModules = ({
               mod={mod}
               index={i}
               total={total}
-              image={mod.image || defaultImages[i % defaultImages.length]}
+              image={mod.image || moduleImage(mod.title, i)}
             />
           ))}
           {/* Spacer so last card has room to stick */}

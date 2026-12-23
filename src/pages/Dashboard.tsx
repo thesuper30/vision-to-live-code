@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 const quickActions = [
   {
     title: "Book Session",
-    description: "Pick a date from the 2026 activities calendar",
+    description: "Pick a date from the 2026–2027 activities calendars",
 
     icon: CalendarPlus,
     to: "/book-session",

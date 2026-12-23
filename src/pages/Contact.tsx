@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -19,6 +20,8 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const selectedEvent = searchParams.get("event") || "";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { toast } = useToast();
@@ -28,9 +31,12 @@ const Contact = () => {
     handleSubmit,
     reset,
     formState: { errors },
+    watch,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: { program: searchParams.get("program") || "" },
   });
+  const isTrackDay = watch("program") === "single-session";
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
@@ -78,6 +84,12 @@ const Contact = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                    {selectedEvent && (
+                      <div>
+                        <label htmlFor="selected-event" className="font-body font-semibold text-sm uppercase tracking-wide text-racing-black block mb-2">Selected Event</label>
+                        <textarea id="selected-event" value={selectedEvent} readOnly className="premium-input" rows={3} />
+                      </div>
+                    )}
                     <div>
                       <label className="font-body font-semibold text-sm uppercase tracking-wide text-racing-black block mb-2">
                         Name <span className="text-racing-gold">*</span>
@@ -100,21 +112,23 @@ const Contact = () => {
                     </div>
 
                     <div>
-                      <label className="font-body font-semibold text-sm uppercase tracking-wide text-racing-black block mb-2">Program Interested In</label>
-                      <select {...register("program")} className="premium-input">
+                      <label htmlFor="contact-program" className="font-body font-semibold text-sm uppercase tracking-wide text-racing-black block mb-2">Program Interested In</label>
+                      <select id="contact-program" {...register("program")} className="premium-input">
                         <option value="">Select a program</option>
                         <option value="level-1-2">Level 1 & 2 Foundation</option>
                         <option value="level-3-4">Level 3 & 4 Advanced</option>
                         <option value="superbike">Superbike School</option>
                         <option value="one-on-one">One-on-One Coaching</option>
                         <option value="track-day">Open Track Days</option>
+                        <option value="single-session">Single Session — 1 Day Track Access</option>
                         <option value="corporate">Corporate Training</option>
                         <option value="other">Other / Not Sure</option>
                       </select>
+                      {isTrackDay && <p className="font-body text-sm text-medium-gray mt-3">Single Session · 1 Day Track Access</p>}
                     </div>
 
                     <button type="submit" disabled={isSubmitting} className="btn-primary w-full justify-center disabled:opacity-70 disabled:cursor-not-allowed">
-                      {isSubmitting ? (<><span className="animate-spin">⏳</span>Sending...</>) : (<><Send className="w-5 h-5" />Send Message</>)}
+                      {isSubmitting ? (<><span className="animate-spin">⏳</span>Sending...</>) : (<><Send className="w-5 h-5" />{isTrackDay ? "Book Track Day" : "Send Message"}</>)}
                     </button>
                   </form>
                 )}

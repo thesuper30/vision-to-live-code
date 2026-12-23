@@ -44,7 +44,7 @@ const racers = [
     name: "AS James",
     category: "Pro Stock",
     image: jamesImg.url,
-    highlights: ["Multiple Podiums", "Aggressive Style"],
+    highlights: ["Multiple Podiums"],
   },
 ];
 

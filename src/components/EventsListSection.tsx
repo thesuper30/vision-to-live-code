@@ -1,86 +1,8 @@
-import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-type Event = {
-  id: string;
-  title: string;
-  program: string;
-  date: string;
-  endDate?: string;
-  location: string;
-  spotsLeft: number;
-  totalSpots: number;
-};
-
-const upcomingEvents: Event[] = [
-  {
-    id: "2",
-    title: "MADRIDES – Circuit Training / Academy & Track Day",
-    program: "Academy Track Day",
-    date: "2026-08-22",
-    endDate: "2026-08-23",
-    location: "CoASTT High Performance Centre, Coimbatore",
-    spotsLeft: 10,
-    totalSpots: 10,
-  },
-  {
-    id: "4",
-    title: "ONE ON ONE TRAINING at Aruani Grid",
-    program: "1-on-1",
-    date: "2026-08-27",
-    endDate: "2026-08-28",
-    location: "Aruani Grid",
-    spotsLeft: 5,
-    totalSpots: 5,
-  },
-  {
-    id: "3",
-    title: "MADRIDES – Buddh International Circuit",
-    program: "Academy Track Day",
-    date: "2026-09-18",
-    endDate: "2026-09-19",
-    location: "Buddh International Circuit (BIC), Greater Noida",
-    spotsLeft: 8,
-    totalSpots: 8,
-  },
-];
-
-const formatDateRange = (start: string, end?: string) => {
-  const startDate = new Date(start);
-  const sameMonth = (d1: Date, d2: Date) => d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
-  if (end) {
-    const endDate = new Date(end);
-    if (sameMonth(startDate, endDate)) {
-      return `${startDate.getDate()} - ${endDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
-    }
-    return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} - ${endDate.getDate()} ${endDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
-  }
-  return `${startDate.getDate()} ${startDate.toLocaleDateString("en-IN", { month: "short" })} ${startDate.getFullYear()}`;
-};
-
-const getProgramColor = (program: string) => {
-  switch (program) {
-    case "Level 1 & 2": return "bg-electric-cyan text-racing-black";
-    case "Level 3 & 4": return "bg-racing-gold text-racing-black";
-    case "Superbike": return "bg-red-500 text-white";
-    case "1-on-1": return "bg-electric-cyan text-racing-black";
-    case "Racing Challenge": return "bg-red-500 text-white";
-    case "Academy Track Day": return "bg-racing-gold text-racing-black";
-    default: return "bg-dark-gray text-white";
-  }
-};
-
-const getProgramRoute = (program: string) => {
-  switch (program) {
-    case "Level 1 & 2": return "/courses/street-riding-foundation";
-    case "Level 3 & 4": return "/track-riding-training";
-    case "Superbike": return "/courses/superbike-school";
-    case "1-on-1": return "/courses/one-on-one-coaching";
-    case "Racing Challenge": return "/racing-team";
-    case "Academy Track Day": return "/programs";
-    default: return "/programs";
-  }
-};
+import ActivitiesCalendar from "@/components/ActivitiesCalendar";
+import { madRidesCalendar, upcomingActivities } from "@/lib/activitiesCalendar";
 
 const EventsListSection = () => {
   return (
@@ -98,42 +20,7 @@ const EventsListSection = () => {
           </p>
         </div>
 
-        <div className="space-y-4 max-w-4xl mx-auto mb-10">
-          {upcomingEvents.map((event) => (
-            <div
-              key={event.id}
-              className="bg-light-gray rounded-xl p-5 border border-white/[0.08] hover:border-racing-gold/30 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className={`px-3 py-0.5 rounded-full ${getProgramColor(event.program)} font-heading text-xs uppercase font-bold`}>
-                      {event.program}
-                    </span>
-                  </div>
-                  <h4 className="font-heading font-bold text-lg text-white mb-2">{event.title}</h4>
-                  <div className="flex flex-wrap gap-4 text-sm text-steel-gray">
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-electric-cyan" />
-                      <span>{formatDateRange(event.date, event.endDate)}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-electric-cyan" />
-                      <span>{event.location}</span>
-                    </div>
-                  </div>
-                </div>
-                <Link
-                  to={getProgramRoute(event.program)}
-                  className="inline-flex items-center gap-1.5 bg-racing-gold text-racing-black font-heading font-semibold text-xs uppercase px-5 py-2.5 rounded-lg hover:bg-racing-gold/90 transition-colors"
-                >
-                  View Details
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ActivitiesCalendar events={upcomingActivities(madRidesCalendar).slice(0, 3)} />
 
         <div className="text-center">
           <Link
